@@ -18,6 +18,17 @@ Diese Datei ergänzt nur, was blog-spezifisch und register-unabhängig ist:
 
 Der Blog ist eine private Hobby-Seite. Kein berufliches Portfolio, kein Freelancer-Angebot, kein Selbstmarketing. Die Artikel präsentieren Ideen, Ansätze und Erfahrungen für die Leser — persönlich erzählt, aber ohne Kompetenz-Schau.
 
+## Locker, aber seriös
+
+Vorgabe des Autors vom 20.12.2026: Auch ein locker geschriebener Beitrag behält eine seriöse Note, und Gags werden nie erzwungen. Für technische Beiträge heißt das:
+
+- **Die Sache trägt den Text.** Kein Witz, kein Wortspiel, kein schiefes Bild, nur damit der Absatz ein Ende hat. Ein Beitrag ohne Pointe ist in Ordnung.
+- **Titel und Überschriften** sagen ohne Erklärung, worum es geht. Schlicht schlägt originell.
+- **Technik wird nicht vermenschlicht** (das Deck „quittiert“, der Dienst „hält sich für gesund“). Beschreiben, was passiert ist.
+- **Keine Gefühle und Absichten erfinden.** Was der Autor empfunden oder gewollt hat, steht nur im Text, wenn er es gesagt hat.
+- **Ein roter Faden.** Bei mehreren Themen zuerst die Reihenfolge klären: Anlass, Änderung, Grund, Ergebnis, Offenes.
+- **Vor dem Vorlegen einmal laut lesen,** Absatz für Absatz, und jeden Satz streichen, der nur wirken soll.
+
 ## Show, Don't Tell
 
 - Ergebnisse zeigen, nicht Kompetenz behaupten

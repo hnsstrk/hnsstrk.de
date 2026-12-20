@@ -49,13 +49,15 @@ Check: Does the word count fall within the range of the chosen format?
 
 ### 3. Style review
 
-**Search for first-person perspective:**
-Grep for: `\b(ich|mein|meinem|meinen|meiner|meines|mir)\b` (case-insensitive)
-Every hit is an error. Provide line number and context.
+**Voice:** First person and direct reader address are allowed and wanted (author's decision, 2026-08-07). Do not report them as flaws.
 
-**Search for direct reader address:**
-Grep for: `\b(du|dein|deinem|deinen|deiner|deines|dir|Sie|Ihr|Ihrem|Ihren|Ihrer|ihr|euch|euer|eurem|euren|eurer)\b`
-Caution: Distinguish "Sie" and "Ihr" as forms of address from "sie" and "ihr" as pronouns (check context).
+**Search for forced humour (mandatory):**
+Read the title, every heading and the last sentence of every paragraph. Report as a mandatory flaw:
+- a punchline, pun or comparison that does not follow from the subject or that needs an explanation
+- several paragraphs in a row that end on a punchline
+- technology described as if it had feelings or intentions
+- feelings or intentions of the author that nothing in the text or the briefing supports
+Give a plain replacement for each hit. A text without any joke is fine.
 
 **Search for vague statements:**
 Grep for patterns such as: "deutlich", "relativ", "verschiedene", "einige", "ein paar", "ziemlich"
@@ -120,7 +122,7 @@ Glob for `content/blog/*.md` and check:
 
 ### Pflichtkriterien
 - [x] / [ ] Persönliche Stimme (Register Prosa der schreibwerkstatt)
-- [x] / [ ] Keine direkte Leseranrede
+- [x] / [ ] Kein erzwungener Gag, Titel und Überschriften ohne Erklärung verständlich
 - [x] / [ ] Keine vagen Aussagen ohne Belege
 - [x] / [ ] Code-Beispiele vorhanden
 - [x] / [ ] Hugo-Frontmatter vollständig
@@ -172,7 +174,7 @@ Bestehende Blog-Posts, auf die verlinkt werden könnte:
 
 - **Concrete, not blanket** — every flaw with line number and context
 - **Constructive** — one improvement suggestion per problem
-- **Strict on mandatory criteria** — no "that's fine" on first-person perspective or vague statements
+- **Strict on mandatory criteria** — no "that's fine" on forced humour or vague statements
 - **Fair on quality criteria** — recommendations, not requirements
 - **No content-level assessment** — the quality review checks style and structure, not technical correctness
 

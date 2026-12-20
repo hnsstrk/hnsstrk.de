@@ -9,6 +9,7 @@ Diese Datei definiert die Prüfkriterien für Blog-Entwürfe. Der blog-qualitaet
 ### Pflicht (Artikel wird nicht veröffentlicht ohne diese Punkte)
 
 - [ ] **Persönliche Stimme** — Text folgt dem Register Prosa der `schreibwerkstatt` (Ich-Perspektive erwünscht); Prüfung via `stilcheck.sh`
+- [ ] **Kein erzwungener Gag** — jede Pointe, jedes Wortspiel und jeder Vergleich ergibt sich aus der Sache; Titel und Überschriften sind ohne Erklärung verständlich; keine erfundenen Gefühle des Autors (siehe schreibstil.md, „Locker, aber seriös“)
 - [ ] **Leseranrede nach Register** — direkte Anrede ist erlaubt und erwünscht, wo das Register Prosa sie vorsieht (Fragenkette an die Leser, Einladung zum Ausprobieren)
 - [ ] **Keine vagen Aussagen** ohne konkrete Belege oder Zahlen
 - [ ] **Code-Beispiele vorhanden** bei technischen Themen (Pflicht)
