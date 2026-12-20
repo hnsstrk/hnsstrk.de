@@ -7,12 +7,11 @@ tags: ["C++", "Qt6", "KDE Plasma", "SQLite", "CMake"]
 technologies: ["C++", "Qt 6", "KDE Frameworks 6", "SQLite (FTS5)", "CMake"]
 category: "Produktivität"
 weight: 6
-github: "https://github.com/hnsstrk/denkzettel"
 ---
 
 Ein Notizzettel für KDE Plasma, der aufgeht, wenn man ihn braucht, und verschwindet, wenn man fertig ist.
 
-**KDE Plasma 6 · MIT · v0.2.0 · aktiv entwickelt**
+**KDE Plasma 6 · beschrieben ist v0.2.0 · aktiv entwickelt · Quelltext nicht öffentlich**
 
 ![Denkzettel — Erfassungsfenster mit Textfeld und Hinweiszeile zu Esc und Strg+Enter](erfassungsfenster.png "Das Erfassungsfenster: ein Textfeld, zwei Tastenkürzel")
 
@@ -38,20 +37,16 @@ Wer beim Arbeiten ständig kurze Gedanken hat, die woanders hingehören — eine
 
 ## Technik
 
-Qt 6 Widgets und libplasma für die Oberfläche, C++ und CMake ≥ 3.20 mit ECM für den Bau, SQLite mit der FTS5-Erweiterung für Suche und Ablage. Globale Kürzel laufen über KGlobalAccel, die Fernsteuerung über die eigene D-Bus-Schnittstelle. Tests laufen mit QTest im Offscreen-Modus, ergänzt um fünf Bildläufer für die Screenshot-Regression; clang-tidy und clazy stehen in der Standardkonfiguration auf null Befunden. Eine GitHub-Actions-Pipeline in einem Arch-Container prüft jeden Push und jeden Pull Request — ohne grafische Sitzung, also ohne die Bildläufer.
+Qt 6 Widgets und libplasma für die Oberfläche, C++ und CMake ≥ 3.20 mit ECM für den Bau, SQLite mit der FTS5-Erweiterung für Suche und Ablage. Globale Kürzel laufen über KGlobalAccel, die Fernsteuerung über die eigene D-Bus-Schnittstelle. Tests laufen mit QTest im Offscreen-Modus, ergänzt um fünf Bildläufer für die Screenshot-Regression; clang-tidy und clazy stehen in der Standardkonfiguration auf null Befunden.
 
 ## Besonderheit
 
-Der Code entsteht nicht von Hand, sondern durch ein Team von Claude-Code-Agenten in festen Rollen — Product Owner, Entwicklung, UI/UX, Scrum Master —, während der Nutzer als Kunde des Teams Ziele, Prioritäten und Abnahme setzt. Jede Story wird vor dem Ziehen von zwei unabhängigen Bearbeitern vermessen, erst danach gilt sie als ziehbar. Sprint-Protokolle, Prüfberichte und die Arbeitsvereinbarung liegen offen im Repository unter `docs/scrum/`, die bindende Spezifikation in `SPEC.md`. Acht Sprints und 293 Commits in der ersten Woche.
+Der Code entsteht nicht von Hand, sondern mit Claude Code. In der ersten Woche arbeitete daran ein Team von Agenten in festen Rollen — Product Owner, Entwicklung, UI/UX, Scrum Master —, während der Nutzer als Kunde des Teams Ziele, Prioritäten und Abnahme setzte. Dabei kamen acht Sprints und 293 Commits zusammen. Einen großen Teil dieses Prozesses gibt es inzwischen nicht mehr; warum, steht im Beitrag [Papierkrieg]({{< ref "blog/denkzettel-prozess-rueckbau" >}}).
 
-## Installation
+## Verfügbarkeit
 
-Fertige Pakete gibt es noch nicht — der Bau erfolgt aus dem Quelltext:
+Der Quelltext ist derzeit nicht öffentlich, und fertige Pakete zum Herunterladen gibt es nicht. Denkzettel lässt sich deshalb im Moment nicht selbst installieren.
 
-```
-cmake -B build -S . -DCMAKE_INSTALL_PREFIX=/usr
-cmake --build build
-sudo cmake --install build
-```
+## Hintergrund
 
-Das Präfix `/usr` ist nicht kosmetisch: Der Kürzeldienst von Plasma findet die Aktion nur, wenn die Desktop-Datei systemweit liegt. Danach `denkzetteld` starten oder einmal neu anmelden. Auf der Liste für künftige Versionen stehen Sprachnotizen mit Transkription, KI-gestützte Sortierung und Export nach Obsidian und Taskwarrior.
+Worum es bei Denkzettel geht, steht ausführlicher in [Zettelwirtschaft]({{< ref "blog/denkzettel-kde-scratchpad" >}}). Was nach Version 0.2.0 dazugekommen ist, steht in [Kurz vor eins]({{< ref "blog/denkzettel-update" >}}).

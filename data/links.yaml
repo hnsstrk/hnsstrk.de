@@ -4,7 +4,7 @@ categories:
     links:
       - title: "GitHub"
         url: "https://github.com/hnsstrk"
-        description: "Alle meine Projekte und Repositories"
+        description: "Meine öffentlichen Projekte und Repositories"
         icon: "github"
         featured: true
         rss: true
