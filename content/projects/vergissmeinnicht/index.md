@@ -12,7 +12,7 @@ github: "https://github.com/hnsstrk/vergissmeinnicht"
 
 Eine native macOS-Oberfläche für Taskwarrior 3.x.
 
-**macOS 14+ · MIT · v0.3.0 · aktiv entwickelt**
+**macOS 14+ · MIT · v0.4.0 · aktiv entwickelt**
 
 ![Vergissmeinnicht — Heute-Perspektive mit Sidebar, Tasks und Toolbar im Dark-Mode](vergissmeinnicht-heute.png "Hauptfenster mit Sidebar-Perspektiven, Task-Liste und Toolbar")
 
@@ -29,6 +29,10 @@ Wer Taskwarrior auf dem Mac nutzen will, hatte bisher die Wahl zwischen der CLI 
 **Bulk-Operationen.** Multi-Selection mit Kontextmenü für Done, Delete, Tag, Due, Priority, Projektwechsel — der eigentliche Mehrwert gegenüber der CLI bei vielen Tasks auf einmal.
 
 **Detailspalte im Mail-Stil.** Optionale dritte Spalte neben der Task-Liste zeigt den ausgewählten Task inline statt nur im separaten Detail-Fenster — Umschaltung über Toolbar, Menü oder ⌥⌘0, breiter als zuvor als Default. Bei Multi-Selection erlaubt sie Bulk-Editing von Projekt, Tags, Fälligkeit, Termin und Priorität nach der macOS-„Multiple Values"-Konvention.
+
+**Abhängigkeiten als Baum.** Auf Wunsch ordnet die Liste Tasks nach ihren Abhängigkeiten: oben steht, was zuerst erledigt sein muss, eingerückt darunter, was darauf wartet. Zweige lassen sich wie im Finder auf- und zuklappen. Eine Abhängigkeit entsteht, indem man einen Task auf einen anderen zieht, und lässt sich mit `Cmd+Z` zurücknehmen.
+
+**Sortierung nach Dringlichkeit.** Wie bei `task next`, gerechnet mit den Standardwerten von Taskwarrior. Eigene Werte aus der `.taskrc` liest die App wegen der Sandbox nicht.
 
 **Drag & Drop.** Tasks auf Projekte, Tags oder den Eingang ziehen.
 

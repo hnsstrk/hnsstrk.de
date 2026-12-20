@@ -7,7 +7,7 @@ tags: ["denkzettel", "kde-plasma", "qt6", "claude-code", "agent-team", "quick-ca
 featured_image: ""
 ---
 
-Im Deutschen ist ein Denkzettel etwas, das man verpasst bekommt: eine Lehre, die sitzen soll, damit man sie ja nicht vergisst. Mein [Denkzettel](https://github.com/hnsstrk/denkzettel) dreht den Spieß um — ein Zettel, den ich mir selbst verpasse, damit ich vergessen darf.
+Im Deutschen ist ein Denkzettel etwas, das man verpasst bekommt: eine Lehre, die sitzen soll, damit man sie ja nicht vergisst. Mein [Denkzettel](/projects/denkzettel/) dreht den Spieß um — ein Zettel, den ich mir selbst verpasse, damit ich vergessen darf.
 
 <!--more-->
 
@@ -33,7 +33,7 @@ Denkzettel ist deshalb als Durchgangslager gedacht, nicht als Archiv. Der Zettel
 
 Zuerst kommen Sprachnotizen mit Transkription — den Gedanken aussprechen statt tippen, für die Momente, in denen nicht einmal `Meta+N` schnell genug ist.
 
-Der eigentliche Plan ist aber die KI-gestützte Triage. Eine KI sichtet den angesammelten Stapel und macht Vorschläge: Das hier ist eine Aufgabe und gehört nach Taskwarrior. Das ist Wissen und gehört in den Obsidian-Vault — oder in welches Archiv auch immer. Das da war nur für den Moment wichtig und kann weg. Ich bestätige noch, statt selbst zu sortieren — genau die Entscheidung, die ich beim Erfassen nicht treffen wollte, nimmt mir das System später ab. Die Ablage auf Dauer haben andere Werkzeuge; Denkzettel liefert nur ordentlich aus. Der Export nach Obsidian und Taskwarrior bildet dafür den Unterbau; was gerade ansteht, steht in den [Issues](https://github.com/hnsstrk/denkzettel/issues).
+Der eigentliche Plan ist aber die KI-gestützte Triage. Eine KI sichtet den angesammelten Stapel und macht Vorschläge: Das hier ist eine Aufgabe und gehört nach Taskwarrior. Das ist Wissen und gehört in den Obsidian-Vault — oder in welches Archiv auch immer. Das da war nur für den Moment wichtig und kann weg. Ich bestätige noch, statt selbst zu sortieren — genau die Entscheidung, die ich beim Erfassen nicht treffen wollte, nimmt mir das System später ab. Die Ablage auf Dauer haben andere Werkzeuge; Denkzettel liefert nur ordentlich aus. Der Export nach Obsidian und Taskwarrior bildet dafür den Unterbau.
 
 Wenn das steht, ist der Zettelkasten das, was ein Zettelkasten sein sollte: morgens voll, abends leer.
 
@@ -44,3 +44,5 @@ Zum Schluss noch die Besonderheit dieses Projekts: Den Code schreibe ich nicht s
 Seit dieser Woche trägt das Ganze die Versionsnummer 0.2.0. Fertige Pakete gibt es noch keine — wer es ausprobieren will, baut aus dem Quelltext; die Anleitung steht im README, der Überblick auf der [Projektseite](/projects/denkzettel/).
 
 Das Team hat also weiter zu tun. Der Kunde ist anspruchsvoll …
+
+**Nachtrag vom 20. Dezember 2026:** Das Repository ist inzwischen nicht mehr öffentlich. Selbst bauen lässt sich Denkzettel deshalb im Moment nicht. Wie es danach weiterging, steht in [Kurz vor eins](/blog/denkzettel-update/).

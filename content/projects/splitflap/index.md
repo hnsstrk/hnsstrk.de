@@ -13,7 +13,7 @@ featured_image: "splitflap-screenshot.png"
 
 Hugo-Theme, das eine animierte Split-Flap-Anzeigetafel als Landingpage mit klassischen redaktionellen Layouts verbindet — und genau diese Website antreibt.
 
-**Hugo-Theme · MIT · v0.4.5 · aktiv entwickelt**
+**Hugo-Theme · MIT · v0.5.1 · aktiv entwickelt**
 
 ![Splitflap-Demo im Light-Theme: das Split-Flap-Board zeigt „CONFIGURE ME IN HUGO.TOML", darunter Navigation und Footer](splitflap-screenshot.png "Splitflap-Theme — Landingpage mit Split-Flap-Display")
 

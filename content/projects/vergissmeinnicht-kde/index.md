@@ -12,7 +12,7 @@ github: "https://github.com/hnsstrk/vergissmeinnicht-kde"
 
 Ein nativer KDE-Plasma-Client für Taskwarrior 3.x.
 
-**KDE Plasma 6 · MIT · v0.3.2 · aktiv entwickelt**
+**KDE Plasma 6 · MIT · v0.4.0 · aktiv entwickelt**
 
 ![Vergissmeinnicht KDE — Hauptfenster mit Sidebar-Perspektiven, Task-Liste und Toolbar](main.png "Hauptfenster mit Sidebar, Task-Liste und Toolbar")
 
@@ -26,7 +26,9 @@ Der Linux-Port der [macOS-App gleichen Namens]({{< ref "projects/vergissmeinnich
 
 **Volltextsuche mit Operatoren.** `projekt:`, `tag:`, `status:`, UND-Verknüpfung, Phrasensuche und Tippfehler-Toleranz für deutsche Rechtschreibvarianten (`pruefen` findet `prüfen`, `strasse` findet `Straße`).
 
-**QuickCapture mit optionaler KI.** Terminal-artige Token-Syntax (`+tag project:foo due:tomorrow priority:H`) mit Live-Vorschau; wahlweise interpretiert ein Sprachmodell den Freitext und füllt die Felder — lokal über Ollama, über OpenRouter oder einen OpenAI-kompatiblen Endpunkt. Angelegt wird erst nach der regulären Bestätigung.
+**QuickCapture mit optionaler KI.** Terminal-artige Token-Syntax (`+tag project:foo due:tomorrow priority:H`) mit Live-Vorschau; wahlweise interpretiert ein Sprachmodell den Freitext und füllt die Felder — lokal über Ollama, über OpenRouter oder einen OpenAI-kompatiblen Endpunkt. Felder, zu denen es nichts findet, bleiben, wie sie sind. Angelegt wird erst nach der regulären Bestätigung. Wie viel das Modell von den vorhandenen Tasks sieht, ist einstellbar; voreingestellt sind nur Projekt- und Tag-Namen.
+
+**Diktieren.** Ein Mikrofon-Knopf nimmt auf und schreibt den erkannten Text ins Titelfeld. Die Spracherkennung läuft lokal über `openai-whisper` oder `whisper.cpp` und funktioniert auch ohne eingerichtetes Sprachmodell.
 
 **Abhängigkeiten und Wiederholung.** Report-Ansichten für blockierte, blockierende und freie Tasks, ein Abhängigkeits-Editor im Detaildialog, wiederkehrende Aufgaben nach CLI-Semantik — Vorlagen der `task`-CLI werden respektiert, nie dupliziert.
 
@@ -38,7 +40,7 @@ Der Linux-Port der [macOS-App gleichen Namens]({{< ref "projects/vergissmeinnich
 
 ## Technik
 
-Kirigami 6 und QML für die Oberfläche, Rust für den Kern — verbunden über cxx-qt 0.9. Datenmodell und CRDT-Sync übernimmt TaskChampion 3.x; die Replica liegt unter `~/.local/share/vergissmeinnicht/replica/` und bleibt von der Datenhaltung der `task`-CLI vollständig getrennt. Sync-Credentials liegen im Secret Service (KWallet). 66 Rust-Tests, ein Flow-Test mit 22 End-zu-Ende-Prüfungen, Clippy mit `-D warnings`. Die Koexistenz mit `task` 3.4.2 auf einem gemeinsamen Sync-Server ist end-to-end verifiziert: CLI-Recurrence-Vorlagen werden respektiert, nie dupliziert.
+Kirigami 6 und QML für die Oberfläche, Rust für den Kern — verbunden über cxx-qt 0.9. Datenmodell und CRDT-Sync übernimmt TaskChampion 3.x; die Replica liegt unter `~/.local/share/vergissmeinnicht/replica/` und bleibt von der Datenhaltung der `task`-CLI vollständig getrennt. Sync-Credentials liegen im Secret Service (KWallet). 200 Rust-Tests, dazu ein Flow-Test mit Ende-zu-Ende-Prüfungen, Clippy mit `-D warnings`. Die Koexistenz mit `task` 3.4.2 auf einem gemeinsamen Sync-Server ist end-to-end verifiziert: CLI-Recurrence-Vorlagen werden respektiert, nie dupliziert.
 
 ## Installation
 
