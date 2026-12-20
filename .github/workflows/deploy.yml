@@ -12,15 +12,22 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      # Der Host-Schlüssel steht fest im Workflow, statt ihn per ssh-keyscan zu
+      # holen. Das fail2ban des Servers zählt die Abbrüche des Keyscans als
+      # Fehlversuche und sperrte den Runner (Läufe vom 20.12.2026; dieselbe
+      # Lösung wie in online-resources.de). Ändert sich der Host-Schlüssel,
+      # hier die Zeile ersetzen.
       - name: SSH-Key einrichten
         run: |
           install -m 600 -D /dev/null ~/.ssh/id_ed25519
           echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
-          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+          echo "deploy-server ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICNcUZ4A3k6LgTNk6aswN8j2PrRKlm7Z1XBtxuAhzPpR" > ~/.ssh/known_hosts_deploy
 
       - name: Build auf Server triggern
         run: |
-          ssh -i ~/.ssh/id_ed25519 \
+          ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes \
+            -o HostKeyAlias=deploy-server \
+            -o UserKnownHostsFile=~/.ssh/known_hosts_deploy \
             -o StrictHostKeyChecking=yes \
             ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }} \
             build-hnsstrk
