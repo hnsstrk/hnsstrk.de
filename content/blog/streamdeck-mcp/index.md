@@ -71,6 +71,16 @@ Der zweite betraf leere Tasten. Manche waren früher einmal belegt und hatten no
 
 Beides ist behoben. Die Zahl der automatischen Tests ist von 297 auf 359 gestiegen.
 
+## Nachtrag: Was gerade offen ist
+
+Am Nachmittag kam noch etwas dazu. Ein grüner Strich am linken Rand einer Taste zeigt jetzt, dass das Programm dahinter offen ist. Ist der Strich blau, arbeitet dort gerade ein Skript.
+
+![Drei Reihen der Seite Alltag. Steam, Ghostty und Vivaldi tragen links einen grünen Strich, die FIT-Analyse einen blauen.](striche.webp "Steam, Ghostty und Vivaldi sind offen, die Auswertung meiner Trainingsdaten läuft. Für das Bild so eingestellt.")
+
+Drücke ich die Taste eines offenen Programms, kommt sein Fenster nach vorn. Vorher startete dieselbe Taste das Programm noch einmal oder öffnete ein weiteres Fenster. Beim Terminal will ich das manchmal auch, deshalb gibt es dafür jetzt eine zweite Taste.
+
+Auch hier fragt nichts ständig nach. KDE meldet von sich aus, wenn ein Fenster auf- oder zugeht, und der Strich ändert sich in weniger als einer halben Sekunde. Im Fork steckt wieder nur die Anzeige. Das Skript für KDE gehört zu meiner eigenen Einrichtung.
+
 ## Noch offen
 
 Alles hier ist erst ein paar Stunden alt. Umgebaut habe ich mit dem Server noch nichts, abgesehen von den Tests. Ich weiß also noch nicht, ob ich meine Tasten wirklich häufiger umsortiere, nur weil es jetzt mit einem Satz geht.
