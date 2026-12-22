@@ -18,7 +18,7 @@ Ein nativer KDE-Plasma-Client für Taskwarrior 3.x.
 
 ## Worum es geht
 
-Der Linux-Port der [macOS-App gleichen Namens]({{< ref "projects/vergissmeinnicht" >}}) — derselbe Rust-Kern, dieselbe Replica-plus-Sync-Architektur, aber eine eigene, native Oberfläche für Plasma statt SwiftUI. Statt die `task`-CLI per Subprocess aufzurufen, bindet die App TaskChampion über cxx-qt direkt in den eigenen Prozess ein. Der Sync läuft optional gegen einen self-hostbaren TaskChampion-Server — App und CLI gleichen sich über denselben Server ab, ohne sich die Datenhaltung zu teilen.
+Der Linux-Port der [macOS-App gleichen Namens]({{< ref "blog/vergissmeinnicht" >}}) — derselbe Rust-Kern, dieselbe Replica-plus-Sync-Architektur, aber eine eigene, native Oberfläche für Plasma statt SwiftUI. Statt die `task`-CLI per Subprocess aufzurufen, bindet die App TaskChampion über cxx-qt direkt in den eigenen Prozess ein. Der Sync läuft optional gegen einen self-hostbaren TaskChampion-Server — App und CLI gleichen sich über denselben Server ab, ohne sich die Datenhaltung zu teilen.
 
 ## Was die App kann
 

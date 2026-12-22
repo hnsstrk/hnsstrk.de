@@ -13,7 +13,7 @@ Nicht jedes Projekt bekommt einen eigenen Beitrag, wenn sich etwas tut — sonst
 
 ## Vergissmeinnicht lernt Spalten
 
-Die [macOS-App für Taskwarrior](/projects/vergissmeinnicht/) steht seit Anfang Juli bei Version 0.3.0. Die sichtbarste Neuerung: eine Detailspalte im Mail-Stil. Der ausgewählte Task erscheint direkt neben der Liste statt in einem Dialog, und bei Mehrfachauswahl lässt sich in derselben Spalte gleich der ganze Stapel bearbeiten. Nebenbei wurden zwei Rust-Abhängigkeiten wegen Sicherheitsmeldungen aktualisiert — unspektakulär, aber genau die Pflege, an der man aktive Projekte erkennt.
+Die [macOS-App für Taskwarrior](/blog/vergissmeinnicht/) steht seit Anfang Juli bei Version 0.3.0. Die sichtbarste Neuerung: eine Detailspalte im Mail-Stil. Der ausgewählte Task erscheint direkt neben der Liste statt in einem Dialog, und bei Mehrfachauswahl lässt sich in derselben Spalte gleich der ganze Stapel bearbeiten. Nebenbei wurden zwei Rust-Abhängigkeiten wegen Sicherheitsmeldungen aktualisiert — unspektakulär, aber genau die Pflege, an der man aktive Projekte erkennt.
 
 ## Achtundfünfzig neue Wallpaper
 

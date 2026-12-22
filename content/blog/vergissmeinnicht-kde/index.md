@@ -7,7 +7,7 @@ tags: ["vergissmeinnicht", "kde-plasma", "taskwarrior", "rust", "kirigami", "cla
 featured_image: ""
 ---
 
-[Vergissmeinnicht](/projects/vergissmeinnicht/) ist meine macOS-Oberfläche für Taskwarrior. Das Dumme ist nur: Die meiste Zeit sitze ich gar nicht vor einem Mac, sondern vor einem Linux-Rechner mit KDE Plasma.
+[Vergissmeinnicht](/blog/vergissmeinnicht/) ist meine macOS-Oberfläche für Taskwarrior. Das Dumme ist nur: Die meiste Zeit sitze ich gar nicht vor einem Mac, sondern vor einem Linux-Rechner mit KDE Plasma.
 
 <!--more-->
 
