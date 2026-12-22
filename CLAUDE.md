@@ -151,7 +151,7 @@ Push auf `main` → GitHub Action baut SSH-Verbindung auf → triggert `build-hn
 - **Code:** Englisch (Variablen, Funktionen, HTML-Attribute, CSS-Klassen)
 - **Commits:** Konventionelle Commits (`feat:`, `fix:`, `docs:`, `style:`, `chore:`)
 - **Branches:** `main` als Produktionsbranch
-- **Content:** Blog-Inhalte liegen im Repository (`content/blog/`, 41 Dateien) und werden mit
+- **Content:** Blog-Inhalte liegen im Repository (`content/blog/`) und werden mit
   ihm versioniert. Es gibt **keine** Ignore-Regel dafür — eine frühere Fassung dieser Zeile
   behauptete das Gegenteil und hätte einen neuen Beitrag stillschweigend unveröffentlicht
   gelassen (korrigiert am 11.08.2026)
@@ -176,7 +176,7 @@ Alle Konzepte, Entscheidungen, technische Dokumentation und ADRs werden im Obsid
 
 ## Agenten-Teams
 
-Bei Implementierungsarbeiten immer ein Agent-Team erstellen und Aufgaben parallelisieren.
+Agenten nur für wirklich unabhängige Teilaufgaben einsetzen. Was in einer Handvoll Werkzeugaufrufen erledigt ist, direkt erledigen.
 
 ### Modellwahl nach Aufgabentyp
 
@@ -188,7 +188,7 @@ Bei Implementierungsarbeiten immer ein Agent-Team erstellen und Aufgaben paralle
 
 ### Regeln
 
-- Unabhängige Tasks immer parallel auf Agenten verteilen
+- Wirklich unabhängige Teilaufgaben parallel auf Agenten verteilen
 - Modell passend zur Komplexität wählen — nicht alles braucht Opus
 - Jeder Agent bekommt eine klare, vollständige Aufgabenbeschreibung
 - Ergebnisse nach Abschluss aller Agenten prüfen und zusammenführen
