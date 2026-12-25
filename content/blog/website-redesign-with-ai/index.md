@@ -1,7 +1,7 @@
 ---
 title: "Umgezogen ins Haus"
 date: 2026-12-25
-draft: true
+draft: false
 description: "Meine Webseite ist jetzt ein Haus mit Zimmern, gebaut an einem Nachmittag mit Claude Code und Nano Banana 3. Technik, Kosten und Anleitung zum Nachbauen."
 tags: ["hugo", "claude-code", "nano-banana", "webdesign", "animation", "bildgenerierung", "css"]
 toc: true
@@ -83,7 +83,7 @@ Unter jedem Film liegt deshalb ein scharfes Standbild mit 2720 Punkten Breite. E
 }
 ```
 
-Die Maske berechnet ein kleines Skript mit `ffmpeg`. Es vergleicht alle Bilder eines Films mit dem ersten und merkt sich die Unterschiede. In den meisten Zimmern bleibt rund ein Zehntel der Fläche oder weniger übrig.
+Die Maske berechnet ein kleines Skript mit `ffmpeg`. Es vergleicht alle Bilder eines Films mit dem ersten und merkt sich die Unterschiede. In den meisten Zimmern bleibt rund ein Zehntel der Fläche übrig.
 
 ![Derselbe Ausschnitt der Eingangshalle zweimal nebeneinander, links weich, rechts mit klaren Kanten an Tür, Bedienpult und Butler](schaerfe-vergleich.webp "Links das Haus in der ersten Fassung, rechts in 4K")
 
