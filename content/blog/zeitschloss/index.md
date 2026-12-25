@@ -63,6 +63,6 @@ Außerdem braucht es das klassische `sudo`. Die Neufassung in Rust, `sudo-rs`, k
 
 ## Stand
 
-Zeitschloss läuft seit heute auf meinen beiden Servern. Öffnen, Verlängern und Sperren klappen. Im Test ist die Zeit auch einmal ganz abgelaufen, und der Server hat von allein zugemacht. Der Dienst, der beim Hochfahren sperrt, wurde nur von Hand gestartet. Ein echter Neustart steht noch aus. Als Nächstes folgt eine Fassung für Linux.
+Zeitschloss läuft seit heute auf meinen beiden Servern. Öffnen, Verlängern und Sperren klappen. Im Test ist die Zeit auch einmal ganz abgelaufen, und der Server hat von allein zugemacht. Auch ein echter Neustart hat geklappt: Danach war zu, obwohl noch fast eine Stunde übrig war. Als Nächstes folgt eine Fassung für Linux.
 
 Gebaut hat das alles Claude Code. Dabei wurde es übrigens mehrfach von meinem [Umlaut-Hook](/blog/umlaut-hook-german/) angehalten, weil eine Funktion `loesche` hieß.
