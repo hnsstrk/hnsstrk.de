@@ -9,6 +9,7 @@ mermaid:
     axisFormat: "%d.%m."
     tickInterval: "2week"
     useWidth: 960
+categories: ["Server und Netz"]
 ---
 
 Mermaid ist eine textbasierte Diagrammsprache, mit der sich technische Zusammenhänge direkt in Markdown dokumentieren lassen. Für den Blog ist das besonders nützlich, weil Diagramme versionierbar bleiben, sich in Pull Requests prüfen lassen und im gleichen redaktionellen Workflow entstehen wie der restliche Inhalt.

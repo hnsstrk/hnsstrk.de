@@ -5,6 +5,8 @@ draft: false
 description: "Wie parallel zu einer persönlichen Website ein vollständiges Hugo-Theme entsteht — mit animierter Anzeigetafel, drei Farbvarianten, Blog-Sektion und Hugo Pipes."
 tags: ["Hugo", "Webdesign", "CSS", "JavaScript", "Theme-Entwicklung", "Open Source"]
 toc: true
+categories: ["Server und Netz"]
+series: ["Splitflap"]
 ---
 
 Eine persönliche Website braucht nicht zwangsläufig ein fertiges Theme von der Stange. Wenn die Vorstellungen spezifisch genug sind — eine mechanische Anzeigetafel als Startseite, ein bestimmtes Farbschema, eine durchgängige Monospace-Typografie — lohnt es sich, das Theme selbst zu bauen. So entstand parallel zur Website hnsstrk.de ein eigenständiges Hugo-Theme, das sich um ein zentrales visuelles Element dreht: ein Split-Flap-Display als Landing Page.

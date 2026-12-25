@@ -6,6 +6,8 @@ description: "Drei Änderungen an einer LLM-Agenten-Pipeline, die jede eine stil
 tags: ["claude-code", "agent", "subagent", "skill", "obsidian", "research-workflow", "loop-engineering", "karpathy-principles", "hardening"]
 toc: true
 featured_image: ""
+categories: ["Agenten"]
+series: ["Pipeline härten"]
 ---
 
 Neue Fähigkeiten in eine Agenten-Pipeline zu bauen ist einfach — ein Skill hier, ein Tool dort. Schwer ist, sie einzubauen, ohne an anderer Stelle Fragilität einzuschleppen: einen aufgeblähten Kontext, einen Loop ohne Bremse, zwei Rechner, die leise auseinanderlaufen. Dieser Post beschreibt drei Änderungen an der Recherche-Pipeline des eigenen Obsidian-Vaults, die genau das im Blick hatten. Jede fügt Fähigkeit hinzu und schließt gleichzeitig eine Fehlerquelle, die erst über Zeit oder Skalierung sichtbar wird.

@@ -6,6 +6,8 @@ description: "Zwei Wochen nach dem Aufbau der selbstschreibenden Zeitung: Wie au
 tags: ["ki", "llm-agent", "automation", "monitoring", "self-hosting", "transparenz", "static-site-generator"]
 toc: true
 featured_image: ""
+categories: ["Nachrichten"]
+series: ["Zeitung"]
 ---
 
 Vor gut zwei Wochen wurde an dieser Stelle beschrieben, wie auf news.hnsstrk.de jeden Morgen eine vollautomatische sicherheitspolitische Zeitung entsteht — [eine Zeitung, die sich selbst schreibt](/blog/self-writing-newspaper/). Der Artikel endete mit drei offen benannten Grenzen: Kein Mensch prüft die Seiten vor dem Erscheinen, das Quellen-Budget begrenzt die Tiefe, und die gesamte Persona hängt an einem einzigen Prompt. Diese Fortsetzung handelt davon, was seither an genau diesen Grenzen gearbeitet wurde.

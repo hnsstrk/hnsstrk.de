@@ -5,6 +5,8 @@ draft: false
 description: "Zwölf neue Tasten steuern die Beleuchtung von RAM, Kühler und Mainboard. Dazwischen: ein Kühler, der sich totstellte, und ein Programm, das jeden Befehl mit Erfolg quittierte und nichts tat."
 tags: ["streamdeck", "linux", "openrgb", "hardware", "automation"]
 featured_image: ""
+categories: ["Tasten und Technik"]
+series: ["Stream Deck"]
 ---
 
 In meinem Rechner leuchtet seit Jahren allerhand vor sich hin. Zwei RAM-Riegel, ein Ring um die Pumpe der Wasserkühlung, irgendwo am Mainboard noch eine Lampe hinter der Anschlussblende. Gesteuert hat das nie jemand — die Sachen leuchteten einfach in der Farbe, die ihnen ab Werk eingefallen war.

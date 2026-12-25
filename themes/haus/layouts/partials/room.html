@@ -1,0 +1,6 @@
+{{- /* Zimmer zu einer Seite: über die erste Kategorie */ -}}
+{{- $room := false -}}
+{{- $cat := "" -}}
+{{- if eq .Kind "term" }}{{ $cat = .Title }}{{ else }}{{ with .Params.categories }}{{ $cat = index . 0 }}{{ end }}{{ end -}}
+{{- range hugo.Data.rooms.rooms }}{{ if .category }}{{ if eq (lower .category) (lower $cat) }}{{ $room = . }}{{ end }}{{ end }}{{ end -}}
+{{- return $room -}}

@@ -3,6 +3,7 @@ title: "Blog"
 description: "Notizen aus der Bastelstube — über KI-Tools, Self-Hosting, lokale LLMs und andere technische Themen"
 # KI-Redaktions-Hinweis standardmäßig auf allen Blog-Artikeln.
 # Einzelner Artikel kann mit `ai_notice: false` im Frontmatter abweichen.
+aliases: ["/projects/"]
 cascade:
   ai_notice: true
 ---

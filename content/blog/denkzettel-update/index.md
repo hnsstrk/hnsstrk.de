@@ -6,6 +6,8 @@ description: "Fünf Wochen Denkzettel: vier Versionen, Sprachnotizen und eine KI
 tags: ["denkzettel", "kde-plasma", "qt6", "claude-code", "agent-team", "whisper-cpp", "build-log"]
 toc: true
 featured_image: ""
+categories: ["Notizen und Aufgaben"]
+series: ["Denkzettel"]
 ---
 
 Als ich hier zuletzt über Denkzettel schrieb, hatte ich gerade [den Scrum Master entlassen](/blog/denkzettel-prozess-rueckbau/), und das Programm stand bei Version 0.3.0. Heute, am 18. September, sind 55 Commits nach GitHub gegangen, die seit Anfang September fertig auf meinem Rechner lagen. Die Version heißt 0.7.0. Gemeint war 1.0.0.

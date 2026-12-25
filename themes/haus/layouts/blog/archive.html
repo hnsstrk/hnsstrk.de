@@ -1,0 +1,1 @@
+{{ define "main" }}<div class="wrap plain"><h1>{{ .Title }}</h1>{{ range (partial "posts.html" .).GroupByDate "2006" }}<h2>{{ (index .Pages 0).Date.Year }}</h2><ul class="rows">{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <time class="meta">{{ .Date | time.Format "2. January" }}</time></li>{{ end }}</ul>{{ end }}</div>{{ end }}

@@ -6,6 +6,9 @@ description: "Am 11.08. beschlossen, am 11.09. gestrichen: mein Obsidian-Vault s
 tags: ["obsidian", "open-knowledge-format", "wissensmanagement", "claude-code", "hermes-agent", "erfahrungsbericht"]
 featured_image: ""
 toc: true
+categories: ["Notizen und Aufgaben"]
+series: ["Obsidian"]
+status: "abgelegt"
 ---
 
 Vor einem Monat habe ich beschlossen, meinen Obsidian-Vault — 1.960 Markdown-Dateien — vollständig auf das Open Knowledge Format umzustellen, ein Dateiformat, in dem KI-Agenten Wissen austauschen sollen. Hundert Prozent Konformität, sechs messbare Kriterien, ein Plan mit sieben Phasen. Heute habe ich die Umstellung gestrichen — umgestellt wurde in der Zwischenzeit keine einzige Notiz.

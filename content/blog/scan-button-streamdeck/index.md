@@ -6,6 +6,8 @@ description: "Ein ScanSnap iX500 bekommt Tasten auf dem Stream Deck. Das Scannen
 tags: ["streamdeck", "linux", "scanner", "sane", "ocr", "automation", "erfahrungsbericht"]
 toc: true
 featured_image: ""
+categories: ["Tasten und Technik"]
+series: ["Stream Deck"]
 ---
 
 Eigentlich wollte ich nur ein Blatt im Format A6 scannen. Das Scanprogramm bot dafür keinen Scanbereich an, und statt nach dem Grund zu fragen und es dabei zu belassen, habe ich dem Scanner eine eigene Seite auf dem Stream Deck gebaut. Angefangen habe ich am Abend, fertig war ich in der Nacht.

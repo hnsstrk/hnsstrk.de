@@ -1,0 +1,1 @@
+{{- $js := resources.Get (printf "js/%s.js" .) }}{{ if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end }}<script type="module" src="{{ $js.RelPermalink }}"></script>

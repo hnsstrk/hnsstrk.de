@@ -1,0 +1,11 @@
+{{ define "scripts" }}{{ partial "script.html" "town" }}{{ end }}
+{{ define "main" }}{{ $posts := partial "posts.html" . }}
+<div class="wrap blog-head"><h1>Eine Straße aus {{ len $posts }} Beiträgen</h1><p class="lead">Jedes Haus ist ein Text. Je höher es ist, desto länger ist er. Die Dachfarbe zeigt das Thema.</p></div>
+<div class="town" id="town"><div class="street" aria-hidden="true"></div><div class="tip" id="tip"></div></div>
+<div class="wrap">
+  <div class="tools"><div class="filters" role="group" aria-label="Nach Thema filtern"><button type="button" data-cat="" aria-pressed="true">Alle</button>{{ range hugo.Data.rooms.rooms }}{{ if .category }}<button type="button" data-cat="{{ .category }}" aria-pressed="false"><span class="roof c{{ .color }}"></span>{{ .category }}</button>{{ end }}{{ end }}</div>
+  <label class="search">Suchen <input type="search" id="find" autocomplete="off"></label></div>
+  <p class="meta" id="count" role="status"></p>
+  <div id="list">{{ range $posts }}{{ partial "entry.html" . }}{{ end }}</div>
+  <p id="none" hidden>Dazu gibt es noch keinen Beitrag. <button type="button" id="reset">Alle Beiträge zeigen</button></p>
+</div>{{ end }}

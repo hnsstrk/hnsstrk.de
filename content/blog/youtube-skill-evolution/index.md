@@ -5,6 +5,8 @@ draft: false
 description: "Ein YouTube-Analyse-Skill, der aus 19.701 Wörtern 7.092 macht: Architektur, Best Practices aus claude-video, transcript-auditor-Agent und ein Fokus-Modus für lange Videos."
 tags: ["claude-code", "youtube", "obsidian", "skill", "agent", "vtt", "yt-dlp"]
 toc: true
+categories: ["Nachrichten"]
+series: ["YouTube-Analyse"]
 ---
 
 Ein 37-Minuten-Video, ein VTT-Transkript mit 19.701 Wörtern, am Ende eine Recherche-Notiz mit 7.092 Wörtern — bei identischer Inhaltsabdeckung. Der Hebel war kein neues LLM, sondern ein gehärtetes Skill-Setup, das aus dem Auto-Sub-Müll ein analysefähiges Transkript macht und parallel Quellbewertung sowie Vault-Pflege orchestriert. Dieser Artikel beschreibt, wie aus einem rudimentären YouTube-Skill eine zwölfstufige Pipeline wurde — und welche Architektur-Entscheidungen dabei aus dem Open-Source-Projekt [claude-video](https://github.com/bradautomates/claude-video) übernommen wurden.

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<link rel="canonical" href="{{ .Permalink }}">
+{{ with .Description | default site.Params.description }}<meta name="description" content="{{ . }}"><meta property="og:description" content="{{ . }}">{{ end }}
+<meta property="og:title" content="{{ .Title }}"><meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}"><meta property="og:url" content="{{ .Permalink }}"><meta property="og:locale" content="de_DE">
+{{ $og := false }}{{ if .IsPage }}{{ $og = partial "thumb.html" . }}{{ end }}{{ with $og }}<meta property="og:image" content="{{ (.Resize "1200x webp q85").Permalink }}"><meta name="twitter:card" content="summary_large_image">{{ else }}<meta property="og:image" content="{{ site.Params.ogImage | absURL }}">{{ end }}
+<link rel="icon" href="{{ "images/favicon.svg" | relURL }}" type="image/svg+xml">
+{{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}">{{ end }}
+{{ with resources.Get "js/berlin.js" | minify }}<script>{{ .Content | safeJS }}</script>{{ end }}
+{{ $css := resources.Get "css/main.css" }}{{ if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ partial "script.html" "main" }}
+{{ block "scripts" . }}{{ end }}
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top"><a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+<nav aria-label="Hauptmenü">{{ $p := . }}{{ range site.Menus.main.ByWeight }}<a href="{{ .URL | relURL }}"{{ if hasPrefix $p.RelPermalink (.URL | relURL) }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}<button id="lamp" type="button" aria-label="Zwischen hellem und dunklem Design wechseln"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2v5M5 15a7 7 0 0 1 14 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path class="glow" d="M9.5 18a2.5 2.5 0 0 0 5 0z"/></svg></button></nav></header>
+<main id="main">{{ block "main" . }}{{ end }}</main>
+<footer class="foot"><p>{{ site.Params.tagline }}</p><nav aria-label="Fußzeile"><a href="https://github.com/{{ site.Params.social.github }}">GitHub</a><a href="https://mastodon.social/{{ site.Params.social.mastodon }}" rel="me">Mastodon</a><a href="{{ "index.xml" | relURL }}">RSS</a>{{ range site.Menus.footer }}<a href="{{ .URL | relURL }}">{{ .Name }}</a>{{ end }}</nav></footer>
+{{ if .Store.Get "hasMermaid" }}{{ with resources.Get "js/mermaid.min.js" | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}{{ end }}
+</body></html>

@@ -1,0 +1,10 @@
+{{- $room := partial "room.html" . -}}{{- $img := partial "thumb.html" . -}}
+<article class="entry" data-cat="{{ with $room }}{{ .id }}{{ end }}" data-cats="{{ delimit (.Params.categories | default slice) "|" }}" data-words="{{ .WordCount }}" data-date="{{ .Date | time.Format ":date_long" }}" data-min="{{ .ReadingTime }}" data-color="{{ with $room }}{{ .color }}{{ end }}" data-find="{{ lower (printf "%s %s %s %s" .Title .Description (delimit (.Params.tags | default slice) " ") (delimit (.Params.series | default slice) " ")) }}">
+  <div class="entry-text">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="meta">{{ with $room }}<span class="roof c{{ .color }}"></span>{{ .category }}, {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
+    <p>{{ .Description }}</p>
+    {{ with .GetTerms "series" }}{{ with index . 0 }}{{ if gt (len .Pages) 1 }}<p class="meta">Gehört zu <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>, {{ len .Pages }} Beiträge</p>{{ end }}{{ end }}{{ end }}
+  </div>
+  {{ with $img }}{{ $t := .Process "fill 640x440 webp q80" }}<a class="entry-img" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ $t.RelPermalink }}" width="640" height="440" alt="" loading="lazy"></a>{{ end }}
+</article>

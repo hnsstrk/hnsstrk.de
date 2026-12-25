@@ -5,6 +5,8 @@ draft: false
 description: "Smart Connections, Karpathy KB oder lokales RAG: Welcher Ansatz zur semantischen Suche im Obsidian Vault passt — Vergleich mit Zahlen und offenen Fragen."
 tags: ["obsidian", "semantic-search", "embeddings", "ollama", "pkm", "rag", "wissensmanagement"]
 toc: true
+categories: ["Notizen und Aufgaben"]
+series: ["Obsidian"]
 ---
 
 Ab einer bestimmten Vault-Größe stößt Stichwortsuche an eine Grenze: Man findet die Notiz nur, wenn man den exakten Begriff kennt, unter dem sie abgelegt wurde. Wer damals „Embedding" schrieb und heute „Vektorsuche" sucht, findet nichts. Wer Konzepte aus zwei Notizen verbinden möchte, die nie explizit verlinkt wurden, sucht vergeblich.

@@ -7,6 +7,7 @@ tags: ["battlemap", "rollenspiel", "claude-code", "python", "foundry-vtt", "buil
 toc: true
 featured_image: "12-stadthaus-aufgelockert.webp"
 featured_alt: "Battlemap eines Stadthauses von oben: vorn die gepflasterte Straße, in der Mitte das Haus mit acht Räumen, dahinter ein ummauerter Garten mit Beeten, Brunnen und Hühnern"
+categories: ["Karten und Bilder"]
 ---
 
 Im ersten brauchbaren Entwurf meiner Gaststube hing eine Folterkette quer durch den Raum. Eigentlich sollte dort ein Vorhang sein. Gebaut hat die Karte Claude Code, und an dieser Kette lässt sich ganz gut erklären, wie das Projekt seitdem funktioniert.

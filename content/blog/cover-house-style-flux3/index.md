@@ -7,6 +7,7 @@ tags: ["flux", "bildgenerierung", "black-forest-labs", "openrouter", "comfyui", 
 featured_image: "gurps-mirror.webp"
 featured_alt: "Ein Zwerg mit Fackel und ein Mann im dunklen Mantel stehen in einem Minenstollen vor einem hohen Spiegel mit Runenrahmen, rechts grüne Kristalle"
 toc: true
+categories: ["Karten und Bilder"]
 ---
 
 Die Titelbilder meiner Rollenspiel-Seite [online-resources.de](https://online-resources.de) stammten bis heute Morgen aus zwei Bildmodellen und mehreren Fassungen derselben Stilbeschreibung. So sahen sie auch aus. Seit heute Nachmittag sind es fünfzehn Bilder von einem einzigen Zeichner — den es nicht gibt und der trotzdem einen sehr festen Strich hat.

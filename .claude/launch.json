@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "haus",
+      "runtimeExecutable": "hugo",
+      "runtimeArgs": [
+        "server",
+        "-D",
+        "--config",
+        "hugo.toml,config-haus.toml",
+        "--port",
+        "1314",
+        "--disableFastRender"
+      ],
+      "port": 1314
+    }
+  ]
+}

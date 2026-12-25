@@ -1,0 +1,9 @@
+{{- /* Vorschaubild eines Beitrags: featured_image, sonst das erste Bild im Text, sonst nichts */ -}}
+{{- $img := false -}}
+{{- with .Params.featured_image }}{{ with $.Resources.GetMatch . }}{{ $img = . }}{{ end }}{{ end -}}
+{{- if not $img -}}
+  {{- range findRESubmatch `!\[[^\]]*\]\(([^) ]+)` .RawContent 1 -}}
+    {{- with $.Resources.GetMatch (index . 1) }}{{ if ne .MediaType.SubType "svg" }}{{ $img = . }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $img -}}

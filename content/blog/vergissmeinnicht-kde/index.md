@@ -5,6 +5,8 @@ draft: false
 description: "Vergissmeinnicht gibt es jetzt auch für KDE Plasma: Taskwarrior mit nativer Oberfläche, KI-Schnelleingabe und friedlicher Koexistenz mit der CLI."
 tags: ["vergissmeinnicht", "kde-plasma", "taskwarrior", "rust", "kirigami", "claude-code"]
 featured_image: ""
+categories: ["Notizen und Aufgaben"]
+series: ["Vergissmeinnicht"]
 ---
 
 [Vergissmeinnicht](/blog/vergissmeinnicht/) ist meine macOS-Oberfläche für Taskwarrior. Das Dumme ist nur: Die meiste Zeit sitze ich gar nicht vor einem Mac, sondern vor einem Linux-Rechner mit KDE Plasma.
@@ -39,4 +41,4 @@ Auf dem Plan steht als Nächstes das Diktat: Whisper soll die Schnelleingabe um 
 
 Entstanden ist das Ganze übrigens im Schnellverfahren: neun Releases an einem einzigen Tag, gebaut von einer autonomen Claude-Code-Session — vor gesperrtem Bildschirm. Mangels Maus und Monitor schrieb sie sich kurzerhand eigene Prüfwerkzeuge, von durchgespielten Oberflächen-Tests bis zu Screenshots ohne Compositor. Aber das ist eine eigene Geschichte.
 
-Vergissmeinnicht KDE steht unter MIT auf GitHub, aktuell in v0.3.2; den Überblick gibt die [Projektseite](/projects/vergissmeinnicht-kde/). Damit wächst die Blume jetzt auf beiden Schreibtischen — und ich habe keine Ausrede mehr, auf irgendeinem Rechner keine Aufgabenliste zu haben.
+Vergissmeinnicht KDE steht unter MIT auf GitHub, aktuell in v0.3.2; den Überblick gibt die [Projektseite](/blog/vergissmeinnicht-kde-app/). Damit wächst die Blume jetzt auf beiden Schreibtischen — und ich habe keine Ausrede mehr, auf irgendeinem Rechner keine Aufgabenliste zu haben.

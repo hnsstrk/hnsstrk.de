@@ -4,6 +4,7 @@ date: 2026-04-02
 draft: false
 description: "Ein kritischer Praxisartikel über Ollama: Modellwahl, VRAM-Management, Claude Code Integration, Kontextfenster-Realität und die Nachteile, die in typischen YouTube-Tutorials fehlen"
 tags: ["Ollama", "KI", "LLM", "Self-Hosting", "Hardware", "Claude Code", "Quantisierung"]
+categories: ["Agenten"]
 ---
 
 Lokale KI-Modelle haben sich von einem Nischenprojekt zu einer ernst zu nehmenden Alternative zu Cloud-Diensten entwickelt. [Ollama](https://ollama.com/) macht den Einstieg niedrigschwellig — ein einzelner Befehl genügt, um ein Sprachmodell auf der eigenen Hardware zu starten. Was in den meisten YouTube-Tutorials fehlt, ist eine ehrliche Einordnung der Grenzen. Dieser Artikel verbindet beides: einen praktischen Einstieg und eine nüchterne Perspektive.

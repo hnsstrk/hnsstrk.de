@@ -1,0 +1,2 @@
+{{- $type := .Get "type" | default "info" -}}{{- $names := dict "info" "Hinweis" "warning" "Achtung" "tip" "Tipp" "note" "Notiz" -}}
+<aside class="note note-{{ $type }}"><p><strong>{{ .Get "title" | default (index $names $type) }}</strong></p>{{ .Inner | $.Page.RenderString (dict "display" "block") }}</aside>

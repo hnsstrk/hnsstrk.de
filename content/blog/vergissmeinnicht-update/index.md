@@ -6,6 +6,8 @@ description: "Zwei Monate Vergissmeinnicht: Diktat unter KDE, ein Absturz unter 
 tags: ["vergissmeinnicht", "taskwarrior", "kde-plasma", "macos", "swiftui", "rust", "claude-code", "build-log"]
 toc: true
 featured_image: ""
+categories: ["Notizen und Aufgaben"]
+series: ["Vergissmeinnicht"]
 ---
 
 Vergissmeinnicht gibt es zweimal, einmal [für den Mac](/blog/vergissmeinnicht/) und einmal [für KDE Plasma](/blog/vergissmeinnicht-kde/). Seit der Nacht zum 3. Oktober tragen beide die Versionsnummer 0.4.0. Dahinter stecken zwei verschiedene Programmstände, und abgesprochen war das nicht.

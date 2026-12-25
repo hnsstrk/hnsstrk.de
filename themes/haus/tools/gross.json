@@ -1,0 +1,156 @@
+[
+ {
+  "name": "haus",
+  "refs": [
+   "i-haus.png"
+  ],
+  "ar": "3:4",
+  "size": "4K",
+  "frei": 1,
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text. Keep the transparent background and the silhouette exactly."
+ },
+ {
+  "name": "halle",
+  "refs": [
+   "i-halle.jpg"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text."
+ },
+ {
+  "name": "druckerei",
+  "refs": [
+   "i-druckerei.jpg"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text."
+ },
+ {
+  "name": "schreibstube",
+  "refs": [
+   "i-schreibstube.jpg"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text."
+ },
+ {
+  "name": "karten",
+  "refs": [
+   "i-karten.jpg"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text."
+ },
+ {
+  "name": "kinderzimmer",
+  "refs": [
+   "i-kinderzimmer.jpg"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text."
+ },
+ {
+  "name": "schaltraum",
+  "refs": [
+   "i-schaltraum.jpg"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text."
+ },
+ {
+  "name": "keller",
+  "refs": [
+   "i-keller.jpg"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text."
+ },
+ {
+  "name": "wintergarten",
+  "refs": [
+   "i-wintergarten.jpg"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text."
+ },
+ {
+  "name": "dachboden",
+  "refs": [
+   "i-dachboden.jpg"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text."
+ },
+ {
+  "name": "leer",
+  "refs": [
+   "i-leer.jpg"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text."
+ },
+ {
+  "name": "fruehling-tag",
+  "refs": [
+   "i-fruehling-tag.png"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text. The chimneys do not smoke."
+ },
+ {
+  "name": "fruehling-nacht",
+  "refs": [
+   "i-fruehling-nacht.png"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text. The chimneys do not smoke."
+ },
+ {
+  "name": "sommer-tag",
+  "refs": [
+   "i-sommer-tag.png"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text. The chimneys do not smoke."
+ },
+ {
+  "name": "sommer-nacht",
+  "refs": [
+   "i-sommer-nacht.png"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text. The chimneys do not smoke."
+ },
+ {
+  "name": "herbst-tag",
+  "refs": [
+   "i-herbst-tag.png"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text. The chimneys do not smoke."
+ },
+ {
+  "name": "herbst-nacht",
+  "refs": [
+   "i-herbst-nacht.png"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text. The chimneys do not smoke."
+ },
+ {
+  "name": "winter-tag",
+  "refs": [
+   "i-winter-tag.png"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text. The chimneys do not smoke."
+ },
+ {
+  "name": "winter-nacht",
+  "refs": [
+   "i-winter-nacht.png"
+  ],
+  "size": "2K",
+  "prompt": "Reproduce this exact photograph at a much higher resolution. It is a restoration, not a redesign: identical composition, camera, crop, framing, colours, light, contrast, every object, figure and window in exactly the same place and size, nothing added, nothing removed. Only resolve finer real detail: crisp edges, wood grain, plaster, brick, fabric, metal, faces of the miniature figures. Sharp focus everywhere. No text. The chimneys do not smoke."
+ }
+]

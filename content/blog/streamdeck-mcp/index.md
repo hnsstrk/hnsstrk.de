@@ -7,6 +7,8 @@ tags: ["streamdeck", "linux", "fork", "mcp", "claude-code", "erfahrungsbericht"]
 toc: false
 featured_image: "klickzahlen.webp"
 featured_alt: "Dieselbe Stream-Deck-Seite zweimal: oben normal, unten mit einer gelben Klickzahl in der Ecke jeder Taste"
+categories: ["Tasten und Technik"]
+series: ["Stream Deck"]
 ---
 
 Im [letzten Beitrag](/blog/streamdeck-fork/) stand die Anbindung über MCP noch auf der Liste. Das ist die Schnittstelle, über die eine KI andere Programme bedienen kann. Noch am selben Tag habe ich sie bauen lassen, und weil ich schon dabei war, kamen gleich ein paar Tasten dazu.

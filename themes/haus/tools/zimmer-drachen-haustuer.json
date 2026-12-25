@@ -1,0 +1,33 @@
+[
+ {
+  "name": "kinderzimmer",
+  "refs": [
+   "z-kinderzimmer.jpg"
+  ],
+  "prompt": "Edit this photograph of a miniature model room. Keep camera, crop, walls, door, furniture, lamp, rug position and light exactly as they are. Replace the single green dragon by two young friendly dragons of the same age and size who lie side by side on the slightly larger rug, cuddled together, both fully visible, in the right half of the picture, both asleep with closed eyes. Left dragon: moss green, body colour #6aa84f, shadows #3f6b30, light parts #cbe8a4. Right dragon: night blue, body colour #4a5b8c, shadows #2a3354, light parts #b9c2de. Both have the same build: rounded friendly head, two small cream horns, an ear fin, a crest along the neck, pale belly plates and folded bat-like wings in their own colour. The two colours are clearly different and match the hex values, no blending. Handmade miniature figures. No text."
+ },
+ {
+  "name": "halle",
+  "refs": [
+   "z-halle.jpg"
+  ],
+  "prompt": "Edit this photograph of a miniature model entrance hall. Keep camera, crop, butler, grandfather clock, chandelier, floor tiles, panelling, brown side door and light exactly as they are. Replace only the key board on the back wall by the main front door of the house: a grand old Berlin Altbau double-leaf entrance door, reaching down to the floor, dark green painted oak, tall panes of milky etched glass with soft pale daylight from the street behind them, a semicircular fanlight above, brass handle, brass letter slot, stone threshold and a coir doormat in front. It is unmistakably the door that leads outside. A small key rack with a few keys hangs on the wall between the front door and the clock, an umbrella stand stands beside the door. The butler stands in front of it slightly to the left as before and does not cover the door completely. No text."
+ },
+ {
+  "name": "kinderzimmer",
+  "refs": [
+   "kz-hell.png"
+  ],
+  "prompt": "Edit this photograph of a miniature model room. Change one thing only: repaint the blue dragon in a much darker, muted night blue, like a midnight sky: body colour #3f4d7a to #4a5b8c, shadows #2a3354, only the edges catching the lamp light go up to #b9c2de. It must read as dark navy, not as bright or royal blue. Its wings are the same dark night blue. Keep its shape, pose, cream horns and sleeping face. Everything else stays exactly as it is: the moss green dragon, room, rug, furniture, light, camera, crop. No text."
+ },
+ {
+  "name": "haus-neu",
+  "ar": "3:4",
+  "refs": [
+   "ausschnitt.png",
+   "kinderzimmer.png",
+   "halle.png"
+  ],
+  "prompt": "The first picture is a section of a miniature dollhouse with cut-open rooms. Edit it and keep camera, crop, framing, beams, walls, all other rooms and light exactly in place, pixel for pixel. Change two rooms only. 1) In the upper middle room with the sleeping green dragon: instead of one green dragon two smaller dragons sleep side by side on the rug, the left one moss green, the right one dark night blue (navy #3f4d7a), as in the second picture, both clearly visible and separate. 2) In the entrance hall below with the butler and the grandfather clock: replace the key board on the back wall by the tall dark green double-leaf front door with arched fanlight and bright milky glass panes, reaching down to the floor, as in the third picture. The butler, clock, chandelier, brown side door and floor stay in place. No text."
+ }
+]

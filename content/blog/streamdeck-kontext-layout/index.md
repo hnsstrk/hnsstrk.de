@@ -6,6 +6,8 @@ description: "Ein Stream Deck XL unter Linux als physische Oberfläche für Clau
 tags: ["streamdeck", "linux", "kde-plasma", "claude-code", "skill", "automation", "svg", "karpathy-principles"]
 toc: true
 featured_image: ""
+categories: ["Tasten und Technik"]
+series: ["Stream Deck"]
 ---
 
 Die Recherche- und Analyse-Pipeline dieses Blogs lebt im Terminal — Skills, Subagenten, Cron-Routinen. Was ihr lange fehlte, war eine Bedienoberfläche, die keinen Kontextwechsel kostet: ein Griff, ein Druck, die Pipeline läuft. Diese Rolle spielt ein Stream Deck XL unter CachyOS. Nach einigen Monaten organischen Wachstums war aus dem Deck allerdings eine Knopf-Sammlung geworden — Zeit für einen Umbau: kontextbezogenes Layout, eigene Icons, und ein paar Lektionen darüber, was ein Button-Verschieben alles mitzieht.

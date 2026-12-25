@@ -1,0 +1,4 @@
+{{- /* Hugo wählt diese Vorlage für die Übersicht und für einzelne Begriffe */ -}}
+{{ define "main" }}{{ if eq .Kind "term" }}{{ $room := partial "room.html" . }}
+<header class="post-head{{ if not $room }} bare{{ end }}">{{ with $room }}<div class="post-room">{{ partial "loop.html" .id }}</div>{{ end }}<div class="wrap"><div class="post-title"><h1>{{ with $room }}{{ .category }}{{ else }}{{ .Title }}{{ end }}</h1><p class="lead">{{ with $room }}{{ .text }}{{ else }}{{ len .Pages }} {{ if eq (len .Pages) 1 }}Beitrag{{ else }}Beiträge{{ end }}{{ end }}</p></div></div></header>
+<section class="wrap latest">{{ range .Pages.ByDate.Reverse }}{{ partial "entry.html" . }}{{ end }}</section>{{ else }}<div class="wrap plain"><h1>{{ .Title }}</h1><p class="tags big">{{ range .Data.Terms.ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <small>{{ .Count }}</small></a>{{ end }}</p></div>{{ end }}{{ end }}

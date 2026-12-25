@@ -6,6 +6,8 @@ description: "Wie ein LLM-Agent, eine SQLite-Wissensbasis und ein statischer Gen
 tags: ["ki", "llm-agent", "hugo", "self-hosting", "automation", "static-site-generator"]
 toc: true
 featured_image: ""
+categories: ["Nachrichten"]
+series: ["Zeitung"]
 ---
 
 Jeden Morgen um sieben entsteht auf news.hnsstrk.de eine vollständige sicherheitspolitische Tageszeitung: recherchiert, geschrieben, gesetzt und ausgeliefert, ohne dass ein Mensch eingreift. Interessant ist daran weniger das Modell als die Mechanik drumherum — die Frage, wie man den Output eines Agenten verlässlich in eine dauerhafte, schnelle Website verwandelt.

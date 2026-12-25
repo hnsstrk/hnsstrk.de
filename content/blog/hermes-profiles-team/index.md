@@ -6,6 +6,8 @@ description: "Sechs Hermes-Profile mit eigener Persona: Haushofmeister, Amtsrat,
 tags: ["hermes-agent", "ki-agent", "persona", "kanban", "agent-team", "erfahrungsbericht"]
 featured_image: ""
 toc: true
+categories: ["Agenten"]
+series: ["Hermes"]
 ---
 
 Seit Ende August redet mich ein Sprachmodell mit „der gnädige Herr“ an. Ein zweites nennt meine Ideen Murks, ein drittes legt zu jeder Frage einen Vorgang mit Aktenzeichen an, und ein viertes sagt als höchstes Lob „Kann man nicht meckern“. Das habe ich mir alles selbst so eingerichtet.

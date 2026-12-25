@@ -5,9 +5,11 @@ draft: false
 description: "Denkzettel ist ein flüchtiges Scratchpad für KDE Plasma: erfassen mit einem Tastendruck, sortieren soll später eine KI — der Kopf bleibt frei."
 tags: ["denkzettel", "kde-plasma", "qt6", "claude-code", "agent-team", "quick-capture"]
 featured_image: ""
+categories: ["Notizen und Aufgaben"]
+series: ["Denkzettel"]
 ---
 
-Im Deutschen ist ein Denkzettel etwas, das man verpasst bekommt: eine Lehre, die sitzen soll, damit man sie ja nicht vergisst. Mein [Denkzettel](/projects/denkzettel/) dreht den Spieß um — ein Zettel, den ich mir selbst verpasse, damit ich vergessen darf.
+Im Deutschen ist ein Denkzettel etwas, das man verpasst bekommt: eine Lehre, die sitzen soll, damit man sie ja nicht vergisst. Mein [Denkzettel](/blog/denkzettel/) dreht den Spieß um — ein Zettel, den ich mir selbst verpasse, damit ich vergessen darf.
 
 <!--more-->
 
@@ -41,7 +43,7 @@ Wenn das steht, ist der Zettelkasten das, was ein Zettelkasten sein sollte: morg
 
 Zum Schluss noch die Besonderheit dieses Projekts: Den Code schreibe ich nicht selbst. Denkzettel wird von einem Team aus Claude-Code-Agenten entwickelt — Product Owner, Entwickler, UX, Scrum Master, jeder mit fester Rolle. Ich bin der Kunde: Ich wünsche mir Dinge, das Team baut sie, am Ende jedes Sprints nehme ich per Sichtprüfung ab. In der ersten Woche kamen so 293 Commits und acht Sprints zusammen; der komplette Prozess liegt offen im Repository.
 
-Seit dieser Woche trägt das Ganze die Versionsnummer 0.2.0. Fertige Pakete gibt es noch keine — wer es ausprobieren will, baut aus dem Quelltext; die Anleitung steht im README, der Überblick auf der [Projektseite](/projects/denkzettel/).
+Seit dieser Woche trägt das Ganze die Versionsnummer 0.2.0. Fertige Pakete gibt es noch keine — wer es ausprobieren will, baut aus dem Quelltext; die Anleitung steht im README, der Überblick auf der [Projektseite](/blog/denkzettel/).
 
 Das Team hat also weiter zu tun. Der Kunde ist anspruchsvoll …
 

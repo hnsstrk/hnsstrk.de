@@ -5,6 +5,8 @@ draft: false
 description: "Mein Agenten-Team hat in einem Sprint 1.986 Zeilen Code geschrieben und 19.538 Zeilen Berichte darüber. Also habe ich den halben Prozess abgeschafft — und dabei gelernt, dass ein Force-Push auf GitHub gar nichts löscht."
 tags: ["denkzettel", "claude-code", "agent-team", "scrum", "git", "prozess"]
 featured_image: ""
+categories: ["Notizen und Aufgaben"]
+series: ["Denkzettel"]
 ---
 
 Vor fünf Tagen habe ich hier [über Denkzettel geschrieben](/blog/denkzettel-kde-scratchpad/) und dabei stolz erwähnt, dass ein Team aus Claude-Code-Agenten den Code baut: Product Owner, Entwickler, UX, Scrum Master, jeder mit fester Rolle, der komplette Prozess offen im Repository. Heute habe ich den Scrum Master entlassen und den Prozess gelöscht.

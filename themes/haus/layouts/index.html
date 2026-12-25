@@ -1,0 +1,29 @@
+{{ define "scripts" }}{{ partial "script.html" "house" }}{{ end }}
+{{ define "main" }}
+{{ $posts := partial "posts.html" . }}{{ $rooms := hugo.Data.rooms.rooms }}
+{{ $scenes := dict }}{{ range slice "fruehling" "sommer" "herbst" "winter" }}{{ $s := . }}{{ range slice "tag" "nacht" }}{{ $n := printf "%s-%s" $s . }}
+  {{ $img := resources.Get (printf "house/%s.webp" $n) }}
+  {{ $scenes = merge $scenes (dict $n (dict "img" $img.RelPermalink "small" ($img.Resize "1360x webp q82").RelPermalink "video" (resources.Get (printf "house/%s.mp4" $n)).RelPermalink "mask" (resources.Get (printf "house/%s-maske.webp" $n)).RelPermalink)) }}{{ end }}{{ end }}
+{{ $house := resources.Get "house/haus.webp" }}
+<section class="tour" id="tour" style="--scenes:{{ add (len $rooms) 1 }}">
+  <div class="stops" aria-hidden="true"><i id="start"></i>{{ range $rooms }}<i id="{{ .id }}"></i>{{ end }}</div>
+  <div class="stage">
+    <img class="house" src="{{ $house.RelPermalink }}" srcset="{{ ($house.Resize "1296x webp q84").RelPermalink }} 1296w, {{ $house.RelPermalink }} 2592w" sizes="(max-width:820px) 400px, 1296px" width="864" height="1152" alt="Aufgeschnittenes Modellhaus in einer Altbaustraße, mit Dachboden, bewohnten und leeren Zimmern, Keller und Wintergarten">
+    <div class="city" data-scenes="{{ $scenes | jsonify }}"></div>
+    <canvas class="air" aria-hidden="true"></canvas>
+    {{ range $rooms }}<div class="room" data-rect="{{ delimit .rect "," }}" data-fit="{{ delimit .fit "," }}">{{ partial "loop.html" .id }}</div>{{ end }}
+    <div class="veil"></div>
+    <nav class="spots" aria-label="Zimmer">{{ range $rooms }}<a href="#{{ .id }}"><span>{{ .name }}</span></a>{{ end }}</nav>
+    <div class="copy copy-home"><h1>Komm rein, <br>hier wird gebaut</h1><p>Ich bin Hans Jürgen Stark. In diesen Zimmern steht, was ich mit KI baue.</p><p class="meta">Scroll durchs Haus oder klick ein Zimmer an. <a href="#latest">Direkt zum Neuesten</a></p></div>
+    {{ range $rooms }}{{ $r := . }}{{ $list := slice }}{{ $link := "" }}
+      {{ with .category }}{{ $list = where $posts "Params.categories" "intersect" (slice .) }}{{ $link = printf "/categories/%s/" (urlize .) }}{{ end }}
+      {{ if eq .source "recent" }}{{ $list = $posts }}{{ $link = "/blog/" }}{{ end }}
+      {{ if eq .source "archived" }}{{ $list = where $posts "Params.status" "abgelegt" }}{{ end }}
+      <div class="copy"><h2>{{ .title }}</h2><p>{{ .text }}</p>
+      {{ with $list }}<ul>{{ range first 3 . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ if and $link (gt (len .) 3) }}<p class="meta"><a href="{{ $link | relURL }}">Alle {{ len . }} Beiträge{{ if $r.category }} aus diesem Zimmer{{ end }}</a></p>{{ end }}{{ end }}</div>
+    {{ end }}
+    <nav class="dots" aria-label="Rundgang"><a href="#start"><i></i><span>Das ganze Haus</span></a>{{ range $rooms }}<a href="#{{ .id }}"><i></i><span>{{ .name }}</span></a>{{ end }}</nav>
+  </div>
+</section>
+<section class="wrap latest" id="latest"><h2 class="section-title">Neu im Blog</h2>{{ range first 5 $posts }}{{ partial "entry.html" . }}{{ end }}<p class="more"><a href="{{ "/blog/" | relURL }}">Alle {{ len $posts }} Beiträge ansehen</a></p></section>
+{{ end }}

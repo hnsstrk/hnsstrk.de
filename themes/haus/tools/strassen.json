@@ -1,0 +1,74 @@
+[
+ {
+  "name": "basis-a",
+  "ar": "16:9",
+  "refs": [
+   "vorlage.png"
+  ],
+  "prompt": "Complete this picture. The cutaway model house stays exactly where it is, same size, same position, same drawing, every room unchanged. Build a handmade miniature model town around it so that the house is truly a member of a street, not a separate object. Directly left of it, touching its left wall without any gap, stands a terrace of closed Berlin Altbau townhouses with intact plaster facades, tall windows and slate roofs; they step down in height toward the left, so the left third of the picture is mostly open sky above low houses. Right of the greenhouse, behind a small garden fence, the street continues with more closed townhouses. A cobbled pavement with kerb, two street lamps, a bicycle and four linden trees runs along the whole street at the exact ground floor level of the house, passing in front of the neighbours. In the distance, soft in haze, a brick viaduct of an elevated railway and a few church towers. Below the pavement the whole model is cut vertically across the full width of the picture like a cross section: layers of cobble, sand, dark earth, stones, roots and old pipes to the left and right of the cellar, so the brick cellar is embedded in the ground. The earth layer continues to the bottom edge. Season and light: early summer, calm bright overcast day, muted grey palette with soft green leaves, sky a plain very light neutral grey. Straight frontal view, same camera as the house. No text, no people outside."
+ },
+ {
+  "name": "basis-b",
+  "ar": "16:9",
+  "refs": [
+   "vorlage.png"
+  ],
+  "prompt": "Outpaint the plain grey area around the cutaway house. Do not move, scale or redraw the house. The result is one continuous handmade diorama of a European city street in which this house is one of the row. Its left wall is the shared party wall with the next closed townhouse, its right side garden with the greenhouse is bordered by the next townhouse, which overlaps slightly behind the greenhouse. The neighbours are closed grey plaster and brick facades, three to four storeys next to the house, then lower ones further left, with a wide open plain sky in the upper left. The pavement with lamps, linden trees, benches and a tram track runs in front at the ground floor level of the house and ends in a clean model edge. Under this edge a vertical cut through the ground fills the whole width down to the bottom of the picture: sand, clay, dark soil, stones, tree roots, pipes and a sewer arch, tight around the cellar. Far behind, pale in the haze, a railway viaduct and rooftops. Early summer, bright soft overcast light, restrained grey palette with fresh green leaves, sky plain light grey. Frontal view, same light quality and miniature materials as the house. No text, no people outside."
+ },
+ {
+  "name": "fruehling-tag",
+  "ar": "16:9",
+  "refs": [
+   "basis-a.png"
+  ],
+  "prompt": "Edit only season, weather and light of this photograph of a miniature model street. Every object keeps exactly its position, size and shape: the cutaway house with all rooms and figures, neighbours, trees, lamps, bicycle, fence, street, earth section, viaduct and towers. The camera does not move, no crop, no shift. No text, no people outside. Early spring: the four trees carry pale pink and white blossom with few tiny fresh leaves, tulips and daffodils in the garden, some petals on the pavement, light wet cobbles. Soft bright overcast daylight. The sky is a completely plain, even, very light neutral grey (#ecedee) up to the top edge. Restrained grey palette."
+ },
+ {
+  "name": "fruehling-nacht",
+  "ar": "16:9",
+  "refs": [
+   "basis-a.png"
+  ],
+  "prompt": "Edit only season, weather and light of this photograph of a miniature model street. Every object keeps exactly its position, size and shape: the cutaway house with all rooms and figures, neighbours, trees, lamps, bicycle, fence, street, earth section, viaduct and towers. The camera does not move, no crop, no shift. No text, no people outside. Early spring: the four trees carry pale pink and white blossom with few tiny fresh leaves, tulips and daffodils in the garden, some petals on the pavement, light wet cobbles. It is night. The sky is a completely plain, even, dark charcoal grey (#1d1f22) up to the top edge, without moon and stars. Street lamps glow warm, about a third of the neighbour windows are lit warm, the rooms of the cutaway house glow warm and clear and stay fully readable, facades lie in dim grey dusk light but remain recognisable, the earth section is dark."
+ },
+ {
+  "name": "sommer-nacht",
+  "ar": "16:9",
+  "refs": [
+   "basis-a.png"
+  ],
+  "prompt": "Edit only season, weather and light of this photograph of a miniature model street. Every object keeps exactly its position, size and shape: the cutaway house with all rooms and figures, neighbours, trees, lamps, bicycle, fence, street, earth section, viaduct and towers. The camera does not move, no crop, no shift. No text, no people outside. High summer: the trees carry full dense green foliage, the garden is in bloom, window boxes with red geraniums on some windows, dry cobbles. It is night. The sky is a completely plain, even, dark charcoal grey (#1d1f22) up to the top edge, without moon and stars. Street lamps glow warm, about a third of the neighbour windows are lit warm, the rooms of the cutaway house glow warm and clear and stay fully readable, facades lie in dim grey dusk light but remain recognisable, the earth section is dark."
+ },
+ {
+  "name": "herbst-tag",
+  "ar": "16:9",
+  "refs": [
+   "basis-a.png"
+  ],
+  "prompt": "Edit only season, weather and light of this photograph of a miniature model street. Every object keeps exactly its position, size and shape: the cutaway house with all rooms and figures, neighbours, trees, lamps, bicycle, fence, street, earth section, viaduct and towers. The camera does not move, no crop, no shift. No text, no people outside. Autumn: the trees carry orange, copper and yellow leaves, many fallen leaves on pavement, street and garden, wet dark cobbles, light mist in the far distance. Soft bright overcast daylight. The sky is a completely plain, even, very light neutral grey (#ecedee) up to the top edge. Restrained grey palette."
+ },
+ {
+  "name": "herbst-nacht",
+  "ar": "16:9",
+  "refs": [
+   "basis-a.png"
+  ],
+  "prompt": "Edit only season, weather and light of this photograph of a miniature model street. Every object keeps exactly its position, size and shape: the cutaway house with all rooms and figures, neighbours, trees, lamps, bicycle, fence, street, earth section, viaduct and towers. The camera does not move, no crop, no shift. No text, no people outside. Autumn: the trees carry orange, copper and yellow leaves, many fallen leaves on pavement, street and garden, wet dark cobbles, light mist in the far distance. It is night. The sky is a completely plain, even, dark charcoal grey (#1d1f22) up to the top edge, without moon and stars. Street lamps glow warm, about a third of the neighbour windows are lit warm, the rooms of the cutaway house glow warm and clear and stay fully readable, facades lie in dim grey dusk light but remain recognisable, the earth section is dark."
+ },
+ {
+  "name": "winter-tag",
+  "ar": "16:9",
+  "refs": [
+   "basis-a.png"
+  ],
+  "prompt": "Edit only season, weather and light of this photograph of a miniature model street. Every object keeps exactly its position, size and shape: the cutaway house with all rooms and figures, neighbours, trees, lamps, bicycle, fence, street, earth section, viaduct and towers. The camera does not move, no crop, no shift. No text, no people outside. Deep winter: snow lies on all roofs including the remaining slate roof of the cutaway house, on chimneys, window sills, fence, greenhouse roof, pavement and street, the trees are bare with snow on the branches, a small decorated fir tree with warm lights stands in the garden. The rooms inside stay dry and warm. Soft bright overcast daylight. The sky is a completely plain, even, very light neutral grey (#ecedee) up to the top edge. Restrained grey palette."
+ },
+ {
+  "name": "winter-nacht",
+  "ar": "16:9",
+  "refs": [
+   "basis-a.png"
+  ],
+  "prompt": "Edit only season, weather and light of this photograph of a miniature model street. Every object keeps exactly its position, size and shape: the cutaway house with all rooms and figures, neighbours, trees, lamps, bicycle, fence, street, earth section, viaduct and towers. The camera does not move, no crop, no shift. No text, no people outside. Deep winter: snow lies on all roofs including the remaining slate roof of the cutaway house, on chimneys, window sills, fence, greenhouse roof, pavement and street, the trees are bare with snow on the branches, a small decorated fir tree with warm lights stands in the garden. The rooms inside stay dry and warm. It is night. The sky is a completely plain, even, dark charcoal grey (#1d1f22) up to the top edge, without moon and stars. Street lamps glow warm, about a third of the neighbour windows are lit warm, the rooms of the cutaway house glow warm and clear and stay fully readable, facades lie in dim grey dusk light but remain recognisable, the earth section is dark."
+ }
+]

@@ -6,6 +6,8 @@ description: "Teil drei über die Lage am Morgen: Umzug ins Rechenzentrum, sechs
 tags: ["ki", "llm-agent", "automation", "self-hosting", "hugo", "monitoring", "erfahrungsbericht"]
 toc: true
 featured_image: ""
+categories: ["Nachrichten"]
+series: ["Zeitung"]
 ---
 
 Heute Morgen erschien meine selbstschreibende Zeitung, die „Lage am Morgen“, zwei Minuten zu spät, weil eine Datei zu groß geworden war — und zwar an einer Grenze, die ich zwei Wochen vorher schon einmal gefunden hatte. Seit dem letzten Bericht ist die Zeitung zweimal umgezogen, aus einem Lauf sind sechs geworden, und ich habe zum ersten Mal nachgezählt.

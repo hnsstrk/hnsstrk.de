@@ -5,6 +5,8 @@ draft: false
 description: "Architektur eines RSS-Aggregators mit 8-stufiger KI-Analyse-Pipeline — komplett lokal mit Ollama, Rust und Svelte. Konzepte, Entscheidungen und Arbeitsweisen im Detail."
 tags: ["Rust", "Svelte", "Ollama", "KI", "RSS", "Projekt", "Architektur"]
 featured_image: "fuckuprss-immanentize-network.png"
+categories: ["Nachrichten"]
+series: ["fuckupRSS"]
 ---
 
 **fuckupRSS** ist ein RSS-Aggregator mit einer 8-stufigen KI-Analyse-Pipeline, die vollständig lokal läuft — gebaut mit Rust, Svelte und Ollama, ohne Cloud, ohne API-Keys, ohne geteilte Daten. Der Ansatz: das klassische RSS-Problem mit lokaler KI spürbar zu entschärfen.

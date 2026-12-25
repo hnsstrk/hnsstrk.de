@@ -5,6 +5,8 @@ draft: false
 description: "Vier Wochen nach dem Kontext-Layout: drei Hauptseiten mit Luft, ein Update-Knopf, eine Nutzungsstatistik — und rotes Licht in den Kinderzimmern."
 tags: ["streamdeck", "linux", "kde-plasma", "claude-code", "automation", "follow-up"]
 featured_image: ""
+categories: ["Tasten und Technik"]
+series: ["Stream Deck"]
 ---
 
 Vor vier Wochen habe ich hier den [Umbau des Stream Decks](/blog/streamdeck-kontext-layout/) beschrieben: ein Layout nach Arbeitskontexten, eigene Icons, fertig. Dachte ich. Ein Deck mit 32 Tasten ist aber offenbar wie ein leeres Regal — es füllt sich von selbst.

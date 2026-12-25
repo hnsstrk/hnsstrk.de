@@ -6,6 +6,9 @@ description: "Dreieinhalb Wochen hatten meine Hermes-Agenten ein externes Gedäc
 tags: ["hermes-agent", "hindsight", "ki-agenten", "agenten-gedaechtnis", "erfahrungsbericht", "self-hosting"]
 featured_image: ""
 toc: true
+categories: ["Agenten"]
+series: ["Hermes"]
+status: "abgelegt"
 ---
 
 Das eingebaute Gedächtnis eines Hermes-Agenten fasst rund 3.600 Zeichen, etwa eine Seite. Anfang September habe ich ein zweites, größeres dazugebaut. Heute Abend habe ich es in acht Profilen wieder ausgebaut, die Datenbanken gelöscht und kein Archiv behalten.

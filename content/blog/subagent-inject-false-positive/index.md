@@ -5,6 +5,8 @@ draft: false
 description: "Prompt Injection ist die OWASP-Top-1-Schwachstelle für LLM-Anwendungen — und besonders gefährlich, sobald Subagents autonom Tools aufrufen. Eine drei­stufige Prüfregel direkt in der Agent-Definition härtet das System gegen Indirect-Injects, ohne in den naheliegenden Filter-Reflex zu fallen. Mit fertigem Prompt-Block zum Übernehmen."
 tags: ["claude-code", "agent", "subagent", "prompt-injection", "security", "hardening"]
 toc: true
+categories: ["Agenten"]
+series: ["Pipeline härten"]
 ---
 
 Prompt Injection ist die OWASP-Top-1-Schwachstelle für LLM-Anwendungen — und besonders gefährlich, sobald Subagents autonom Tools aufrufen, externe Quellen lesen und Folgeaktionen ableiten. Ein gut platziertes Inject in einem Blog-Post, einer E-Mail oder einem PDF kann einen Subagent dazu bringen, Daten zu exfiltrieren, falsche Tool-Aufrufe auszuführen oder seine Aufgabe zu kapern. Filter und Schwarzlistungen wirken oberflächlich, schwächen den Schutz aber bei genauer Betrachtung. Drei Schritte in der Agent-Definition machen den Subagenten urteilsfähig — der fertige Prompt-Block am Ende lässt sich direkt in eigene Agents kopieren.

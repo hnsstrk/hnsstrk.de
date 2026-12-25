@@ -5,6 +5,8 @@ draft: false
 description: "Eine YouTube-Analyse-Pipeline wird um einen Stimm-Check erweitert: Web-Recherche plus vier akustische Marker ergeben ein nachvollziehbares TTS-Urteil pro Kanal."
 tags: ["claude-code", "youtube", "forensik", "tts", "audio", "skill", "agent"]
 toc: true
+categories: ["Nachrichten"]
+series: ["YouTube-Analyse"]
 ---
 
 1.824 Wörter Transkript, kein einziges „um" oder „you know", ein Geräuschpegel in den Sprechpausen von −69,7 dB — sauberer, als ein Mikrofon in einem echten Raum es je liefert. Diese drei Zahlen stammen von einem kleinen AI-News-Kanal, der nachrichtenartig OpenAI-Releases kommentiert. Sie sind das akustische Fingerabdruck-Muster einer Text-to-Speech-Stimme. Die Frage, die daraus folgt: Wie viele der Kanäle in einer über Monate gewachsenen Quellensammlung werden eigentlich von einer KI vorgelesen — und woran lässt sich das belastbar festmachen?

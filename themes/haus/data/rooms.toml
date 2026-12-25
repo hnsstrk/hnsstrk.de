@@ -1,0 +1,99 @@
+# Die Zimmer in der Reihenfolge des Rundgangs. rect: Lage im Hausbild (864 × 1152) als x, y, Breite, Höhe.
+# fit: Wo das Zimmerbild (1344 breit) im Haus liegt, damit beide beim Überblenden deckungsgleich sind: x, y, Bildpunkte je Hauspunkt.
+# `category` füllt das Zimmer von selbst mit Beiträgen. `source` gilt für Zimmer ohne Kategorie.
+[[rooms]]
+id = "halle"
+name = "Eingangshalle"
+category = "Agenten"
+color = 6
+rect = [293, 702, 183, 183]
+fit = [155, 686.2, 4.009]
+title = "In der Eingangshalle empfängt das Personal"
+text = "Hier geht es um KI-Agenten: wie ich sie einrichte, absichere und manchmal wieder entlasse."
+
+[[rooms]]
+id = "druckerei"
+name = "Druckerei"
+category = "Nachrichten"
+color = 1
+rect = [304, 340, 291, 168]
+fit = [263.4, 332, 3.93]
+title = "Die Druckerei macht Nachrichten lesbar"
+text = "Eine Zeitung, die sich jeden Morgen selbst schreibt, ein RSS-Leser und ein Werkzeug, das Videos auswertet."
+
+[[rooms]]
+id = "schreibstube"
+name = "Schreibstube"
+category = "Notizen und Aufgaben"
+color = 5
+rect = [103, 340, 180, 162]
+fit = [-38.9, 330, 3.953]
+title = "In der Schreibstube geht nichts verloren"
+text = "Aufgaben in Vergissmeinnicht, Zettel in Denkzettel, Wissen in Obsidian."
+
+[[rooms]]
+id = "karten"
+name = "Kartenwerkstatt"
+category = "Karten und Bilder"
+color = 2
+rect = [105, 520, 225, 162]
+fit = [63.9, 524, 5.0]
+title = "Die Kartenwerkstatt baut Schauplätze"
+text = "Battlemaps fürs Rollenspiel, Titelbilder und Hintergrundbilder, gebaut mit KI."
+
+[[rooms]]
+id = "kinderzimmer"
+name = "Kinderzimmer"
+category = "Lernen und Spielen"
+color = 7
+rect = [340, 524, 136, 170]
+fit = [200, 529, 4.525]
+title = "Im Kinderzimmer wohnen zwei Drachen"
+text = "Sie gehören zu einer Lernseite, die aus einer französischen Lektüre entstanden ist."
+
+[[rooms]]
+id = "schaltraum"
+name = "Schaltraum"
+category = "Tasten und Technik"
+color = 4
+rect = [110, 693, 173, 162]
+fit = [-1.3, 692, 4.623]
+title = "Im Schaltraum hat jede Taste eine Aufgabe"
+text = "Stream Deck, Tartarus, Scanner und Beleuchtung, alles unter Linux."
+
+[[rooms]]
+id = "keller"
+name = "Keller"
+category = "Server und Netz"
+color = 3
+rect = [110, 874, 477, 194]
+fit = [190, 866, 3.9]
+title = "Im Keller laufen die Server"
+text = "Webseiten, Netzwerk und die Frage, wer wann Verwaltungsrechte bekommt."
+
+[[rooms]]
+id = "wintergarten"
+name = "Wintergarten"
+source = "recent"
+rect = [620, 665, 186, 225]
+fit = [462, 672, 3.5]
+title = "Im Wintergarten wächst das Neueste"
+text = "Was zuletzt dazugekommen ist, egal aus welchem Zimmer."
+
+[[rooms]]
+id = "dachboden"
+name = "Dachboden"
+source = "archived"
+rect = [147, 120, 440, 199]
+fit = [0, 72, 2.7]
+title = "Auf dem Dachboden liegt, was ausgedient hat"
+text = "Abgeschafftes und Aufgegebenes, mit Begründung."
+
+[[rooms]]
+id = "leer"
+name = "Freie Zimmer"
+source = "empty"
+rect = [487, 524, 105, 178]
+fit = [321.3, 520, 3.998]
+title = "Zwei Zimmer sind noch frei"
+text = "Was hier einzieht, weiß ich noch nicht."

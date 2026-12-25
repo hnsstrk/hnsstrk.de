@@ -6,6 +6,7 @@ description: "Eine FRITZ!Box 6860 5G, die nur mit Ventilator durchläuft, ein Au
 tags: ["fritzbox", "5g", "mobilfunk", "heimnetz", "hardware", "garantie", "erfahrungsbericht"]
 featured_image: ""
 toc: true
+categories: ["Server und Netz"]
 ---
 
 Ein Router, auf den ein Ventilator gerichtet ist, läuft. Derselbe Router ohne Ventilator läuft auch — ungefähr zweieinhalb Stunden. Danach meldet er, dass er seine SIM-Karte nicht mehr findet, und das Internet ist weg. Für diese Erkenntnis habe ich einen ganzen Tag im August gebraucht.

@@ -7,6 +7,7 @@ tags: ["zeitschloss", "macos", "swiftui", "sudo", "ssh", "systemd", "sicherheit"
 toc: true
 featured_image: "tueren.webp"
 featured_alt: "Fünf Türen nebeneinander. Eine steht weit offen und wirft Licht auf den Teppichboden, eine nur einen Spalt, die übrigen sind zu."
+categories: ["Server und Netz"]
 ---
 
 Claude Code arbeitet bei mir auch auf den Servern. Sobald dort `sudo` nach dem Passwort fragt, bleibt es stehen, denn eintippen kann und soll es das nicht. Die übliche Lösung heißt `NOPASSWD` und gilt, bis jemand sie wieder entfernt. Ich wollte eine, die von selbst aufhört.

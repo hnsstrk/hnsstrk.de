@@ -28,24 +28,18 @@ Neue Inhalte immer über die Hugo CLI anlegen — **ohne `/index.md`** am Ende, 
 
 ```bash
 hugo new content blog/mein-beitrag       # Blog-Post (Page Bundle)
-hugo new content projects/mein-projekt   # Projekt-Seite (Page Bundle)
 ```
 
-Die Archetypes liegen in `archetypes/blog/index.md` und `archetypes/projects/index.md`.
+Der Archetype liegt in `archetypes/blog/index.md`. Projekte haben keinen eigenen Bereich mehr: Ihr Steckbrief ist ein Blog-Beitrag mit `profile: true`.
 
-| Feld | Blog | Projects | Pflicht |
-|------|:----:|:--------:|:-------:|
-| `title` | ja | ja | ja |
-| `date` | ja | ja | ja |
-| `draft` | ja | ja | ja |
-| `description` | ja | ja | ja |
-| `tags` | ja | ja | ja |
-| `featured_image` | ja | — | nein |
-| `toc` | ja (Kommentar) | — | nein |
-| `technologies` | — | ja | ja |
-| `category` | — | ja | ja |
-| `weight` | — | ja | ja |
-| `github` | — | ja (Kommentar) | nein |
+| Feld | Pflicht | Zweck |
+|------|:-------:|-------|
+| `title`, `date`, `draft`, `description`, `tags` | ja | Grunddaten |
+| `categories` | ja | Zimmer des Hauses, die erste Kategorie zählt. Erlaubte Werte stehen in der README |
+| `series` | nein | Projektname, verbindet Beiträge zum selben Projekt |
+| `status` | nein | `"abgelegt"` für beendete Projekte |
+| `profile`, `technologies`, `github` | nein | nur für Steckbriefe |
+| `featured_image`, `toc` | nein | Vorschaubild, Inhaltsverzeichnis |
 
 **Slug-Konvention:** kebab-case (z.B. `mein-erster-beitrag`)
 

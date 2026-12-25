@@ -7,6 +7,8 @@ tags: ["streamdeck", "linux", "fork", "claude-code", "automation", "erfahrungsbe
 toc: true
 featured_image: "icons-vorher-nachher.webp"
 featured_alt: "Acht Tasten im Vergleich: oben die alten Icons in gemischten Stilen, unten die neuen im gemeinsamen Stil"
+categories: ["Tasten und Technik"]
+series: ["Stream Deck"]
 ---
 
 Seit August zählt mein Stream Deck mit, welche Tasten ich drücke. Das hatte ich [beim letzten Umbau](/blog/streamdeck-follow-up/) eingerichtet, damit beim nächsten Mal Zahlen entscheiden und nicht mein Gefühl. Jetzt habe ich nachgesehen: Jeder dritte Tastendruck ging fürs Blättern drauf.

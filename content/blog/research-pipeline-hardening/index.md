@@ -5,6 +5,8 @@ draft: false
 description: "Hype-Frameworks haben oft drei brauchbare Ideen unter zwanzig überflüssigen. Aus einem Trending-Repo zu Academic-Research-Skills landen genau drei Patterns in der eigenen Research-Pipeline: Concession-Threshold gegen LLM-Sycophancy, Quote-Anchor-Pflicht gegen Halluzinationen, Failure-Mode-Block in jedem Skill. Mit konkretem Code zum Übernehmen."
 tags: ["claude-code", "agent", "subagent", "skill", "obsidian", "research-workflow", "karpathy-principles", "hardening"]
 toc: true
+categories: ["Agenten"]
+series: ["Pipeline härten"]
 ---
 
 Ein Trending-Repo mit Academic-Research-Skills landet auf der Pflichtlektüre-Liste und liest sich nach zwei Stunden Audit wie eine Anleitung, die eigene Pipeline doppelt so groß zu machen. Material Passports, PRISMA-Modi, LaTeX-Konvertierungen, Devil's-Advocate-Subagenten — beeindruckend zu zeigen, in einem Recherche-Workflow für ein persönliches Wiki größtenteils überflüssig. Was bleibt nach dem Cherry-Pick: drei Patterns, die ohne Strukturumbau übernehmbar sind und drei konkrete Schwachstellen der bestehenden Pipeline schließen.

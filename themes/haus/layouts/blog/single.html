@@ -1,0 +1,17 @@
+{{ define "main" }}{{ $room := partial "room.html" . }}
+<article class="post">
+  <header class="post-head{{ if not $room }} bare{{ end }}">{{ with $room }}<div class="post-room">{{ partial "loop.html" .id }}</div>{{ end }}
+    <div class="wrap"><div class="post-title"><h1>{{ .Title }}</h1><p class="lead">{{ .Description }}</p>
+    <p class="meta">{{ with $room }}<a href="{{ printf "/categories/%s/" (urlize .category) | relURL }}">{{ .category }}</a>, {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>, {{ .ReadingTime }} {{ if eq .ReadingTime 1 }}Minute{{ else }}Minuten{{ end }} Lesezeit</p>{{ with .Params.github }}<p class="meta"><a href="{{ . }}">Quelltext auf GitHub</a></p>{{ end }}</div></div></header>
+  <div class="wrap post-grid">
+    <aside class="side">{{ with .GetTerms "series" }}{{ with index . 0 }}{{ if gt (len .Pages) 1 }}<nav class="series" aria-label="Beiträge zum selben Projekt"><h2>{{ .LinkTitle }}</h2><ul>{{ range .Pages.ByDate }}<li>{{ if eq .RelPermalink $.RelPermalink }}<span aria-current="page">{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>{{ end }}</ul></nav>{{ end }}{{ end }}{{ end }}
+    {{ if gt (len .Fragments.Headings) 0 }}<nav class="toc" aria-label="Inhalt"><h2>Inhalt</h2>{{ .TableOfContents }}</nav>{{ end }}</aside>
+    <div class="prose">{{ .Content }}
+      {{ if .Params.ai_notice }}<aside class="note"><p><strong>Mit KI erstellt, persönlich geprüft.</strong> Dieser Beitrag wurde mit KI-Unterstützung erstellt und von mir persönlich redaktionell geprüft, überarbeitet und freigegeben, bevor er erschienen ist.</p></aside>{{ end }}
+      {{ with .GetTerms "tags" }}<p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>{{ end }}
+    </div>
+  </div>
+</article>
+{{ $next := where (where (partial "posts.html" .) "Params.categories" "intersect" (.Params.categories | default slice)) "RelPermalink" "ne" .RelPermalink }}
+{{ with $next }}<section class="wrap latest"><h2 class="section-title">Aus demselben Zimmer</h2>{{ range first 3 . }}{{ partial "entry.html" . }}{{ end }}</section>{{ end }}
+{{ end }}

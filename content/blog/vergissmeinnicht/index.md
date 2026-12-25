@@ -5,6 +5,8 @@ draft: false
 description: "Wie sich Taskwarrior 3.x ohne CLI-Subprocess in eine sandbox-konforme SwiftUI-App einbetten lässt: TaskChampion als Embeddable, UniFFI als Brücke, der App-Container als Datenhaltung."
 tags: ["macos", "swiftui", "rust", "uniffi", "taskwarrior", "taskchampion", "projekt"]
 toc: true
+categories: ["Notizen und Aufgaben"]
+series: ["Vergissmeinnicht"]
 ---
 
 **Vergissmeinnicht** ist eine native macOS-App für Taskwarrior 3.x. Sie verzichtet auf den klassischen Weg, die `task`-CLI per Subprocess aufzurufen, und bindet stattdessen die Rust-Bibliothek **TaskChampion** direkt in den App-Prozess ein. Die Brücke zwischen Rust und SwiftUI baut UniFFI, die Datenhaltung liegt im sandbox-eigenen App-Container, der Sync läuft gegen einen selbst gehosteten TaskChampion-Server.

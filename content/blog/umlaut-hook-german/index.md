@@ -6,6 +6,7 @@ description: "Claude Code ersetzt Umlaute durch ASCII und erfindet Wörter wie �
 tags: ["claude-code", "hook", "umlaut", "sprache", "hunspell", "erfahrungsbericht"]
 toc: true
 featured_image: ""
+categories: ["Agenten"]
 ---
 
 Claude Code schreibt mir seit Monaten deutsche Texte, und in schöner Regelmäßigkeit steht darin `fuer`. Oder `Schluessel`. Oder ein Satz wie „Weg 2 ist kein Abend mehr“, in dem jeder Buchstabe stimmt und trotzdem niemand weiß, was gemeint ist.

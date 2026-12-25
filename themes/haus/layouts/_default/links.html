@@ -1,0 +1,1 @@
+{{ define "main" }}<div class="wrap plain"><h1>{{ .Title }}</h1><p class="lead">{{ .Description }}</p>{{ range hugo.Data.links.categories }}<h2>{{ .name }}</h2><ul class="rows">{{ range .links }}<li><a href="{{ .url | safeURL }}">{{ .title }}</a> <span class="meta">{{ .description | default .handle }}</span></li>{{ end }}</ul>{{ end }}</div>{{ end }}

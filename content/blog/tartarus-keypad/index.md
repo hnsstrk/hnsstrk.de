@@ -7,6 +7,7 @@ tags: ["hardware", "linux", "kde-plasma", "ki", "claude-code", "razer", "streamd
 toc: true
 featured_image: "tartarus-v2.webp"
 featured_alt: "Razer Tartarus V2 von oben im Dunkeln: Taste 13 leuchtet weiß, die 6 rot, die 7 grün, die 12 blau, die 15 türkis und die untere Reihe orange, dazu das Mausrad und die schräge Daumentaste 20 in Weiß"
+categories: ["Tasten und Technik"]
 ---
 
 Work Louder baut mit dem [Codex Micro](https://www.worklouder.cc/codex-micro) ein kleines Tastenfeld, mit dem man KI-Agenten bedient. Die Tasten zeigen per Farbe, ob ein Agent gerade nachdenkt, fertig ist oder auf eine Antwort wartet. Leider ist es ausverkauft und generell einfach unverschämt teuer.

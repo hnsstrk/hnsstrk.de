@@ -70,6 +70,8 @@ theme = "splitflap"
 # Taxonomies
 [taxonomies]
   tag = "tags"
+  # `categories` und `series` stehen schon im Frontmatter. Als Taxonomien erst mit dem
+  # neuen Theme einschalten: Splitflap hat dafür keine Vorlage, der Bau bricht sonst ab.
 
 # Menus
 #
@@ -82,11 +84,6 @@ theme = "splitflap"
     url = "/about/"
     weight = 10
     params = { icon = "f007" }
-  [[menus.main]]
-    name = "Projekte"
-    url = "/projects/"
-    weight = 20
-    params = { icon = "f121" }
   [[menus.main]]
     name = "Blog"
     url = "/blog/"

@@ -5,6 +5,7 @@ draft: false
 description: "Midjourney und ElevenLabs fliegen raus, ComfyUI übernimmt auf der eigenen Grafikkarte — und für den Rest stehen BFL-API und OpenRouter auf der Liste."
 tags: ["comfyui", "flux", "midjourney", "elevenlabs", "openrouter", "local-ai", "ki-dienste"]
 featured_image: ""
+categories: ["Karten und Bilder"]
 ---
 
 KI-Abos sind wie Fitnessstudio-Verträge: abgeschlossen in einem Anfall von Tatendrang, und dann buchen sie Monat für Monat ab, ob man hingeht oder nicht. Ende Juli habe ich durchgezählt und zwei davon gekündigt.
