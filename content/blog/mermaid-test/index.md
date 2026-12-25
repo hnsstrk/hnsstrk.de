@@ -16,6 +16,8 @@ Mermaid ist eine textbasierte Diagrammsprache, mit der sich technische Zusammenh
 
 <!--more-->
 
+*Nachtrag vom 25. Dezember 2026: Die Seite hat inzwischen ein neues Theme. Die Farbanpassung im nächsten Abschnitt gehört zum früheren Splitflap-Theme. Die Diagramme erscheinen hier jetzt in den Farben des neuen Themes.*
+
 ## Ayu-Anpassung im Projekt
 
 Die Diagramme werden im Projekt konsequent über das Mermaid-`base`-Theme angepasst. Nur dieses Theme erlaubt eine kontrollierte Überschreibung der Farbvariablen, ohne auf hardcodierte Styles in einzelnen Diagrammen zurückzugreifen.

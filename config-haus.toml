@@ -1,9 +1,0 @@
-# Neues Theme „Haus“ lokal ansehen, ohne die Live-Seite zu berühren:
-#   hugo server --config hugo.toml,config-haus.toml
-# Beim Umstieg wandern diese Zeilen in die hugo.toml.
-theme = "haus"
-
-[taxonomies]
-  tag = "tags"
-  category = "categories"
-  series = "series"

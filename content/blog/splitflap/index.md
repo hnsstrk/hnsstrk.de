@@ -1,6 +1,6 @@
 ---
 title: "Splitflap"
-description: "Hugo-Theme mit animierter Split-Flap-Landingpage, drei Ayu-Themes und Monaspace-Typografie — das Theme hinter dieser Seite"
+description: "Hugo-Theme mit animierter Split-Flap-Landingpage, drei Ayu-Themes und Monaspace-Typografie — bis Dezember 2026 das Theme hinter dieser Seite"
 date: 2026-06-16
 draft: false
 tags: ["Hugo", "JavaScript", "CSS", "Theme", "Web", "Ayu"]
@@ -13,7 +13,7 @@ categories: ["Server und Netz"]
 series: ["Splitflap"]
 ---
 
-Hugo-Theme, das eine animierte Split-Flap-Anzeigetafel als Landingpage mit klassischen redaktionellen Layouts verbindet — und genau diese Website antreibt.
+Hugo-Theme, das eine animierte Split-Flap-Anzeigetafel als Landingpage mit klassischen redaktionellen Layouts verbindet — und bis Dezember 2026 diese Website angetrieben hat.
 
 **Hugo-Theme · MIT · v0.5.1 · aktiv entwickelt**
 

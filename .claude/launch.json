@@ -7,8 +7,6 @@
       "runtimeArgs": [
         "server",
         "-D",
-        "--config",
-        "hugo.toml,config-haus.toml",
         "--port",
         "1314",
         "--disableFastRender"

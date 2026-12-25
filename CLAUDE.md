@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Projektübersicht
 
 **Projektname:** hnsstrk.de
-**Beschreibung:** Persönliche Profilseite mit FlipOff Split-Flap Landing Page — eine animierte, mechanisch anmutende Anzeigetafel als digitale Visitenkarte.
+**Beschreibung:** Persönliche Profilseite als begehbares Haus in einer Berliner Straße — jedes Zimmer steht für eine Kategorie des Blogs.
 **Ziel:** Persönliche Online-Präsenz als Privatperson (KEIN berufliches Portfolio, KEIN Freelancer-Angebot)
 **Content:** Deutsch
 **Lizenz:** MIT (Code) + CC BY 4.0 (Content)
@@ -52,87 +52,46 @@ Der Archetype liegt in `archetypes/blog/index.md`. Projekte haben keinen eigenen
 |---|---|
 | Static Site Generator | Hugo (extended) |
 | Konfiguration | `hugo.toml` |
-| Theme | [Splitflap](https://github.com/hnsstrk/splitflap) als Git-Submodule unter `themes/splitflap/` |
-| Landing Page | FlipOff Split-Flap Display |
-| CSS | Vanilla CSS mit Ayu-Farbsystem |
+| Theme | „Haus“ unter `themes/haus/`, Teil dieses Repositorys |
+| CSS und JavaScript | Vanilla, ohne Framework |
 | Hosting | Contabo Ubuntu Server + Nginx |
 | CI/CD | GitHub Actions → SSH-Trigger → Server-seitiger Hugo-Build |
 | SSL | Let's Encrypt / Certbot |
 | Mermaid | Lokal gebündelt (`mermaid.min.js`), bedingt geladen |
-| Schriften | Monaspace Superfamilie (6 Varianten) + Nerd Font |
-| Icons | Nerd Font Glyphen via `MonaspaceNeonNF-Regular.woff2` |
-| Farbpaket | NPM `ayu` — `import { dark, light, mirage } from 'ayu'` |
+| Schriften | Systemschriften, für Code Monaspace Neon |
+| Bilder und Filme | mit KI erzeugt, Skripte in `themes/haus/tools/` |
 
 
 ## Architektur
 
-### Theme-System (Ayu)
+Das frühere Theme Splitflap liegt noch als Submodule unter `themes/splitflap/`, wird aber nicht mehr benutzt. Der Skill `ayu-theme` und die Referenz `design-system.md` im Skill `blog-writer` beschreiben Splitflap und gelten für das Haus nicht.
 
-Drei Themes: **Light** (Default), **Mirage**, **Dark**. Umschaltung per `data-theme`-Attribut auf `<html>`:
+### Hell, dunkel und Jahreszeit
 
-- `:root` → Light
-- `:root[data-theme='mirage']` → Mirage
-- `:root[data-theme='dark']` → Dark
+`berlin.js` läuft vor dem ersten Zeichnen im `<head>` und setzt zwei Attribute auf `<html>`:
 
-`theme.js` verwaltet den Wechsel und feuert ein `themechange`-CustomEvent. Alle Farbwerte stammen aus dem Ayu-Farbsystem und werden als CSS Custom Properties definiert.
+- `data-theme` – `light` oder `dark`, nach dem Sonnenstand in Berlin
+- `data-season` – `fruehling`, `sommer`, `herbst` oder `winter`
 
-### CSS Custom Properties (style.css)
+Die Lampe im Kopf überstimmt das Tageslicht bis zum Schließen des Tabs (`sessionStorage`, Schlüssel `haus-theme`) und feuert `themechange`. Wer daran etwas ändert, passt Abschnitt 6 in `content/privacy.md` mit an. Zum Testen: `?szene=herbst-nacht`.
 
-Dreischichtiges System in `style.css`:
-1. **UI-Farben**: `--bg-primary`, `--text-primary`, `--accent-primary`, `--border-color` etc.
-2. **Syntax-Farben**: `--syntax-tag`, `--syntax-func`, `--syntax-markup` etc. (11 Farben)
-3. **Fluid Scales**: Utopia-basiert mit `clamp()` — `--step-{-2..5}` (Typografie), `--space-{3xs..xl}` (Spacing)
+Alle Farben stehen als Custom Properties am Anfang von `main.css`, je ein Block für hell und dunkel.
 
-Jede Schicht wird pro Theme (`data-theme`) überschrieben.
+### Aufbau des Themes
 
-### Nerd Font Icons
+| Datei in `themes/haus/` | Aufgabe |
+|---|---|
+| `data/rooms.toml` | Zimmer: Texte, Kategorie, Lage im Hausbild |
+| `assets/js/main.js` | alle Seiten: Lampe, Filme, Bildlupe, Mermaid |
+| `assets/js/house.js` | Startseite: Kamerafahrt, Einrasten, Wetter |
+| `assets/house/` | je Zimmer und Straße Standbild, Film und Maske |
+| `tools/` | Skripte, die Bilder und Filme erzeugen und zusammensetzen |
 
-Icons werden als **Nerd Font Glyphen** über die Klasse `.nf-icon` eingebunden — **keine SVG-Icons**. Jede Monaspace-Variante hat eine eigene NF-Version (`*NF-Regular.woff2`), die per `unicode-range` automatisch geladen wird. Die `.nf-icon`-Klasse erbt die `font-family` vom Elternelement, sodass Icons immer zur umgebenden Schrift passen.
-
-Verwendung im HTML: `<span class="nf-icon">&#xf073;</span>`
-
-Aktuell genutzte Glyphen:
-
-| Codepoint | Icon | Verwendung |
-|-----------|------|------------|
-| `e30d` | Sonne | Theme-Switcher: Light |
-| `f042` | Halbkreis | Theme-Switcher: Mirage |
-| `f186` | Mond | Theme-Switcher: Dark |
-| `f007` | Person | Navigation: Über mich |
-| `f121` | Code | Navigation: Projekte |
-| `f02d` | Buch | Navigation: Blog |
-| `f0c1` | Kette | Navigation: Links |
-| `f073` | Kalender | Blog-Karte: Datum |
-| `f02b` | Tag | Blog-Karte: Tags |
-| `f07b` | Ordner | Projekt-Karte: Kategorie |
-| `f09b` | GitHub | Projekt-Karte: Repository |
-| `f296` | GitLab | Projekt-Karte: Repository |
-| `f171` | Bitbucket | Projekt-Karte: Repository |
-| `e65a` | Gitea | Projekt-Karte: Repository |
-
-Vor Verwendung neuer Codepoints prüfen, ob sie in der Font vorhanden sind (s. `fontTools`-Check).
+Zimmer sind Ausschnitte desselben Hausbilds, die Straßenfilme übernehmen die Bewegung der Zimmer. Die Reihenfolge der Skripte nach einem neuen Bild oder Film steht in der README.
 
 ### Mermaid-Integration
 
-Mermaid wird **nur geladen wenn die Seite `mermaid`-Codeblöcke enthält** (Hugo Store-Flag `hasMermaid` via Render-Hook). Die gesamte Theming-Logik liegt in `baseof.html` als Inline-Script:
-
-- `themeConfigs` — drei Konfigurationsobjekte (light/mirage/dark) mit Ayu-Farbwerten
-- `darken(hex, factor)` — berechnet Text (×0.45) und Border (×0.65) dynamisch aus der Hintergrundfarbe (gleicher Farbton, abgedunkelt)
-- `_tints` Array — 8 Ayu-Syntax-Farben in Regenbogen-Reihenfolge für `cScale0–11` und `pie1–12`
-- `fixMindmapText()` — setzt Mindmap-Node-Text per JS auf abgedunkelte Hintergrundfarbe
-- Bei `themechange`-Event werden Diagramme mit dem neuen Theme neu gerendert
-
-cScale-Reihenfolge: markup(rot) → keyword(orange) → func(gelb) → string(grün) → regexp(teal) → tag(blau) → constant(violett) → operator(rosa)
-
-### FlipOff Split-Flap
-
-Modulare JS-Architektur in `themes/splitflap/assets/js/` (Submodule — Änderungen gehören ins Splitflap-Repo):
-- `Board.js` + `Tile.js` — Kern-Animation
-- `KeyboardController.js` — Tastatursteuerung
-- `MessageRotator.js` — Nachrichtenrotation
-- `constants.js` — Konfiguration
-- `main.js` — Initialisierung (Landing Page)
-- `404-main.js` — Separate Instanz für 404-Seite
+Mermaid wird **nur geladen, wenn die Seite `mermaid`-Codeblöcke enthält** (Store-Flag `hasMermaid` im Render-Hook). Die Farben kommen in `main.js` aus den Custom Properties, bei `themechange` wird neu gezeichnet. `securityLevel` bleibt `strict`.
 
 ### Deploy-Workflow
 

@@ -4,11 +4,8 @@ defaultContentLanguage = "de"
 title = "Hans Jürgen Stark"
 enableRobotsTXT = true
 enableGitInfo = true
-theme = "splitflap"
-
-# Pagination (Blog-Logbuch und Tag-Seiten)
-[pagination]
-  pagerSize = 24
+theme = "haus"
+titleCaseStyle = "firstupper"  # sonst „Notizen Und Aufgaben“
 
 # Sitemap-Konfiguration
 [sitemap]
@@ -19,39 +16,18 @@ theme = "splitflap"
 [params]
   description = "Persönliche Profilseite von Hans Jürgen Stark — Developer, Maker, Gamer"
   author = "Hans Jürgen Stark"
-  email = "hans.juergen.stark@gmail.com"
-
-  # SEO
-  ogImage = "images/og-default.png"
-  ogLocale = "de_DE"
-
-  # Theme
-  defaultTheme = "light"  # light | mirage | dark
-
-  # Footer
   tagline = "Notizen aus der Bastelstube — über KI-Tools, Self-Hosting, lokale LLMs und andere technische Themen."
-  logoPrompt = ">"
-  copyright = "CC BY 4.0 Hans Jürgen Stark"
-  contentLicense = "CC BY 4.0"
-  contentLicenseUrl = "/licenses/"
+
+  # Vorschaubild beim Teilen, wenn eine Seite kein eigenes hat
+  ogImage = "images/og-default.png"
 
   # Über-mich-Seite
   avatar = "images/avatar.png"
 
-  # Social Links (erscheinen im Footer unter "Anderswo")
+  # Links in der Fußzeile
   [params.social]
     github = "hnsstrk"
     mastodon = "@hnsstrk"
-    email = "hans.juergen.stark@gmail.com"
-
-  # FlipBoard-Nachrichten der Startseite (Splitflap-Theme)
-  # Jede Nachricht: bis zu 7 Zeilen à max. 20 Zeichen, nur A-Z 0-9 .,-!?'/: und Leerzeichen
-  [params.board]
-    messages = [
-      ['', '', 'AI ENTHUSIAST', '', 'MAKER // GAMER', '', ''],
-      ['', '', 'BLATANTLY COPYING', 'STACK OVERFLOW', 'SINCE 2013', '', ''],
-      ['', '', '', '@hnsstrk', '', '', '']
-    ]
 
 # Markup
 [markup.goldmark.renderer]
@@ -68,32 +44,27 @@ theme = "splitflap"
   lineNos = false
 
 # Taxonomies
+# Die erste Kategorie eines Beitrags bestimmt sein Zimmer im Haus,
+# die Zuordnung steht in themes/haus/data/rooms.toml.
 [taxonomies]
   tag = "tags"
-  # `categories` und `series` stehen schon im Frontmatter. Als Taxonomien erst mit dem
-  # neuen Theme einschalten: Splitflap hat dafür keine Vorlage, der Bau bricht sonst ab.
+  category = "categories"
+  series = "series"
 
 # Menus
-#
-# Icons: pro Eintrag optional als Nerd-Font-Codepoint (Hex ohne `0x`/`&#x`/`;`)
-# unter `params.icon`. Wird im Template als `&#x<icon>;` gerendert. Fehlt der
-# Parameter, erscheint der Menüeintrag ohne Icon.
 [menus]
   [[menus.main]]
     name = "Über mich"
     url = "/about/"
     weight = 10
-    params = { icon = "f007" }
   [[menus.main]]
     name = "Blog"
     url = "/blog/"
-    weight = 25
-    params = { icon = "f02d" }
+    weight = 20
   [[menus.main]]
     name = "Links"
     url = "/links/"
     weight = 30
-    params = { icon = "f0c1" }
 
   [[menus.footer]]
     name = "Tags"
