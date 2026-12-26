@@ -533,3 +533,5 @@ Was übrig bleibt, ist das, was Claude wirklich braucht: Kontext über das Proje
 Martin Fowler hat den Begriff *Context Engineering* geprägt — die Disziplin, den richtigen Kontext für KI-Werkzeuge zusammenzustellen. Die `CLAUDE.md` ist das Fundament dieses Kontexts. Aber ein Fundament trägt nur, wenn man nicht versucht, das ganze Haus hineinzupressen.
 
 Wer seine Konfiguration optimieren möchte, beginnt am besten damit, die bestehende `CLAUDE.md` zu kürzen — und zu beobachten, ob Claude danach schlechter oder besser arbeitet. Die Antwort überrascht oft.
+
+*Nachtrag vom 26. Dezember 2026: Wie ich das bei meiner eigenen Einrichtung gemacht habe, steht in [Claude Code entrümpelt](/blog/claude-code-decluttered/).*

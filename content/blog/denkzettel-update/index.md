@@ -162,4 +162,4 @@ Eine Zahl habe ich mir bis zum Schluss aufgehoben. In der Anweisungsdatei für C
 
 Jeder Eintrag geht auf einen echten Messfehler zurück. Dasselbe habe ich allerdings über die 25 Beschlüsse der Retrospektiven geschrieben, kurz bevor ich sie abgeschafft habe. Die Liste wächst gerade genauso, wie damals die Beschlüsse gewachsen sind …
 
-*Nachtrag vom 26. Dezember 2026: Eine Version 1.0.0 in C++ wird es nicht geben. Mitte Dezember habe ich Denkzettel in Rust neu schreiben lassen, und diese Fassung benutze ich seitdem.*
+*Nachtrag vom 26. Dezember 2026: Eine Version 1.0.0 in C++ wird es nicht geben. Mitte Dezember habe ich Denkzettel in Rust neu schreiben lassen, und diese Fassung benutze ich seitdem. Wie der Umzug lief, steht in [Denkzettel zieht um](/blog/denkzettel-rust-werkzeugkasten/).*

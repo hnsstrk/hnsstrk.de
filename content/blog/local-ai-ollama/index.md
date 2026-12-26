@@ -504,3 +504,5 @@ ollama run gemma4
 ```
 
 Aber die Erwartungen sollten realistisch sein: Ein lokales 8B-Modell ist ein nützliches Werkzeug. Ein Ersatz für Claude Opus ist es nicht.
+
+*Nachtrag vom 26. Dezember 2026: Auf einer AMD-Grafikkarte kann auch ein Systemupdate dazwischenkommen. So einen Fall beschreiben die [zwei Fehlersuchen](/blog/two-bug-hunts-rocm-bluetooth/).*

@@ -208,6 +208,8 @@ Es gibt also mehr Prüfcode als Programmcode. Den Code hat überwiegend ein Spra
 
 Der Betrieb läuft über ein Abonnement mit Kontingent; je Token zahle ich nichts. Die folgende Rechnung ist deshalb durchweg eine Schätzung: gemessene Token der Woche vom 29. September bis 5. Oktober, multipliziert mit öffentlichen Listenpreisen vom 6. Oktober. Einen Probelauf mit anderen Modellen hat es nicht gegeben.
 
+*Nachtrag vom 26. Dezember 2026: Inzwischen gab es ihn. Was dabei herauskam, steht im [vierten Teil](/blog/self-writing-newspaper-part-4/).*
+
 | Alle Modellaufrufe mit … | Minimum je Tag | wahrscheinlich je Tag | Maximum je Tag | wahrscheinlich je Monat |
 |---|---|---|---|---|
 | heutigen Modellen (GPT-5.6 Terra schreibt, Gemini 3.8 Flash prüft die Belege) | 3,60 USD | 5,40 USD | 27,50 USD | rund 160 USD |

@@ -65,7 +65,7 @@ Auch sonst kamen die lehrreichen Fehler aus dem Alltag:
 - Nach einer Pause dauerte ein Diktat 20 Sekunden länger, weil das Sprachmodell erst wieder geladen werden musste. Das passiert jetzt schon während der Aufnahme.
 - Der bezahlte Dienst lehnte ab, und Mundwerk wich auf die Grafikkarte aus. Das war richtig, nur stand nirgends, warum die Mitschrift fehlte.
 
-Eine Fassung für den Mac war geplant und ist wieder gestrichen. Dafür teilt sich Mundwerk die Einstellungen inzwischen mit [Denkzettel](/blog/denkzettel/).
+Eine Fassung für den Mac war geplant und ist wieder gestrichen. Dafür teilt sich Mundwerk die Einstellungen inzwischen mit Denkzettel, mehr dazu in [Denkzettel zieht um](/blog/denkzettel-rust-werkzeugkasten/).
 
 ## Mit einer KI nachbauen
 

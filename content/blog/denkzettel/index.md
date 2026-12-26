@@ -17,7 +17,7 @@ Ein Notizzettel für KDE Plasma, der aufgeht, wenn man ihn braucht, und verschwi
 **KDE Plasma 6 · beschrieben ist v0.2.0 · aktiv entwickelt · Quelltext nicht öffentlich**
 
 {{< callout type="info" title="Stand Dezember 2026" >}}
-Der Steckbrief und die Bilder zeigen die erste Fassung in C++. Seit Dezember läuft bei mir eine Neufassung in Rust. Dazugekommen sind Sprachnotizen, eine KI, die sortiert, und die gemeinsame Einrichtung mit anderen Werkzeugen.
+Der Steckbrief und die Bilder zeigen die erste Fassung in C++. Seit Dezember läuft bei mir [eine Neufassung in Rust](/blog/denkzettel-rust-werkzeugkasten/). Dazugekommen sind Sprachnotizen, eine KI, die sortiert, und die gemeinsame Einrichtung mit anderen Werkzeugen.
 {{< /callout >}}
 
 ![Denkzettel — Erfassungsfenster mit Textfeld und Hinweiszeile zu Esc und Strg+Enter](erfassungsfenster.png "Das Erfassungsfenster: ein Textfeld, zwei Tastenkürzel")
