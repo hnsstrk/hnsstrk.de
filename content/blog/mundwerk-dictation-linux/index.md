@@ -11,7 +11,7 @@ categories: ["Notizen und Aufgaben"]
 series: ["Mundwerk"]
 ---
 
-Ich drücke `F5`, rede, drücke noch einmal `F5`, und der Text steht im Fenster. Mehr soll ein Diktierprogramm nicht tun. Seit Ende November macht das bei mir ein eigenes, es heißt Mundwerk.
+Ich drücke `F5`, rede, drücke noch einmal `F5`, und der Text steht im Fenster. Mehr soll ein Diktierprogramm nicht tun. Seit dem 28. November macht das bei mir ein eigenes, es heißt Mundwerk.
 
 <!--more-->
 
@@ -54,9 +54,9 @@ Sie haben den Text befolgt, den sie nur aufräumen sollten. Das Modell mit 12 Mi
 
 ## 1.182 Tests und niemand hat hingesehen
 
-Gebaut haben Agenten, geprüft haben andere Agenten. Nach einer Woche waren sechs Ausbaustufen fertig, 1.182 Tests liefen durch, und kein Mensch hatte das Programm je benutzt.
+Angefangen hat es am 21. November mit einem Interview, in dem Claude mich nach meinen Wünschen fragte. Gebaut haben Agenten, geprüft haben andere Agenten. Nach einer Woche waren sechs Ausbaustufen fertig, 1.182 Tests liefen durch, und kein Mensch hatte das Programm je benutzt.
 
-Der erste echte Versuch ging überraschend gut. Eine Woche später saß ich vor den Einstellungen und schrieb Claude: „Ich kriege ja Angst, diese Anwendung zu bedienen.“ Um von lokal auf Cloud umzustellen, musste man an mehrere Stellen, und überall standen Warnhinweise. Heute gibt es dafür einen Schalter.
+Der erste echte Versuch ging überraschend gut. Eine Woche später saß ich vor den Einstellungen und schrieb Claude: „Ich kriege ja Angst, diese Anwendung zu bedienen.“ Um von lokal auf Cloud umzustellen, musste man an mehrere Stellen, und überall standen Warnhinweise. Seit dem 12. Dezember ist daraus eine einfache Seite geworden.
 
 Auch sonst kamen die lehrreichen Fehler aus dem Alltag:
 

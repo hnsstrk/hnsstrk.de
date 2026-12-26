@@ -49,7 +49,7 @@ Der größte Posten sind also die Werkzeuge. Wer Platz sparen will, sollte zuers
 - Archivordner heißen `dot-claude`, dann lädt sie niemand aus Versehen.
 - Zwei überlange Skills sind aufgeteilt. Die Einzelheiten liegen in Begleitdateien.
 
-Am nächsten Tag lief noch die eingebaute Prüfung `/doctor prompt-audit` über alles. Sie fand 76 Stellen, davon waren 63 berechtigt und 7 unberechtigt. Über die restlichen 6 hatte ich früher schon entschieden, das konnte die Prüfung nicht wissen.
+Am 22. Dezember lief noch die eingebaute Prüfung `/doctor prompt-audit` über alles. Sie fand 76 Stellen, davon waren 63 berechtigt und 7 unberechtigt. Über die restlichen 6 hatte ich früher schon entschieden, das konnte die Prüfung nicht wissen.
 
 ## Eine Idee, die ich gelassen habe
 

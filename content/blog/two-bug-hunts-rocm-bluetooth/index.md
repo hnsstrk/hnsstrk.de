@@ -10,7 +10,7 @@ toc: true
 categories: ["Tasten und Technik"]
 ---
 
-Im Herbst gab es hier zwei Fehler, für die ich nichts konnte. Einmal stürzte nach einem Update jedes Sprachmodell ab, einmal verlor meine Tastatur immer wieder kurz die Verbindung.
+Zwischen Oktober und Dezember gab es hier zwei Fehler, für die ich nichts konnte. Einmal stürzte nach einem Update jedes Sprachmodell ab, einmal verlor meine Tastatur immer wieder kurz die Verbindung.
 
 <!--more-->
 
@@ -48,7 +48,7 @@ macOS hebt diese Meldungen nicht auf. Nachträglich ist also nichts zu finden, m
 log stream --predicate 'process == "bluetoothd"'
 ```
 
-Nach einer Weile war ein Abbruch im Netz: 2,3 Sekunden Ausfall. Das Signal war gut und das WLAN funkte auf einem anderen Band. Auch das Dock war es nicht, denn das war abgezogen.
+Am 10. Oktober war ein Abbruch im Netz: 2,3 Sekunden Ausfall. Das Signal war gut und das WLAN funkte auf einem anderen Band. Auch das Dock war es nicht, denn das war abgezogen.
 
 Dieselben Meldungen standen im [Apple-Forum](https://developer.apple.com/forums/thread/845857), auch von Leuten mit anderen Tastaturen und seit dem Wechsel auf macOS 27. Damit war klar, dass ich an meinem Schreibtisch lange hätte suchen können.
 

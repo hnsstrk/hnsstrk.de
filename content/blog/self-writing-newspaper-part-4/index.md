@@ -15,6 +15,8 @@ Im [dritten Teil](/blog/self-writing-newspaper-part-3/) stand eine Tabelle, was 
 
 <!--more-->
 
+Der Vergleich ist vom 12. und 13. Oktober. Was danach an der Zeitung passiert ist, bis zum 25. Dezember, steht weiter unten.
+
 ## Der erste Vergleich war unfair
 
 Am 12. Oktober durften drei Modelle nacheinander dieselbe Arbeit machen. Das Ergebnis sah ordentlich aus, bis jemand nachsah, was sie dabei gelesen hatten.

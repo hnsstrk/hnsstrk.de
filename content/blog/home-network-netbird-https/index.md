@@ -10,7 +10,7 @@ toc: true
 categories: ["Server und Netz"]
 ---
 
-Zu Hause steht ein kleiner Server mit meinen Dokumenten, meinen Repositories und einer eigenen Suche. Bis kurz vor Weihnachten hatte er zwei Macken: Der Browser warnte bei jeder Seite, und unterwegs kam ich nicht heran.
+Zu Hause steht ein kleiner Server mit meinen Dokumenten, meinen Repositories und einer eigenen Suche. Bis vor ein paar Tagen hatte er zwei Macken: Der Browser warnte bei jeder Seite, und unterwegs kam ich nicht heran.
 
 <!--more-->
 
@@ -23,7 +23,7 @@ Man wirft das leicht zusammen, dabei hat es wenig miteinander zu tun.
 - **Zertifikate** sorgen dafür, dass der Browser dem Server glaubt. Das nützt auch, wenn man nie das Haus verlässt.
 - **Das private Netz** sorgt dafür, dass man den Server von außen überhaupt findet.
 
-Ich habe mit den Zertifikaten angefangen, vier Tage später kam das Netz dazu. Die Reihenfolge war gut, weil jeder Schritt für sich fertig war.
+Die Zertifikate kamen am 20. Dezember, das Netz vier Tage später. Am 25. Dezember kam ich zum ersten Mal aus einem fremden Netz an den Server. Die Reihenfolge war gut, weil jeder Schritt für sich fertig war.
 
 ## Echte Zertifikate ohne offenen Port
 

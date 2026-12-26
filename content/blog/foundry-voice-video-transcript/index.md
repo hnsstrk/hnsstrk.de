@@ -18,6 +18,8 @@ Nach einem Rollenspielabend weiß am nächsten Tag niemand mehr, wie der Wirt hi
 Ton, Bild und Aufnahme laufen in meiner Testinstanz. Zwei kurze Probeaufnahmen sind auf dem eigenen Rechner zu Transkripten geworden. Mit den Anbietern im Netz steht der erste echte Lauf noch aus, und eine Runde hat noch nicht damit gespielt.
 {{< /callout >}}
 
+Die Idee ist vom 27. November. Am 4. Dezember war der erste Ton zu hören, am 6. Dezember kam das Bild dazu, danach die Aufnahme und am 11. und 12. Dezember das Transkript. Das Mitschreiben während des Spiels ist seit dem 22. Dezember gebaut.
+
 ## Warum nicht einfach das Mikrofon in der Mitte
 
 Foundry bringt Ton und Bild schon mit. Dabei schickt jeder Browser sein Bild an jeden anderen, und das wird ab vier oder fünf Leuten eng. [LiveKit](https://livekit.io/) ist ein Server dazwischen: Jeder schickt einmal, der Server verteilt.

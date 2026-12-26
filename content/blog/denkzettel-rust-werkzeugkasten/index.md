@@ -21,7 +21,7 @@ Inzwischen gab es drei eigene Programme auf meinem Rechner. Denkzettel sammelt N
 
 Zusammenlegen wollte ich sie nicht, sie sollten sich nur das teilen, was bei allen gleich ist.
 
-Mundwerk war schon in Rust geschrieben, Denkzettel nicht. Für einen gemeinsamen Unterbau musste eines von beiden umziehen.
+Mundwerk war schon in Rust geschrieben, Denkzettel nicht. Für einen gemeinsamen Unterbau musste eines von beiden umziehen. Entschieden habe ich das am 18. Dezember, und einen Tag später war die neue Fassung installiert.
 
 ## Der Werkzeugkasten
 
@@ -62,7 +62,7 @@ Eine Neufassung hat ein eigenes Problem: Alles, was vorher ging, kann hinterher 
 
 **Ein leeres Feld sah aus wie ein verlorener Schlüssel.** Der Schlüssel war gespeichert, im Feld stand aber „Schlüssel einfügen“. Jetzt stehen dort Punkte.
 
-Drei Tage später habe ich das Fenster umbauen lassen. Neue Notizen landen in einem Eingang. Ein Klick schickt sie nach Obsidian, in die Aufgabenliste oder ins Tagebuch, das Sprachmodell schlägt nur vor. Beim ersten Anlauf war nach dem Klick nicht zu erkennen, ob es weitergeht. Der zweite entstand nach einem Entwurf zum Anklicken, und bei dem ist es geblieben.
+Am 22. Dezember habe ich das Fenster umbauen lassen. Neue Notizen landen in einem Eingang. Ein Klick schickt sie nach Obsidian, in die Aufgabenliste oder ins Tagebuch, das Sprachmodell schlägt nur vor. Beim ersten Anlauf war nach dem Klick nicht zu erkennen, ob es weitergeht. Der zweite entstand nach einem Entwurf zum Anklicken, und bei dem ist es geblieben.
 
 ## Mit einer KI nachbauen
 
