@@ -14,7 +14,7 @@ series: ["fuckupRSS"]
 <!--more-->
 
 {{< callout type="info" title="Stand Dezember 2026" >}}
-An fuckupRSS arbeite ich nicht mehr, das Projekt ist archiviert. Der Quelltext bleibt auf [GitHub](https://github.com/hnsstrk/fuckupRSS). Die App ist für eine Person deutlich zu groß geraten. Der [Auftrag am Ende](#mit-einer-ki-nachbauen) beschreibt deshalb nur den Teil, der den Nutzen bringt: ein kleines Skript, das aus Feeds eine Tagesübersicht macht.
+An fuckupRSS arbeite ich nicht mehr. Der Quelltext bleibt auf [GitHub](https://github.com/hnsstrk/fuckupRSS). Die App ist für eine Person deutlich zu groß geraten. Der [Auftrag am Ende](#mit-einer-ki-nachbauen) beschreibt deshalb nur den Teil, der den Nutzen bringt: ein kleines Skript, das aus Feeds eine Tagesübersicht macht.
 {{< /callout >}}
 
 ## Warum noch ein RSS-Reader?

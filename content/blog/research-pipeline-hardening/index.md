@@ -13,6 +13,12 @@ Ein Trending-Repo mit Academic-Research-Skills landet auf der Pflichtlektüre-Li
 
 <!--more-->
 
+{{< callout type="info" title="Stand Dezember 2026" >}}
+Die Pipeline ist seitdem [kleiner geworden](/blog/youtube-skill-evolution/). Von den drei Mustern hat sich das zweite am besten gehalten, allerdings anders als hier beschrieben: Ob ein Zitat in der Quelle steht, prüft heute ein Skript. Eine Anweisung allein hat dafür nicht gereicht.
+
+Die Prüfer aus der Ausgangslage laufen auch nicht mehr bei jeder Aufgabe mit, sondern nur noch auf Zuruf.
+{{< /callout >}}
+
 ## Ausgangslage
 
 Die bestehende Pipeline wurde im Post [Vom Prototyp zur Pipeline](/blog/youtube-skill-evolution/) detailliert beschrieben. Kurze Erinnerung an die beweglichen Teile, damit klar ist, wo die drei neuen Patterns ansetzen:
@@ -29,7 +35,7 @@ Funktioniert solide. Aber: jede der drei Schwachstellen, die unten ausgeräumt w
 
 Das Repo [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) baut auf [obra/superpowers](https://github.com/obra/superpowers) auf und stellt einen Satz Claude-Code-Skills für akademisches Arbeiten bereit — Literatur-Review, PRISMA-Konformität, Material Passports für Cross-Session-State, ein Devil's-Advocate-Subagent, mehrere Modus-Varianten pro Skill, ein LaTeX-APA7-Output-Pfad. In Summe ein Vollausbau für ein Anwendungsprofil, das hier nicht existiert: keine Papers, kein peer-reviewter Output, keine Session-übergreifenden State-Probleme jenseits dessen, was Daily Journal und Auto-Memory ohnehin abfangen.
 
-Eine Vollübernahme widerspräche Karpathys zweitem Prinzip — Simplicity First. Aber das Repo enthält drei Patterns, die unabhängig von ihrem akademischen Kontext funktionieren und drei konkrete Schmerzen der bestehenden Pipeline adressieren. Die Patterns wurden destilliert, an die eigene Terminologie angepasst und direkt in die bestehenden Agent- und Skill-Dateien übernommen. Was unten gezeigt wird, ist exakt der Wortlaut, der jetzt im Vault produktiv läuft.
+Eine Vollübernahme widerspräche Karpathys zweitem Prinzip — Simplicity First. Aber das Repo enthält drei Patterns, die unabhängig von ihrem akademischen Kontext funktionieren und drei konkrete Schmerzen der bestehenden Pipeline adressieren. Die Patterns wurden destilliert, an die eigene Terminologie angepasst und direkt in die bestehenden Agent- und Skill-Dateien übernommen. Was unten gezeigt wird, ist der Wortlaut vom Mai 2026.
 
 ## Pattern 1: Concession-Threshold im karpathy-reviewer
 

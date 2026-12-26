@@ -1,14 +1,9 @@
 ---
-title: "Mermaid-Diagramme im Ayu-Theme: Praxisleitfaden für den Blog"
+title: "Mermaid-Diagramme: Praxisleitfaden für den Blog"
 date: 2026-04-09
 draft: false
-description: "Technischer Leitfaden für Mermaid im Blog: Diagrammtypen, Ayu-Farbpalette, Theme-Wechsel und Gantt-Konfiguration."
-tags: ["Mermaid", "Diagramme", "Hugo", "Ayu", "Dokumentation"]
-mermaid:
-  gantt:
-    axisFormat: "%d.%m."
-    tickInterval: "2week"
-    useWidth: 960
+description: "Technischer Leitfaden für Mermaid im Blog: Diagrammtypen, Farben passend zur Seite, Wechsel zwischen hell und dunkel, Gantt-Konfiguration."
+tags: ["Mermaid", "Diagramme", "Hugo", "Dokumentation"]
 categories: ["Server und Netz"]
 ---
 
@@ -16,28 +11,33 @@ Mermaid ist eine textbasierte Diagrammsprache, mit der sich technische Zusammenh
 
 <!--more-->
 
-*Nachtrag vom 25. Dezember 2026: Die Seite hat inzwischen ein neues Theme. Die Farbanpassung im nächsten Abschnitt gehört zum früheren Splitflap-Theme. Die Diagramme erscheinen hier jetzt in den Farben des neuen Themes.*
+*Nachtrag vom 26. Dezember 2026: Der Abschnitt über die Farben ist neu geschrieben. Vorher ging es dort um das frühere Theme dieser Seite.*
 
-## Ayu-Anpassung im Projekt
+## Farben passend zur Seite
 
-Die Diagramme werden im Projekt konsequent über das Mermaid-`base`-Theme angepasst. Nur dieses Theme erlaubt eine kontrollierte Überschreibung der Farbvariablen, ohne auf hardcodierte Styles in einzelnen Diagrammen zurückzugreifen.
+Mermaid bringt mehrere fertige Themes mit, aber nur `base` lässt sich über Variablen umfärben. Die Werte stehen auf dieser Seite nicht im Skript, sondern kommen aus den CSS-Variablen, die auch Text und Hintergrund bestimmen:
 
-Die Farbskala basiert auf acht Ayu-Syntaxfarben aus dem NPM-Paket `ayu` und wird in Regenbogen-Reihenfolge auf die `cScale`-Variablen gemappt:
+```js
+const css = getComputedStyle(document.documentElement);
+const color = name => css.getPropertyValue(name).trim();
 
-1. `markup` (rot)
-2. `keyword` (orange)
-3. `func` (gelb)
-4. `string` (grün)
-5. `regexp` (teal)
-6. `tag` (blau)
-7. `constant` (violett)
-8. `operator` (rosa)
+mermaid.initialize({
+  startOnLoad: false,
+  securityLevel: 'strict',
+  theme: 'base',
+  gantt: { useMaxWidth: false, useWidth: 960 },
+  themeVariables: {
+    background: color('--bg'),
+    primaryColor: color('--panel'),
+    primaryTextColor: color('--ink'),
+    lineColor: color('--soft')
+  }
+});
+```
 
-Die Node-Hintergründe verwenden die vollen Ayu-Syntaxfarben bei 100 % Sättigung. Schrift und Rahmen werden dynamisch per `darken()`-Funktion berechnet: gleicher Farbton, aber abgedunkelt (Text auf 45 %, Border auf 65 %). So entsteht ein stimmiger, monochromatischer Look pro Node, während der Kontrast über Light, Mirage und Dark hinweg konsistent bleibt.
+Beim Wechsel zwischen hell und dunkel muss das Diagramm neu gezeichnet werden. Mermaid ersetzt den Quelltext im Dokument aber durch das fertige Bild. Man merkt sich also vorher den Text und setzt ihn vor dem zweiten Durchgang wieder ein. Das Attribut `data-processed` muss dabei weg, sonst überspringt Mermaid das Diagramm.
 
-Beim Theme-Wechsel werden Diagramme neu gerendert. Dadurch übernehmen sie unmittelbar die passenden Variablen des aktiven Ayu-Themes.
-
-Für Gantt-Diagramme gilt zusätzlich eine feste Konfiguration: `axisFormat`, `tickInterval` und `useWidth: 960`. Diese Vorgaben sind im Frontmatter dieser Seite hinterlegt und sorgen für einheitliche Achsen und stabile Breite.
+`securityLevel: 'strict'` bleibt eingeschaltet. HTML in den Beschriftungen wird damit nicht ausgeführt.
 
 ## Flowchart (einfach)
 
@@ -234,7 +234,7 @@ gantt
 ## Regeln für neue Diagramme
 
 1. Keine hardcodierten `style`-Direktiven in Mermaid-Blöcken verwenden.
-2. Theme-Farben ausschließlich über das zentrale Ayu-`base`-Theme steuern.
-3. Bei Gantt-Diagrammen `axisFormat`, `tickInterval` und `useWidth: 960` verbindlich setzen.
+2. Farben kommen nur aus den Farben der Seite, nie aus dem einzelnen Diagramm.
+3. Bei Gantt-Diagrammen `axisFormat` und `tickInterval` angeben.
 4. Mermaid-Syntax pro Diagrammtyp strikt einhalten und vor dem Merge rendern.
 5. Jedes Diagramm mit kurzem Kontexttext versehen: Zweck, Aussage und gezeigte Features.

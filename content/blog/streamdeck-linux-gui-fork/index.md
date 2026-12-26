@@ -15,7 +15,7 @@ series: ["Stream Deck"]
 
 Ein Fork von [streamdeck-linux-gui](https://github.com/streamdeck-linux-gui/streamdeck-linux-gui), einer Bedienoberfläche für das Elgato Stream Deck unter Linux.
 
-**Linux · MIT · v4.1.5+fork.4 · persönlicher Fork, kein Support**
+**Linux · MIT · v4.1.5+fork.5 · persönlicher Fork, kein Support**
 
 ![Hauptfenster von streamdeck-linux-gui mit einer Beispielbelegung: links die Tasten, rechts die Einstellungen der ausgewählten Taste](hauptfenster.png "Das Hauptfenster mit einer Beispielbelegung")
 
@@ -34,6 +34,8 @@ Auch Farben, Schriftgröße und Textausrichtung lassen sich per Befehl setzen. T
 Zum Blättern gibt es Tasten für die nächste Seite, die vorige Seite und zurück. Seiten ohne Blättertaste werden dabei übersprungen und eignen sich deshalb als Unterseiten. Die Seitenzahl kann im Text einer Taste stehen.
 
 Ein weiterer Befehl schaltet das Display aus, der nächste Tastendruck schaltet es wieder ein. Außerdem kann das Programm kurze Texte in der Ecke und farbige Striche am linken Rand einer Taste anzeigen, ohne die Taste selbst zu ändern.
+
+Seit dem 23. Dezember kann ein Skript außerdem vorübergehend eigene Bilder über die ganze Seite legen. An der gespeicherten Belegung ändert das nichts. Meldet sich das Skript nicht mehr, erscheint die Seite von selbst wieder.
 
 ## MCP-Server
 

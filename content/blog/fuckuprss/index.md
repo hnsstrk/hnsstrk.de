@@ -1,7 +1,7 @@
 ---
 title: "fuckupRSS"
 kurz: "RSS-Reader mit lokaler KI"
-description: "RSS-Aggregator mit lokaler KI-Analyse-Pipeline — täglich, lokal, ohne Cloud"
+description: "RSS-Aggregator mit lokaler KI-Analyse-Pipeline — lokal, ohne Cloud, nicht mehr weiterentwickelt"
 date: 2026-03-01
 draft: false
 tags: ["Svelte", "Tauri", "Ollama", "KI", "RSS", "Rust"]
@@ -9,13 +9,18 @@ technologies: ["Svelte 5", "Tauri 2", "Rust", "Ollama", "SQLite"]
 github: "https://github.com/hnsstrk/fuckupRSS"
 aliases: ["/projects/fuckuprss/"]
 profile: true
+status: "abgelegt"
 categories: ["Nachrichten"]
 series: ["fuckupRSS"]
 ---
 
 Desktop-App, die RSS-Feeds über eine mehrstufige lokale KI-Pipeline verarbeitet und täglich ein strukturiertes Briefing der relevantesten Themen erzeugt.
 
-**Desktop · Linux, macOS · Phase 4 abgeschlossen · im täglichen Einsatz**
+**Desktop · Linux, macOS · Phase 4 abgeschlossen · nicht mehr weiterentwickelt**
+
+{{< callout type="info" title="Stand Dezember 2026" >}}
+Ich benutze die App nicht mehr. Wer etwas Ähnliches möchte, kommt mit einem kleinen Skript weiter als mit einer ganzen App. Der Auftrag dazu steht in [Ein RSS-Reader mit lokaler KI-Pipeline](/blog/rss-reader-ai-pipeline/#mit-einer-ki-nachbauen).
+{{< /callout >}}
 
 ![fuckupRSS — Tages-Briefing mit TL;DR und thematischer Gliederung](fuckuprss-briefing.png)
 
@@ -27,7 +32,7 @@ Der Name ist eine Referenz auf den **F.U.C.K.U.P.**-Computer aus der *Illuminatu
 
 ## Was die App kann
 
-**Discordian Analysis.** Jeder Artikel durchläuft einen konsolidierten LLM-Call: Zusammenfassung, politische Tendenz (−2 bis +2), Sachlichkeitsscore, Keywords, Kategorie, Artikeltyp und Named Entities kommen in einem einzigen strukturierten JSON-Objekt zurück. Structured Outputs über das Ollama-JSON-Schema garantieren schema-konforme Ausgaben ohne spekulatives Parsing.
+**Discordian Analysis.** Jeder Artikel durchläuft einen konsolidierten LLM-Call: Zusammenfassung, politische Tendenz (−2 bis +2), Sachlichkeitsscore, Keywords, Kategorie, Artikeltyp und Named Entities kommen in einem einzigen strukturierten JSON-Objekt zurück. Structured Outputs über das Ollama-JSON-Schema geben die Struktur vor. Abgebrochene Antworten muss man trotzdem abfangen.
 
 ![fuckupRSS — Artikel-Detailansicht mit Discordian Analysis, Bias-Erkennung und Kategorien](fuckuprss-artikel-detail.png)
 

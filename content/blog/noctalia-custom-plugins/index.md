@@ -1,20 +1,21 @@
 ---
 title: "noctalia-custom-plugins"
 kurz: "Erweiterungen für Noctalia Shell"
-description: "Plugin-Repository für Noctalia Shell — Taskwarrior-Client und weitere Erweiterungen für den Quickshell-basierten Wayland-Compositor"
+description: "Plugin-Repository für Noctalia Shell — ein Taskwarrior-Client für die Leiste, nicht mehr weiterentwickelt"
 date: 2024-03-01
 tags: ["QML", "KDE", "Wayland", "Linux", "Desktop"]
 technologies: ["QML", "JavaScript", "Quickshell"]
 github: "https://github.com/hnsstrk/noctalia-custom-plugins"
 aliases: ["/projects/noctalia-custom-plugins/"]
 profile: true
+status: "abgelegt"
 draft: false
 categories: ["Notizen und Aufgaben"]
 ---
 
-Plugin-Repository für Noctalia Shell, einen Wayland-Compositor auf Basis des Quickshell-Frameworks. Aktuell enthält das Repo ein Plugin — weitere sind in Planung.
+Plugin-Repository für Noctalia Shell, eine Desktop-Oberfläche auf Basis des Quickshell-Frameworks. Sie läuft auf einem Wayland-Compositor und ist selbst keiner. Das Repo enthält ein Plugin, weitere sind nicht mehr geplant.
 
-**Linux · MIT · v2.0.0 · aktiv entwickelt**
+**Linux · MIT · v2.0.0 · seit April 2026 nicht mehr weiterentwickelt**
 
 ## Worum es geht
 

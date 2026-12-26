@@ -16,7 +16,7 @@ series: ["Splitflap"]
 
 Hugo-Theme, das eine animierte Split-Flap-Anzeigetafel als Landingpage mit klassischen redaktionellen Layouts verbindet — und bis Dezember 2026 diese Website angetrieben hat.
 
-**Hugo-Theme · MIT · v0.5.1 · aktiv entwickelt**
+**Hugo-Theme · MIT · v0.5.1 · auf dieser Seite nicht mehr im Einsatz**
 
 ![Splitflap-Demo im Light-Theme: das Split-Flap-Board zeigt „CONFIGURE ME IN HUGO.TOML", darunter Navigation und Footer](splitflap-screenshot.png "Splitflap-Theme — Landingpage mit Split-Flap-Display")
 

@@ -48,4 +48,4 @@ Seit dieser Woche trägt das Ganze die Versionsnummer 0.2.0. Fertige Pakete gibt
 
 Das Team hat also weiter zu tun. Der Kunde ist anspruchsvoll …
 
-**Nachtrag vom 20. Dezember 2026:** Das Repository ist inzwischen nicht mehr öffentlich. Selbst bauen lässt sich Denkzettel deshalb im Moment nicht. Wie es danach weiterging, steht in [Kurz vor eins](/blog/denkzettel-update/).
+**Nachtrag vom 20. Dezember 2026:** Das Repository ist inzwischen nicht mehr öffentlich. Selbst bauen lässt sich Denkzettel deshalb im Moment nicht. Das Programm ist seit Dezember außerdem in Rust neu geschrieben. Wie es danach weiterging, steht in [Kurz vor eins](/blog/denkzettel-update/).

@@ -18,6 +18,10 @@ Vor gut zwei Wochen wurde an dieser Stelle beschrieben, wie auf news.hnsstrk.de 
 Die tragende Architektur — zwei getrennte Maschinen, Push-to-Build, statische Auslieferung — hat unverändert getragen. Darüber ist in zwei Wochen eine zweite Ebene gewachsen: sichtbare Korrekturen mit einer Errata-Seite, ein redaktionelles Urteil in jeder Ausgabe, eine Aufklärungsebene aus Marktdaten, ein Gedächtnis, das vor der Auswahl gelesen wird, und drei unabhängige Wachen — eine davon bewusst auf einem anderen KI-System, weil ein System seinen eigenen Ausfall nicht melden kann. Der schwierige Teil war nicht, eine Zeitung zu erzeugen, sondern einer zu trauen, die niemand liest.
 {{< /tldr >}}
 
+{{< callout type="info" title="Stand Dezember 2026" >}}
+Der Beitrag beschreibt den Juli. Seit September entsteht die Zeitung auf einem eigenen Server, aus einem Lauf sind sechs geworden, und die Belegprüfung trägt Berichtigungen selbst ein. Das steht in [Teil drei](/blog/self-writing-newspaper-part-3/). Eine Anleitung für eine eigene kleine Zeitung gibt es [im ersten Teil](/blog/self-writing-newspaper/#mit-einer-ki-nachbauen).
+{{< /callout >}}
+
 ## Was tragfähig blieb
 
 Zuerst das, was sich nicht geändert hat, weil es sich nicht ändern musste. Die Grundentscheidung des ersten Artikels — Erzeugung und Auslieferung strikt zu trennen — hat über 27 Ausgaben ohne Zwischenfall gehalten. Die Redaktionsmaschine erzeugt, eine kleine Auslieferungsmaschine serviert statisches HTML, verbunden durch einen einzigen `git push`. In diesem Fundament wurde nichts umgebaut.

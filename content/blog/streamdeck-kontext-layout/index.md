@@ -14,6 +14,10 @@ Die Recherche- und Analyse-Pipeline dieses Blogs lebt im Terminal — Skills, Su
 
 <!--more-->
 
+{{< callout type="info" title="Stand Dezember 2026" >}}
+Diese Belegung gibt es nicht mehr. Im Dezember habe ich nach vier Monaten Statistik [noch einmal umgeräumt](/blog/streamdeck-fork/). Geändert wird das Deck heute über einen [MCP-Server](/blog/streamdeck-mcp/) statt über die JSON-Datei. Dort steht auch, wie man das nachbaut.
+{{< /callout >}}
+
 {{< tldr >}}
 Ein Stream Deck XL (32 Tasten) unter streamdeck-linux-gui wird zur physischen Oberfläche der Claude-Code-Pipeline. Buttons fallen in zwei Klassen: einfache App-Starter und KI-Wrapper mit Sofort-Feedback, Live-Icon und Pflicht-Protokoll. Der Umbau ordnet alle Tasten nach Nutzungskontext (KI-Läufe, Entwicklung, Wissen + Web, Screenshots + System), ersetzt Themen-Navigation durch Pagination und gibt jedem Aktions-Button ein selbst gebautes Flat-SVG — vom Agenten gerendert, visuell geprüft und nachgebessert. Die eigentliche Lektion: Ein Button ist nie nur ein JSON-Eintrag; wer ihn verschiebt, muss die Helfer-Skripte mitziehen, die seine Position kennen.
 {{< /tldr >}}

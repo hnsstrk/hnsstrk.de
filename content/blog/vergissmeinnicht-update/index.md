@@ -176,3 +176,5 @@ Stand Oktober 2026 stehen beide Fassungen bei 0.4.0, die für KDE im [Repository
 Unter KDE ist die erste Stufe der KI-Integration fertig, also Freitext oder Diktat zu einem Aufgaben-Entwurf. Triage, Tagesplaner und Chat stehen noch aus, ebenso die Hilfe, die erklären soll, was dabei den Rechner verlässt. Auf dem Mac fehlt der Screenshot und die Entscheidung über den Sync beim Start.
 
 Und das Ticket zum dritten Verlust vom 12.08. ist weiter offen. Es hat seit jenem Abend keinen einzigen Kommentar bekommen. Alles noch einmal einzutragen, bevor die Ursache feststeht, wäre mutig …
+
+*Nachtrag vom 26. Dezember 2026: Die Mac-App ist seit dem 22. Dezember eingestellt, ihr Repository archiviert. Die Fassung für KDE benutze ich weiter, die auf GitHub ist aber veraltet und sollte nicht mehr installiert werden. Inzwischen gibt es ein [drittes Vergissmeinnicht](/blog/vergissmeinnicht-artefakt/).*

@@ -161,3 +161,5 @@ Stand September 2026 gibt es keine Version 1.0.0. Beim letzten Zählen am 4. Sep
 Eine Zahl habe ich mir bis zum Schluss aufgehoben. In der Anweisungsdatei für Claude Code steht eine Liste von Prüfläufen, die wie ein Beleg aussahen und keiner waren — etwa ein Befehl, dessen Fehlermeldung ein nachgeschalteter Filter verschluckt, sodass ein Fehlschlag aussieht wie ein leeres Ergebnis. Am 20. August hatte sie zehn Einträge. Am 4. September waren es 92.
 
 Jeder Eintrag geht auf einen echten Messfehler zurück. Dasselbe habe ich allerdings über die 25 Beschlüsse der Retrospektiven geschrieben, kurz bevor ich sie abgeschafft habe. Die Liste wächst gerade genauso, wie damals die Beschlüsse gewachsen sind …
+
+*Nachtrag vom 26. Dezember 2026: Eine Version 1.0.0 in C++ wird es nicht geben. Mitte Dezember habe ich Denkzettel in Rust neu schreiben lassen, und diese Fassung benutze ich seitdem.*

@@ -16,6 +16,10 @@ Ein Notizzettel für KDE Plasma, der aufgeht, wenn man ihn braucht, und verschwi
 
 **KDE Plasma 6 · beschrieben ist v0.2.0 · aktiv entwickelt · Quelltext nicht öffentlich**
 
+{{< callout type="info" title="Stand Dezember 2026" >}}
+Der Steckbrief und die Bilder zeigen die erste Fassung in C++. Seit Dezember läuft bei mir eine Neufassung in Rust. Dazugekommen sind Sprachnotizen, eine KI, die sortiert, und die gemeinsame Einrichtung mit anderen Werkzeugen.
+{{< /callout >}}
+
 ![Denkzettel — Erfassungsfenster mit Textfeld und Hinweiszeile zu Esc und Strg+Enter](erfassungsfenster.png "Das Erfassungsfenster: ein Textfeld, zwei Tastenkürzel")
 
 ## Worum es geht
@@ -34,7 +38,7 @@ Wer beim Arbeiten ständig kurze Gedanken hat, die woanders hingehören — eine
 
 **Hintergrunddienst.** Sitzt im Systemabschnitt der Kontrollleiste, startet mit der Sitzung, bietet eine D-Bus-Schnittstelle (`org.denkzettel.Daemon`) für Skripte.
 
-**Alles lokal.** Eine einzelne SQLite-Datei unter `~/.local/share/denkzettel/denkzettel.db` — nichts verlässt den Rechner.
+**Alles lokal.** Eine einzelne SQLite-Datei unter `~/.local/share/denkzettel/denkzettel.db`. Den Rechner verlässt nur etwas, wenn man für das Sortieren einen fremden KI-Anbieter einträgt.
 
 ![Denkzettel — Bibliothek mit nach Tagen gegliederter Notizliste und Lesebereich](bibliothek.png "Die Bibliothek: Notizen nach Tagen, wie ein Posteingang")
 

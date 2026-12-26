@@ -14,6 +14,10 @@ series: ["Vergissmeinnicht"]
 
 <!--more-->
 
+{{< callout type="warning" title="Nicht mehr installieren" >}}
+Bitte die Fassung auf GitHub nicht mehr installieren. Sie hat Fehler, die Aufgaben kosten können, und behoben sind sie bisher nur in meiner eigenen Fassung. Ein Weg zum Nachbauen steht in [Das dritte Vergissmeinnicht](/blog/vergissmeinnicht-artefakt/).
+{{< /callout >}}
+
 Also gibt es die Blume jetzt zweimal. [Vergissmeinnicht KDE](https://github.com/hnsstrk/vergissmeinnicht-kde) folgt demselben Bauplan wie die macOS-App — ein Rust-Kern mit eigener TaskChampion-Replica, Sync gegen den eigenen Server, native Oberfläche obendrauf. Nur die Haut ist neu: Kirigami und QML statt SwiftUI, die Brücke schlägt cxx-qt statt UniFFI.
 
 ![Vergissmeinnicht KDE: Hauptfenster mit Sidebar-Perspektiven, Task-Liste und Toolbar](main.png "Das Hauptfenster — Perspektiven links, Aufgaben rechts.")

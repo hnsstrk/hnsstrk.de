@@ -13,6 +13,10 @@ series: ["YouTube-Analyse"]
 
 <!--more-->
 
+{{< callout type="info" title="Stand Dezember 2026" >}}
+Die Prüfung gibt es noch, aber sie ist kürzer geworden. Sie läuft einmal je Kanal, wenn ein neues Quellenprofil entsteht, und dauert rund eine Minute. Den eigenen Agenten dafür brauche ich im normalen Ablauf nicht mehr.
+{{< /callout >}}
+
 {{< tldr >}}
 Eine bestehende YouTube-Analyse-Pipeline wurde um einen Stimm-Authentizitäts-Check erweitert. Der Check läuft zweistufig: erst Web-Recherche (existiert eine reale Person on camera?), dann akustisch-sprachliche Forensik auf einem 60-Sekunden-Ausschnitt. Vier Marker — Disfluenz-Dichte, Noise-Floor, Pausen-Regelmäßigkeit, spektraler Cutoff — ergeben ein nachvollziehbares Urteil, das als `voice_type` im Quellenprofil landet. Beweisen lässt sich eine KI-Vertonung damit nicht, aber gut begründet einschätzen.
 {{< /tldr >}}

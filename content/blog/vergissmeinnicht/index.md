@@ -13,6 +13,12 @@ series: ["Vergissmeinnicht"]
 
 <!--more-->
 
+{{< callout type="info" title="Stand Dezember 2026" >}}
+Die Mac-App entwickle ich nicht mehr weiter. Am 22. Dezember habe ich sie deinstalliert, das Repository ist archiviert und nur noch lesbar. Mit dem Aufbau aus SwiftUI, UniFFI und TaskChampion kann man weiterhin arbeiten, fertige Pakete würde ich nicht mehr installieren.
+
+Was ich heute zum Nachbauen empfehle, steht in [Das dritte Vergissmeinnicht](/blog/vergissmeinnicht-artefakt/).
+{{< /callout >}}
+
 {{< tldr >}}
 Vergissmeinnicht ist eine sandbox-konforme macOS-App für Taskwarrior 3.x. Das Frontend ist SwiftUI, der Core in Rust mit TaskChampion 3.0.1, die FFI-Schicht generiert UniFFI 0.29. Der Artikel beschreibt die Architektur, die zentralen Entscheidungen, die Konsequenzen der Sandbox und die wichtigsten Bug-Klassen, die im Lauf der Entwicklung aufgetaucht sind.
 {{< /tldr >}}
@@ -243,7 +249,7 @@ Vom ersten Code-Commit der FFI-Spike-Phase bis zur Open-Source-Release vergingen
 
 ## Status und Ausblick
 
-Die App ist als Open Source unter MIT-Lizenz auf GitHub verfügbar und produktionsreif für den Eigenbedarf. Was noch fehlt:
+Die App ist als Open Source unter MIT-Lizenz auf GitHub verfügbar und war im Mai reif für den Eigenbedarf. Das fehlte damals noch und wird nun auch nicht mehr gebaut:
 
 - **App-Store-Pipeline.** Hardened Runtime, Notarization, Code-Signing mit Developer-ID. Erfordert einen aktiven Apple-Developer-Account.
 - **Universal Binary.** Aktuell arm64-only; Intel-Support wird mit dem absehbaren Ende des Intel-Mac-Supports unwichtiger, ist aber technisch trivial.

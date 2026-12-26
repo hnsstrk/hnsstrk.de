@@ -44,3 +44,5 @@ Angefangen hat das alles auf dem Gratis-Tarif; inzwischen läuft ein Hobby-Abo, 
 Zwei Neuzugänge sind geplant, beide ohne Abo. Für die Fälle, in denen das lokale Klein-Modell nicht reicht, soll die API von Black Forest Labs einspringen — dieselbe Modellfamilie, nur in der gehosteten Vollausstattung, bezahlt pro Bild. Und ein OpenRouter-Konto mit Prepaid-Guthaben übernimmt den Rest: Modelltests, Transkription nach Minuten, gelegentliche Ausflüge zu Bildmodellen anderer Anbieter.
 
 Das Muster dahinter ist immer dasselbe: feste Abos nur noch dort, wo auch feste Nutzung ist. Alles andere läuft lokal oder wird pro Aufruf bezahlt — mit Guthaben-Grenze statt automatischer Aufladung, denn offene Kostenrisiken sind die Jahresverträge von morgen …
+
+*Nachtrag vom 26. Dezember 2026: Beide Neuzugänge sind da. Für fertige Titelbilder benutze ich FLUX bei Black Forest Labs, Vorentwürfe rechnet weiter die eigene Grafikkarte. Wie das zusammenspielt, steht in [diesem Beitrag](/blog/cover-house-style-flux3/). Firecrawl ist vom zentralen Werkzeug zum Ausweg geworden: Zuerst kommen gewöhnliche Suche und gewöhnlicher Abruf, erst wenn beide scheitern, der bezahlte Dienst.*

@@ -132,3 +132,5 @@ Das Repository hat 56 Commits und 1.084 Tests; am Sonntag waren es 149. Dazwisch
 Offen sind drei Punkte. In Safari auf iPhone und iPad hat das Markieren noch niemand geprüft, und genau dort wird gelernt. Die Version von heute Abend hat auf einem echten Gerät noch keiner gesehen. Und von der Lektüre stehen vier Kapitel auf der Seite, die Kapitel fünf bis sieben fehlen.
 
 Ob ein Drache am Ende beim Französisch hilft, weiß ich nach fünf Tagen nicht. Die Recherche sagt, er hilft höchstens beim Dranbleiben. Mal sehen, was er dazu sagt, wenn Kapitel fünf dran ist …
+
+*Nachtrag vom 26. Dezember 2026: Die Seite gibt es noch, und sie ist seitdem kräftig umgebaut. Was sich geändert hat und wie man so etwas selbst baut, steht in [Drachen mit Gedächtnis](/blog/learning-site-hermes-dragons/).*

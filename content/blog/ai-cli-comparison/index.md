@@ -13,7 +13,13 @@ Dieser Artikel stellt die drei derzeit wichtigsten Vertreter vor — Claude Code
 
 <!--more-->
 
-*Nachtrag vom 26. Dezember 2026: Der Text ist vom April. Modelle und Preise haben sich seitdem geändert, die aktuellen stehen bei den Anbietern.*
+{{< callout type="info" title="Stand Dezember 2026" >}}
+Der Text ist vom April, seitdem hat sich viel bewegt:
+
+- **Gemini CLI** hat Google am 18. Juni 2026 eingestellt. Der Nachfolger heißt Antigravity CLI. Der Abschnitt unten bleibt als Rückblick stehen, die Befehle mit `gemini` gelten nicht mehr.
+- **Modelle und Preise** in den Tabellen sind überholt. Die aktuellen stehen bei den Anbietern.
+- **Der Rest gilt weiter:** was solche Programme können, wie man sie absichert und wofür sie sich eignen.
+{{< /callout >}}
 
 ## Was sind KI-CLI-Tools und warum im Terminal?
 
@@ -119,6 +125,8 @@ Was Claude Code von den anderen Tools unterscheidet, ist das Erweiterungssystem.
 Claude Code kann Aufgaben an spezialisierte Unteragenten delegieren. Bei komplexen Projekten lässt sich ein Team aus mehreren Agenten zusammenstellen, die parallel und unabhängig arbeiten: Einer analysiert die Codebasis, ein anderer schreibt Tests, ein dritter überprüft die Ergebnisse. Das setzt allerdings ein gewisses Maß an Konfigurationsbereitschaft voraus.
 
 ## Gemini CLI: Leistung ohne Einstiegskosten
+
+*Eingestellt am 18. Juni 2026, siehe oben.*
 
 ### Modelle
 
@@ -230,7 +238,7 @@ Alle drei Tools lassen sich in automatisierte Build- und Deployment-Pipelines ei
 ```bash
 # In einer GitHub Action: Automatisches Code Review
 claude -p "Prüfe die Änderungen in diesem Pull Request auf Fehler" \
-  --allowedTools "Bash(git diff)" "Read"
+  --allowedTools "Bash(git diff *)" "Read"
 
 # Codex in einer Pipeline
 CODEX_API_KEY=$SECRET codex exec "Analysiere den Code auf Sicherheitslücken"
@@ -372,6 +380,8 @@ Im konkreten Fall führte dieser Ansatz über drei Stufen zum Ergebnis: Die Deak
 Ohne den KI-Agenten wäre der gleiche Prozess möglich gewesen — aber die systematische Aufbereitung der Logs, die Recherche in mehreren Quellen und die strukturierte Dokumentation hätten deutlich mehr Zeit gekostet.
 
 ## Übersichtstabelle: Wann welches Tool
+
+*Stand April 2026.*
 
 | Kriterium | Claude Code | Gemini CLI | Codex CLI |
 |-----------|-------------|------------|-----------|

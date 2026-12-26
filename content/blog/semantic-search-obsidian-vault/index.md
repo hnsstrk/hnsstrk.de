@@ -15,6 +15,10 @@ Ab einer bestimmten Vault-Größe stößt Stichwortsuche an eine Grenze: Man fin
 
 Semantische Suche verspricht hier Abhilfe: Statt nach exakten Zeichenketten zu suchen, vergleicht sie die inhaltliche Bedeutung. Eine Frage wie „Wie lässt sich Wissen über mehrere Projekte hinweg verwalten?" findet auch Notizen, die von „PKM", „Second Brain" oder „PARA-Methode" handeln — ohne dass der Suchbegriff darin vorkommt.
 
+{{< callout type="info" title="Stand Dezember 2026" >}}
+Gebaut habe ich keinen der drei Ansätze. Eine KI, die mit der gewöhnlichen Dateisuche mehrere Begriffe ausprobiert, findet in meinen Notizen bisher genug. Wie ich die Sammlung dafür aufbaue, steht in [Obsidian als KI-gestützte Wissensdatenbank](/blog/obsidian-llm-wiki/#mit-einer-ki-nachbauen). Der Vergleich ist vom Juni und beruht auf Quellen, nicht auf eigenen Messungen.
+{{< /callout >}}
+
 Die Frage ist nicht, ob semantische Suche prinzipiell sinnvoll ist. Die Frage ist, welcher der verfügbaren Ansätze zu einem konkreten Setup passt — und zu welchem Preis in Komplexität, Kosten und Datenschutz.
 
 Drei Ansätze sind dabei besonders relevant: **Smart Connections** als Obsidian-Plugin, die **Karpathy Knowledge Base** als strukturierter Markdown-Ansatz ohne Vektordatenbank, und **lokales RAG mit Ollama** als technisch anspruchsvollste, aber datenschutzfreundlichste Option.

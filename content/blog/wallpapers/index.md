@@ -13,11 +13,13 @@ draft: false
 categories: ["Karten und Bilder"]
 ---
 
-**[Midjourney](https://www.midjourney.com/@hnsstrk) · ElevenLabs · CC BY 4.0 · laufend ergänzt**
+**[Midjourney](https://www.midjourney.com/@hnsstrk) · ElevenLabs · CC BY 4.0 · Stand August 2026**
 
 ![Minimalistisches Light-Mode-Wallpaper, helle Tonalität, ruhige Komposition im 16:9-Format](beispiel-16x9-light-sleek.png "Beispiel 16:9 — Light-Mode, sleek")
 
 Eine Sammlung von Hintergrundbildern, generiert mit Midjourney und ElevenLabs. Die Bilder entstehen ohne konkreten Verwendungszweck — als gestalterisches Experiment mit KI-Bildgeneratoren. Die Themen reichen von minimalistischen Slate-Texturen über Naturmakros bis zu cinematischen Tokyo-Night- und Everforest-Serien, zuletzt ergänzt um eine umfangreiche Bonsai-Serie und dunkle Purple-/Grimdark-Motive. Frei verfügbar für private und kommerzielle Nutzung.
+
+*Nachtrag vom 26. Dezember 2026: Midjourney habe ich im Sommer gekündigt. Neue Bilder mache ich seitdem mit FLUX, in dieser Sammlung sind davon noch keine. Wie das geht, steht in [diesem Beitrag](/blog/cover-house-style-flux3/).*
 
 ## Formate
 

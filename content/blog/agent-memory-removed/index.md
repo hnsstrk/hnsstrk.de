@@ -120,7 +120,7 @@ Abgeschaltet habe ich in acht Profilen, drei auf Europa und fünf auf dem Server
 
 Die Banken sind ohne Archiv gelöscht. Das war meine Entscheidung.
 
-Auf Ganymed läuft Hindsight noch. Die Maschine war heute nicht erreichbar, die Abschaltung dort steht als Aufgabe an. Das Modell mit der Denkschleife habe ich auf Ganymed nie ausgetauscht — die Maschine war auch in der Nacht zum 12. September nicht erreichbar.
+Auf Ganymed läuft Hindsight noch. Die Maschine war heute nicht erreichbar, die Abschaltung dort steht als Aufgabe an. (Nachgeholt am 2. Oktober.) Das Modell mit der Denkschleife habe ich auf Ganymed nie ausgetauscht — die Maschine war auch in der Nacht zum 12. September nicht erreichbar.
 
 ## Der Markt, von außen betrachtet
 

@@ -54,4 +54,6 @@ Dazu passt das neue Statusfenster: Für lange KI-Läufe zeigt eine kleine Qt-Anw
 
 Auf der Liste steht weiter die MCP-Anbindung. Elgato liefert einen Server, mit dem Claude Code das Deck direkt steuern könnte — ohne den Umweg über JSON-Dateien und Unix-Socket. Umgesetzt ist davon nichts, und der Grund ist unspektakulär: Die Wrapper-Infrastruktur läuft stabil, und ein System, das läuft, fasst man nicht aus Langeweile an.
 
+*Nachtrag vom 26. Dezember 2026: Der Server von Elgato läuft nicht unter Linux. Inzwischen habe ich [einen eigenen](/blog/streamdeck-mcp/). Auch die Seiten sind [neu verteilt](/blog/streamdeck-fork/), weil die Statistik etwas anderes sagte als mein Gefühl.*
+
 Das Regal ist ja auch noch nicht ganz voll.
