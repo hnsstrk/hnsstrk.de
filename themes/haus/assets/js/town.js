@@ -37,7 +37,7 @@ function place() {
     p.el.hidden = !on; p.house?.classList.toggle('gone', !on); hits += on;
   });
   months.forEach(m => m.classList.toggle('gone', !m.querySelector('.building:not(.gone)')));
-  count.textContent = hits === posts.length ? '' : `${hits} ${hits === 1 ? 'Beitrag' : 'Beiträge'}`; none.hidden = hits > 0 || (ask.length && !words); edges();
+  count.textContent = hits === posts.length ? 'Alle Beiträge' : `${hits} ${hits === 1 ? 'Beitrag' : 'Beiträge'}`; none.hidden = hits > 0 || (ask.length && !words); edges();
 }
 // Filter and search live in the address, so the way back from a post leads to the same result
 function update() {
