@@ -2,7 +2,7 @@
 title: "Jede Lektion ein Album"
 kurz: "Neues Layout der Lernseite"
 date: 2026-12-26
-draft: true
+draft: false
 description: "Die Lernseite für meine Töchter hat ein neues Layout: Jede Lektion bekommt ein Cover wie ein Musikalbum. Dazu ein Wörterbuch und Bilder im Gespräch."
 tags: ["webdesign", "svg", "catppuccin", "hermes-agent", "claude-code", "llm", "projekt"]
 categories: ["Lernen und Spielen"]
@@ -215,6 +215,6 @@ Fotos und feine Malerei werden so nicht daraus, es bleiben große Flächen und e
 
 Die Kontraste sind für alle Stile und Farben durchgerechnet. Text kommt überall auf mindestens 4,6 zu 1. Angesehen sind die Seiten in den Maßen von Handy und iPad, aber nicht jede in jedem Stil.
 
-Beim Wörterbuch ist die Geschwindigkeit noch eine offene Frage. Französische Wörter waren in der Probe sofort da, bei englischen dauerte ein einzelner Aufruf 5 bis 11 Sekunden. Wie es im laufenden Betrieb ist, muss ich noch messen.
+Beim Wörterbuch ist die Geschwindigkeit das Thema. Für ein englisches Wort braucht der Server etwa 6 Sekunden. In der ersten Probe schlug der Drache gleich mehrmals nach, und die Antwort kam erst nach 65 Sekunden. Jetzt darf er höchstens zweimal je Antwort, und in zwei weiteren Proben waren es 7 und 18 Sekunden.
 
-Auf einem echten iPad und in Safari hat das neue Layout noch niemand geprüft. Und ob 15-Jährige es weniger langweilig finden als ihr Vater das alte, müssen sie selbst sagen …
+In Safari ist das neue Layout bisher nur im Simulator geprüft. Dort musste ich noch nachbessern, weil eine lange Überschrift dem Drachen auf die Füße geriet. Und ob 15-Jährige es weniger langweilig finden als ihr Vater das alte, müssen sie selbst sagen …
