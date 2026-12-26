@@ -5,7 +5,7 @@ date: 2026-04-05
 layout: "about"
 # Zimmer oben und zu jeder Überschrift der Reihe nach, "" für einen Abschnitt ohne Bild
 room: "werkstatt"
-scenes: ["schaltraum", "schreibstube", "", "spieltisch"]
+scenes: ["schaltraum-ich", "schreibstube", "", "spieltisch"]
 ---
 
 Ich bin Hans Jürgen Stark und bastle seit 2013 in meiner Freizeit an Code. Inzwischen hilft mir dabei die KI. Auch das Haus auf der Startseite haben wir zusammen gebaut.

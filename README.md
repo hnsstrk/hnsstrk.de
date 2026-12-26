@@ -33,6 +33,8 @@ Zimmer, Texte und Kategorien stehen in `themes/haus/data/rooms.toml`. Die Zimmer
 
 Jedes Zimmer und jede Straße besteht in `themes/haus/assets/house/` aus drei Dateien: scharfes Standbild (`.webp`), Film (`.mp4`) und Maske (`-maske.webp`), die den Film nur an den bewegten Stellen zeigt. Nach einem neuen Film: `themes/haus/tools/masken.sh <name>`. Die Straßenfilme übernehmen die Bewegung der Zimmer, deshalb danach `schaerfen.sh` und `masken.sh` für alle acht Straßen. Rauch, Schnee, Blüten und Laub zeichnet `house.js`.
 
+Eine Endung `-ich` am Zimmernamen heißt: dasselbe Zimmer mit dem Hausherrn am Platz. „Über mich“ nutzt das für `schaltraum-ich`, weil er im Haus selbst nur einmal vorkommen soll, in der Schreibstube.
+
 Jahreszeit und Tageslicht folgen Berlin (`themes/haus/assets/js/berlin.js`). Andere Fassungen zeigt `?szene=<jahreszeit>-<tag|nacht>`, etwa `?szene=herbst-nacht`. Jahreszeiten: `fruehling`, `sommer`, `herbst`, `winter`.
 
 ### Straßen unter `/blog/` und `/links/`
@@ -43,7 +45,7 @@ Jeder Beitrag ist ein Haus. Hugo setzt es beim Bauen aus Dach, Geschossen und La
 - **Haus:** nach der ersten Kategorie, Feld `house` in `rooms.toml`
 - **Lage:** das Neueste links, je Monat eine Laterne mit Schild
 
-Die Teile liegen in `themes/haus/assets/street/`, je ein Bogen für Tag, Nacht, Schnee und Schnee bei Nacht. `python3 themes/haus/tools/bausatz.py <Vorlagen>` schneidet sie. Die Räder der Straßenbahn dreht `town.js` passend zur Strecke, die Bahn hält an einer Laterne und fährt dann zurück.
+Die Teile liegen in `themes/haus/assets/street/`, je ein Bogen für Tag, Nacht, Schnee und Schnee bei Nacht. `python3 themes/haus/tools/bausatz.py <Vorlagen>` schneidet sie und baut daraus auch das Favicon. Danach immer `bash themes/haus/tools/fahrgaeste.sh <Ordner mit z-tram.jpg und f-tram.mp4>`: Es setzt die bewegten Fahrgäste in die Bahn. Ein Laden im Kaufhaus bewegt sich, sobald `house/laden-<shop>.mp4` und die Maske dazu vorliegen. Die Räder der Straßenbahn dreht `town.js` passend zur Strecke, die Bahn hält an einer Laterne und fährt dann zurück.
 
 `/links/` ist ein aufgeschnittenes Kaufhaus mit sechs Räumen (`kaufhaus.webp`). Namen und Links stehen in `data/links.yaml`, `shop` wählt den Raum. In einen Raum passen vier Links. Eine siebte Rubrik erscheint unter dem Gebäude.
 

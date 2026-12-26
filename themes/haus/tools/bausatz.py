@@ -121,3 +121,12 @@ streifen([*BORD, (162, 138, .6)], 240, "gehweg.webp")
 breite = int(subprocess.run(["magick", "identify", "-format", "%w", Q / "kaufhaus.png"], capture_output=True, text=True, check=True).stdout)
 b, h, l, o = (round(n * breite / 1344) for n in (1204, 686, 70, 34))
 magick(Q / "kaufhaus.png", "-crop", f"{b}x{h}+{l}+{o}", "+repage", "-resize", "3200x>", "-quality", 84, ZIEL / "kaufhaus.webp")
+
+# Favicon: Dach und Laden mit der orangen Markise bei Nacht, ohne Stockwerke dazwischen
+STATIC = ZIEL.parents[3] / "static"
+haus = ["(", str(ZIEL / "haeuser-nacht.webp"), "-crop", "268x597+804+0", "+repage", "(", "-clone", "0", "-crop", "268x126+0+0", "+repage", ")",
+        "(", "-clone", "0", "-crop", "268x176+0+421", "+repage", ")", "-delete", "0", "-background", "none", "-append", "-trim", "+repage", "-modulate", "125,125", ")"]
+gross = lambda n: ["(", "-clone", "0", "-filter", "Lanczos", "-resize", f"{n}x{n}", "-gravity", "south", "-background", "none", "-extent", f"{n}x{n}", "-unsharp", "0x0.6+0.8", ")"]
+subprocess.run(["magick", *haus, *gross(16), *gross(32), *gross(48), "-delete", "0", str(STATIC / "favicon.ico")], check=True)
+subprocess.run(["magick", *haus, "-resize", "192x192", "-gravity", "center", "-background", "none", "-extent", "192x192", str(STATIC / "images/favicon.png")], check=True)
+subprocess.run(["magick", *haus, "-resize", "136x136", "-gravity", "center", "-background", "#ecedee", "-extent", "180x180", "-alpha", "remove", str(STATIC / "images/apple-touch-icon.png")], check=True)

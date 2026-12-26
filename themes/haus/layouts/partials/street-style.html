@@ -1,8 +1,8 @@
 {{- /* Bögen und Beiwerk der Straßen als CSS-Variablen, je nach Tageszeit und Jahreszeit */ -}}
-{{- $u := newScratch }}{{ range slice "haeuser-tag" "haeuser-nacht" "haeuser-schnee" "haeuser-schneenacht" "baum-fruehling" "baum-sommer" "baum-herbst" "baum-winter" "laterne" "tram" "rad" "pflaster" }}{{ $u.Set . (resources.Get (printf "street/%s.webp" .) | fingerprint).RelPermalink }}{{ end -}}
+{{- $u := newScratch }}{{ range slice "haeuser-tag" "haeuser-nacht" "haeuser-schnee" "haeuser-schneenacht" "baum-fruehling" "baum-sommer" "baum-herbst" "baum-winter" "laterne" "tram" "fahrgaeste" "fahrgaeste-still" "rad" "pflaster" }}{{ $u.Set . (resources.Get (printf "street/%s.webp" .) | fingerprint).RelPermalink }}{{ end -}}
 {{- $sheet := resources.Get "street/haeuser-tag.webp" -}}
 <style>
-{{ printf ":root{--houses:%d;--lamp-post:url(%s);--tram:url(%s);--wheel:url(%s);--paving:url(%s);--sheet:url(%s);--tree:url(%s)}" (div $sheet.Width 268) ($u.Get "laterne") ($u.Get "tram") ($u.Get "rad") ($u.Get "pflaster") ($u.Get "haeuser-tag") ($u.Get "baum-sommer") | safeCSS }}
+{{ printf ":root{--houses:%d;--lamp-post:url(%s);--tram:url(%s);--riders:url(%s);--riders-still:url(%s);--wheel:url(%s);--paving:url(%s);--sheet:url(%s);--tree:url(%s)}" (div $sheet.Width 268) ($u.Get "laterne") ($u.Get "tram") ($u.Get "fahrgaeste") ($u.Get "fahrgaeste-still") ($u.Get "rad") ($u.Get "pflaster") ($u.Get "haeuser-tag") ($u.Get "baum-sommer") | safeCSS }}
 {{ printf ":root[data-theme=dark]{--sheet:url(%s)}:root[data-season=winter]{--sheet:url(%s);--tree:url(%s)}:root[data-season=winter][data-theme=dark]{--sheet:url(%s)}" ($u.Get "haeuser-nacht") ($u.Get "haeuser-schnee") ($u.Get "baum-winter") ($u.Get "haeuser-schneenacht") | safeCSS }}
 {{ printf ":root[data-season=fruehling]{--tree:url(%s)}:root[data-season=herbst]{--tree:url(%s)}" ($u.Get "baum-fruehling") ($u.Get "baum-herbst") | safeCSS }}
 </style>
