@@ -54,12 +54,12 @@ if (wish) choose(wish); if (asked.get('suche')) { find.value = asked.get('suche'
 place(); addEventListener('resize', edges);
 if (!calm) { street.classList.add('low'); requestAnimationFrame(() => requestAnimationFrame(() => street.classList.add('rise'))); }
 
-// The tram: it brakes, waits at a lamp, leaves again and comes back the other way. Positions belong to the street, so it stays on its rails when the street is scrolled.
+// The tram: it brakes, waits at a lamp, leaves again and comes back the other way. It is part of the street and scrolls with it.
 const tram = $('tram'), car = tram.lastElementChild, wheels = [...tram.querySelectorAll('i')];
 let x = 0, way = -1, speed = 0, stop = null, wait = 1.5, turn = 0, last = 0, seen = false, frame = 0;
 const TOP = 150, BRAKE = 55, START = 42;
 const draw = lean => {
-  tram.style.translate = `${x - street.scrollLeft}px 0`; tram.style.scale = `${way} 1`;
+  tram.style.translate = `${x}px 0`; tram.style.scale = `${way} 1`;
   car.style.transform = `translateY(${speed ? Math.sin(turn * 2.1) * .5 : 0}px) rotate(${lean}deg)`; wheels.forEach(w => { w.style.rotate = turn + 'rad'; });
 };
 function depart() {
@@ -79,4 +79,3 @@ function run(now) {
 }
 if (calm) { way = 1; x = street.clientWidth * .5; draw(0); }
 else new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !frame) { last = performance.now(); frame = requestAnimationFrame(run); } }).observe(town);
-street.addEventListener('scroll', () => draw(0), { passive: true });
