@@ -1,5 +1,6 @@
 ---
 title: "Die Zeitung zieht aus"
+kurz: "Umzug ins Rechenzentrum"
 date: 2026-10-06
 draft: false
 description: "Teil drei über die Lage am Morgen: Umzug ins Rechenzentrum, sechs Läufe statt einem, ein Register mit 2.042 Einträgen — und die Zahlen vom 6. Oktober."

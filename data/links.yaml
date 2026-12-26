@@ -1,6 +1,9 @@
+# Läden unter /links/. `shop` wählt das Haus: werkstatt, cafe, spiele, buchladen, galerie, post.
+# Ohne Angabe geht es der Reihe nach. Der Name steht auf dem Ladenschild und sollte höchstens 20 Zeichen haben.
 categories:
   - name: "Code & Open Source"
-    subtitle: "Was ich an Code öffentlich liegen lasse."
+    shop: werkstatt
+    subtitle: "Was ich an Code öffentlich liegen lasse"
     links:
       - title: "GitHub"
         url: "https://github.com/hnsstrk"
@@ -10,7 +13,8 @@ categories:
         rss: true
 
   - name: "Social Media"
-    subtitle: "Mehr lesen als posten — Feeds, die ich beobachte."
+    shop: cafe
+    subtitle: "Hier lese ich mehr, als ich schreibe"
     links:
       - title: "Mastodon"
         url: "https://mastodon.social/@hnsstrk"
@@ -31,7 +35,8 @@ categories:
         icon: "reddit"
 
   - name: "Gaming"
-    subtitle: "Was ich spiele und wo."
+    shop: spiele
+    subtitle: "Was ich spiele und wo"
     links:
       - title: "Twitch"
         url: "https://twitch.tv/hnsstrk"
@@ -42,31 +47,34 @@ categories:
         handle: "hnsstrk"
         icon: "steam"
 
-  - name: "WEB"
-    subtitle: "Eigene Web-Projekte — vom RPG-Hub bis zur KI-Zeitung."
+  - name: "Webseiten"
+    shop: buchladen
+    subtitle: "Meine anderen Seiten"
     links:
       - title: "news.hnsstrk.de"
         url: "https://news.hnsstrk.de"
-        description: "Lage am Morgen — vollautomatische KI-Zeitung zur Sicherheitspolitik"
+        description: "Lage am Morgen, eine Zeitung zur Sicherheitspolitik, die eine KI schreibt"
         icon: "link"
         featured: true
       - title: "online-resources.de"
         url: "https://online-resources.de"
-        description: "Mein RPG-Hub — DSA, Fallout und mehr"
+        description: "Rollenspiel mit DSA, Fallout und mehr"
         icon: "rpg"
         featured: true
 
   - name: "Kreativ"
-    subtitle: "KI-Bildgenerierung — Wallpapers, Konzepte, Experimente."
+    shop: galerie
+    subtitle: "Bilder aus der KI"
     links:
       - title: "Midjourney"
         url: "https://www.midjourney.com/@hnsstrk"
         handle: "@hnsstrk"
-        description: "KI-generierte Wallpapers und Konzeptbilder"
+        description: "Archiv, bis Sommer 2026"
         icon: "link"
 
   - name: "Kontakt"
-    subtitle: "Direkter Draht."
+    shop: post
+    subtitle: "Der direkte Draht"
     links:
       - title: "E-Mail"
         url: "mailto:hans.juergen.stark@gmail.com"

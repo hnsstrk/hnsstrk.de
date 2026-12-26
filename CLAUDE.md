@@ -36,6 +36,7 @@ Der Archetype liegt in `archetypes/blog/index.md`. Projekte haben keinen eigenen
 |------|:-------:|-------|
 | `title`, `date`, `draft`, `description`, `tags` | ja | Grunddaten |
 | `categories` | ja | Zimmer des Hauses, die erste Kategorie zählt. Erlaubte Werte stehen in der README |
+| `kurz` | nein | höchstens fünf Wörter, nur wenn der Titel allein rätselhaft ist |
 | `series` | nein | Projektname, verbindet Beiträge zum selben Projekt |
 | `status` | nein | `"abgelegt"` für beendete Projekte |
 | `profile`, `technologies`, `github` | nein | nur für Steckbriefe |
@@ -81,9 +82,13 @@ Alle Farben stehen als Custom Properties am Anfang von `main.css`, je ein Block 
 
 | Datei in `themes/haus/` | Aufgabe |
 |---|---|
-| `data/rooms.toml` | Zimmer: Texte, Kategorie, Lage im Hausbild |
+| `data/rooms.toml` | Zimmer: Texte, Kategorie, Lage im Hausbild, Haus in der Blogstraße |
+| `data/shops.toml` | Läden der Ladenzeile unter `/links/` |
+| `layouts/partials/check.html` | Warnungen beim Bauen, wenn einem Beitrag etwas fehlt |
 | `assets/js/main.js` | alle Seiten: Lampe, Filme, Bildlupe, Mermaid |
 | `assets/js/house.js` | Startseite: Kamerafahrt, Einrasten, Wetter |
+| `assets/js/town.js` | Blogstraße: Filter und Suche |
+| `assets/street/` | Bauteile der Häuser, Läden, Bäume, Tram |
 | `assets/house/` | je Zimmer und Straße Standbild, Film und Maske |
 | `tools/` | Skripte, die Bilder und Filme erzeugen und zusammensetzen |
 

@@ -1,5 +1,6 @@
 ---
 title: "Zweimal 0.4.0"
+kurz: "Zwei Monate Vergissmeinnicht"
 date: 2026-10-03
 draft: false
 description: "Zwei Monate Vergissmeinnicht: Diktat unter KDE, ein Absturz unter macOS 27, ein Abhängigkeitsbaum — und Testläufe, die meine Konfiguration gelöscht haben."

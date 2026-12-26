@@ -1,5 +1,6 @@
 ---
 title: "Kein Handgriff"
+kurz: "Sauberes Deutsch in Claude Code"
 date: 2026-10-01
 draft: false
 description: "Claude Code ersetzt Umlaute durch ASCII und erfindet Wörter wie „Seitenmöbel“. Dagegen stehen ein Hook mit 958 Zeilen und eine Regel mit drei Punkten."

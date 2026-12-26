@@ -1,5 +1,6 @@
 ---
 title: "Hauspersonal"
+kurz: "Sechs KI-Agenten mit Persona"
 date: 2026-10-03
 draft: false
 description: "Sechs Hermes-Profile mit eigener Persona: Haushofmeister, Amtsrat, Prüferin, Bibliothekar, fauler Senior und Hexenkommissar. Wer sie sind und wie sie arbeiten."

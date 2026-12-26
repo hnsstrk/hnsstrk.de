@@ -1,5 +1,6 @@
 ---
 title: "wallpapers"
+kurz: "Hintergrundbilder aus der KI"
 description: "KI-generierte Wallpaper-Sammlung in mehreren Formaten für Einzel- und Dual-Monitor-Setups"
 date: 2026-03-28
 tags: ["Midjourney", "ElevenLabs", "Wallpaper", "KI", "Design"]

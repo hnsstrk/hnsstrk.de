@@ -1,5 +1,6 @@
 ---
 title: "fuckupRSS"
+kurz: "RSS-Reader mit lokaler KI"
 description: "RSS-Aggregator mit lokaler KI-Analyse-Pipeline — täglich, lokal, ohne Cloud"
 date: 2026-03-01
 draft: false

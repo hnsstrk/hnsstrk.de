@@ -499,6 +499,8 @@ Das Projekt umfasst über **625 automatisierte Tests**. Pre-Commit-Hooks prüfen
 
 ## Ausblick
 
-fuckupRSS ist noch nicht veröffentlicht. Ein Release ist geplant, das Repository liegt derzeit auf einer privaten Gitea-Instanz. Die Pipeline ist funktionsfähig und im täglichen Einsatz.
+*Nachtrag vom 26. Dezember 2026: fuckupRSS ist inzwischen veröffentlicht. Der Quelltext liegt auf [GitHub](https://github.com/hnsstrk/fuckupRSS), das erste Release ist v0.0.1.*
+
+Die Pipeline ist funktionsfähig und im täglichen Einsatz.
 
 Offene Möglichkeiten für die Zukunft: **Argumentationsanalyse** (Pro/Contra aus Meinungsartikeln extrahieren), **Bias-Drift-Erkennung** (politische Verschiebung einzelner Quellen über Monate), **RAG-basierte Artikelsuche** ("Frag deine Artikel" — die Embedding-Infrastruktur dafür existiert bereits) und **Bild-Analyse** mit Vision-Modellen. Die modulare Pipeline-Architektur ist darauf ausgelegt, solche Erweiterungen als zusätzliche Stufen einzufügen.

@@ -1,5 +1,6 @@
 ---
 title: "Vergissmeinnicht (KDE)"
+kurz: "Taskwarrior für KDE Plasma"
 date: 2026-08-06
 draft: false
 description: "Nativer KDE-Plasma-Client für Taskwarrior 3.x — Kirigami-UI auf Rust-Core, TaskChampion-Replica mit Sync"

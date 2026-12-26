@@ -1,5 +1,6 @@
 ---
 title: "Die blaue Blume"
+kurz: "Taskwarrior für KDE Plasma"
 date: 2026-08-06
 draft: false
 description: "Vergissmeinnicht gibt es jetzt auch für KDE Plasma: Taskwarrior mit nativer Oberfläche, KI-Schnelleingabe und friedlicher Koexistenz mit der CLI."

@@ -1,5 +1,6 @@
 ---
 title: "Kurz vor eins"
+kurz: "Denkzettel nach fünf Wochen"
 date: 2026-09-18
 draft: false
 description: "Fünf Wochen Denkzettel: vier Versionen, Sprachnotizen und eine KI, die sortiert — und ein Durchlauf zur Version 1.0.0, der bei 0.7.0 stehen geblieben ist."

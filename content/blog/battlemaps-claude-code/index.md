@@ -1,5 +1,6 @@
 ---
 title: "Karten aus Einzelteilen"
+kurz: "Battlemaps mit Claude Code"
 date: 2026-12-23T16:11:25+01:00
 draft: false
 description: "Claude Code baut mir Battlemaps aus den Grafiken von Forgotten Adventures. Der Weg bis zum ganzen Stadthaus und wie aus Kritik Regeln mit Tests werden."

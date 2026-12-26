@@ -1,5 +1,6 @@
 ---
 title: "Heimarbeit"
+kurz: "Bilder und Stimmen lokal erzeugen"
 date: 2026-08-06
 draft: false
 description: "Midjourney und ElevenLabs fliegen raus, ComfyUI übernimmt auf der eigenen Grafikkarte — und für den Rest stehen BFL-API und OpenRouter auf der Liste."

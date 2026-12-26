@@ -7,11 +7,14 @@ tags: ["Hugo", "Webdesign", "CSS", "JavaScript", "Theme-Entwicklung", "Open Sour
 toc: true
 categories: ["Server und Netz"]
 series: ["Splitflap"]
+status: "abgelegt"
 ---
 
 Eine persönliche Website braucht nicht zwangsläufig ein fertiges Theme von der Stange. Wenn die Vorstellungen spezifisch genug sind — eine mechanische Anzeigetafel als Startseite, ein bestimmtes Farbschema, eine durchgängige Monospace-Typografie — lohnt es sich, das Theme selbst zu bauen. So entstand parallel zur Website hnsstrk.de ein eigenständiges Hugo-Theme, das sich um ein zentrales visuelles Element dreht: ein Split-Flap-Display als Landing Page.
 
 <!--more-->
+
+*Nachtrag vom 26. Dezember 2026: Diese Seite läuft seit dem 25. Dezember mit einem anderen Theme. Wie es dazu kam, steht in [Umgezogen ins Haus]({{< ref "blog/website-redesign-with-ai" >}}).*
 
 ## Ausgangslage: Warum ein eigenes Theme?
 

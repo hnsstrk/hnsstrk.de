@@ -1,5 +1,6 @@
 ---
 title: "Papierkrieg"
+kurz: "Weniger Prozess für KI-Agenten"
 date: 2026-08-11
 draft: false
 description: "Mein Agenten-Team hat in einem Sprint 1.986 Zeilen Code geschrieben und 19.538 Zeilen Berichte darüber. Also habe ich den halben Prozess abgeschafft — und dabei gelernt, dass ein Force-Push auf GitHub gar nichts löscht."

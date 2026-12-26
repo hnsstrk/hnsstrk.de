@@ -1,5 +1,6 @@
 ---
 title: "noctalia-custom-plugins"
+kurz: "Erweiterungen für Noctalia Shell"
 description: "Plugin-Repository für Noctalia Shell — Taskwarrior-Client und weitere Erweiterungen für den Quickshell-basierten Wayland-Compositor"
 date: 2024-03-01
 tags: ["QML", "KDE", "Wayland", "Linux", "Desktop"]

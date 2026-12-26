@@ -7,6 +7,7 @@ const tour = $('#tour'), stage = $('.stage'), house = $('.house'), city = $('.ci
 const canvas = $('.air'), ctx = canvas.getContext('2d');
 const rooms = $$('.room'), copies = $$('.copy'), spots = $$('.spots a'), dots = $$('.dots a');
 const numbers = s => s.split(',').map(Number), rects = rooms.map(r => numbers(r.dataset.rect)), fits = rooms.map(r => numbers(r.dataset.fit)), scenes = JSON.parse(city.dataset.scenes);
+const focus = rooms.map(r => +getComputedStyle(r.querySelector('.pic')).getPropertyValue('--focus') || .7);
 const clamp = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), mix = (a, b, t) => a + (b - a) * t;
 // The street picture (1344 × 756) holds the house at 58 % size, 640 px from the left and 44 px from the top
 const PLATE = { x: -640 / .58, y: -44 / .58, w: 1344 / .58, h: 756 / .58 };
@@ -38,7 +39,7 @@ function measure() {
 function view(i) {
   if (!i) return { ...wide };
   const [x, y, k] = fits[i - 1];
-  return { x, y, z: cover * k, a: (box.w - 1344 * cover) * .7, b: (box.h - 756 * cover) / 2 };
+  return { x, y, z: cover * k, a: small ? Math.min(0, Math.max(box.w - 1344 * cover, box.w / 2 - focus[i - 1] * 1344 * cover)) : (box.w - 1344 * cover) * .7, b: (box.h - 756 * cover) / 2 };
 }
 // All views expressed around the same screen point, so that flights between them run straight
 const centred = v => ({ x: v.x + (box.w / 2 - v.a) / v.z, y: v.y + (box.h / 2 - v.b) / v.z, z: v.z, a: box.w / 2, b: box.h / 2 });
@@ -58,7 +59,12 @@ function visit(n) {
   flight = { way, start: performance.now(), time: calm ? 1 : Math.min(2300, Math.max(1500, 900 + way.S * 360)), shown: [...shown], city: cityShow, dim, copy: copies.map(c => +c.style.opacity || 0) };
   now = n; mark(); wake();
 }
+// Room pictures load shortly before they are needed: the room itself and its neighbours
+function fetchPictures(n) {
+  [n, n + 1, n - 1].forEach(j => { const img = rooms[j - 1]?.querySelector('img[data-src]'); if (!img) return; img.srcset = img.dataset.srcset; img.src = img.dataset.src; img.removeAttribute('data-src'); });
+}
 function mark() {
+  if (now || document.readyState === 'complete') fetchPictures(now);
   dots.forEach((d, i) => i === now ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
   // The film of the next room loads during the flight and starts on arrival, from the pose seen in the house
   const v = now && rooms[now - 1]?.querySelector('video'); if (v) flight ? load(v) : play(v);
@@ -222,6 +228,9 @@ addEventListener('themechange', () => { dress(); wake(); });
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse = { x: e.clientX / W - .5, y: e.clientY / H - .5 }; }, { passive: true });
 new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) { wake(); mark(); settle(); } else $$('.stage video').forEach(v => v.pause()); }).observe(tour);
 measure(); dress();
+if (document.readyState !== 'complete') addEventListener('load', () => fetchPictures(now));
+spots.forEach((s, j) => s.addEventListener('pointerenter', () => fetchPictures(j + 1)));
+dots.forEach((d, j) => d.addEventListener('pointerenter', () => fetchPictures(j)));
 // A link to a room must not depend on whether the browser has already jumped there
 const linked = dots.findIndex(d => location.hash && d.hash === location.hash);
 if (linked > 0 && scrollY < H) scrollTo({ top: at(linked), behavior: 'instant' });

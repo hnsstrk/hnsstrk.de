@@ -1,5 +1,6 @@
 ---
 title: "Aus einer Hand"
+kurz: "Titelbilder in einem Zeichenstil"
 date: 2026-10-04
 draft: false
 description: "15 Titelbilder meiner Rollenspiel-Seite bekommen einen gemeinsamen Zeichenstil — erzeugt mit FLUX 3 direkt bei Black Forest Labs statt über OpenRouter."

@@ -1,5 +1,6 @@
 ---
 title: "Kante zeigen"
+kurz: "Scannen per Stream Deck"
 date: 2026-08-22
 draft: false
 description: "Ein ScanSnap iX500 bekommt Tasten auf dem Stream Deck. Das Scannen war das kleinere Problem. Der Zuschnitt auf Blattgröße brauchte sechs Anläufe."

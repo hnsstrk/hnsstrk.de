@@ -24,6 +24,8 @@ Die tägliche Lage entstand zunächst als Text, der über einen Messenger-Kanal 
 
 ## Architektur: Erzeugung und Auslieferung trennen
 
+*Nachtrag vom 26. Dezember 2026: Seit September entsteht die Zeitung nicht mehr auf dem Heimserver, sondern im Rechenzentrum. Mehr dazu in [Die Zeitung zieht aus]({{< ref "blog/self-writing-newspaper-part-3" >}}).*
+
 Das System läuft auf zwei getrennten Maschinen. Eine Redaktionsmaschine — ein Heimserver — beherbergt den Agenten, die Wissensbasis und das Bau-Werkzeug und leistet einmal täglich die schwere, zustandsbehaftete Arbeit. Eine zweite, kleine Auslieferungsmaschine serviert nichts als fertiges HTML. Verbunden sind beide durch einen einzigen `git push`.
 
 ```mermaid

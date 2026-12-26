@@ -1,5 +1,6 @@
 ---
 title: "Wiederbelebt"
+kurz: "Razer Tartarus für KI-Programme"
 date: 2026-12-22T22:31:00+01:00
 draft: false
 description: "Das Codex Micro von Work Louder ist ausverkauft und teuer. Deshalb steuert jetzt ein altes Razer Tartarus V2 meine KI-Programme und hilft beim Schreiben."

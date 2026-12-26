@@ -13,6 +13,8 @@ Dieser Artikel stellt die drei derzeit wichtigsten Vertreter vor — Claude Code
 
 <!--more-->
 
+*Nachtrag vom 26. Dezember 2026: Der Text ist vom April. Modelle und Preise haben sich seitdem geändert, die aktuellen stehen bei den Anbietern.*
+
 ## Was sind KI-CLI-Tools und warum im Terminal?
 
 Ein KI-CLI-Tool (CLI steht für "Command Line Interface", also Kommandozeile) ist ein Programm, das direkt im Terminal läuft und mit einem großen Sprachmodell (LLM) verbunden ist. Im Unterschied zu Chat-Oberflächen im Browser kann ein solches Tool auf das lokale Dateisystem zugreifen, Shell-Befehle ausführen und Änderungen an Dateien vornehmen — es arbeitet also dort, wo auch der Mensch arbeitet.

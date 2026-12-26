@@ -1,5 +1,6 @@
 ---
 title: "Keine SIM-Karte gefunden"
+kurz: "FRITZ!Box mit Hitzeproblem"
 date: 2026-10-02
 draft: false
 description: "Eine FRITZ!Box 6860 5G, die nur mit Ventilator durchläuft, ein Austausch über die Herstellergarantie — und eine SIM-Karte, die ich gleich mit eingeschickt habe."

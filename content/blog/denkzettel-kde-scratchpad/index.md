@@ -1,5 +1,6 @@
 ---
 title: "Zettelwirtschaft"
+kurz: "Notizzettel für KDE Plasma"
 date: 2026-08-06
 draft: false
 description: "Denkzettel ist ein flüchtiges Scratchpad für KDE Plasma: erfassen mit einem Tastendruck, sortieren soll später eine KI — der Kopf bleibt frei."

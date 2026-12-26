@@ -1,5 +1,6 @@
 ---
 title: "Deckausbau"
+kurz: "Stream Deck nach vier Wochen"
 date: 2026-08-06
 draft: false
 description: "Vier Wochen nach dem Kontext-Layout: drei Hauptseiten mit Luft, ein Update-Knopf, eine Nutzungsstatistik — und rotes Licht in den Kinderzimmern."

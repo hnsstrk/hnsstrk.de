@@ -1,5 +1,6 @@
 ---
 title: "Umgeräumt"
+kurz: "Tastenstatistik und eigener Fork"
 date: 2026-12-20
 draft: false
 description: "Was die Tastenstatistik über mein Stream Deck verraten hat, was ich daraufhin umgebaut habe und warum es dafür einen eigenen Fork gibt."

@@ -1,5 +1,6 @@
 ---
 title: "Sudo auf Zeit"
+kurz: "Befristete Adminrechte auf Servern"
 date: 2026-12-25
 draft: false
 description: "Zeitschloss erlaubt auf meinen Servern sudo ohne Passwort für eine begrenzte Zeit. Wie das technisch funktioniert und wie man es mit einer KI nachbaut."

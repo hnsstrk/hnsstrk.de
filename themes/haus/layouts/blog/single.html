@@ -2,9 +2,9 @@
 <article class="post">
   <header class="post-head{{ if not $room }} bare{{ end }}">{{ with $room }}<div class="post-room">{{ partial "loop.html" .id }}</div>{{ end }}
     <div class="wrap"><div class="post-title"><h1>{{ .Title }}</h1><p class="lead">{{ .Description }}</p>
-    <p class="meta">{{ with $room }}<a href="{{ printf "/categories/%s/" (urlize .category) | relURL }}">{{ .category }}</a>, {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>, {{ .ReadingTime }} {{ if eq .ReadingTime 1 }}Minute{{ else }}Minuten{{ end }} Lesezeit</p>{{ with .Params.github }}<p class="meta"><a href="{{ . }}">Quelltext auf GitHub</a></p>{{ end }}</div></div></header>
+    <p class="meta">{{ with $room }}<a href="{{ printf "/categories/%s/" (urlize .category) | relURL }}">{{ .category }}</a>, {{ end }}{{ partial "date.html" . }}, {{ .ReadingTime }} {{ if eq .ReadingTime 1 }}Minute{{ else }}Minuten{{ end }} Lesezeit{{ if eq .Params.status "abgelegt" }}, <a href="{{ "/#dachboden" | relURL }}">liegt auf dem Dachboden</a>{{ end }}</p>{{ with .Params.github }}<p class="meta"><a href="{{ . }}">Quelltext auf GitHub</a></p>{{ end }}</div></div></header>
   <div class="wrap post-grid">
-    <aside class="side">{{ with .GetTerms "series" }}{{ with index . 0 }}{{ if gt (len .Pages) 1 }}<nav class="series" aria-label="Beiträge zum selben Projekt"><h2>{{ .LinkTitle }}</h2><ul>{{ range .Pages.ByDate }}<li>{{ if eq .RelPermalink $.RelPermalink }}<span aria-current="page">{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>{{ end }}</ul></nav>{{ end }}{{ end }}{{ end }}
+    <aside class="side">{{ with .GetTerms "series" }}{{ with index . 0 }}{{ if gt (len .Pages) 1 }}<nav class="series" aria-label="Beiträge zum selben Projekt"><h2><a href="{{ .RelPermalink }}">Reihe {{ .LinkTitle }}</a></h2><ul>{{ range .Pages.ByDate }}<li>{{ if eq .RelPermalink $.RelPermalink }}<span aria-current="page">{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ partial "line.html" . }}</li>{{ end }}</ul></nav>{{ end }}{{ end }}{{ end }}
     {{ if gt (len .Fragments.Headings) 0 }}<nav class="toc" aria-label="Inhalt"><h2>Inhalt</h2>{{ .TableOfContents }}</nav>{{ end }}</aside>
     <div class="prose">{{ .Content }}
       {{ if .Params.ai_notice }}<aside class="note"><p><strong>Mit KI erstellt, persönlich geprüft.</strong> Dieser Beitrag wurde mit KI-Unterstützung erstellt und von mir persönlich redaktionell geprüft, überarbeitet und freigegeben, bevor er erschienen ist.</p></aside>{{ end }}
@@ -12,6 +12,12 @@
     </div>
   </div>
 </article>
-{{ $next := where (where (partial "posts.html" .) "Params.categories" "intersect" (.Params.categories | default slice)) "RelPermalink" "ne" .RelPermalink }}
-{{ with $next }}<section class="wrap latest"><h2 class="section-title">Aus demselben Zimmer</h2>{{ range first 3 . }}{{ partial "entry.html" . }}{{ end }}</section>{{ end }}
+{{- /* Erst der nächste Teil der Reihe, dann Verwandtes nach Schlagwörtern, sonst dasselbe Zimmer, sonst das Neueste */ -}}
+{{ $posts := partial "posts.html" . }}{{ $self := . }}{{ $next := false }}
+{{ with .GetTerms "series" }}{{ $found := false }}{{ range (index . 0).Pages.ByDate }}{{ if and $found (not $next) (not .Params.profile) }}{{ $next = . }}{{ end }}{{ if eq . $self }}{{ $found = true }}{{ end }}{{ end }}{{ end }}
+{{ with $next }}<section class="wrap latest"><h2 class="section-title">Weiter in dieser Reihe</h2>{{ partial "entry.html" . }}</section>{{ end }}
+{{ $more := slice }}{{ range $posts.Related . }}{{ if and (ne . $next) (ne . $self) (lt (len $more) 3) }}{{ $more = $more | append . }}{{ end }}{{ end }}
+{{ range where $posts "Params.categories" "intersect" (.Params.categories | default slice) }}{{ if and (ne . $next) (ne . $self) (lt (len $more) 3) (not (in $more .)) }}{{ $more = $more | append . }}{{ end }}{{ end }}
+{{ range $posts }}{{ if and (ne . $next) (ne . $self) (lt (len $more) 3) (not (in $more .)) }}{{ $more = $more | append . }}{{ end }}{{ end }}
+{{ with $more }}<section class="wrap latest"><h2 class="section-title">Passt dazu</h2>{{ range . }}{{ partial "entry.html" . }}{{ end }}</section>{{ end }}
 {{ end }}

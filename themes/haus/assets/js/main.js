@@ -32,26 +32,45 @@ if (links.size) {
   addEventListener('scroll', mark, { passive: true }); mark();
 }
 
-const pics = document.querySelectorAll('.prose figure img');
-if (pics.length && window.HTMLDialogElement) {
-  const box = document.createElement('dialog'); box.className = 'zoom'; box.innerHTML = '<img alt="">'; document.body.append(box);
-  box.addEventListener('click', () => box.close());
-  pics.forEach(p => { p.tabIndex = 0; p.setAttribute('role', 'button'); p.setAttribute('aria-label', `${p.alt} (vergrößern)`);
-    const open = () => { box.firstChild.src = p.src; box.firstChild.alt = p.alt; box.showModal(); };
-    p.addEventListener('click', open); p.addEventListener('keydown', e => { if (e.key === 'Enter') open(); }); });
+// Pictures and diagrams open in full size. What does not fit can be moved around.
+let zoom = null;
+function enlarge(node, name, width) {
+  if (!zoom) {
+    zoom = document.createElement('dialog'); zoom.className = 'zoom'; zoom.innerHTML = '<div class="zoom-pane" tabindex="0"></div><button type="button">Schließen</button>'; document.body.append(zoom);
+    zoom.lastChild.addEventListener('click', () => zoom.close()); zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); });
+  }
+  const pane = zoom.firstChild; pane.replaceChildren(node); zoom.setAttribute('aria-label', name); node.style.width = width + 'px'; zoom.showModal();
+  pane.scrollTo((pane.scrollWidth - pane.clientWidth) / 2, 0);
 }
+const opens = (el, name, open) => { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${name} (vergrößern)`);
+  el.onclick = open; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }; };
+const pics = document.querySelectorAll('.prose figure img');
+if (window.HTMLDialogElement) pics.forEach(p => opens(p, p.alt || 'Bild', () => {
+  const img = new Image(); img.src = p.src; img.alt = p.alt;
+  // Desktop: as large as the window allows. Phone: at least twice the size in the text.
+  const fit = Math.min(p.naturalWidth, innerWidth * .94, innerHeight * .88 * p.naturalWidth / p.naturalHeight);
+  enlarge(img, p.alt || 'Bild', innerWidth <= 820 ? Math.max(fit, Math.min(p.naturalWidth, p.clientWidth * 2.4)) : fit);
+}));
 
 addEventListener('load', () => {
   const all = [...document.querySelectorAll('.mermaid')];
   if (!all.length || !window.mermaid) return;
   const source = all.map(m => m.textContent);
+  // Diagrams keep a readable size: at least three quarters of their natural one, wide ones may use the free space beside the text
+  const fit = m => {
+    const svg = m.querySelector('svg'), natural = svg?.viewBox.baseVal.width; if (!natural) return;
+    m.style.width = ''; const free = innerWidth - m.getBoundingClientRect().left - parseFloat(getComputedStyle(document.querySelector('.wrap')).paddingRight), room = Math.max(m.clientWidth, innerWidth > 820 ? Math.min(free, natural) : 0);
+    m.style.width = room + 'px'; svg.style.maxWidth = 'none'; svg.style.width = Math.min(natural, Math.max(room, natural * .75)) + 'px'; svg.style.height = 'auto';
+    opens(m, 'Diagramm', () => { const copy = svg.cloneNode(true); copy.style.height = 'auto'; enlarge(copy, 'Diagramm', Math.max(natural, Math.min(innerWidth * .9, natural * 1.4))); });
+  };
+  let old = innerWidth; addEventListener('resize', () => { if (innerWidth !== old) { old = innerWidth; all.forEach(fit); } });
   const draw = () => {
     const css = getComputedStyle(root), c = n => css.getPropertyValue(n).trim(), dark = root.dataset.theme === 'dark';
     all.forEach((m, i) => { m.removeAttribute('data-processed'); m.textContent = source[i]; });
     mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', gantt: { useMaxWidth: false, useWidth: 960 }, themeVariables: {
       darkMode: dark, fontFamily: c('--head'), fontSize: '16px', background: c('--bg'), primaryColor: c('--panel'), primaryTextColor: c('--ink'), primaryBorderColor: c('--soft'),
-      secondaryColor: c('--bg'), tertiaryColor: c('--bg'), lineColor: c('--soft'), textColor: c('--ink'), noteBkgColor: c('--panel'), noteTextColor: c('--ink') } });
-    mermaid.run({ nodes: all });
+      secondaryColor: c('--bg'), tertiaryColor: c('--bg'), lineColor: c('--soft'), edgeLabelBackground: c('--bg'), textColor: c('--ink'), noteBkgColor: c('--panel'), noteTextColor: c('--ink') } });
+    mermaid.run({ nodes: all }).then(() => all.forEach(fit));
   };
   draw(); addEventListener('themechange', draw);
 });

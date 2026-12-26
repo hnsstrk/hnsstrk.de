@@ -1,5 +1,6 @@
 ---
 title: "Denkzettel"
+kurz: "Notizzettel für KDE Plasma"
 date: 2026-08-06
 draft: false
 description: "Flüchtiger Notizzettel für KDE Plasma — ein Tastendruck öffnet, ein Tastendruck speichert und schließt"

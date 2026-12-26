@@ -35,7 +35,27 @@ Jedes Zimmer und jede Straße besteht in `themes/haus/assets/house/` aus drei Da
 
 Jahreszeit und Tageslicht folgen Berlin (`themes/haus/assets/js/berlin.js`). Andere Fassungen zeigt `?szene=<jahreszeit>-<tag|nacht>`, etwa `?szene=herbst-nacht`. Jahreszeiten: `fruehling`, `sommer`, `herbst`, `winter`.
 
-## Content erstellen
+### Straßen unter `/blog/` und `/links/`
+
+Jeder Beitrag ist ein Haus. Hugo setzt es beim Bauen aus Dach, Geschossen und Laden zusammen:
+
+- **Höhe:** nach Wörtern, ein Obergeschoss bis 599, zwei bis 1.199, drei bis 1.999, vier bis 2.799, darüber fünf
+- **Haus:** nach der ersten Kategorie, Feld `house` in `rooms.toml`
+- **Lage:** das Neueste links, je Monat eine Laterne mit Schild
+
+Die Teile liegen in `themes/haus/assets/street/`, je ein Bogen für Tag, Nacht, Schnee und Schnee bei Nacht. `python3 themes/haus/tools/bausatz.py <Vorlagen>` schneidet sie. Die Läden unter `/links/` stehen in `data/links.yaml`, die Lage der Ladenschilder in `themes/haus/data/shops.toml`.
+
+### Texte zum Ändern
+
+| Text | Stelle |
+|---|---|
+| Begrüßung auf der Startseite | `claim` und `claimText` in `hugo.toml` |
+| Zeile im Fuß jeder Seite | `tagline` in `hugo.toml` |
+| Zimmertexte | `themes/haus/data/rooms.toml` |
+| „Über mich“ mit Zimmerbildern | `content/about.md`, Felder `room` und `scenes` |
+| Links | `data/links.yaml` |
+
+## Neuer Beitrag
 
 ```bash
 hugo new content blog/mein-beitrag       # Blog-Post
@@ -43,11 +63,22 @@ hugo new content blog/mein-beitrag       # Blog-Post
 
 Der Archetype in `archetypes/blog/` liefert das Frontmatter. Projekte haben keinen eigenen Bereich mehr, ihr Steckbrief ist ein Blog-Beitrag mit `profile: true`. Immer **ohne** `/index.md` aufrufen.
 
+Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht in seinem Zimmer, im Wintergarten, in der Suche, im Archiv und im RSS-Feed. Drei Dinge sind zu beachten:
+
+1. **Kategorie setzen.** Ohne Kategorie erscheint der Beitrag nicht im Blog.
+2. **Rätselhafter Titel?** Dann `kurz` ausfüllen, etwa `Notizzettel für KDE Plasma` zu „Zettelwirtschaft“.
+3. **Auf Warnungen achten.** `hugo` nennt beim Bauen jeden Beitrag, dem Kategorie, Beschreibung oder Bilddatei fehlt.
+
+Ein Bild ist nicht nötig. Fehlt es, zeigt die Liste einen Ausschnitt des Zimmers.
+
+**Neue Kategorie:** Zimmer in `rooms.toml` eintragen oder die Kategorie einem leeren Raum geben. Ohne `house` bekommt sie in der Straße das schlichte Wohnhaus.
+
 ### Blog-Frontmatter
 
 | Feld | Pflicht | Beschreibung |
 | ---- | :-----: | ------------ |
 | `title` | ja | Beitragstitel |
+| `kurz` | nein | Erklärung zu rätselhaften Titeln, höchstens fünf Wörter |
 | `description` | ja | Kurzbeschreibung |
 | `tags` | ja | Tags in korrekter Schreibweise (z.B. `"KI"`, `"Hugo"`, `"CLI"`) |
 | `featured_image` | nein | Dateiname des Vorschaubilds im Page Bundle |

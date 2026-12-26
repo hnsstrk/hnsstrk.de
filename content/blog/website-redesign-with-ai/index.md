@@ -1,11 +1,12 @@
 ---
 title: "Umgezogen ins Haus"
+kurz: "Neue Webseite mit KI gebaut"
 date: 2026-12-25
 draft: false
 description: "Meine Webseite ist jetzt ein Haus mit Zimmern, gebaut an einem Nachmittag mit Claude Code und Nano Banana 3. Technik, Kosten und Anleitung zum Nachbauen."
 tags: ["hugo", "claude-code", "nano-banana", "webdesign", "animation", "bildgenerierung", "css"]
 toc: true
-featured_image: "haus-winter-nacht.webp"
+featured_image: "haus.webp"
 featured_alt: "Startseite im Winter bei Nacht: ein aufgeschnittenes Miniaturhaus in einer verschneiten Berliner Straße, in jedem Zimmer brennt Licht."
 categories: ["Karten und Bilder"]
 ---

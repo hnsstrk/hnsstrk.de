@@ -2,17 +2,18 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ site.Title }}{{ else if eq .Kind "404" }}Seite nicht gefunden | {{ site.Title }}{{ else }}{{ .Title }}{{ with .Params.kurz }}: {{ . }}{{ end }} | {{ site.Title }}{{ end }}</title>
 <link rel="canonical" href="{{ .Permalink }}">
-{{ with .Description | default site.Params.description }}<meta name="description" content="{{ . }}"><meta property="og:description" content="{{ . }}">{{ end }}
+{{ $desc := .Description }}{{ if not .IsPage }}{{ with partial "room.html" . }}{{ $desc = .text }}{{ end }}{{ end }}{{ with $desc | default site.Params.description }}<meta name="description" content="{{ . }}"><meta property="og:description" content="{{ . }}">{{ end }}
 <meta property="og:title" content="{{ .Title }}"><meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}"><meta property="og:url" content="{{ .Permalink }}"><meta property="og:locale" content="de_DE">
-{{ $og := false }}{{ if .IsPage }}{{ $og = partial "thumb.html" . }}{{ end }}{{ with $og }}<meta property="og:image" content="{{ (.Resize "1200x webp q85").Permalink }}"><meta name="twitter:card" content="summary_large_image">{{ else }}<meta property="og:image" content="{{ site.Params.ogImage | absURL }}">{{ end }}
+{{ $og := false }}{{ if .IsPage }}{{ $og = partial "thumb.html" . }}{{ end }}{{ with $og }}<meta property="og:image" content="{{ (.Resize "1200x webp q85").Permalink }}">{{ else }}{{ with resources.Get (site.Params.ogImage | default "house/winter-nacht.webp") }}<meta property="og:image" content="{{ (.Fill "1200x630 Top jpg q86").Permalink }}">{{ end }}{{ end }}<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ "images/favicon.svg" | relURL }}" type="image/svg+xml">
 {{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}">{{ end }}
 {{ with resources.Get "js/berlin.js" | minify }}<script>{{ .Content | safeJS }}</script>{{ end }}
 {{ $css := resources.Get "css/main.css" }}{{ if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ partial "script.html" "main" }}
 {{ block "scripts" . }}{{ end }}
+<noscript><style>.tour{height:100svh}.house{height:86svh!important;width:auto!important;inset:auto 5vw 2svh auto!important;transform:none!important}.veil{display:none}.copy:not(.copy-home),.dots,.spots,.search,.walk div,.filters{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>

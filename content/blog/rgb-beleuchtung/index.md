@@ -1,5 +1,6 @@
 ---
 title: "Erfolg ohne Wirkung"
+kurz: "RGB-Beleuchtung über Stream Deck"
 date: 2026-08-11
 draft: false
 description: "Zwölf neue Tasten steuern die Beleuchtung von RAM, Kühler und Mainboard. Dazwischen: ein Kühler, der sich totstellte, und ein Programm, das jeden Befehl mit Erfolg quittierte und nichts tat."

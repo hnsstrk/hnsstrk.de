@@ -5,7 +5,7 @@ title = "Hans Jürgen Stark"
 enableRobotsTXT = true
 enableGitInfo = true
 theme = "haus"
-titleCaseStyle = "firstupper"  # sonst „Notizen Und Aufgaben“
+capitalizeListTitles = false  # Tags und Kategorien so anzeigen, wie sie im Beitrag stehen
 
 # Sitemap-Konfiguration
 [sitemap]
@@ -14,15 +14,16 @@ titleCaseStyle = "firstupper"  # sonst „Notizen Und Aufgaben“
 
 # Parameter (Theme-Konfiguration)
 [params]
-  description = "Persönliche Profilseite von Hans Jürgen Stark — Developer, Maker, Gamer"
+  description = "Hans Jürgen Stark bastelt in der Freizeit mit KI und schreibt auf, was dabei herauskommt."
+
+  # Begrüßung auf der Startseite
+  claim = "Hier bastle ich mit KI"
+  claimText = "Was dabei herauskommt, steht in den Zimmern."
   author = "Hans Jürgen Stark"
-  tagline = "Notizen aus der Bastelstube — über KI-Tools, Self-Hosting, lokale LLMs und andere technische Themen."
+  tagline = "Hier bastle ich in meiner Freizeit mit KI und schreibe auf, was dabei herauskommt."
 
-  # Vorschaubild beim Teilen, wenn eine Seite kein eigenes hat
-  ogImage = "images/og-default.png"
-
-  # Über-mich-Seite
-  avatar = "images/avatar.png"
+  # Vorschaubild beim Teilen, wenn eine Seite kein eigenes hat (Pfad unter themes/haus/assets/)
+  ogImage = "house/winter-nacht.webp"
 
   # Links in der Fußzeile
   [params.social]
@@ -51,6 +52,18 @@ titleCaseStyle = "firstupper"  # sonst „Notizen Und Aufgaben“
   category = "categories"
   series = "series"
 
+# Verwandte Beiträge am Ende eines Artikels
+[related]
+  includeNewer = true
+  threshold = 20
+  toLower = true
+  [[related.indices]]
+    name = "series"
+    weight = 60
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+
 # Menus
 [menus]
   [[menus.main]]
@@ -74,6 +87,10 @@ titleCaseStyle = "firstupper"  # sonst „Notizen Und Aufgaben“
     name = "Archiv"
     url = "/blog/archive/"
     weight = 6
+  [[menus.footer]]
+    name = "Reihen"
+    url = "/series/"
+    weight = 7
   [[menus.footer]]
     name = "Impressum"
     url = "/legal/"

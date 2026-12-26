@@ -1,0 +1,6 @@
+{{- /* Ein Beitrag als Haus. Die Textlänge gibt die Zahl der Geschosse vor, die Kategorie das Haus. */ -}}
+{{- $room := partial "room.html" . }}{{ $plain := sub (div (resources.Get "street/haeuser-tag.webp").Width 268) 1 -}}
+{{- $col := $plain }}{{ with $room }}{{ $col = .house | default $plain }}{{ end -}}
+{{- $w := .WordCount }}{{ $n := cond (lt $w 600) 1 (cond (lt $w 1200) 2 (cond (lt $w 2000) 3 (cond (lt $w 2800) 4 5))) -}}
+<a class="building" href="{{ .RelPermalink }}" tabindex="-1" style="--col:{{ $col }}" data-url="{{ .RelPermalink }}"><i class="roof-part"></i>
+{{- range index (slice (slice 1) (slice 1 3) (slice 1 2 3) (slice 1 2 2 3) (slice 1 2 2 2 3)) (sub $n 1) }}<i class="f{{ . }}"></i>{{ end }}<i class="shop-part"></i></a>

@@ -1,5 +1,6 @@
 ---
 title: "Gedächtnisverlust"
+kurz: "Hermes ohne externes Gedächtnis"
 date: 2026-09-29
 draft: false
 description: "Dreieinhalb Wochen hatten meine Hermes-Agenten ein externes Gedächtnis. Es behielt Falsches, fiel nachts aus und half nie nachweislich."

@@ -1,0 +1,9 @@
+{{- /* Läuft einmal je Bau und nennt Beiträge, denen etwas fehlt */ -}}
+{{- $known := slice }}{{ range hugo.Data.rooms.rooms }}{{ with .category }}{{ $known = $known | append . }}{{ end }}{{ end -}}
+{{- range $p := where site.RegularPages "Section" "blog" }}{{ if ne .Layout "archive" -}}
+{{- if not .Params.categories }}{{ warnf "%s: keine Kategorie, der Beitrag fehlt im Blog" .File.Path }}{{ end -}}
+{{- range .Params.categories }}{{ if not (in $known .) }}{{ warnf "%s: Kategorie %q hat kein Zimmer in rooms.toml" $p.File.Path . }}{{ end }}{{ end -}}
+{{- if not .Description }}{{ warnf "%s: description fehlt" .File.Path }}{{ end -}}
+{{- with .Params.kurz }}{{ if gt (len (split . " ")) 5 }}{{ warnf "%s: kurz hat mehr als fünf Wörter" $p.File.Path }}{{ end }}{{ end -}}
+{{- with .Params.featured_image }}{{ if not ($p.Resources.GetMatch .) }}{{ warnf "%s: Bild %q liegt nicht im Ordner" $p.File.Path . }}{{ end }}{{ end -}}
+{{- end }}{{ end -}}

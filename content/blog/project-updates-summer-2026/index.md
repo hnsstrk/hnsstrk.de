@@ -1,5 +1,6 @@
 ---
 title: "Werkstattbericht"
+kurz: "Neues aus vier Projekten"
 date: 2026-08-06
 draft: false
 description: "Was sich sonst noch getan hat: Vergissmeinnicht 0.3.0, achtundfünfzig neue Wallpaper, ein KI-Hinweis im Splitflap-Theme und ein gehärteter RSS-Leser."

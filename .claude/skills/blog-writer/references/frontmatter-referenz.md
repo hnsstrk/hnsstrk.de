@@ -11,6 +11,7 @@ date: YYYY-MM-DD
 draft: true
 description: "Kurzbeschreibung für SEO und Social Media (max. 160 Zeichen)"
 tags: ["tag1", "tag2"]
+categories: ["Agenten"]
 featured_image: ""
 ---
 ```
@@ -24,6 +25,7 @@ date: YYYY-MM-DD
 draft: true
 description: "Kurzbeschreibung für SEO und Social Media (max. 160 Zeichen)"
 tags: ["tag1", "tag2"]
+categories: ["Agenten"]
 toc: true
 ---
 ```
@@ -37,8 +39,12 @@ toc: true
 | `draft` | Ja | Entwurfsstatus | Immer `true` bei Erstanlage, User setzt auf `false` |
 | `description` | Ja | SEO-Beschreibung | Max. 160 Zeichen, aussagekräftig, in Anführungszeichen |
 | `tags` | Ja | Taxonomie-Tags | Array, lowercase, Bindestriche für Mehrwort-Tags, 3–8 Stück |
+| `categories` | Ja | Zimmer des Hauses, die erste zählt | `Agenten`, `Nachrichten`, `Notizen und Aufgaben`, `Karten und Bilder`, `Tasten und Technik`, `Server und Netz`, `Lernen und Spielen`. Ohne Kategorie erscheint der Beitrag nicht im Blog |
+| `kurz` | Nein | Erklärung zu rätselhaften Titeln | Höchstens fünf Wörter, etwa `Notizzettel für KDE Plasma` zu „Zettelwirtschaft“ |
+| `series` | Nein | Projektname | Verbindet Beiträge zum selben Projekt, exakt gleich schreiben |
+| `status` | Nein | Stand des Projekts | `"abgelegt"` für beendete Projekte |
 | `toc` | Nein | Inhaltsverzeichnis | `true` bei Artikeln > 1.500 Wörter |
-| `featured_image` | Nein | Dateiname des Cover-Bilds | Im gleichen Ordner wie index.md, WebP bevorzugt |
+| `featured_image` | Nein | Dateiname des Cover-Bilds | Im gleichen Ordner wie index.md, WebP bevorzugt. Fehlt es, zeigt die Liste ein Bild aus dem Zimmer |
 
 ## Tag-Konventionen
 

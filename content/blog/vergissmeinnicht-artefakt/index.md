@@ -1,5 +1,6 @@
 ---
 title: "Das dritte Vergissmeinnicht"
+kurz: "Taskwarrior als Claude-Artefakt"
 date: 2026-12-22T17:30:00+01:00
 draft: false
 description: "An einem Nachmittag mit Claude Code ist Vergissmeinnicht ein Claude-Artefakt geworden: Man sagt, was zu tun ist, und jede Änderung lässt sich zurücknehmen."

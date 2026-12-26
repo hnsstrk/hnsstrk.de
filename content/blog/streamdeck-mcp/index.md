@@ -1,5 +1,6 @@
 ---
 title: "Nachgerüstet"
+kurz: "Stream Deck über MCP steuern"
 date: 2026-12-20T15:00:00+01:00
 draft: false
 description: "Mein Stream Deck lässt sich jetzt ausschalten, zeigt Klickzahlen auf den Tasten und kann über MCP von Claude Code umgebaut werden."
