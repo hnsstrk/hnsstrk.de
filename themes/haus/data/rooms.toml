@@ -64,7 +64,7 @@ color = 7
 rect = [340, 524, 136, 170]
 fit = [200, 529, 4.525]
 title = "Im Kinderzimmer wohnen zwei Drachen"
-text = "Sie gehören zu einer Lernseite, die aus einer französischen Lektüre entstanden ist."
+text = "Sie gehören zu einer Lernseite, die aus einer französischen Lektüre entstanden ist. Gespielt wird hier auch."
 
 [[rooms]]
 id = "schaltraum"

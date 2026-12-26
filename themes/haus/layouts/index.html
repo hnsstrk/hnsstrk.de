@@ -16,7 +16,8 @@
     <nav class="spots" aria-label="Zimmer">{{ range $rooms }}<a href="#{{ .id }}"><span>{{ .name }}</span></a>{{ end }}</nav>
     <div class="copy copy-home"><h1>{{ site.Params.claim }}</h1>{{ with site.Params.claimText }}<p>{{ . }}</p>{{ end }}<p class="meta">Scroll durchs Haus oder klick ein Zimmer an. <a href="#latest">Direkt zum Neuesten</a></p></div>
     {{ range $rooms }}{{ $r := . }}{{ $list := slice }}{{ $link := "" }}
-      {{ with .category }}{{ $list = where $posts "Params.categories" "intersect" (slice .) }}{{ $link = printf "/categories/%s/" (urlize .) }}{{ end }}
+      {{/* Erst die Beiträge, die hier wohnen, dann die mit diesem Zimmer als zweiter Kategorie */}}
+      {{ with .category }}{{ $guests := slice }}{{ range where $posts "Params.categories" "intersect" (slice .) }}{{ if eq (index .Params.categories 0) $r.category }}{{ $list = $list | append . }}{{ else }}{{ $guests = $guests | append . }}{{ end }}{{ end }}{{ range $guests }}{{ $list = $list | append . }}{{ end }}{{ $link = printf "/categories/%s/" (urlize .) }}{{ end }}
       {{ if eq .source "recent" }}{{ $list = $posts }}{{ $link = "/blog/" }}{{ end }}
       {{ if eq .source "archived" }}{{ $list = where $posts "Params.status" "abgelegt" }}{{ end }}
       <div class="copy"><h2>{{ .title }}</h2><p>{{ .text }}</p>

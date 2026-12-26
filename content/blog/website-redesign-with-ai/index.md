@@ -8,7 +8,7 @@ tags: ["hugo", "claude-code", "nano-banana", "webdesign", "animation", "bildgene
 toc: true
 featured_image: "haus.webp"
 featured_alt: "Startseite im Winter bei Nacht: ein aufgeschnittenes Miniaturhaus in einer verschneiten Berliner Straße, in jedem Zimmer brennt Licht."
-categories: ["Karten und Bilder"]
+categories: ["Karten und Bilder", "Server und Netz"]
 ---
 
 An der alten Seite, [der mit der Klapptafel](/blog/split-flap-landing-page/), haben mich vor allem die Schriftgrößen gestört, bei den Projekten und im Blog. Ihr fehlte das Feingefühl. Jetzt ist die Seite ein Haus. Man scrollt durch die Zimmer, und jedes Zimmer ist eine Kategorie des Blogs.
