@@ -215,15 +215,33 @@ addEventListener('keydown', e => {
 let touch = null;
 stage.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
 stage.addEventListener('touchmove', e => {
-  if (touch === null || e.touches.length > 1) return;
+  if (e.touches.length > 1) return;
+  // Safari scrolls along despite touch-action and would undo the step
+  if (e.cancelable) e.preventDefault();
+  if (touch === null) return;
   const way = touch - e.touches[0].clientY; if (Math.abs(way) < 32) return;
   touch = null; go(now + Math.sign(way));
-}, { passive: true });
-// Nobody is left between two scenes, whatever moved the page
-let last = scrollY, up = false, rest = 0;
-const land = () => { const y = (scrollY - tour.offsetTop) / H; if (calm || y > END - .01 || Math.abs(y - Math.round(y)) < .01) return; go(y > LAST ? (up ? LAST : END) : Math.round(y)); };
-addEventListener('scroll', () => { if (scrollY !== last) up = scrollY < last; last = scrollY; follow(); clearTimeout(rest); rest = setTimeout(land, 160); }, { passive: true });
-addEventListener('resize', () => { measure(); go(scrollY > at(LAST) + 2 ? END : now); wake(); });
+}, { passive: false });
+// Nobody is left between two scenes, whatever moved the page. A finger on the screen is never overruled,
+// and it takes more than a twitch to get from the list back into the house.
+let last = scrollY, rested = scrollY, held = false, rest = 0;
+const land = () => {
+  if (held) return;
+  const y = (scrollY - tour.offsetTop) / H;
+  if (calm || y > END - .01 || Math.abs(y - Math.round(y)) < .01) { rested = scrollY; return; }
+  go(y > LAST ? (rested >= at(END) - 2 && y < END - .15 ? LAST : END) : Math.round(y));
+};
+const settleSoon = () => { clearTimeout(rest); rest = setTimeout(land, 160); };
+addEventListener('scroll', () => { last = scrollY; follow(); settleSoon(); }, { passive: true });
+addEventListener('touchstart', () => { held = true; }, { passive: true });
+['touchend', 'touchcancel'].forEach(n => addEventListener(n, e => { held = e.touches.length > 0; if (!held) settleSoon(); }, { passive: true }));
+// Phones report a new size whenever their address bar comes or goes. The stage keeps its size then, and so does the position.
+addEventListener('resize', () => {
+  if (innerWidth === W && stage.clientHeight === H) return;
+  const below = last - at(END), leaving = last > at(LAST) + 2;
+  measure(); if (below > 2) scrollTo({ top: at(END) + below, behavior: 'instant' }); else go(leaving ? END : now);
+  wake();
+});
 addEventListener('themechange', () => { dress(); wake(); });
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse = { x: e.clientX / W - .5, y: e.clientY / H - .5 }; }, { passive: true });
 new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) { wake(); mark(); settle(); } else $$('.stage video').forEach(v => v.pause()); }).observe(tour);
