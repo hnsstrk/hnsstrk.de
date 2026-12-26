@@ -16,7 +16,8 @@ let W, H, box, wide, small, cover, paint, now = 0, cam, flight = null, cityShow 
 let mouse = { x: 0, y: 0 }, drift = { x: 0, y: 0 };
 
 function measure() {
-  W = innerWidth; H = stage.clientHeight;
+  // Not innerWidth: that includes the scrollbar, and the canvas would be squeezed against the street
+  W = stage.clientWidth; H = stage.clientHeight;
   small = matchMedia('(max-width:820px),(max-aspect-ratio:11/10)').matches; const right = PLATE.x + PLATE.w, bottom = PLATE.y + PLATE.h;
   box = { w: W, h: small ? H * .56 : H };
   if (small) {
@@ -127,7 +128,7 @@ function dress() {
 // What is in the air. Petals and leaves come from the trees, snow from the sky, fireflies from the garden.
 // Trees and chimneys are given in pixels of the street picture.
 const trees = [[85, 395, 482], [275, 400, 503], [485, 400, 528], [1085, 385, 470], [1300, 410, 540]];
-const chimneys = [[738, 76, 1], [1018, 70, 1], [552, 146, .8], [405, 178, .75], [97, 170, .75], [253, 258, .7], [1213, 200, .6], [1296, 182, .65]];
+const chimneys = [[738, 80, 1], [1018, 70, 1], [553, 146, .8], [407, 177, .75], [100, 169, .75], [254, 257, .7], [1215, 200, .6], [1297, 181, .65]];
 const kinds = {
   fruehling: { n: 48, size: 2.9, colours: ['#f2b8c6', '#f7d3db', '#e79db0'] },
   sommer: { n: 16, size: 1.5 },
@@ -236,12 +237,14 @@ addEventListener('scroll', () => { last = scrollY; follow(); settleSoon(); }, { 
 addEventListener('touchstart', () => { held = true; }, { passive: true });
 ['touchend', 'touchcancel'].forEach(n => addEventListener(n, e => { held = e.touches.length > 0; if (!held) settleSoon(); }, { passive: true }));
 // Phones report a new size whenever their address bar comes or goes. The stage keeps its size then, and so does the position.
-addEventListener('resize', () => {
-  if (innerWidth === W && stage.clientHeight === H) return;
+const resized = () => {
+  if (stage.clientWidth === W && stage.clientHeight === H) return;
   const below = last - at(END), leaving = last > at(LAST) + 2;
   measure(); if (below > 2) scrollTo({ top: at(END) + below, behavior: 'instant' }); else go(leaving ? END : now);
   wake();
-});
+};
+// A scrollbar that appears or vanishes changes the stage without a resize event
+addEventListener('resize', resized); new ResizeObserver(resized).observe(stage);
 addEventListener('themechange', () => { dress(); wake(); });
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse = { x: e.clientX / W - .5, y: e.clientY / H - .5 }; }, { passive: true });
 new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) { wake(); mark(); settle(); } else $$('.stage video').forEach(v => v.pause()); }).observe(tour);
