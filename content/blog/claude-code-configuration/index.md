@@ -32,7 +32,7 @@ Die Community ist sich in einem Punkt erstaunlich einig: **Kürze ist Tugend.**
 
 Forschungsergebnisse zeigen, dass Claude konsistent etwa 150 bis 200 Instruktionen befolgen kann. Claudes eigener System-Prompt verbraucht davon bereits rund 50. Jede weitere Zeile in der `CLAUDE.md` konkurriert mit allen anderen um Aufmerksamkeit — und die Befolgungsrate sinkt gleichmäßig mit jeder Zeile, die hinzukommt.
 
-Eine bewährte Faustregel: **Unter 60 Zeilen für die Root-Datei, maximal 300 Zeilen insgesamt.** Für jede Zeile lohnt sich die Frage: *Würde Claude ohne diese Zeile einen Fehler machen?* Wenn nicht, gehört sie gestrichen.
+Die [Dokumentation](https://code.claude.com/docs/en/memory) nennt als Richtwert: **unter 200 Zeilen je Datei.** Kürzer ist besser. Für jede Zeile lohnt sich die Frage: *Würde Claude ohne diese Zeile einen Fehler machen?* Wenn nicht, gehört sie gestrichen.
 
 Ausführlichere Anleitungen — Projektstruktur, Build-Prozesse, Konventionen — lassen sich in separate Dateien auslagern und per Import referenzieren. Das hält die Hauptdatei schlank und trotzdem vollständig.
 
@@ -78,17 +78,9 @@ Jede Markdown-Datei in diesen Verzeichnissen wird automatisch beim Sitzungsstart
 
 ### Wann Rule-Datei, wann CLAUDE.md?
 
-Die Faustregel: Wenn eine Instruktion **thematisch eigenständig** ist und **länger als 10 Zeilen**, gehört sie in eine eigene Rule-Datei. Die `CLAUDE.md` verweist dann per `@`-Import darauf:
+Die Faustregel: Wenn eine Instruktion **thematisch eigenständig** ist und **länger als 10 Zeilen**, gehört sie in eine eigene Rule-Datei. In der `CLAUDE.md` braucht sie keinen Eintrag, denn Dateien in `.claude/rules/` werden von selbst geladen. In einer früheren Fassung standen hier `@`-Importe. Die sind für diesen Ordner überflüssig.
 
-```markdown
-## Rules
-
-@rules/commit-conventions.md
-@rules/testing-standards.md
-@rules/api-design.md
-```
-
-Die `CLAUDE.md` bleibt dadurch ein schlankes Inhaltsverzeichnis, während die Details modular daneben liegen. Das hat einen weiteren Vorteil: Einzelne Rules lassen sich unabhängig aktualisieren, ohne die Hauptdatei anzufassen.
+Wichtig dabei: Aufteilen spart keinen Kontext. Eine Rule ohne Pfadangabe ist genauso in jeder Sitzung dabei wie eine Zeile in der `CLAUDE.md`. Das hat einen weiteren Vorteil: Einzelne Rules lassen sich unabhängig aktualisieren, ohne die Hauptdatei anzufassen.
 
 ### Pfadbasierte Rules
 
@@ -135,7 +127,7 @@ Erlaubte Typen: feat, fix, docs, style, refactor, test, chore
 - Keine generierten Dateien committen (build/, dist/)
 ```
 
-22 Zeilen, ein klar abgegrenztes Thema. In der `CLAUDE.md` braucht es dafür nur eine einzige Zeile: `@rules/commit-conventions.md`.
+Rund 20 Zeilen, ein klar abgegrenztes Thema. Die Datei liegt in `.claude/rules/` und wird damit geladen.
 
 ## settings.json — die andere Hälfte der Konfiguration
 
@@ -179,7 +171,7 @@ Bei identischen Einträgen in mehreren Dateien werden Array-Werte zusammengefüh
 }
 ```
 
-Dieses Setup erlaubt lesende Operationen ohne Rückfrage, blockiert destruktive Befehle und Secrets-Zugriff grundsätzlich, und akzeptiert Datei-Edits automatisch. Claude kann `rm -rf` nicht ausführen — nicht weil eine Instruktion es verbietet, sondern weil die Berechtigung technisch fehlt.
+Dieses Setup erlaubt lesende Operationen ohne Rückfrage, blockiert destruktive Befehle und Secrets-Zugriff grundsätzlich, und akzeptiert Datei-Edits automatisch. Claude kann `rm` damit nicht direkt aufrufen. Wasserdicht ist das nicht: Ein Skript, das selbst Dateien löscht, läuft trotzdem. Dagegen hilft nur eine Sandbox und eine Sicherung.
 
 ### Wildcard-Syntax
 
@@ -223,7 +215,7 @@ Statt in die `CLAUDE.md` zu schreiben: *"Führe nach jedem Edit Prettier aus"*, 
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.file_path' | xargs prettier --write"
+            "command": "prettier --write \"$(jq -r .tool_input.file_path)\""
           }
         ]
       }
@@ -232,7 +224,7 @@ Statt in die `CLAUDE.md` zu schreiben: *"Führe nach jedem Edit Prettier aus"*, 
 }
 ```
 
-Dieser Hook formatiert jede bearbeitete Datei automatisch. Kein Instruktionsbudget verbraucht, kein Risiko, dass Claude die Anweisung übersieht.
+Dieser Hook formatiert jede bearbeitete Datei automatisch. Kein Instruktionsbudget verbraucht, kein Risiko, dass Claude die Anweisung übersieht. Die Anführungszeichen um den Pfad sind nötig, sonst scheitert der Hook an Dateinamen mit Leerzeichen.
 
 ### Praxisbeispiel: Destruktive Befehle blockieren
 
@@ -247,7 +239,7 @@ Ein PreToolUse-Hook, der `rm -rf` abfängt und `trash` vorschlägt:
         "hooks": [
           {
             "type": "command",
-            "command": "bash -c 'CMD=$(cat | jq -r .tool_input.command); if echo \"$CMD\" | grep -q \"rm -rf\"; then echo \"Bitte trash statt rm -rf verwenden\" >&2; exit 2; fi'"
+            "command": "bash ~/.claude/hooks/block-rm.sh"
           }
         ]
       }
@@ -255,6 +247,20 @@ Ein PreToolUse-Hook, der `rm -rf` abfängt und `trash` vorschlägt:
   }
 }
 ```
+
+Das Skript dazu:
+
+```bash
+#!/bin/bash
+# ~/.claude/hooks/block-rm.sh
+cmd=$(jq -r '.tool_input.command')
+if grep -Eq '(^|[;&|[:space:]])rm[[:space:]]+(-[a-zA-Z]+[[:space:]]+)*-[a-zA-Z]*[rR]' <<< "$cmd"; then
+  echo "Bitte trash statt rm -r verwenden" >&2
+  exit 2
+fi
+```
+
+Hier stand früher eine Suche nach dem Text `rm -rf`. An `rm -fr` und `rm -r -f` ging sie vorbei.
 
 Exit-Code 2 blockiert die Aktion und gibt Claude ein Feedback, warum. Claude kann dann den Befehl anpassen. Exit-Code 0 bedeutet "alles in Ordnung", andere Codes erzeugen Warnungen, blockieren aber nicht.
 
@@ -328,14 +334,9 @@ Kein öffentliches Produkt, keine externen Nutzer.
 - Sprache: Code + Commits auf Englisch
 - Commits: Conventional Commits (feat/fix/docs/refactor)
 - Neue Komponenten brauchen Tests
-
-## Rules
-
-@rules/api-design.md
-@rules/testing-standards.md
 ```
 
-38 Zeilen. Alles, was Claude für den Einstieg braucht, steht hier. Die Details zu API-Design und Testing-Standards liegen in ausgelagerten Rule-Dateien — zwei `@`-Imports statt 60 zusätzliche Zeilen.
+Gut 30 Zeilen. Alles, was Claude für den Einstieg braucht, steht hier. Die Details zu API-Design und Tests liegen in `.claude/rules/`, am besten mit Pfadangabe, damit sie nur bei passenden Dateien geladen werden.
 
 ## Anti-Patterns: Vorher und Nachher
 
@@ -378,7 +379,7 @@ Web-App für Zeiterfassung...
 (weitere 20 Zeilen Hotfix-Historie)
 ```
 
-**Nachher** — 38 Zeilen in der Hauptdatei:
+**Nachher** — gut 30 Zeilen in der Hauptdatei:
 
 Die Code-Style-Regeln wandern in `.prettierrc` und `.eslintrc` (wo sie vom Linter durchgesetzt werden, nicht von Claude interpretiert). Die Sicherheitsregeln wandern in `settings.json` (wo sie technisch erzwungen werden). Die Formatting-Anweisungen werden zu einem PostToolUse-Hook. Die Hotfix-Historie wird gelöscht — was noch relevant ist, steht in den Memory-Dateien.
 
@@ -438,6 +439,90 @@ graph TD
 ```
 
 Die drei Säulen: **Instruktionen** steuern, was Claude wissen soll. **Berechtigungen** steuern, was Claude darf. **Memory** speichert, was Claude gelernt hat. Jede Säule hat ihre eigene Vererbungskette von global nach lokal.
+
+## Mehrere Werkzeuge, eine Quelle
+
+*Ergänzt am 26. Dezember 2026.*
+
+Andere KI-Werkzeuge lesen `AGENTS.md`. Claude Code liest `CLAUDE.md`. Wer beides benutzt und zwei Dateien pflegt, hat bald zwei verschiedene Regelwerke. Mir ist das passiert.
+
+Seitdem stehen die gemeinsamen Regeln in der `AGENTS.md`. Die `CLAUDE.md` holt sie mit einem Import herein und ergänzt nur, was allein Claude Code betrifft:
+
+```markdown
+@AGENTS.md
+
+## Nur Claude Code
+
+- Subagenten nur für unabhängige Teilaufgaben
+```
+
+## Mit einer KI nachbauen
+
+Die eigene Konfiguration räumt am besten die KI auf, die damit arbeitet. Entscheiden muss man selbst.
+
+### Was man braucht
+
+- ein KI-Werkzeug für die Kommandozeile mit Anweisungsdatei, bei mir Claude Code
+- alle Anweisungsdateien in Git oder in einer Kopie
+- ein paar Sitzungen, in denen etwas schieflief
+
+### Der Auftrag
+
+Der Auftrag ist aus dem abgeleitet, was bei mir heute läuft. Am Stück erprobt habe ich ihn nicht.
+
+```prompt
+Prüfe meine Anweisungsdateien für dich: die globale, die im Projekt, alle ausgelagerten Regeln, Hooks und Berechtigungen. Ändere noch nichts.
+
+Lies zuerst die aktuelle Dokumentation deines Werkzeugs dazu, wo welche Datei liegt und wann sie geladen wird. Verlass dich nicht auf dein Gedächtnis.
+
+Finde
+- Regeln, die sich widersprechen oder an mehreren Stellen stehen. Nenn alle Stellen.
+- Veraltetes: Dateien, Befehle und Namen, die es nicht mehr gibt. Prüf jeden einzelnen.
+- Regeln, die ein Formatierer, ein Test oder eine Berechtigung zuverlässiger durchsetzt.
+- Anweisungen, die du auch ohne die Zeile befolgen würdest.
+- Regeln, die nur für bestimmte Dateien gelten und trotzdem immer geladen werden.
+
+Vorschlagen
+- Eine Tabelle: Regel, Fundstelle, behalten, streichen oder verschieben, ein Satz Begründung.
+- Jede Regel steht danach an genau einer Stelle. Gemeinsame Regeln für mehrere Werkzeuge kommen in AGENTS.md.
+- Warte auf meine Entscheidung.
+
+Umsetzen
+- Je Thema ein Commit.
+- Zu jedem Hook gehören Testfälle: was er abweisen muss, was er durchlassen muss, und was bei einem Fehler im Hook selbst passiert.
+- Bevor ein Hook etwas blockieren darf, spielst du ihn gegen echte Befehle oder Sitzungen aus der letzten Zeit durch und nennst mir die Zahl der Fehlalarme.
+- Zeig mir am Ende, wie viele Zeilen in jeder Sitzung geladen werden, vorher und nachher.
+```
+
+### Die Reihenfolge
+
+1. Alles sichern.
+2. Die Tabelle erstellen lassen und durchgehen.
+3. Erst streichen, dann zusammenlegen, zuletzt Hooks.
+4. Eine neue Sitzung starten und mit einer gewöhnlichen Aufgabe prüfen, ob sich etwas verschlechtert hat.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Zwei Werkzeuge arbeiteten nach verschiedenen Regeln | `AGENTS.md` und `CLAUDE.md` wurden getrennt gepflegt | eine gemeinsame Quelle |
+| Eine Änderung wirkte nur manchmal | dieselbe Regel stand an sechs Stellen | jede Regel an einer Stelle |
+| Ein geplanter Hook hätte bei 1.514 von 3.392 Antworten blockiert, immer zu Unrecht | die Idee klang gut und war nicht gemessen | erst an echten Sitzungen durchspielen |
+| Ein Löschschutz ließ `rm -fr` durch | geprüft wurde eine einzige Schreibweise | Testfälle |
+
+Der Hook aus der dritten Zeile ist deshalb nie in Betrieb gegangen.
+
+### Die Prüfliste
+
+- Keine Anweisungsdatei hat mehr als 200 Zeilen.
+- Keine Regel steht doppelt.
+- Jeder genannte Pfad und Befehl existiert.
+- Jeder Hook hat mindestens einen Fall, der durchgehen muss.
+- In einer neuen Sitzung kann die KI auf Nachfrage die drei wichtigsten Regeln nennen.
+
+### Was es nicht kann
+
+Auch eine gute Anweisung wird manchmal übersehen. Was auf keinen Fall passieren darf, gehört in Berechtigungen und Sicherungen.
 
 ## Fazit
 

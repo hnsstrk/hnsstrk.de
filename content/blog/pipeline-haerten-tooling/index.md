@@ -18,6 +18,16 @@ Neue Fähigkeiten in eine Agenten-Pipeline zu bauen ist einfach — ein Skill hi
 Ein Multi-Source-Recherche-Skill (last30flames) wird in die Pipeline aufgenommen — aber ausschließlich über einen Subagenten, der 38k Token Rohmaterial zu einem 0,7k-Block verdichtet (Faktor ~58). Loop-Konventionen als globale Rule geben jeder Automatisierung explizite Stop-Bedingungen und ein Progress-Log. Und ein oft vergessener `task sync` wird zur festen Regel — vor der ersten und nach der letzten Task-Operation, auf jedem Rechner. Verbindendes Prinzip: Fähigkeit hinzufügen, ohne Robustheit zu verlieren.
 {{< /tldr >}}
 
+{{< callout type="info" title="Stand Dezember 2026" >}}
+Von den drei Änderungen hat die zweite überdauert, wenn auch kürzer. Der Rest ist überholt:
+
+- `last30flames` benutze ich nicht mehr. Der kostenpflichtige Dienst dahinter kommt nur noch zum Einsatz, wenn die gewöhnliche Suche nichts findet.
+- Aus den Loop-Regeln ist ein einziger Satz in meinen allgemeinen Arbeitsregeln geworden: Tritt derselbe Fehler zweimal ohne neue Erkenntnis auf, wird angehalten und gemeldet.
+- Der Abgleich der Aufgaben läuft heute automatisch. Das ist zuverlässiger als eine Regel, an die jemand denken muss.
+
+Der [Auftrag am Ende](#mit-einer-ki-nachbauen) behandelt deshalb nur Schleifen und geplante Läufe.
+{{< /callout >}}
+
 ## Ausgangslage
 
 Die Recherche-Pipeline, um die es geht, wurde in zwei früheren Posts beschrieben: [Vom Prototyp zur Pipeline](/blog/youtube-skill-evolution/) über die Skill-Evolution und [Research-Pipeline härten](/blog/research-pipeline-hardening/) über drei aus einem Hype-Repo destillierte Härtungs-Patterns. Kurz zusammengefasst: Skills wie `youtube-analyze` und `web-recherche` verwandeln externe Quellen in strukturierte Notizen; ein `wissen-manager`-Skill synthetisiert daraus kuratierte Wissens-Seiten nach dem [Karpathy-Wiki-Muster](/blog/obsidian-llm-wiki/); die Karpathy-Subagenten prüfen vor und nach jeder Aufgabe.
@@ -114,6 +124,79 @@ Die Lösung ist eine Verhaltensregel, kein Code — verankert als Core Rule im T
 > worth reporting — but never block the actual task work on a failed sync.
 
 Zwei Feinheiten stecken darin. Eine reine Lese-Sitzung braucht nur den initialen Sync — kein Push, wenn nichts geändert wurde. Und ein *gescheiterter* Sync (etwa weil der Server offline ist) wird gemeldet, blockiert aber nie die eigentliche Arbeit. Robustheit heißt hier: die Regel darf selbst kein neuer Single Point of Failure werden.
+
+## Mit einer KI nachbauen
+
+*Ergänzt am 26. Dezember 2026.*
+
+Es geht um alles, was von allein läuft: ein Skript jede Nacht, ein Agent, der eine Liste abarbeitet, eine Überwachung.
+
+### Was man braucht
+
+- eine Aufgabe, die regelmäßig anfällt und deren Ergebnis sich prüfen lässt
+- einen Rechner, der zur passenden Zeit läuft, mit systemd oder cron
+- einen Weg, auf dem eine Meldung ankommt, die man auch liest
+
+### Der Auftrag
+
+Der Auftrag ist aus dem abgeleitet, was bei mir heute läuft. Am Stück erprobt habe ich ihn nicht.
+
+```prompt
+Bau mir einen wiederkehrenden Lauf für diese Aufgabe: [Aufgabe]. Sag mir zuerst, ob sie sich dafür eignet. Sie muss oft genug vorkommen, ein prüfbares Ergebnis haben und den Aufwand wert sein.
+
+Leg vor dem Bauen fest und schreib es oben ins Skript
+- Fertig ist der Lauf, wenn: [prüfbares Ergebnis].
+- Obergrenzen für Durchgänge, Zeit und Kosten.
+- Tritt derselbe Fehler zweimal ohne neue Erkenntnis auf, endet der Lauf mit einer Meldung.
+- Was der Lauf nie allein entscheidet: löschen, senden, veröffentlichen, bezahlen.
+
+Bauen
+- Ist eine Obergrenze erreicht, endet die Schleife ganz. Nicht nur den einen Eintrag überspringen und weiterlaufen.
+- Zähler dürfen nicht in einer Subshell stehen, sonst sind sie danach wieder null.
+- Setze für Zahlen und Sortierung LC_ALL=C, sonst rechnet awk auf einem deutschen System mit Komma.
+- Jeder Aufruf nach außen hat ein Zeitlimit, das zur echten Dauer passt. Miss die Dauer vorher.
+- Ein zweiter Start beendet sich, solange der erste noch läuft.
+- Ein abgebrochener Lauf kann wiederholt werden, ohne etwas doppelt zu tun.
+
+Melden
+- Jeder Lauf schreibt eine Zeile: Beginn, Ende, was erledigt wurde, was offen ist.
+- Erfolg heißt, dass das Ergebnis geprüft ist. Ein Rückgabewert von null reicht nicht.
+- Eine getrennte Überwachung meldet sich, wenn diese Zeile ausbleibt. Sie läuft nach Möglichkeit auf einem anderen Rechner.
+
+Testen
+- Führ jede Grenze einmal absichtlich herbei: zu viele Durchgänge, Zeit abgelaufen, zweimal derselbe Fehler, Netz weg, doppelter Start. Zeig mir zu jedem Fall die Meldung.
+- Schalte den Lauf einmal ganz ab und zeig mir, dass die Überwachung es merkt.
+```
+
+### Die Reihenfolge
+
+1. Die Aufgabe ein paarmal von Hand mit der KI erledigen.
+2. Fertig-Bedingung und Grenzen aufschreiben.
+3. Das Skript bauen und die Grenzen testen.
+4. Eine Woche laufen lassen und jeden Tag hineinschauen.
+5. Erst danach sich selbst überlassen.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Die Grenze war erreicht, und die Schleife lief weiter | `continue` statt `break` | Schleife ganz beenden |
+| Der Zähler stand immer auf null | er wurde in einer Subshell erhöht | im Auftrag genannt |
+| Eine Grenze griff auf einem Rechner und auf dem anderen nicht | `awk` schrieb Zahlen mit Komma | `LC_ALL=C` |
+| Der Abgleich brach regelmäßig ab | zehn Sekunden Zeitlimit waren zu knapp | vorher messen |
+| Eine Überwachung schwieg, als sie gebraucht wurde | sie war nie im Fehlerfall getestet | jede Grenze herbeiführen |
+
+### Die Prüfliste
+
+- Jede Grenze hat einmal ausgelöst.
+- Eine Meldung ist auf dem eigenen Telefon angekommen.
+- Zwei gleichzeitige Starts ergeben einen Lauf.
+- Nach einem Abbruch lässt sich der Lauf wiederholen.
+- Der ausgebliebene Lauf wurde gemeldet.
+
+### Was es nicht kann
+
+Eine Schleife macht eine unklare Aufgabe nicht klarer. Lässt sich nicht sagen, wann sie fertig ist, bleibt sie besser Handarbeit.
 
 ## Was die drei verbindet
 

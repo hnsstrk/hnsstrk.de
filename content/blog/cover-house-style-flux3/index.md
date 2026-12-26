@@ -15,6 +15,10 @@ Die Titelbilder meiner Rollenspiel-Seite [online-resources.de](https://online-re
 
 <!--more-->
 
+{{< callout type="info" title="Stand Dezember 2026" >}}
+Seit dem 6. Dezember benutze ich den Nachfolger FLUX 3.1 Image. Der Ablauf ist geblieben, drei Dinge haben sich geändert: Rahmen werden in Werten von 0 bis 1 angegeben statt von 0 bis 1000, die Websuche des Modells ist ab Werk aus, und OpenRouter ist als Ausweichweg weggefallen. Die Preise unten gelten für den Oktober.
+{{< /callout >}}
+
 ## Siebzehn Läufe für eine Tür
 
 Im August habe ich hier [unter dem Titel „Heimarbeit“ über die lokale Bilderzeugung geschrieben](/blog/ai-services-local-first/): Die Cover entstehen lokal, mit [ComfyUI](https://github.com/Comfy-Org/ComfyUI) und Flux.2 Klein auf Ganymed, und für den Rest standen [OpenRouter](https://openrouter.ai/) und die Schnittstelle von [Black Forest Labs](https://bfl.ai/) auf der Liste. Die Liste ist inzwischen abgearbeitet, nur anders als gedacht.
@@ -162,6 +166,81 @@ python3 nachbearbeiten.py gamma entwurf.webp vorbild.webp entwurf-dunkel.webp
 ```
 
 Drittens ist Edric auf seiner Setkarte über fünfzig. Er ist vierzig und früh ergraut. Zwei Bearbeitungsläufe sollten ihn verjüngen; der erste hat das Gesicht etwas geglättet und die Brauen gedunkelt, der zweite hat gar nichts mehr bewirkt. Die leicht verjüngte Fassung ist jetzt die gültige.
+
+## Mit einer KI nachbauen
+
+*Ergänzt am 26. Dezember 2026.*
+
+Das Verfahren hängt nicht an einem Anbieter. Es braucht nur ein Bildmodell, das Vorlagen annimmt.
+
+### Was man braucht
+
+- ein Bildmodell, das mehrere Bilder als Vorlage versteht, bei mir FLUX
+- eine KI, die Skripte schreibt, die Schnittstelle bedient und Bilder ansehen kann
+- eine Ausgabengrenze beim Anbieter, für den Anfang reichen fünf Euro
+- eine Liste der Motive und Figuren
+
+### Der Auftrag
+
+Der Auftrag ist aus dem abgeleitet, was bei mir heute läuft. Am Stück erprobt habe ich ihn nicht.
+
+```prompt
+Hilf mir, eine Reihe von Titelbildern in einem gemeinsamen Zeichenstil zu machen. Lies zuerst die aktuelle Dokumentation des Bildmodells: Formate, Vorlagen, Rahmen, Mindestgrößen, Preise.
+
+Regeln
+- Den Schlüssel liest das Skript aus der Umgebung. Er steht nie in einer Datei des Projekts.
+- Nenn mir vor jeder Runde Zahl und Preis der Läufe und warte auf mein Ja.
+- Zu jedem Bild speicherst du Auftrag, Vorlagen, Modell und Kosten.
+
+Schritt 1, Stil
+- Mach drei Entwürfe desselben Motivs in verschiedenen Techniken. Ich wähle aus.
+- Aus dem gewählten wird das Stilbild. Es geht bei jedem Lauf als erste Vorlage mit und wird nie durch ein fertiges Titelbild ersetzt.
+- Schreib einen festen Absatz dazu: Strich, Farbe, Licht. Dazu der Satz, dass aus dem Stilbild nur Technik, Farben und Licht übernommen werden, aber keine Personen, Kleidung oder Gegenstände.
+
+Schritt 2, Figuren
+- Zeichne alle wiederkehrenden Figuren zuerst gemeinsam in ein Bild, von derselben Hand.
+- Ich prüfe Alter, Haare und besondere Merkmale jeder Figur.
+- Schneide jede Figur aus und mach daraus ein Blatt mit Vorder-, Seiten- und Rückansicht und Gesicht. Alle Blätter haben dieselbe Aufteilung. Achte auf die Mindestgröße für Vorlagen.
+
+Schritt 3, Bilder
+- Entwurf in kleiner Auflösung: Stilbild, dann die Blätter der Figuren, dann die Szene.
+- Je Lauf nur eine Änderung. Stimmt nach drei Läufen der Aufbau nicht, flick nicht weiter, sondern schlag einen anderen Aufbau vor.
+- Erst das abgenommene Bild wird in voller Auflösung neu erzeugt, mit dem Entwurf als einziger Vorlage. Nicht hochrechnen.
+- Gleich die Helligkeit danach mit einem Skript an das Stilbild an.
+- Sieh dir jedes Bild selbst an, bevor du es zeigst: Hände, Zahl der Figuren, falsche Schrift, gemalte Signaturen, Papierränder.
+- Leg am Ende alle Bilder verkleinert nebeneinander. Eines, das herausfällt, nennst du.
+```
+
+### Die Reihenfolge
+
+1. Erst der Stil, an einem einzigen Motiv.
+2. Dann die Figuren, alle in einem Bild.
+3. Zwei Titelbilder bis zum Ende durchziehen.
+4. Danach der Rest.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Fünfzehn Läufe ohne brauchbares Bild | immer am selben Aufbau geflickt | nach drei Läufen neu ansetzen |
+| Die Messwerte stimmten, das Bild gefiel nicht | gemessen statt angesehen | ich wähle den Stil |
+| Der Text änderte den Stil nicht | die Vorlage bestimmt die Technik | Stilbild neu zeichnen |
+| Fremde Kleidung im neuen Bild | aus dem Stilbild übernommen | ein Satz verbietet es |
+| Fünf Figuren sahen nach fünf Zeichnern aus | jede hatte eine eigene Vorlage | erst ein Gruppenbild |
+| Zwei Vorlagen wurden abgewiesen | unter 256 Pixel breit | Mindestgröße |
+| Alles in kleiner Auflösung fertig, dann noch einmal | hochgerechnet | erst abnehmen, dann groß erzeugen |
+
+### Die Prüfliste
+
+- Nebeneinander sehen die Bilder nach einem Zeichner aus.
+- Jede Figur ist ohne Bildunterschrift zu erkennen.
+- Kein Bild hat eine Signatur oder unlesbare Schrift.
+- Zu jedem Bild sind Auftrag und Vorlagen gespeichert.
+- Die Kosten stimmen mit der Abrechnung überein.
+
+### Was es nicht kann
+
+Zwei Bilder einer Figur sind sich ähnlich, aber nie gleich. Und Szenen mit Gewalt lehnen viele Anbieter ab, auch wenn sie nur zu einem Rollenspiel gehören.
 
 ## Stand am Abend
 

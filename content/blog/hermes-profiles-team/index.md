@@ -19,6 +19,8 @@ Seit Ende August redet mich ein Sprachmodell mit „der gnädige Herr“ an. Ein
 Auf meinen Rechnern läuft der Hermes-Agent mit sechs Profilen, jedes mit eigener Persona in einer Datei namens `SOUL.md`: Hermann, Wilfried, Sabine, Niklas, Dietrich und Balthasar. Vier davon reichen sich auf einem Server Aufträge über ein Kanban-Board weiter, mit Prüfung und Nachbesserung. Die Persona ändert den Ton und sonst nichts — was die sechs tun sollen, steht woanders, und genau an dieser Grenze bin ich mehrfach gescheitert.
 {{< /tldr >}}
 
+*Nachtrag vom 26. Dezember 2026: Inzwischen sind es zwölf Profile, und die Modelle in der Tabelle weiter unten haben sich größtenteils geändert. Der Aufbau ist gleich geblieben.*
+
 ## Eine Datei für den Charakter
 
 [Hermes](https://hermes-agent.nousresearch.com/) ist ein quelloffener Agent von Nous Research: ein Programm, das ein Sprachmodell mit Werkzeugen, Gedächtnis und Zeitplan ausstattet und es über Terminal, Desktop-App oder Telegram erreichbar macht. Man kann davon [mehrere Profile](https://hermes-agent.nousresearch.com/docs/user-guide/profiles) anlegen. Jedes Profil hat ein eigenes Gedächtnis (Notizen, die über Sitzungen hinweg erhalten bleiben), eigene Skills (abrufbare Anleitungen für wiederkehrende Aufgaben), einen eigenen Gesprächsverlauf — und eine Datei [`SOUL.md`](https://hermes-agent.nousresearch.com/docs/user-guide/features/personality). Sie geht als Erstes in den System-Prompt, den Anweisungstext, der jedem Gespräch vorangestellt wird, und legt fest, wer da spricht.
@@ -196,7 +198,7 @@ Der Rest lief ohne mich. Wilfried lieferte, Sabine gab zurück, Wilfried bessert
 
 Vor diesem Lauf hatte ich den Kreislauf am selben Abend zweimal ohne Telegram getestet. Im ersten Test hatte ich den Fehler noch eingebaut, damit Sabine etwas zum Zurückgeben hat. Im zweiten fand sie an Wilfrieds Vermerk drei echte Mängel von allein.
 
-Bis zu diesem Abend war es allerdings ein Stück: Noch am 13. September standen die Kanban-Werkzeuge in keinem einzigen Profil zur Verfügung. Freigeschaltet werden sie nur über den obersten Schlüssel `toolsets` der Konfiguration:
+Bis zu diesem Abend war es allerdings ein Stück: Noch am 13. September standen die Kanban-Werkzeuge in keinem einzigen Profil zur Verfügung. Freigeschaltet habe ich sie über den obersten Schlüssel `toolsets` der Konfiguration. (In neueren Fassungen geht es auch je Zugang unter `platform_toolsets`.)
 
 ```yaml
 toolsets: [hermes-cli, kanban]
@@ -247,6 +249,84 @@ Die Persona war es also nicht. Im dritten Lauf heute Abend stand im Auftrag der 
 Das passt zu dem Befund vom 25. August. Damals bekamen Hermann und Dietrich dieselbe Frage zu einer Funktion mit 400 Zeilen, je zweimal. Der eine riet davon ab, „mit dem Brecheisen“ heranzugehen, der andere nannte das Neuschreiben „nur neuer Murks mit frischem Lack“ — und alle vier Antworten empfahlen fachlich dasselbe. Die `SOUL.md` bestimmt den Ton und ändert am Verhalten nichts.
 
 Den Satz zum Verteilen schreibe ich deshalb künftig selbst in den Auftrag. Im Profil steht dazu nichts.
+
+## Mit einer KI nachbauen
+
+*Ergänzt am 26. Dezember 2026.*
+
+Vorweg: Sechs Figuren machen vor allem Spaß. Für die meisten Aufgaben reicht ein einziger Agent. Eine zweite Rolle lohnt sich, wenn sie etwas anderes darf als die erste, zum Beispiel fremde Seiten lesen, aber nichts in die Notizen schreiben.
+
+### Was man braucht
+
+- [Hermes](https://hermes-agent.nousresearch.com/) oder ein anderes Programm, das mehrere getrennte Agenten kennt
+- einen Zugang zu einem Sprachmodell mit Ausgabengrenze
+- eine KI, die Konfigurationsdateien lesen und schreiben kann
+- eine Aufgabe, die wirklich zwei Rollen braucht
+
+### Der Auftrag
+
+Der Auftrag ist aus dem abgeleitet, was bei mir heute läuft. Am Stück erprobt habe ich ihn nicht.
+
+```prompt
+Richte mir zwei Agenten ein: einen, der recherchiert, und einen, der prüft. Lies zuerst die Dokumentation der installierten Fassung und sichere die vorhandene Konfiguration.
+
+Charakter und Aufgabe trennen
+- Die Datei mit der Persona beschreibt nur, wie der Agent spricht. Höchstens 400 Token.
+- Was er tun soll, steht in der Arbeitsanweisung. Was er darf, steht in der Konfiguration.
+- Frag mich nach Anrede, Tonfall und drei typischen Sätzen. Erfinde keine Marotten dazu.
+
+Einrichten
+- Ein neuer Agent übernimmt nichts vom ersten. Setze Modell, Zugang, Werkzeuge und Sprache bei jedem ausdrücklich.
+- Jeder bekommt nur die Werkzeuge, die er braucht. Der Rechercheur liest fremde Seiten und schreibt nur in seinen eigenen Ordner.
+- Änderungen an Gedächtnis und Anleitungen legt der Agent mir zur Freigabe vor.
+- Ändere in Konfigurationsdateien nur einzelne Zeilen, damit Kommentare erhalten bleiben.
+
+Zusammenarbeit
+- Übergeben wird über Aufgabenkarten und nicht über Nachrichten im Chat. Jede Karte nennt Auftrag, Ablageort und wer als Nächstes dran ist.
+- Der Prüfer bekommt das Ergebnis im Wortlaut und nicht als Zusammenfassung. Er hält jede Aussage gegen ihre Quelle und gibt zurück, statt selbst zu ändern.
+- Höchstens zwei Nachbesserungen, danach entscheide ich.
+- Geprüft wird nur, wenn der Auftrag es verlangt.
+
+Nachweisen
+- Lies nach dem Einrichten bei jedem Agenten zurück, welche Persona, welches Modell und welche Werkzeuge wirklich geladen sind.
+- Stell beiden dieselbe Frage und zeig mir die Antworten.
+- Bau in ein Rechercheergebnis einen falschen Beleg ein und zeig mir, ob der Prüfer ihn findet.
+```
+
+### Die Reihenfolge
+
+1. Einen Agenten ohne Persona einrichten und eine Woche benutzen.
+2. Den zweiten nur anlegen, wenn etwas fehlt.
+3. Die Übergabe mit einem eingebauten Fehler testen.
+4. Die Personas schreiben. Das ist der schönste Teil, aber der unwichtigste.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Zwei Personas wirkten drei Tage lang nicht | die Dateien lagen im falschen Ordner | zurücklesen, was geladen ist |
+| Ein Agent antwortete sechs Tage nicht | ein neues Profil erbt keine Zugangsdaten | alles ausdrücklich setzen |
+| 25.000 Zeichen Nachrichten in einer Stunde | eine Regel nahm den Weg über die Karten weg | Übergabe nur über Karten |
+| Quellennoten verschwanden beim Aufräumen | sie standen in der Persona | Charakter und Aufgabe trennen |
+| Der Prüfer bestätigte Falsches | er bekam eine Zusammenfassung | Wortlaut |
+| Anleitungen änderten sich von selbst | das Programm pflegt sie im Hintergrund | Freigabe verlangen |
+| Alle Kommentare in der Konfiguration waren weg | die Datei wurde komplett neu geschrieben | einzelne Zeilen ändern |
+
+{{< callout type="warning" title="Vor einem zusätzlichen Gedächtnis" >}}
+Ein externes Gedächtnis klingt nach dem nächsten Schritt. Vorher lohnen drei Fragen: Kann ich nachweisen, dass eine Erinnerung geholfen hat? Wie lösche ich eine falsche? Was passiert, wenn der Dienst nachts ausfällt? Ich hatte auf keine davon eine gute Antwort und habe es [wieder ausgebaut](/blog/agent-memory-removed/).
+{{< /callout >}}
+
+### Die Prüfliste
+
+- Jeder Agent nennt auf Nachfrage Modell, Werkzeuge und Arbeitsordner richtig.
+- Der falsche Beleg wird gefunden.
+- Der Rechercheur kann in die Notizen nicht schreiben. Ausprobieren, nicht nur nachlesen.
+- Eine Kette läuft ohne Eingreifen durch und meldet sich am Ende.
+- Nach zwei Nachbesserungen ist Schluss.
+
+### Was es nicht kann
+
+Eine Persona macht einen Agenten nicht klüger und ändert auch nicht, was er tut. Mehr Agenten bedeuten außerdem mehr Übergaben, und bei jeder kann etwas verloren gehen.
 
 ## Was offen ist
 

@@ -59,3 +59,73 @@ Die häufigste Farbe eines solchen Bildes ist also Schwarz, und Schwarz auf eine
 Die Farben werden deshalb nach Fläche mal Farbigkeit gewichtet und anschließend aufgehellt. Bei den vier Themen war das nicht nötig — die heißen Io, Europa, Amalthea und Aurora, nach dem System, in dem auch meine Rechner ihre Namen herhaben. Amalthea ist übrigens der röteste Körper des Sonnensystems, und Ganymed der einzige Mond mit eigenen Polarlichtern. Man lernt ja nie aus, wenn man nur lang genug nach Farbnamen sucht.
 
 Zwölf Tasten für Licht, das niemand braucht. Aber wenn der Bonsai grün ist, ist jetzt auch der Rechner grün, und das ist mehr Ordnung, als ich vorher hatte.
+
+*Nachtrag vom 26. Dezember 2026: Im November gingen plötzlich alle Farbtasten nicht mehr. OpenRGB 1.1 hatte beim ersten Start die Datei mit den Lämpchenzahlen in eine neue übernommen und die alte umbenannt. Meine eigene Startprüfung suchte weiter nach der alten und brach jedes Mal ab. Nebenbei hatte das Update 102 neue Gerätetreiber eingeschaltet. Jetzt braucht ein Tastendruck 0,9 Sekunden.*
+
+## Mit einer KI nachbauen
+
+### Was man braucht
+
+- einen Rechner mit beleuchteten Teilen, die [OpenRGB](https://openrgb.org/) kennt
+- Linux, bei Windows geht es ähnlich
+- eine KI, die Befehle ausführen kann
+- die eigenen Augen am offenen Gehäuse, denn die KI sieht das Licht nicht
+- für die Tasten ein Stream Deck oder einfach Tastenkürzel
+
+{{< callout type="warning" title="Vorsicht am SMBus" >}}
+Arbeitsspeicher und Mainboard hängen an einer internen Leitung, an der auch andere Bausteine sitzen. Eine KI soll dort nie selbst Werte ausprobieren. Nur OpenRGB benutzen, und nur für Geräte, die es von sich aus erkennt.
+{{< /callout >}}
+
+### Der Auftrag
+
+Er ist aus der fertigen Fassung abgeleitet und so nicht am Stück erprobt.
+
+```prompt
+Bau mir Befehle, mit denen ich die Beleuchtung meines Rechners umschalte. Benutze OpenRGB und nichts anderes. Schreib nie selbst auf SMBus oder I2C.
+
+Kennenlernen
+- Lass OpenRGB die Geräte auflisten und zeig mir je Gerät alle Zonen mit der Zahl der Lämpchen. Eine Zone mit null Lämpchen nimmt Befehle an und tut nichts.
+- Speichere den heutigen Zustand als Profil, damit ich zurückkann.
+- Färbe eine Zone nach der anderen kräftig ein und frag mich jedes Mal, was ich sehe. Verlass dich nicht auf Namen wie LED_CPU.
+- Fehlt an einem Anschluss die Zahl der Lämpchen, frag mich danach und trag sie ein.
+
+Bauen
+- Leg eine eigene Konfiguration an, in der nur die Treiber meiner Geräte aktiv sind. Miss die Zeit vorher und nachher.
+- Ein Skript mit den Befehlen aus, farbe, thema und hintergrund.
+- Bei hintergrund nimmst du die Farben aus dem aktuellen Desktopbild, gewichtet nach Fläche mal Farbigkeit, und hellst sie auf. Sonst gewinnt fast immer Schwarz.
+
+Prüfen
+- Vor jedem Befehl prüft das Skript, ob die erwarteten Zonen mehr als null Lämpchen haben. Wenn nicht, bricht es mit einer sichtbaren Meldung ab.
+- Ein Rückgabewert von null ist kein Beleg. Lies den Zustand zurück und frag mich, was leuchtet.
+- Schreib die Version von OpenRGB ins Protokoll. Nach einem Update vergleichst du die Konfiguration mit der Sicherung.
+```
+
+### Die Reihenfolge
+
+1. Geräte auflisten und den Zustand sichern.
+2. Zonen einzeln einfärben und aufschreiben, was wo leuchtet.
+3. Ein Skript mit zwei Farben.
+4. Die abgespeckte Konfiguration, danach noch einmal alle Zonen prüfen.
+5. Themen, Hintergrund und Tasten.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Der Kühler reagierte nicht | der Name der Zone führte in die Irre | Zonen einzeln ansehen |
+| Erfolg gemeldet, nichts leuchtete | die Zahl der Lämpchen fehlte | auf null prüfen |
+| Ein Tastendruck dauerte fast sechs Sekunden | fast zweitausend Treiber wurden abgefragt | nur die eigenen |
+| Der Rechner blieb dunkel statt bunt | Hintergrundbilder sind dunkler, als sie wirken | gewichten und aufhellen |
+| Nach einem Update ging keine Taste mehr | das Programm hatte seine Dateien umgezogen | Version notieren, vergleichen |
+
+### Die Prüfliste
+
+- Jede Zone hat schon einmal sichtbar die Farbe gewechselt.
+- „Aus“ macht wirklich alles aus.
+- Das gesicherte Profil stellt den alten Zustand wieder her.
+- Mit absichtlich falscher Lämpchenzahl kommt eine Meldung.
+- Ein Tastendruck dauert unter zwei Sekunden.
+
+### Was es nicht kann
+
+Geräte, die OpenRGB nicht kennt, bleiben, wie sie sind. Razer-Tastaturen und -Mäuse steuere ich inzwischen mit OpenRazer, das kann mit ihnen mehr.

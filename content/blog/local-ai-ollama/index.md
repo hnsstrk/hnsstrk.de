@@ -29,7 +29,7 @@ Der wichtigste Faktor für lokale KI ist nicht die CPU-Geschwindigkeit, sondern 
 
 Ein **MacBook Pro mit Apple M4 Pro und 48 GB Unified Memory** hat einen strukturellen Vorteil: Das Unified Memory steht CPU und GPU gemeinsam zur Verfügung. Modelle mit 27B oder 35B Parametern laufen hier noch flüssig, obwohl sie auf einer dedizierten GPU mit 12 GB VRAM schlicht nicht passen würden. Ollama nutzt Apples Metal-Framework für GPU-Beschleunigung — die Inferenzgeschwindigkeit ist bei passender Modellgröße überraschend hoch.
 
-Ein **Linux-Desktop mit dedizierter GPU** — etwa ein Ryzen 9 5900X mit 32 GB RAM und einer RTX 3080 Ti (12 GB VRAM) — hat andere Stärken. Die GPU-Beschleunigung über CUDA ist schnell, aber der VRAM setzt harte Grenzen. Was nicht in den VRAM passt, wird auf die CPU ausgelagert (CPU-Offload) — und verliert dabei massiv an Geschwindigkeit. Die RTX 3080 Ti eignet sich hervorragend für Modelle bis 12B Parameter, darüber hinaus wird es ein Kompromiss.
+Ein **Linux-Desktop mit dedizierter GPU** — etwa ein Ryzen 9 5900X mit 32 GB RAM und einer RTX 3080 Ti (12 GB VRAM) — hat andere Stärken. (Inzwischen steckt dort eine RX 7900 XTX mit 24 GB. Auf dem MacBook benutze ich statt Ollama heute LM Studio.) Die GPU-Beschleunigung über CUDA ist schnell, aber der VRAM setzt harte Grenzen. Was nicht in den VRAM passt, wird auf die CPU ausgelagert (CPU-Offload) — und verliert dabei massiv an Geschwindigkeit. Die RTX 3080 Ti eignet sich hervorragend für Modelle bis 12B Parameter, darüber hinaus wird es ein Kompromiss.
 
 ### VRAM: Der harte Bottleneck
 
@@ -404,6 +404,79 @@ Neben Sprachmodellen bietet Ollama Embedding-Modelle für semantische Suche und 
 | Qwen3-Embedding 8B | 4.096 | 4,7 GB | Sehr gut (100+ Sprachen) | Maximale Qualität, ressourcenintensiv |
 
 Wer mit deutschsprachigen Inhalten arbeitet, sollte **Snowflake Arctic Embed 2** als Embedding-Modell verwenden — es bietet den besten Kompromiss aus Deutsch-Unterstützung, Größe und Qualität.
+
+## Mit einer KI nachbauen
+
+*Ergänzt am 26. Dezember 2026.*
+
+Ollama zu installieren ist ein Befehl. Aufwendiger ist die Frage, welches Modell auf der eigenen Karte etwas taugt. Dabei kann eine KI gut helfen, denn sie kann messen und vergleichen.
+
+### Was man braucht
+
+- einen Rechner mit Grafikkarte ab etwa 8 GB Speicher oder einen Mac mit Apple-Chip
+- Platz auf der Platte, je Modell 5 bis 20 GB
+- eine KI, die Befehle ausführen und im Netz nachlesen kann
+- zehn echte Aufgaben von sich selbst, zu denen man die richtige Antwort kennt
+
+Die zehn Aufgaben sind wichtiger als jede Rangliste.
+
+### Der Auftrag
+
+Der Auftrag ist aus dem abgeleitet, was bei mir heute läuft. Am Stück erprobt habe ich ihn nicht.
+
+```prompt
+Richte mir lokale Sprachmodelle ein und finde heraus, welches auf diesem Rechner für meine Aufgaben taugt. Frag mich, bevor du etwas installierst oder mehr als 10 GB herunterlädst.
+
+Bestandsaufnahme
+- Ermittle Grafikkarte, Grafikspeicher, Arbeitsspeicher und freien Platz.
+- Lies die aktuelle Dokumentation von Ollama. Modellnamen, Variablen und Voreinstellungen nennst du nur mit Fundstelle. Was du dort nicht findest, gibt es für uns nicht.
+
+Auswahl
+- Schlag mir höchstens drei Modelle vor, die mit der nötigen Kontextlänge ganz in den Grafikspeicher passen. Bei Modellen mit mehreren Experten zählen alle Parameter und nicht nur die aktiven.
+
+Einrichten
+- Setze die Kontextlänge je Modell ausdrücklich, passend zu meinen Aufgaben. Kein gemeinsamer Wert für alle.
+- Prüfe mit ollama ps, welche Länge wirklich gilt und ob das Modell ganz auf der Grafikkarte läuft.
+- Der Dienst ist nur auf diesem Rechner erreichbar.
+
+Vergleichen
+- Lass jedes Modell meine zehn Aufgaben je dreimal lösen.
+- Miss Zeit, Token je Sekunde und belegten Speicher.
+- Zeig mir die Antworten ohne Modellnamen nebeneinander. Ich bewerte, du zählst.
+- Eine leere oder abgeschnittene Antwort ist ein Fehler, auch wenn der Aufruf erfolgreich war.
+
+Danach
+- Lösche, was verloren hat.
+- Schreib auf eine Seite: Modell, Kontextlänge, Messwerte, Versionen von Ollama und Treiber.
+```
+
+### Die Reihenfolge
+
+1. Die zehn Aufgaben zusammensuchen.
+2. Ein kleines Modell zum Laufen bringen und mit `ollama ps` nachsehen.
+3. Zwei weitere dazunehmen und vergleichen.
+4. Erst danach andere Programme anschließen.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Lange Texte wurden stillschweigend abgeschnitten | die Voreinstellung für die Kontextlänge war zu klein | je Modell setzen und nachsehen |
+| Ein Wert für alle Modelle war für manche falsch | ein Pauschalwert in der Konfiguration | je Modell |
+| Einstellungen ohne jede Wirkung | die Variablennamen gab es nicht | nur mit Fundstelle |
+| Ein Modell war „klein“ und passte trotzdem nicht | nur die aktiven Parameter gezählt | alle zählen |
+| Nach einem Systemupdate stürzte Ollama ab | eine neue Fassung der AMD-Bibliotheken | Versionen notieren |
+
+### Die Prüfliste
+
+- `ollama ps` zeigt „100% GPU“ und die gewünschte Kontextlänge.
+- Eine Frage zum letzten Absatz eines langen Textes wird richtig beantwortet, eine zum ersten auch.
+- Ohne Internet läuft alles weiter.
+- Von einem anderen Gerät im Netz ist der Dienst nicht erreichbar, außer man will das.
+
+### Was es nicht kann
+
+An die großen Modelle aus dem Netz kommt nichts davon heran. Die Modellnamen in diesem Beitrag sind vom April 2026 und schon wieder älter. Der Auftrag fragt deshalb nach und nennt keine.
 
 ## Fazit: Ein Werkzeug mit klaren Grenzen
 
