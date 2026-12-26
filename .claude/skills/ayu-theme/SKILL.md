@@ -1,7 +1,7 @@
 ---
 name: ayu-theme
 description: |
-  Ayu-Farben für das frühere Theme Splitflap (`themes/splitflap/`). Drei Themes: Light, Mirage, Dark.
+  Ayu-Farben für das frühere Theme Splitflap (Repository `hnsstrk/splitflap`). Drei Themes: Light, Mirage, Dark.
   Gilt NICHT für hnsstrk.de: Die Seite läuft mit dem Theme „Haus“, dessen Farben am Anfang von
   `themes/haus/assets/css/main.css` stehen.
   TRIGGER when: am Theme Splitflap CSS-Variablen, Farben oder Theming bearbeitet werden, neue UI-Komponenten

@@ -49,7 +49,7 @@ project/
 - Neue Beiträge: `hugo new content blog/<slug>` ohne `/index.md`; Texte über den Skill `blog-writer`
 - Aufbau des Themes, Farben und Skripte: `CLAUDE.md` und `README.md` im Repository
 
-Das Theme nutzt die alte Ordnerstruktur (`layouts/_default/`, `layouts/partials/`), Hugo kommt damit zurecht. `themes/splitflap/` ist das frühere Theme und wird nicht mehr benutzt.
+Das Theme nutzt die alte Ordnerstruktur (`layouts/_default/`, `layouts/partials/`), Hugo kommt damit zurecht.
 
 ## Neues Template-System (v0.146.0) — KRITISCH
 

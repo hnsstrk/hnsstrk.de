@@ -13,7 +13,6 @@ trap 'rm -rf "$BUILD_DIR"' EXIT
 
 cd "$REPO_DIR"
 git pull --ff-only origin main
-git submodule update --init --recursive
 hugo --minify --gc --destination "$BUILD_DIR"
 
 for page in index.html blog/index.html; do
