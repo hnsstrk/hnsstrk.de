@@ -43,7 +43,9 @@ Jeder Beitrag ist ein Haus. Hugo setzt es beim Bauen aus Dach, Geschossen und La
 - **Haus:** nach der ersten Kategorie, Feld `house` in `rooms.toml`
 - **Lage:** das Neueste links, je Monat eine Laterne mit Schild
 
-Die Teile liegen in `themes/haus/assets/street/`, je ein Bogen für Tag, Nacht, Schnee und Schnee bei Nacht. `python3 themes/haus/tools/bausatz.py <Vorlagen>` schneidet sie. Die Läden unter `/links/` stehen in `data/links.yaml`, die Lage der Ladenschilder in `themes/haus/data/shops.toml`.
+Die Teile liegen in `themes/haus/assets/street/`, je ein Bogen für Tag, Nacht, Schnee und Schnee bei Nacht. `python3 themes/haus/tools/bausatz.py <Vorlagen>` schneidet sie. Die Räder der Straßenbahn dreht `town.js` passend zur Strecke, die Bahn hält an einer Laterne und fährt dann zurück.
+
+`/links/` ist ein aufgeschnittenes Kaufhaus mit sechs Räumen (`kaufhaus.webp`). Namen und Links stehen in `data/links.yaml`, `shop` wählt den Raum. In einen Raum passen vier Links. Eine siebte Rubrik erscheint unter dem Gebäude.
 
 ### Texte zum Ändern
 

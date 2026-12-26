@@ -1,5 +1,5 @@
-# Läden unter /links/. `shop` wählt das Haus: werkstatt, cafe, spiele, buchladen, galerie, post.
-# Ohne Angabe geht es der Reihe nach. Der Name steht auf dem Ladenschild und sollte höchstens 20 Zeichen haben.
+# Räume des Kaufhauses unter /links/. `shop` wählt den Raum: werkstatt, cafe, spiele, buchladen, galerie, post.
+# Ohne Angabe geht es der Reihe nach. Der Name steht auf einem Schild und sollte höchstens 20 Zeichen haben. Je Raum passen vier Links.
 categories:
   - name: "Code & Open Source"
     shop: werkstatt

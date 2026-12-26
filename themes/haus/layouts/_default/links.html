@@ -1,7 +1,7 @@
-{{ define "scripts" }}{{ partial "street-style.html" . }}{{ end }}
+{{ define "scripts" }}{{ $store := resources.Get "street/kaufhaus.webp" }}<style>{{ printf ":root{--store:url(%s);--walkway:url(%s)}" ($store.Resize "2000x webp q82").RelPermalink (resources.Get "street/gehweg.webp" | fingerprint).RelPermalink | safeCSS }}</style>{{ end }}
 {{ define "main" }}<div class="wrap blog-head"><h1>{{ .Title }}</h1><p class="lead">{{ .Description }}</p></div>
-<div class="shop-row"><div class="shops">{{ $names := slice "werkstatt" "cafe" "spiele" "buchladen" "galerie" "post" }}
-{{ range $i, $c := hugo.Data.links.categories }}{{ $shop := index hugo.Data.shops ($c.shop | default (index $names (mod $i 6))) }}
-<section class="shop"><div class="front">{{ if mod $i 2 }}<span class="post-lamp" aria-hidden="true"></span>{{ end }}<div class="shop-house" style="--col:{{ $shop.col }}"><h2 style="top:{{ index $shop.sign 0 }}%;height:{{ index $shop.sign 1 }}%">{{ .name }}</h2></div></div>
-<div class="shop-text"><p class="meta">{{ .subtitle }}</p><ul>{{ range .links }}<li><a href="{{ .url | safeURL }}"{{ if hasPrefix .url "http" }} rel="me noopener"{{ end }}>{{ .title }}</a><span class="meta">{{ with .description }}{{ . }}{{ else }}{{ .handle | htmlEscape | replaceRE "(.)@" "$1<wbr>@" | safeHTML }}{{ end }}</span></li>{{ end }}</ul></div></section>{{ end }}
-</div></div>{{ end }}
+{{ $store := resources.Get "street/kaufhaus.webp" }}{{ $all := hugo.Data.links.categories }}
+<div class="store"><div class="store-in"><img loading="lazy" src="{{ ($store.Resize "1600x webp q84").RelPermalink }}" srcset="{{ ($store.Resize "1600x webp q84").RelPermalink }} 1600w, {{ ($store | fingerprint).RelPermalink }} {{ $store.Width }}w" sizes="min(97vw, 1536px)" width="{{ $store.Width }}" height="{{ $store.Height }}" alt=""><div class="rooms">
+{{ range $i, $c := first 6 $all }}<section class="stall{{ if gt (len .links) 1 }} full{{ end }}" data-room="{{ index hugo.Data.shops ($c.shop | default "") | default $i }}">{{ with $c.shop }}{{ with resources.Get (printf "house/laden-%s.mp4" .) }}<video muted loop playsinline preload="none" data-src="{{ .RelPermalink }}" style="--mask:url({{ (resources.Get (printf "house/laden-%s-maske.webp" $c.shop)).RelPermalink }})" aria-hidden="true"></video>{{ end }}{{ end }}<div class="stall-text"><h2>{{ .name }}</h2><p>{{ .subtitle }}</p>{{ partial "link-list.html" .links }}</div></section>
+{{ end }}</div></div></div>
+{{ with after 6 $all }}<div class="wrap stalls-more">{{ range . }}<section><h2>{{ .name }}</h2><p class="meta">{{ .subtitle }}</p>{{ partial "link-list.html" .links }}</section>{{ end }}</div>{{ end }}{{ end }}

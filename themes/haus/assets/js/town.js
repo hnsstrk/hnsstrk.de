@@ -53,3 +53,30 @@ const asked = new URLSearchParams(location.search), wish = buttons.find(b => b.d
 if (wish) choose(wish); if (asked.get('suche')) { find.value = asked.get('suche'); fetchWords(); }
 place(); addEventListener('resize', edges);
 if (!calm) { street.classList.add('low'); requestAnimationFrame(() => requestAnimationFrame(() => street.classList.add('rise'))); }
+
+// The tram: it brakes, waits at a lamp, leaves again and comes back the other way. Positions belong to the street, so it stays on its rails when the street is scrolled.
+const tram = $('tram'), car = tram.lastElementChild, wheels = [...tram.querySelectorAll('i')];
+let x = 0, way = -1, speed = 0, stop = null, wait = 1.5, turn = 0, last = 0, seen = false, frame = 0;
+const TOP = 150, BRAKE = 55, START = 42;
+const draw = lean => {
+  tram.style.translate = `${x - street.scrollLeft}px 0`; tram.style.scale = `${way} 1`;
+  car.style.transform = `translateY(${speed ? Math.sin(turn * 2.1) * .5 : 0}px) rotate(${lean}deg)`; wheels.forEach(w => { w.style.rotate = turn + 'rad'; });
+};
+function depart() {
+  const w = tram.offsetWidth, left = street.scrollLeft, wide = street.clientWidth; way = -way; speed = TOP; x = way > 0 ? left - w * 1.6 : left + wide + w * .6;
+  const lamps = months.filter(m => !m.classList.contains('gone')).map(m => m.offsetLeft).filter(l => l > left + wide * .15 && l < left + wide * .75);
+  stop = (lamps.length ? lamps[Math.floor(Math.random() * lamps.length)] : left + wide * .45) - w * .3;
+}
+function run(now) {
+  frame = seen ? requestAnimationFrame(run) : 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; let lean = 0;
+  if (wait > 0) { wait -= dt; if (wait > 0) return; if (stop === null && !speed) depart(); }
+  if (stop !== null) {
+    const rest = Math.max(0, (stop - x) * way), next = Math.min(TOP, Math.sqrt(2 * BRAKE * rest)); if (next < speed) lean = .22; speed = next;
+    if (rest < .6) { speed = 0; stop = null; wait = 4; draw(0); speed = 1; return; }
+  } else if (speed < TOP) { speed = Math.min(TOP, speed + START * dt); lean = -.18; }
+  x += way * speed * dt; turn += speed * dt / (tram.offsetWidth * .0466); draw(lean);
+  const at = x - street.scrollLeft; if (stop === null && (way > 0 ? at > street.clientWidth + tram.offsetWidth : at < -tram.offsetWidth * 2)) { speed = 0; wait = 9 + Math.random() * 9; }
+}
+if (calm) { way = 1; x = street.clientWidth * .5; draw(0); }
+else new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !frame) { last = performance.now(); frame = requestAnimationFrame(run); } }).observe(town);
+street.addEventListener('scroll', () => draw(0), { passive: true });

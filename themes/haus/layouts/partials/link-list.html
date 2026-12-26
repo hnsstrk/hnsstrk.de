@@ -1,0 +1,1 @@
+<ul>{{ range . }}<li><a href="{{ .url | safeURL }}"{{ if hasPrefix .url "http" }} rel="me noopener"{{ end }}>{{ .title }}</a><span class="meta">{{ with .description }}{{ . }}{{ else }}{{ .handle | htmlEscape | replaceRE "(.)@" "$1<wbr>@" | safeHTML }}{{ end }}</span></li>{{ end }}</ul>

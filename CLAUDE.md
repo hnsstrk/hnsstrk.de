@@ -83,7 +83,7 @@ Alle Farben stehen als Custom Properties am Anfang von `main.css`, je ein Block 
 | Datei in `themes/haus/` | Aufgabe |
 |---|---|
 | `data/rooms.toml` | Zimmer: Texte, Kategorie, Lage im Hausbild, Haus in der Blogstraße |
-| `data/shops.toml` | Läden der Ladenzeile unter `/links/` |
+| `data/shops.toml` | Räume des Kaufhauses unter `/links/` |
 | `layouts/partials/check.html` | Warnungen beim Bauen, wenn einem Beitrag etwas fehlt |
 | `assets/js/main.js` | alle Seiten: Lampe, Filme, Bildlupe, Mermaid |
 | `assets/js/house.js` | Startseite: Kamerafahrt, Einrasten, Wetter |

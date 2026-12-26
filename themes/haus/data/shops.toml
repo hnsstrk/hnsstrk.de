@@ -1,20 +1,8 @@
-# Läden der Ladenzeile unter /links/. In data/links.yaml wählt `shop` den Laden aus.
-# col: Spalte im Bogen street/laeden-*.webp, sign: Lage des Ladenschilds von oben und seine Höhe in Prozent des Hauses.
-[werkstatt]
-col = 0
-sign = [57.8, 7.4]
-[cafe]
-col = 1
-sign = [57.8, 7.4]
-[spiele]
-col = 2
-sign = [57.8, 7.4]
-[buchladen]
-col = 3
-sign = [62.2, 6.6]
-[galerie]
-col = 4
-sign = [62.8, 6.7]
-[post]
-col = 5
-sign = [62.8, 6.7]
+# Räume des Kaufhauses unter /links/. In data/links.yaml wählt `shop` den Raum aus.
+# Gezählt wird von links nach rechts: 0 bis 2 oben, 3 bis 5 unten. Jeder Raum darf nur einmal vorkommen.
+werkstatt = 0
+cafe = 1
+spiele = 2
+buchladen = 3
+galerie = 4
+post = 5

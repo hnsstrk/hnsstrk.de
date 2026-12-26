@@ -3,7 +3,7 @@
 <div class="wrap blog-head"><h1>Eine Straße aus {{ len $posts }} Beiträgen</h1><p class="lead">Jedes Haus ist ein Text, die höchsten sind die längsten. Der Laden im Erdgeschoss zeigt das Thema.</p></div>
 <div class="town" id="town"><div class="street" aria-hidden="true">
 {{- range $posts.GroupByDate "2006-01" }}<div class="month"><span class="post-lamp"><b>{{ (index .Pages 0).Date | time.Format "January 2006" }}</b></span>{{ range .Pages }}{{ partial "building.html" . }}{{ end }}<span class="tree"></span></div>{{ end -}}
-</div><div class="tram" aria-hidden="true"></div><div class="tip" id="tip"></div></div>
+</div><div class="tram" id="tram" aria-hidden="true"><i></i><i></i><div class="tram-car"></div></div><div class="tip" id="tip"></div></div>
 <div class="wrap">
   <div class="walk"><p class="meta">Links steht das Neueste, nach rechts geht es zurück bis {{ (index $posts.Reverse 0).Date | time.Format "January 2006" }}.</p><div><button type="button" id="newer">Neuere</button><button type="button" id="older">Ältere</button></div></div>
   <div class="tools"><div class="filters" role="group" aria-label="Nach Thema filtern"><button type="button" data-cat="" aria-pressed="true">Alle</button>{{ range hugo.Data.rooms.rooms }}{{ if .category }}<button type="button" data-cat="{{ .category }}" aria-pressed="false"><span class="roof c{{ .color }}"></span>{{ .category }}</button>{{ end }}{{ end }}</div>

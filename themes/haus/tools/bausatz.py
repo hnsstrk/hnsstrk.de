@@ -1,8 +1,8 @@
-"""Schneidet die Modellhäuser in Bauteile für die Straßen unter /blog/ und /links/.
+"""Schneidet die Modellhäuser in Bauteile für die Straße unter /blog/, dazu Bahn, Gleis und Gehweg.
 
 Aufruf im Projektordner: python3 themes/haus/tools/bausatz.py <Ordner mit den Vorlagen>
-Vorlagen (1344 × 756): h1, h2 (je vier Wohnhäuser) und l1, l2 (je drei Läden) als -tag, -nacht und -schnee,
-dazu beiwerk (Bäume, Laterne, Litfaßsäule) und tram-pflaster.
+Vorlagen (1344 × 756): h1, h2 (je vier Wohnhäuser) als -tag, -nacht und -schnee,
+dazu beiwerk (Bäume, Laterne, Litfaßsäule). In voller Größe: tram (2720 × 1530) gleis (3061 × 1312) und kaufhaus (5440 × 3060).
 Neues Haus: Spalte in HAEUSER ergänzen, danach in main.css die Zahl hinter --houses anpassen.
 """
 import pathlib
@@ -20,8 +20,6 @@ H1, H2 = (82, 204, 292, 409, 503, 679), (74, 205, 299, 405, 503, 684)
 HAEUSER = [("h1", 99, 356, H1), ("h1", 395, 652, H1), ("h1", 692, 949, H1), ("h1", 988, 1245, H1),
            ("h2", 73, 343, H2), ("h2", 382, 653, H2), ("h2", 691, 962, H2), ("h2", 1001, 1271, H2)]
 TEILE = (126, 90, 110, 95, 176)  # Höhen im Bogen bei 260 Punkten Hausbreite
-LAEDEN = [("l1", 103, 440, 88, 667), ("l1", 503, 841, 88, 667), ("l1", 903, 1240, 88, 667),
-          ("l2", 75, 423, 87, 684), ("l2", 499, 845, 87, 678), ("l2", 921, 1269, 87, 678)]
 
 
 def magick(*args):
@@ -54,12 +52,6 @@ def bogen(v):
         magick(*teile, "-background", "none", "-append", "-bordercolor", "none", "-border", "4x0", s)
         spalten.append(s)
     magick(*spalten, "+append", "-quality", 82, ZIEL / f"haeuser-{v}.webp")
-    spalten = []
-    for i, (n, l, r, o, u) in enumerate(LAEDEN):
-        s = T / f"laden-{v}-{i}.png"
-        magick(T / f"{n}-{v}-frei.png", "-crop", f"{r - l}x{u - o}+{l}+{o}", "+repage", "-resize", "340x580!", "-bordercolor", "none", "-border", "4x0", s)
-        spalten.append(s)
-    magick(*spalten, "+append", "-quality", 84, ZIEL / f"laeden-{v}.webp")
 
 
 def weich(quelle, schnitt, ziel, *mehr):
@@ -70,12 +62,62 @@ def weich(quelle, schnitt, ziel, *mehr):
            "-channel", "RGB", "-fx", "u.a>0.02 ? max(0,min(1,(u-(1-u.a)*0.929)/u.a)) : 0", "+channel", *mehr, "-quality", 84, ziel)
 
 
+def lage(y, hoch, neigung):
+    """Eine Lage des Pflasters: schiefe Fugen gerade richten, danach ohne Spiegelung nahtlos schließen."""
+    e, breit, lappen = round(neigung * hoch), 2900, 180
+    roh = subprocess.run(["magick", str(Q / "gleis.png"), "-crop", f"3061x{hoch}+0+{y}", "+repage", "-virtual-pixel", "edge", "-filter", "Lanczos", "-distort", "Perspective",
+                          f"{e},0 0,0  {3061 - e},-4 3061,0  0,{hoch} 0,{hoch}  3061,{hoch - 4} 3061,{hoch}", "-resize", f"{breit}x{hoch}!", "-depth", "8", "rgb:-"],
+                         capture_output=True, check=True).stdout
+    zeilen = [roh[i * breit * 3:(i + 1) * breit * 3] for i in range(hoch)]
+    n = breit - lappen
+    # Das rechte Ende trifft auf den Anfang, geschnitten wird entlang der kleinsten Unterschiede
+    kosten = [[sum(abs(z[(n + x) * 3 + c] - z[x * 3 + c]) for c in range(3)) for x in range(lappen)] for z in zeilen]
+    for i in range(1, hoch):
+        for x in range(lappen):
+            kosten[i][x] += min(kosten[i - 1][max(0, x - 1):x + 2])
+    x = min(range(10, lappen - 10), key=lambda k: kosten[-1][k])
+    fertig = [b""] * hoch
+    for i in range(hoch - 1, -1, -1):
+        z, neu = zeilen[i], bytearray(zeilen[i][:n * 3])
+        for k in range(lappen):
+            t = min(1, max(0, (k - x + 2) / 4))
+            for c in range(3):
+                neu[k * 3 + c] = round(z[(n + k) * 3 + c] * (1 - t) + z[k * 3 + c] * t)
+        fertig[i] = bytes(neu)
+        if i:
+            x = min(range(max(0, x - 1), min(lappen, x + 2)), key=lambda k: kosten[i - 1][k])
+    return b"".join(fertig)
+
+
+def streifen(lagen, hoch, ziel):
+    daten = b"".join(lage(*x) for x in lagen)
+    subprocess.run(["magick", "-size", f"2720x{sum(x[1] for x in lagen)}", "-depth", "8", "rgb:-", "-resize", f"x{hoch}", "-quality", "72", str(ZIEL / ziel)], input=daten, check=True)
+
+
 with ThreadPoolExecutor(4) as p:
-    list(p.map(freistellen, ("h1", "h2", "l1", "l2")))
+    list(p.map(freistellen, ("h1", "h2")))
     list(p.map(bogen, ("tag", "nacht", "schnee", "schneenacht")))
 STUECKE = {"baum-sommer": "200x352+54+224", "baum-fruehling": "200x352+290+224", "baum-herbst": "200x352+528+224",
            "baum-winter": "216x352+758+224", "laterne": "60x352+1014+224", "saeule": "116x352+1149+224"}
 for name, schnitt in STUECKE.items():
     weich(Q / "beiwerk.png", schnitt, ZIEL / f"{name}.webp")
-weich(Q / "tram-pflaster.png", "824x300+260+80", ZIEL / "tram.webp")
-magick(Q / "tram-pflaster.png", "-crop", "1344x188+0+567", "+repage", "(", "+clone", "-flop", ")", "+append", "-resize", "1792x", "-quality", 72, ZIEL / "pflaster.webp")
+# Bahn: Wagen und Rad getrennt, damit sich die Räder drehen. Unter dem Wagen bleiben nur die Bremsen stehen, Räder und Schatten fallen weg.
+# Erst verkleinern, sonst braucht das Freistellen Minuten.
+magick(Q / "tram.png", "-crop", "2556x981+82+238", "+repage", "-resize", "1278x", T / "klein.png")
+weich(T / "klein.png", "1278x491+0+0", T / "wagen.png")
+magick("-size", "2556x982", "xc:white", "-fill", "black", "-draw", "rectangle 0,872 700,981", "-draw", "rectangle 1056,872 1492,981", "-draw", "rectangle 1848,872 2556,981",
+       "-draw", "rectangle 0,912 2556,981",
+       "-draw", "circle 882,862 882,982", "-draw", "circle 1674,862 1674,982", "-fill", "white", "-draw", "rectangle 740,700 1820,790", "-resize", "1278x491!", T / "wagenmaske.png")
+magick(T / "wagen.png", "(", "+clone", "-alpha", "extract", T / "wagenmaske.png", "-compose", "Multiply", "-composite", ")", "-alpha", "off", "-compose", "CopyOpacity",
+       "-composite", "-resize", "960x", "-quality", 86, ZIEL / "tram.webp")
+# Die obere Radhälfte steckt hinter dem Wagen, sie entsteht aus der gedrehten unteren
+magick(Q / "tram.png", "-crop", "238x119+845+1100", "+repage", "(", "+clone", "-rotate", 180, ")", "+swap", "-append", "-fuzz", "34%", "-fill", "#24211e", "-opaque", "#e6e6e6", "(", "-size", "238x238", "xc:black", "-fill", "white",
+       "-draw", "circle 118.5,118.5 118.5,1.5", ")", "-alpha", "off", "-compose", "CopyOpacity", "-composite", "-resize", "120x", "-quality", 88, ZIEL / "rad.webp")
+# Straße: Platten, Mosaik, Bordstein, dann zwei Schienen und Pflaster enger zusammengerückt. Je Lage oben, Höhe, Neigung der Fugen am Rand.
+BORD = [(0, 66, .82), (66, 58, .5), (124, 38, 0)]
+streifen([*BORD, (162, 52, .6), (392, 109, .6), (842, 143, .6), (985, 86, .6)], 216, "pflaster.webp")
+streifen([*BORD, (162, 138, .6)], 240, "gehweg.webp")
+# Kaufhaus unter /links/: auf das Gebäude beschnitten, die Lage der Räume steht in main.css
+breite = int(subprocess.run(["magick", "identify", "-format", "%w", Q / "kaufhaus.png"], capture_output=True, text=True, check=True).stdout)
+b, h, l, o = (round(n * breite / 1344) for n in (1204, 686, 70, 34))
+magick(Q / "kaufhaus.png", "-crop", f"{b}x{h}+{l}+{o}", "+repage", "-resize", "3200x>", "-quality", 84, ZIEL / "kaufhaus.webp")

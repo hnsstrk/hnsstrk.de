@@ -19,7 +19,7 @@ setInterval(() => {
 }, 6e4);
 
 const seen = new IntersectionObserver(list => list.forEach(e => e.isIntersecting ? play(e.target) : e.target.pause()));
-document.querySelectorAll('.post-room video').forEach(v => seen.observe(v));
+document.querySelectorAll('.post-room video, .stall video').forEach(v => seen.observe(v));
 
 const links = new Map([...document.querySelectorAll('.toc a')].map(a => [decodeURIComponent(a.hash.slice(1)), a]));
 if (links.size) {
