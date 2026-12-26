@@ -151,6 +151,83 @@ Zum Schluss der Leerseiten-Filter. Er zählte dunkle Pixel und warf alles unter 
 
 Gezählt wird jetzt unter 160, verworfen unter 0,05 Prozent. An vierzehn Vorlagen gegengeprüft fliegen nur die beiden echten Leerseiten raus. Die neue Schwelle wäre im echten Lauf übrigens nie angekommen, weil der Wrapper noch die alte als Vorgabe übergab. Zwei Stellen für denselben Wert, und es gewinnt die, an die man nicht denkt.
 
+## Mit einer KI nachbauen
+
+Der Weg passt zu jedem Dokumentenscanner, den SANE unter Linux kennt. Ob am Ende eine Taste, ein Symbol oder ein Befehl den Scan startet, ist egal.
+
+### Was man braucht
+
+- einen Scanner mit Einzug und Unterstützung durch SANE
+- `scanimage`, `img2pdf` und `ocrmypdf`, dazu Python mit Pillow und NumPy
+- eine KI, die Befehle ausführen und Bilder ansehen kann
+- fünf bis zehn Probeblätter: weiß, getönt, mit dunklem Briefkopf, fast leer, in verschiedenen Größen
+
+Die Probeblätter sind das Wichtigste. Mit einem einzigen weißen A4-Blatt sieht jede Fassung gut aus.
+
+### Der Auftrag
+
+Er ist aus der fertigen Fassung abgeleitet und so nicht am Stück erprobt. Die Messwerte in diesem Beitrag gelten für meinen Scanner und gehören deshalb nicht hinein.
+
+```prompt
+Bau mir ein Skript, das alles aus dem Einzug meines Scanners als durchsuchbares PDF ablegt. Aufruf mit Format, ein- oder beidseitig und Sammel- oder Einzel-PDF.
+
+Zuerst messen
+- Lies die Optionen des Scanners aus und prüfe jede, die du benutzt, an einem echten Blatt. Manche werden angeboten und bewirken nichts.
+- Scanne meine Probeblätter mit Übermaß und speichere die Rohbilder. Daran wird entwickelt und jede Änderung geprüft.
+- Miss an den Rohbildern, wie sich Hintergrund, Papier und Blattkante unterscheiden. Leite die Schwellen daraus ab.
+
+Zuschneiden
+- Immer größer scannen als das Blatt, oben, unten und an den Seiten. Setze auch die Seitenhöhe ausdrücklich, ab Werk ist sie oft auf US-Letter begrenzt.
+- Suche die Kante über den Mittelwert ganzer Zeilen und Spalten. Zuerst die Seitenkanten, danach oben und unten nur noch über die Breite des Blattes.
+- Nutze zwei Merkmale, Helligkeit und Schattenlinie. Miss den Anstieg gegenüber dem dunkelsten Punkt und nicht gegenüber dem Hintergrund.
+- Findest du keine sichere Kante, bleibt Rand stehen. Nie in den Inhalt schneiden.
+
+Leere Rückseiten
+- Zähle nur wirklich dunkle Punkte. Durchscheinende Schrift ist heller als gedruckte. Eine Seite mit einer einzigen Zeile muss bleiben.
+
+PDF
+- Gib die Auflösung bei jedem Speichern mit, sonst wird sie später geschätzt.
+- Texterkennung und Drehen mit ocrmypdf, Ausgabe als PDF/A. Setze die Schwelle fürs Drehen niedrig genug für Seiten mit wenig Text.
+
+Verhalten
+- Ein leerer Einzug beendet scanimage mit einem Fehlercode, obwohl alles gut ist. Zähle deshalb die entstandenen Dateien.
+- Jeder Schwellenwert steht an genau einer Stelle.
+- Rohbilder bleiben, bis ich sie lösche.
+
+Fertig ist es, wenn du jede Seite jedes Probeblatts angesehen hast und mir eine Tabelle mit Soll- und Istmaß zeigst.
+```
+
+### Die Reihenfolge
+
+1. Die Probeblätter zusammensuchen und roh scannen.
+2. Nur den Zuschnitt entwickeln, an den gespeicherten Bildern und ohne Scanner.
+3. Leere Seiten und PDF dazunehmen.
+4. Alle Blätter noch einmal durch das Gerät schicken.
+5. Zuletzt die Tasten.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Zuschnitt und Geraderücken taten nichts | genau auf Blattmaß gescannt, also keine Kante im Bild | Übermaß |
+| Eine Seite wurde auf einen Schnipsel gekürzt | der Treiber hielt den Aufdruck für das Blatt | im Zweifel Rand stehen lassen |
+| Aus A6 wurde ein Plakat | die Auflösung ging beim Speichern verloren | immer mitgeben |
+| Falsch gerechnet um den Faktor zehn | 1,18 statt 11,81 Pixel je Millimeter | Tabelle mit Soll und Ist |
+| „Das sitzt“, und es saß nicht | angesehen war eine Seite von sechs | jede Seite ansehen |
+| Eine neue Schwelle wirkte nicht | sie stand an zwei Stellen | eine Stelle |
+
+### Die Prüfliste
+
+- Jedes Probeblatt weicht höchstens zwei Millimeter vom echten Maß ab.
+- Auch das getönte Blatt und das mit dunklem Kopf werden geschnitten.
+- Die Seite mit einer Zeile ist noch da, die leere Rückseite nicht.
+- Im PDF lässt sich ein Wort suchen.
+- Derselbe Stapel ergibt beim zweiten Mal dasselbe.
+
+### Was es nicht kann
+
+Schiefe Seiten bleiben schief. Und mit einem anderen Scanner fängt das Messen von vorn an.
+
 ## Was offen ist
 
 A5 ist mit der neuen Scanlänge noch nicht am Gerät gelaufen. Die Leerseiten-Schwelle ist bisher nur über den direkten Aufruf geprüft und nicht über die Taste. Und eine Taste, die geprüfte Scans ans Dokumentenarchiv übergibt, gibt es zwar, sie hat aber noch kein echtes Dokument gesehen.

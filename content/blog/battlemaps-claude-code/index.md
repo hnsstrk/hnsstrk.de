@@ -27,7 +27,7 @@ Den ersten Versuch gab es schon am 27. November. Damals hat Claude Code Kartenda
 
 Danach kam noch eine Krypta mit Treppe, Vorraum und Grabkammer.
 
-![Dunkler Grundriss einer Krypta: oben eine schmale Treppe, darunter ein Vorraum und eine große Grabkammer mit Särgen in Wandnischen und einem Altar auf rotem Teppich](01-krypta.webp "Die Krypta, ebenfalls als Vorschau. Beide Bilder wurden am 23. Dezember um 9:43 Uhr noch einmal neu erzeugt.")
+![Dunkler Grundriss einer Krypta: oben eine schmale Treppe, darunter ein Vorraum und eine große Grabkammer mit Särgen in Wandnischen und einem Altar auf rotem Teppich](01-krypta.webp "Die Krypta, ebenfalls als Vorschau. Beide Bilder wurden am 23. Dezember noch einmal neu erzeugt.")
 
 Beide benutzen nur die Grafiken, die Dungeondraft mitbringt. Mit denen von FA sollte es besser aussehen. Das sind allerdings vier Pakete mit zusammen 10,5 GB und rund 170.000 Objekten, und das Laden in Dungeondraft ist extrem langsam. Gemessen ist das nicht, das ist mein Eindruck.
 
@@ -41,11 +41,11 @@ Der Vorschlag danach war, Dungeondraft erst einmal wegzulassen. Ein Python-Skrip
 
 Als Vorlage diente ein Ausschnitt aus einer fertigen Karte von FA, der „Hearthside Tavern“. Das war ein Nachbau: Räume, Möbel und sogar die Plätze der Teller sind vom Original abgelesen. Er sollte nur zeigen, ob die Technik taugt.
 
-Die ersten drei Fassungen lagen fast deckungsgleich auf dem Original, und auch die späteren lehnten sich noch daran an. Die echte Gaststube zeige ich hier deshalb nicht. Claude hat alle sechs Stufen in einem eigenen Schankraum nachgestellt: Raum und Bilder sind neu, die Fehler sind die von damals. Was ich im Text dazu sage, gilt den echten Fassungen, und die Uhrzeiten gehören auch zu ihnen.
+Die ersten drei Fassungen lagen fast deckungsgleich auf dem Original, und auch die späteren lehnten sich noch daran an. Die echte Gaststube zeige ich hier deshalb nicht. Claude hat alle sechs Stufen in einem eigenen Schankraum nachgestellt: Raum und Bilder sind neu, die Fehler sind die von damals. Was ich im Text dazu sage, gilt den echten Fassungen.
 
-![Schankraum von oben: rechts ein großer runder Tisch mit fünf Stühlen und einer Bank an der Außenwand, oben ein Erker mit quadratischem Tisch, vor den Durchgängen dunkle Ketten, in zwei Ecken Spinnweben](02-nachgestellt-ketten.webp "Stand 11:09 Uhr, nachgestellt. Ein neuer Raum mit den Fehlern des ersten Entwurfs.")
+![Schankraum von oben: rechts ein großer runder Tisch mit fünf Stühlen und einer Bank an der Außenwand, oben ein Erker mit quadratischem Tisch, vor den Durchgängen dunkle Ketten, in zwei Ecken Spinnweben](02-nachgestellt-ketten.webp "Der erste Entwurf, nachgestellt. Ein neuer Raum mit den Fehlern des ersten Entwurfs.")
 
-Der echte Entwurf von 11:09 Uhr war „wirklich sehr viel besser als der Anfang“, und damit war der Weg entschieden. Gebaut war er in rund vier Sekunden.
+Der echte erste Entwurf war „wirklich sehr viel besser als der Anfang“, und damit war der Weg entschieden. Gebaut war er in rund vier Sekunden.
 
 Nur die Ketten habe ich nicht verstanden.
 
@@ -53,7 +53,7 @@ Nur die Ketten habe ich nicht verstanden.
 
 In der Vorlage von FA hängt dort ein dunkler, gewellter Vorhang. Von oben sieht der einer Kette ziemlich ähnlich. Claude hatte also eine Kette gesucht und den ersten Treffer genommen. Der hieß `Torment_Chain`.
 
-![Derselbe Schankraum, statt der Ketten hängen schwarze, gewellte Vorhänge vor Erker und Flur](03-nachgestellt-vorhang.webp "Stand 11:12 Uhr, nachgestellt. Geändert haben sich nur die Vorhänge.")
+![Derselbe Schankraum, statt der Ketten hängen schwarze, gewellte Vorhänge vor Erker und Flur](03-nachgestellt-vorhang.webp "Drei Minuten später, nachgestellt. Geändert haben sich nur die Vorhänge.")
 
 ![Ausschnitt: Vor Erker und Flur hängen jetzt schwarze, gleichmäßig gewellte Stoffbahnen, von oben gesehen](03a-nachgestellt-vorhang-nah.webp "Vorhänge, von oben. Zugegeben, man muss es wissen.")
 
@@ -67,7 +67,7 @@ Beim genaueren Hinsehen fiel mir noch mehr auf. Fenster und Wände saßen falsch
 
 Das hätte man alles einzeln ausbessern können. Der nächsten Karte hätte das aber nicht geholfen. Ich wollte deshalb eine Prüfschleife und „irgendwas, dass dafür sorgt, dass das Tool lernt und besser wird“.
 
-![Schankraum mit sauberen Mauerecken, einem sehr breiten Fenster hinter der Bank und einem Fenster im Erker, auf den Tischen stehen verschiedene Gerichte](04-nachgestellt-pruefschleife.webp "Stand 11:35 Uhr, nachgestellt: die erste Fassung mit Prüfschleife. Richtige Ecken, zwei Fenster, nur noch ein Spiegelei.")
+![Schankraum mit sauberen Mauerecken, einem sehr breiten Fenster hinter der Bank und einem Fenster im Erker, auf den Tischen stehen verschiedene Gerichte](04-nachgestellt-pruefschleife.webp "Nachgestellt: die erste Fassung mit Prüfschleife. Richtige Ecken, zwei Fenster, nur noch ein Spiegelei.")
 
 ![Ausschnitt: Die Mauerecke besteht aus einem eigenen Eckteil, darunter sitzt ein breites Fenster mit Holzrahmen in der Mauer, davor eine Bank](04a-nachgestellt-ecke-fenster.webp "Ecke und Fenster sind jetzt fertige Bauteile. Das Fenster ist dafür zu wuchtig geraten.")
 
@@ -87,7 +87,7 @@ graph TD
     F --> A
 ```
 
-Was mir nicht passt, wird nicht bloß an der Stelle repariert. Es kommt mit Datum und Anlass in eine Liste. Lässt es sich messen, schreibt Claude Code eine Prüffunktion dazu und einen Test, in dem der Fehler absichtlich eingebaut ist. Schlägt die Prüfung dort nicht an, taugt sie nichts. Wie das im Code aussieht, steht unten bei [Selber bauen](#selber-bauen).
+Was mir nicht passt, wird nicht bloß an der Stelle repariert. Es kommt mit Datum und Anlass in eine Liste. Lässt es sich messen, schreibt Claude Code eine Prüffunktion dazu und einen Test, in dem der Fehler absichtlich eingebaut ist. Schlägt die Prüfung dort nicht an, taugt sie nichts. Wie das im Code aussieht, steht unten bei [Mit einer KI nachbauen](#mit-einer-ki-nachbauen).
 
 Auch die Kette hat ihre Regel bekommen. Trifft eine Suche auf verschiedene Dinge zu, bricht sie jetzt ab, statt den ersten Treffer zu nehmen. Beim Umstellen fielen gleich weitere Suchen auf, die nicht eindeutig waren. Eine Gabel hätte auch eine Mistgabel werden können.
 
@@ -95,13 +95,13 @@ Alles andere, was sich nicht messen lässt, ist eine Frage an Claude: Wozu dient
 
 ## Null Fehler, 17 Mängel
 
-Die echte Fassung von 11:35 Uhr hatte alle 13 Regeln bestanden, die es bis dahin gab. Gestimmt hat sie trotzdem nicht. Ich habe Claude gebeten, sich das Bild noch einmal selbst anzusehen und aufzuschreiben, was nicht passt. Heraus kam eine Liste mit 17 Punkten. Zwei davon zeigt auch die Nachstellung.
+Die erste echte Fassung mit Prüfschleife hatte alle 13 Regeln bestanden, die es bis dahin gab. Gestimmt hat sie trotzdem nicht. Ich habe Claude gebeten, sich das Bild noch einmal selbst anzusehen und aufzuschreiben, was nicht passt. Heraus kam eine Liste mit 17 Punkten. Zwei davon zeigt auch die Nachstellung.
 
 ![Ausschnitt: Ein Stuhl und eine Bank stehen dicht an den Wänden, in der Raumecke daneben hängt ein helles Spinnennetz](04b-nachgestellt-spinnweben-bank.webp "Kein Platz zum Hinsetzen, und Spinnweben neben dem Festessen.")
 
 Bank und Stuhl standen fast an der Außenwand. Das war auch mir als Erstes ins Auge gestochen, für mich „ein sehr großes Problem“. Und Spinnweben haben in einem Raum, in dem gerade gegessen wird, nichts verloren.
 
-![Größerer Schankraum: Der runde Tisch steht frei im Raum, Pfosten sitzen an den Wandenden, die Vorhänge sind dunkelrot, drei gleich große Fenster](05-nachgestellt-fassung-3.webp "Stand 11:56 Uhr, Fassung 3, nachgestellt. Der Raum ist gewachsen, damit der Tisch frei stehen kann.")
+![Größerer Schankraum: Der runde Tisch steht frei im Raum, Pfosten sitzen an den Wandenden, die Vorhänge sind dunkelrot, drei gleich große Fenster](05-nachgestellt-fassung-3.webp "Fassung 3, nachgestellt. Der Raum ist gewachsen, damit der Tisch frei stehen kann.")
 
 Den Tisch zu verschieben genügte nicht, dafür war das Zimmer zu klein. Hinter jedem Sitz bleibt jetzt mindestens ein halbes Feld frei, und auch das wird gemessen.
 
@@ -123,7 +123,7 @@ Der Außenbereich war heller geworden, obwohl das eine Karte für innen ist. Dor
 
 Eine halbe Stunde nach Fassung 3 war die nächste fertig. An den Wänden standen nun Anrichten, Fässer und Körbe, die Mitte blieb frei für die Tokens.
 
-![Der Schankraum mit eingerichteten Wänden: Anrichten, Bord mit Tellern, Fässer, Truhe, Besen und Garderobe, im Erker Teppich, Schachbrett und Laute, draußen dunkle Büsche und Farn](06-nachgestellt-fassung-4.webp "Stand 12:28 Uhr, Fassung 4, nachgestellt. Die Regelliste war da schon bei 21.")
+![Der Schankraum mit eingerichteten Wänden: Anrichten, Bord mit Tellern, Fässer, Truhe, Besen und Garderobe, im Erker Teppich, Schachbrett und Laute, draußen dunkle Büsche und Farn](06-nachgestellt-fassung-4.webp "Fassung 4, nachgestellt. Die Regelliste war da schon bei 21.")
 
 ![Ausschnitt: Neben dem Durchgang zum Flur hängen Hut und Umhang an der Wand, davor stehen Stiefel und ein Korb](06b-nachgestellt-garderobe.webp "Die Garderobe gleich neben dem Eingang.")
 
@@ -133,7 +133,7 @@ Auch dabei stimmte nicht jeder Name. Zwei der Anrichten hatten Spinnweben, die f
 
 Ein neues Paket von FA brachte am Nachmittag noch eine Rattenfalle und einen Nussknacker mit.
 
-![Der Schankraum wie zuvor, zusätzlich liegt unten rechts eine Rattenfalle und im Erker ein Nussknacker auf dem Tisch](07-nachgestellt-rattenfalle.webp "Stand 14:21 Uhr, nachgestellt. Ein Suchbild: Neu sind nur die Rattenfalle und der Nussknacker.")
+![Der Schankraum wie zuvor, zusätzlich liegt unten rechts eine Rattenfalle und im Erker ein Nussknacker auf dem Tisch](07-nachgestellt-rattenfalle.webp "Der Stand am Nachmittag, nachgestellt. Ein Suchbild: Neu sind nur die Rattenfalle und der Nussknacker.")
 
 ![Ausschnitt: Vor einer Truhe liegt eine längliche Käfigfalle aus Holz, daneben ein Korb mit Kartoffeln](07a-nachgestellt-falle-nah.webp "Die Falle liegt bei den Kartoffeln. Der Nussknacker steckt oben im Erker, rechts neben dem Obst.")
 
@@ -143,7 +143,7 @@ Diese Fassung fand ich „richtig cool geworden“, gemeint ist wieder die echte
 
 Ab hier sind die Bilder wieder echt. Die Gaststube hatte bis zuletzt ein Vorbild. Ob Claude selbst einen Raum einrichten kann, war damit nicht gezeigt. Der nächste Raum war deshalb ein Verhörzimmer für Hexxen 1733, ein Rollenspiel um Hexenjäger, mit eigenem Grundriss.
 
-![Verhörzimmer von oben: links eine Stube mit Schreibtisch, Teppich und Feuerstelle, rechts eine Kammer mit Steinboden und eine Zelle hinter Gittern, unten ein Flur](08-verhoerzimmer.webp "14:39 Uhr, das Verhörzimmer. Der erste Raum ohne Vorlage von FA.")
+![Verhörzimmer von oben: links eine Stube mit Schreibtisch, Teppich und Feuerstelle, rechts eine Kammer mit Steinboden und eine Zelle hinter Gittern, unten ein Flur](08-verhoerzimmer.webp "Das Verhörzimmer. Der erste Raum ohne Vorlage von FA.")
 
 ![Ausschnitt: Auf dem langen Tisch liegen Buch, Brief, Sanduhr und Kerzen, dahinter steht ein Armstuhl, davor ein einzelner Schemel, rechts ein Schreibpult](08a-kommissar.webp "Der Tisch des Kommissars. Wer befragt wird, bekommt den Schemel.")
 
@@ -167,7 +167,7 @@ Daraus wurde Regel 22: An Steinwänden, Zellen und Gittern stehen Steinpfeiler, 
 
 Ein einzelner Ausschnitt reicht mir für das Spiel nicht. Ich brauche das ganze Haus, direkt an der Straße, mit einem kleinen Garten und mehr Kleinkram.
 
-![Ein ganzes Stadthaus von oben: unten die gepflasterte Straße, in der Mitte das Haus mit acht Räumen, oben ein ummauerter Garten mit Beeten, links und rechts die Dächer der Nachbarn](10-stadthaus-erdgeschoss.webp "15:05 Uhr, das Erdgeschoss des Stadthauses, erste Fassung. 18 × 14 Felder, 540 gesetzte Teile.")
+![Ein ganzes Stadthaus von oben: unten die gepflasterte Straße, in der Mitte das Haus mit acht Räumen, oben ein ummauerter Garten mit Beeten, links und rechts die Dächer der Nachbarn](10-stadthaus-erdgeschoss.webp "Das Erdgeschoss des Stadthauses, erste Fassung. 18 × 14 Felder, 540 gesetzte Teile.")
 
 Verhörstube, Kammer und Zelle sind geblieben. Dazugekommen sind Flur, Schreibstube, Wachstube, Küche und Treppenhaus. Statt vier Sekunden dauert der Bau jetzt eine halbe Minute.
 
@@ -187,7 +187,7 @@ Das Programm meldete am Ende null Verstöße, und auch die elf Tests liefen durc
 
 Meine Rückmeldung begann diesmal mit „Sehr cool“, und danach kam trotzdem eine Liste. Das meiste steht im rechten Winkel. Zwei bis drei Grad Drehung würden schon reichen, damit es lebendiger wirkt. Der Weg im Garten ist zu gerade: „wo läuft man da lang, was ist festgetreten“? Dem Durchgang links sieht man den rechten Winkel ebenfalls an, der Bürgersteig ist zu knapp, und die Pflanzen über der Mauer sitzen alle auf derselben Höhe.
 
-Um 15:28 Uhr war die Liste abgearbeitet. Der Weg richtet sich jetzt danach, wer hier wohin läuft: von der Küchentür zum Brunnen und weiter zur Pforte. Zu Abort, Hackklotz und Beeten führen nur Trampelpfade.
+Gut zwanzig Minuten später war die Liste abgearbeitet. Der Weg richtet sich jetzt danach, wer hier wohin läuft: von der Küchentür zum Brunnen und weiter zur Pforte. Zu Abort, Hackklotz und Beeten führen nur Trampelpfade.
 
 ![Ausschnitt des Gartens: Ein gepflasterter Weg verläuft in Bögen zwischen vier Beeten, daneben ausgetretene Erde und eine Wäscheleine](12a-gartenweg.webp "Der Weg schwingt, an den Beeten ist die Erde ausgetreten.")
 
@@ -215,13 +215,19 @@ Tiere dürfen als Kulisse ins Bild. Menschen und Gegner kommen erst in Foundry d
 
 Daraus wurde Regel 25: Kamin, Herd und Ofen schließen bündig an die Wand an, Eckkamine an beide Wände. Die neue Prüfung meldete denselben Fehler sofort auch im Verhörzimmer. Dort hatte ich ihn nicht angesprochen, und auf den Bildern weiter oben ist er noch drin. Genau dafür sind die Regeln da: Ich sage es einmal, und geprüft wird es auf jeder Karte.
 
-![Das überarbeitete Stadthaus von oben: Der Gartenweg schwingt sich an den Beeten vorbei, im Garten laufen Hühner, der Bürgersteig ist breiter, hinter der Mauer wachsen Bäume und Büsche in lockeren Gruppen](12-stadthaus-aufgelockert.webp "15:34 Uhr, das Stadthaus mit richtigem Kamin. 18 × 16 Felder, 619 Teile.")
+![Das überarbeitete Stadthaus von oben: Der Gartenweg schwingt sich an den Beeten vorbei, im Garten laufen Hühner, der Bürgersteig ist breiter, hinter der Mauer wachsen Bäume und Büsche in lockeren Gruppen](12-stadthaus-aufgelockert.webp "Das Stadthaus mit richtigem Kamin. 18 × 16 Felder, 619 Teile.")
 
 24 der 25 Regeln prüft das Programm, die übrige steckt in der Bildsuche. Auf beiden Karten findet es jetzt keinen Verstoß mehr.
 
-## Selber bauen
+## Mit einer KI nachbauen
 
-Mein Repo ist privat, aber der Anfang ist überschaubar. Man braucht dafür Claude Code, Python mit Pillow und Grafiken. Für spätere Messungen kommen NumPy und SciPy dazu.
+Mein Repo ist privat, aber der Anfang ist überschaubar.
+
+### Was man braucht
+
+- eine KI, die Dateien schreiben, Python starten und Bilder ansehen kann, bei mir Claude Code
+- Python mit Pillow, für spätere Messungen dazu NumPy und SciPy
+- Grafiken, die man verwenden darf
 
 Bei FA gibt es das [Core Mapmaking Pack](https://www.forgotten-adventures.net/product/map-making/assets/core-mapmaking-pack/) kostenlos, laut Anbieter über 140.000 einzelne Bilder als PNG oder WebP. Das ist der einfachste Weg. Die Pakete für Dungeondraft, die ich benutze, bekommen nur Unterstützer auf Patreon, [ab 5 Dollar je Veröffentlichung](https://www.forgotten-adventures.net/info/) (Stand Dezember 2026). Wie viele Veröffentlichungen im Monat man bezahlt, lässt sich dort begrenzen.
 
@@ -330,10 +336,12 @@ Eine Regel braucht eine Prüfung und einen Test mit eingebautem Fehler:
 import unittest
 from karte import BREITE, FELD, HOEHE, TEILE
 
+HALB = FELD // 2    # ein Stuhl ist ein Feld groß, x und y nennen seine Mitte
+
 def r01_stuhl_am_rand(teile):
-    """R01: Ein Stuhl steht mindestens ein Feld vom Rand entfernt."""
+    """R01: Zwischen Stuhl und Rand bleibt mindestens ein Feld frei."""
     return [t for t in teile if "Chair" in t[0]
-            and min(t[1], t[2], BREITE - t[1], HOEHE - t[2]) < FELD]
+            and min(t[1], t[2], BREITE - t[1], HOEHE - t[2]) - HALB < FELD]
 
 class Regeln(unittest.TestCase):
     def test_karte_ist_sauber(self):
@@ -344,7 +352,9 @@ class Regeln(unittest.TestCase):
         self.assertTrue(r01_stuhl_am_rand(falsch))
 ```
 
-Aufgerufen wird das mit `python3 -m unittest`. Den Ablauf liest Claude Code aus der `CLAUDE.md` im Projektordner:
+Aufgerufen wird das mit `python3 -m unittest`. Gemessen wird von der Kante des Stuhls und nicht von seiner Mitte. Sonst fehlt am Ende ein halbes Feld.
+
+Der Ablauf steht in der Anweisungsdatei im Projektordner. Bei Claude Code heißt sie `CLAUDE.md`, bei anderen Werkzeugen meist `AGENTS.md`:
 
 ```markdown
 # Battlemaps
@@ -358,13 +368,68 @@ Aufgerufen wird das mit `python3 -m unittest`. Den Ablauf liest Claude Code aus 
    Was messbar ist, bekommt eine Prüfung und einen Test mit eingebautem Fehler.
 ```
 
-Ein erster Auftrag könnte dann so aussehen:
+### Der Auftrag
 
-```text
-Lies CLAUDE.md. Bau aus karte.py eine kleine Küche, 6 × 5 Felder, mit Herd,
-Arbeitstisch und Vorräten. Die Mitte bleibt frei für Tokens. Zeig mir zuerst
-Bilderbögen der Teile, die du nehmen willst.
+Dieser Auftrag ist aus dem fertigen Projekt abgeleitet und so nicht am Stück erprobt. Die drei Skripte von oben legt man am besten gleich mit in den Ordner.
+
+```prompt
+Bau mir ein Werkzeug, das Battlemaps fürs Rollenspiel aus vorhandenen Grafiken zusammensetzt. Eine Karte ist ein Python-Skript, heraus kommt ein Bild. Die Grafiken liegen im Ordner grafiken/, die Skripte grafiken.py, karte.py und test_regeln.py sind der Anfang.
+
+Einrichten
+- Lege regeln.md, katalog.md und geschmack.md an. In regeln.md steht jede Regel mit Datum und Anlass, in katalog.md, was auf einem Teil wirklich zu sehen ist, in geschmack.md, was mir gefällt.
+- Lege die Anweisungsdatei mit dem Ablauf unten an.
+
+Regeln für Grafiken
+- Eine Suche muss genau ein Teil treffen. Sonst bricht sie ab und nennt die Treffer.
+- Verlass dich nicht auf Dateinamen. Sieh dir jedes neue Teil auf einem Bilderbogen an und trag es in den Katalog ein.
+- Teile mit Folter, Blut oder Verfall nur, wenn die Karte sie ausdrücklich nennt.
+- Ecken, Türen und Fenster sind eigene Bauteile und keine übereinandergelegten Streifen.
+
+Regeln für Räume
+- Jedes Teil hat einen Zweck, und man kommt an jeden Platz.
+- An den Wänden steht viel, die Mitte bleibt frei für Spielfiguren.
+- Bewegliche Teile sind leicht gedreht. Fast nichts steht genau im rechten Winkel.
+- Wege führen dorthin, wo jemand läuft.
+- Alles, was an eine Wand gehört, schließt bündig an.
+
+Ablauf bei jeder Karte
+1. Regeln und Katalog lesen.
+2. Karte bauen und Tests laufen lassen, bis kein Verstoß übrig ist.
+3. Das ganze Bild ansehen, danach heikle Stellen vergrößert. Null Verstöße heißt nicht, dass die Karte stimmt.
+4. Erst dann zeigst du sie mir und nennst offene Schwächen.
+5. Aus meiner Kritik wird eine Regel. Was messbar ist, bekommt eine Prüfung und einen Test mit absichtlich eingebautem Fehler. Danach laufen alle Karten noch einmal durch.
+
+Fang mit einer Küche an, 6 × 5 Felder, mit Herd, Arbeitstisch und Vorräten. Zeig mir zuerst Bilderbögen der Teile, die du nehmen willst.
 ```
+
+### Die Reihenfolge
+
+1. Die Grafiken in den Ordner legen und einen Bilderbogen erzeugen.
+2. Das Beispiel von oben bauen, bis das Bild stimmt.
+3. Einen kleinen Raum bauen lassen und kritisieren.
+4. Aus der Kritik Regeln machen und denselben Raum noch einmal bauen.
+5. Einen zweiten, ganz anderen Raum bauen. Erst dabei zeigt sich, ob die Regeln etwas taugen.
+6. Danach größer werden.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Eine Folterkette statt eines Vorhangs | der erste Treffer der Suche wurde genommen | genau ein Treffer |
+| Anrichten mit Spinnweben | der Dateiname verriet es nicht | Katalog nach Ansehen |
+| Stufen und Lücken an den Mauerecken | Wände aus übereinandergelegten Streifen | eigene Bauteile |
+| Null Verstöße und trotzdem 17 Mängel | die Prüfung kennt nur, was schon einmal auffiel | das ganze Bild ansehen |
+| Stühle an der Wand, an die niemand herankommt | der Raum war zu klein | erst Platz messen, dann stellen |
+| Alles sah aufgeräumt und starr aus | Teile im rechten Winkel und leere Wände | leicht drehen, Wände füllen |
+
+### Die Prüfliste
+
+- Die Tests finden jeden absichtlich eingebauten Fehler.
+- Eine Suche nach „Chair“ bricht ab und zeigt die Treffer.
+- An jeden Sitz kommt man von der Tür aus heran.
+- Türen, Fenster und Öfen sitzen in oder an der Wand.
+- Auf der vergrößerten Karte ist nichts, was man nicht erklären kann.
+- Nach einer neuen Regel sind auch die alten Karten noch einmal geprüft.
 
 ### Rechte
 

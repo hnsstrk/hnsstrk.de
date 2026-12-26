@@ -70,6 +70,8 @@ Vier Regeln haben die Frage überstanden, weil jede von ihnen einen echten Fehle
 
 Die Anweisungsdatei ist von 200 auf 110 Zeilen geschrumpft. Das Team besteht jetzt aus mir, dem Product Owner, dem Entwickler und der UX. Ein Sprint fängt damit an, dass jemand ein Issue zieht.
 
+*Nachtrag: Am 20. August 2026 ist auch der Rest des Teams entfallen. Seitdem baut eine einzelne Sitzung, und Agenten kommen nur für einzelne Teilaufgaben dazu.*
+
 ## Das Nachspiel: aufräumen kann man nur einmal
 
 Wenn ich schon dabei war, sollte auch anderes verschwinden. In den Belegen standen der Name meines Rechners, meine Kernel-Version und Pfade aus meinem Home-Verzeichnis — Kleinkram, aber in einem öffentlichen Repository will ich das nicht.
@@ -101,5 +103,75 @@ Also hat der PO alle 106 Nummern der Reihe nach neu angelegt, samt zwei Platzhal
 Der Prozess ist nicht aus Dummheit gewachsen. Jede Regel hatte einen Fehler im Rücken, den sie verhindern sollte, und viele haben ihn auch verhindert. Was gefehlt hat, war jemand, der von Zeit zu Zeit fragt, was das Ganze inzwischen kostet.
 
 Meine Agenten haben das nicht gefragt. Sie haben getan, was ich eingerichtet hatte, gründlich und ausdauernd, und wären damit weitergelaufen, bis das Verhältnis bei zwanzig zu eins gelegen hätte. Die Frage musste von außen kommen.
+
+## Mit einer KI nachbauen
+
+Nachbauen kann man hier das Aufräumen. Es passt zu jedem Projekt, bei dem eine KI mitarbeitet und die Anweisungen über Monate gewachsen sind.
+
+### Was man braucht
+
+- ein Projekt in Git, alles committet
+- eine KI, die Dateien lesen und die Versionsgeschichte auswerten kann
+- eine Stunde für die Entscheidungen, denn die kann einem niemand abnehmen
+
+### Der Auftrag
+
+Er ist aus meinem Rückbau abgeleitet und so nicht am Stück erprobt.
+
+```prompt
+Prüfe, was die Arbeitsregeln in diesem Projekt kosten und was sie bringen. Ändere noch nichts.
+
+Messen
+- Zähle Zeilen Programm und Tests gegen Zeilen Dokumente über die Arbeit: Protokolle, Berichte, Prüflisten, Anweisungen.
+- Zähle für die letzten 100 Commits, wie viele nur solche Dokumente ändern.
+- Liste jede Regel und jedes wiederkehrende Verfahren mit Datum, Anlass und Umfang.
+
+Bewerten
+- Stell bei jedem Punkt eine Frage: Hat er schon einmal einen Fehler im Programm gefunden oder verhindert? Nenn den Commit oder das Issue als Beleg. „Nicht belegt“ ist eine gültige Antwort.
+- Ein Fehler in einem Bericht oder im Verfahren selbst zählt nicht.
+- Such nach Regeln, die sich widersprechen oder doppelt vorkommen.
+
+Vorschlagen
+- Gib mir eine Tabelle: behalten, streichen, zusammenlegen, je mit einem Satz Begründung. Höchstens eine Seite.
+- Warte auf meine Entscheidung.
+
+Umsetzen, nach meinem Ja
+- Lösche in einem eigenen Commit, damit ich ihn zurücknehmen kann.
+- Bevor du einen Arbeitsordner entfernst, prüfe, ob darin etwas liegt, das nirgends sonst steht. Nie mit Gewalt entfernen.
+- Schreib keinen Bericht über das Aufräumen. Drei Sätze in der Commit-Nachricht reichen.
+
+Für die Zukunft gilt: Eine neue Regel ersetzt eine alte, oder sie nennt den Fehler, den sie verhindert. Eine Prüfung zählt erst, wenn sie an einem absichtlich eingebauten Fehler rot geworden ist.
+```
+
+### Die Reihenfolge
+
+1. Messen lassen. Die Zahl überzeugt mehr als ein Gefühl.
+2. Die Tabelle durchgehen und selbst streichen.
+3. In einem Commit löschen.
+4. Zwei Wochen arbeiten und schauen, was fehlt. Nur das kommt zurück.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was dagegen hilft |
+|---|---|---|
+| Aus 25 Beschlüssen wurden 855 Zeilen | es kam immer nur etwas dazu | neue Regel nur statt einer alten |
+| Prüfungen prüften Prüfungen | eine Rolle war nur dafür da | nur Fehler im Programm zählen |
+| Gemessen wurde die alte Fassung | der Dienst hielt die gelöschte Datei weiter | neu starten, dann prüfen |
+| Ein Test konnte gar nicht rot werden | niemand hatte einen Fehler eingebaut | Gegenprobe |
+| Arbeit war weg | ein Arbeitsordner wurde mit `--force` entfernt | erst nachsehen |
+| Ein Build-Ordner lag monatelang im Repository | niemand hatte ihn ausgeschlossen | `.gitignore` am ersten Tag |
+
+### Die Prüfliste
+
+- Die Anweisungsdatei passt auf zwei Bildschirmseiten.
+- Jede Regel nennt einen Fehler, den sie verhindert.
+- Das Löschen lässt sich mit einem Befehl zurücknehmen.
+- Es gibt keinen Bericht über das Aufräumen.
+
+### Was es nicht kann
+
+Ob eine Regel einen Fehler verhindert hat, der deshalb nie auftrat, sieht man nicht. Wer unsicher ist, streicht zuerst das, was am meisten Text erzeugt.
+
+## Wie es weiterging
 
 Denkzettel steht inzwischen bei Version 0.3.0. Der nächste Sprint fängt ohne Vorprüfbericht an, ohne Größenklasse und ohne Protokoll. Mal sehen, was dabei kaputtgeht — dann wissen wir wenigstens, wofür die Regel gut war.

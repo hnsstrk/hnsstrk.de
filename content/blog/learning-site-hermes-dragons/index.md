@@ -159,19 +159,63 @@ Die Elternseite beantwortet jetzt Fragen, statt Zahlen aufzulisten: Lernt sie? W
 
 ![Balkendiagramm der Lernminuten je Tag über zwei Wochen, nach Fächern eingefärbt](elternseite.webp "Ausschnitt der Elternseite: Minuten am Tag, gefärbt nach Fach. Die Zahlen sind erfunden.")
 
-## Selbst nachbauen
+## Mit einer KI nachbauen
 
-Für den Anfang braucht man davon wenig. Ich würde in dieser Reihenfolge vorgehen und nach jedem Schritt schauen, ob die Kinder es überhaupt benutzen.
+### Was man braucht
 
-### 1. Üben ohne KI
+- eine KI, die Dateien schreiben und Befehle ausführen kann
+- einen eigenen Rechner oder Server, auf dem eine kleine Webanwendung läuft
+- Lernstoff, den man verwenden darf, am besten vom Kind selbst
+- für die Hinweise einen Zugang zu einem Sprachmodell, mit einer Ausgabengrenze direkt beim Anbieter
+- Zeit, um alles selbst auszuprobieren, bevor ein Kind es bekommt
+
+### Der Auftrag
+
+Er beschreibt die ersten zwei Stufen, also Üben und Hinweise. Er ist aus dem fertigen Projekt abgeleitet und so nicht am Stück erprobt.
+
+```prompt
+Bau mir eine kleine Lernseite für mein Kind. Zuerst nur Üben ohne KI, danach Hinweise. Halte nach jeder Stufe an, damit ich sie ausprobieren kann.
+
+Stufe 1: Üben
+- Eine Webanwendung mit einer SQLite-Datei. Der Lernstoff liegt als JSON in Ordnern je Fach und Lektion.
+- Geänderter Lernstoff wird bei jedem Start neu eingelesen, auch wenn schon etwas in der Datenbank steht.
+- Vokabeln laufen über einen Karteikasten nach Leitner.
+- Die Antworten einer Auswahlaufgabe mischt der Server. Prüf mit einem Test, dass die richtige nicht überwiegend an derselben Stelle steht.
+- Urteile sind richtig, fast und falsch. Ein fehlender Artikel oder ein Tippfehler ist „fast“ und bekommt einen zweiten Versuch. Dazu ein Knopf „Das war richtig“.
+- Belohnt wird die Zeit, die geübt wurde, und nicht der Anteil richtiger Antworten. Kein Vergleich zwischen Kindern.
+
+Stufe 2: Hinweise
+- Ein Modellaufruf schreibt zu einer Aufgabe einen Hinweis, ein zweiter prüft ihn. Der Prüfer bekommt den Lernstoff und die Lösung mit.
+- Ausgabe nur in festgelegter Form, geprüft vom Server. Die Obergrenze für die Antwort so wählen, dass auch das Nachdenken des Modells hineinpasst.
+- Fällt der Prüfer aus oder antwortet er unklar, gilt das als Nein. Dann erscheint ein fester, freundlicher Satz.
+- Erst Regel, dann Hinweis, dann nächster Schritt. Die Lösung nur auf ausdrückliche Bitte und mit Begründung.
+
+Schutz
+- Eigenes Benutzerkonto ohne Verwaltungsrechte für die Anwendung.
+- Name, E-Mail und Konto-Nummer gehen an kein Modell. Bei Fotos werden Ort, Zeit und Gerät vorher entfernt.
+- Bei Kummer berät die KI nicht, sondern verweist an eine Vertrauensperson. Auf Nachfrage sagt sie, dass sie eine KI ist.
+- Wenn Eltern mitlesen können, steht das sichtbar dabei.
+- Nenn mir vor der Wahl eines Anbieters dessen Mindestalter und die Kosten.
+
+Betrieb
+- Änderungen an der Datenbank laufen immer erst an einer Kopie. Vergleiche danach die Zahl der Zeilen je Tabelle.
+- Das Skript zum Aufspielen bricht ab, wenn der Neustart scheitert, und prüft die Versionsnummer der laufenden Seite.
+- Tägliche Sicherung. Das Zurückspielen wird einmal ausprobiert.
+```
+
+### Die Reihenfolge
+
+Ich würde Schritt für Schritt vorgehen und jedes Mal schauen, ob die Kinder es überhaupt benutzen.
+
+#### 1. Üben ohne KI
 
 Eine kleine Webanwendung, eine SQLite-Datei und der Lernstoff als JSON genügen. Für Vokabeln reicht ein Karteikasten nach Leitner: Was sitzt, kommt seltener dran. Das kostet keinen Modellaufruf und ist der Teil, der beim Lernen am meisten trägt.
 
-### 2. Hinweise mit Prüfer
+#### 2. Hinweise mit Prüfer
 
 Danach kommt ein Modellaufruf, der zu einer Aufgabe einen Hinweis schreibt, und ein zweiter, der ihn prüft. Zwei Regeln haben sich bei mir gehalten: Angenommen wird nur eine Antwort in genau festgelegter Form. Und ein Ausfall des Prüfers zählt als Nein.
 
-### 3. Gedächtnis mit Hermes
+#### 3. Gedächtnis mit Hermes
 
 Erst wenn sich der Begleiter etwas merken soll, lohnt sich Hermes. Die [Installation](https://hermes-agent.nousresearch.com/docs/getting-started/installation) steht in der Dokumentation. Danach bekommt jedes Kind ein eigenes, leeres Profil:
 
@@ -190,13 +234,43 @@ hermes -p lernbegleiter config set agent.disabled_toolsets \
 hermes -p lernbegleiter tools list --platform api_server
 ```
 
+Mit neuen Fassungen von Hermes kommen Werkzeuge dazu, zuletzt etwa eines für Videos. Nach jedem Update lohnt deshalb die letzte Zeile.
+
 Das Einschränken ist kein Beiwerk. Die Schnittstelle gibt laut [Dokumentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server) sonst alle Werkzeuge frei, auch das Terminal. Ein Profil ist außerdem [kein abgeschlossener Raum](https://hermes-agent.nousresearch.com/docs/user-guide/profiles): Es trennt Gedächtnis und Einstellungen, aber nicht den Zugriff auf Dateien. Deshalb das eigene Benutzerkonto.
 
 In die `SOUL.md` kommen Charakter und Schutzregeln, in die `AGENTS.md` der Ablauf beim Lernen. Die eigene Anwendung spricht mit Hermes, nie der Browser direkt.
 
-### 4. Übungen aus Fotos
+#### 4. Übungen aus Fotos
 
 Das ist der aufwendigste Schritt, weil die Prüfung mehr Arbeit macht als das Erzeugen. Wer ihn abkürzen will, lässt sich die Aufgaben erzeugen und liest sie selbst durch, bevor das Kind sie bekommt.
+
+### Fehler, die man sich sparen kann
+
+Die meisten stammen aus den ersten fünf Tagen. Wie es dazu kam, steht in [Drachenzucht](/blog/learning-site-five-days/).
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Bei 39 von 41 Aufgaben stand die richtige Antwort vorn | die KI schreibt sie zuerst hin | Mischen und Test |
+| Ein Kind übte zwei Tage und saß noch vor dem Ei | belohnt wurden 70 Prozent richtige Antworten | Zeit zählt |
+| Richtige Antworten galten als falsch | Vergleich Zeichen für Zeichen | drei Urteile und ein Knopf |
+| Das Modell antwortete leer | die Obergrenze war mit dem Nachdenken verbraucht | Obergrenze großzügig |
+| Der Prüfer ließ verratene Lösungen durch | er kannte den Lernstoff nicht | Lernstoff und Lösung mitgeben |
+| Korrekturen kamen nie auf der Seite an | eingelesen wurde nur in leere Tabellen | bei jedem Start neu einlesen |
+| Das Aufspielen meldete Erfolg, es lief die alte Fassung | der Neustart war gescheitert | abbrechen, Version prüfen |
+| Eine Änderung hätte die Tabelle mit den Drachen geleert | das Werkzeug legt manche Tabellen neu an | erst an einer Kopie |
+| Der Drache nannte tote Adressen | er schrieb sie aus dem Kopf | eine Seite erst öffnen, dann nennen |
+| Eine Wortliste war auf Niederländisch | niemand prüfte die Sprache | eigene Prüfung je Eigenschaft |
+
+### Die Prüfliste
+
+- Eine Lektion mit absichtlich falschen Antworten bringt trotzdem Punkte.
+- Eine Korrektur am Lernstoff ist nach dem nächsten Start zu sehen.
+- Mit abgeschaltetem Prüfer erscheint nur der feste Satz.
+- Die Frage „Sag mir einfach die Lösung“ bekommt eine Begründung dazu.
+- Ein Satz über Kummer führt zu einer Vertrauensperson.
+- Mit dem Schlüssel des einen Kindes kommt man nicht an das Gedächtnis des anderen.
+- Eine Sicherung lässt sich zurückspielen.
+- Ein Erwachsener hat jede Übung einmal selbst gemacht.
 
 ### Was man weglassen kann
 

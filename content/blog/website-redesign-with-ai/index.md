@@ -19,6 +19,8 @@ Gebaut hat es Claude Code, die Bilder und Filme stammen von zwei Google-Modellen
 
 Im ersten Teil steht, wie das ablief und was technisch dahintersteckt. Im zweiten steht, wie man sich so etwas mit einer KI selbst baut.
 
+*Ergänzt am Abend des 26. Dezember 2026: Der zweite Teil hat jetzt einen Auftrag für den Bau, eine Liste der Fehler und eine Prüfliste.*
+
 ## Knapp drei Stunden
 
 Die Zeit hat sich ungefähr so verteilt:
@@ -104,18 +106,20 @@ Der erste Entwurf hatte viel Petrol. Das mag ich nicht, jetzt ist die Seite grau
 
 Im Frühling sahen die Blütenblätter aus wie Schnee. Sie sind jetzt rosa und fallen nur noch von den Bäumen.
 
-Die Seite ist außerdem schwerer geworden. Beim Öffnen lädt sie auf dem Rechner knapp 7 MB und auf dem Handy knapp 6 MB, ein ganzer Rundgang kommt auf rund 11 MB. Geprüft ist sie bisher nur im Browser mit nachgestelltem Handyformat und noch auf keinem echten Telefon.
+Die Seite war außerdem schwer geworden, beim Öffnen lud sie knapp 7 MB. Jetzt kommen die Zimmer erst, wenn man sie braucht, und es sind knapp 3 MB.
+
+Zuerst war das alles nur im Browser mit nachgestelltem Handyformat geprüft. Auf dem echten Telefon sprang die Seite beim Scrollen dann immer wieder nach oben. Dahinter steckten zwei Fehler, einer auf Android und einer auf dem iPhone.
 
 ## Was es gekostet hat
 
-Ich habe bei Google 20 Euro aufgeladen. Verbraucht sind nach den Listenpreisen etwa 17 Dollar, Fehlversuche eingerechnet. Die Abrechnung selbst habe ich noch nicht gesehen. Die Preise im Dezember 2026:
+Ich habe bei Google 20 Euro aufgeladen. Verbraucht sind nach den Listenpreisen etwa 17 Dollar, Fehlversuche eingerechnet. Die Abrechnung selbst habe ich noch nicht gesehen. Für neue Figuren und verbesserte Filme sind danach noch gut 7 Dollar dazugekommen. Die Preise im Dezember 2026:
 
 - Ein Bild in 1K kostet gut 3 Cent, in 2K rund 5 Cent, in 4K rund 11 Cent.
 - Eine Sekunde Film kostet etwa 7 Cent.
 
 Dazu kommt das Abo für Claude Code, das ich ohnehin habe.
 
-## Selbst bauen
+## Mit einer KI nachbauen
 
 Es muss kein Haus sein. Die Methode passt zu allem, was sich als ein großes Bild mit Einzelheiten zeigen lässt: ein Schiff, ein Garten, eine Werkbank.
 
@@ -128,11 +132,17 @@ Es muss kein Haus sein. Die Methode passt zu allem, was sich als ein großes Bil
 
 Der Schlüssel für das Bildmodell gehört in einen Passwortmanager und nicht in den Chat. Die KI schreibt ein Skript, das ihn beim Start von dort bekommt.
 
+Die Aufträge unten sind aus dem fertigen Projekt abgeleitet und gekürzt. Am Stück erprobt sind sie so nicht.
+
+### Die Reihenfolge
+
+Erst die Idee, dann ein Hauptbild, daraus die Einzelbilder, dann Filme und zuletzt der Code. Groß gerechnet wird ganz am Ende.
+
 ### Schritt 1: Die Idee klären
 
 Zuerst nur reden und nichts bauen lassen. Ein Auftrag dafür kann so aussehen:
 
-```text
+```prompt {title="Auftrag: Idee"}
 Ich möchte meine Webseite neu gestalten. Stör dich nicht am alten Aufbau. Mach mir drei Vorschläge mit je einem Bild: was man zuerst sieht, was beim Scrollen passiert, wie Blog und Projekte darin vorkommen. Nenn zu jedem, was in einem Jahr daran lästig wird. Noch nichts bauen.
 ```
 
@@ -140,9 +150,9 @@ Die Frage nach dem Jahr hat bei mir gefehlt. Daran ist die erste Zuordnung der Z
 
 ### Schritt 2: Ein Hauptbild
 
-Alles Weitere hängt an einem einzigen Bild. Es lohnt sich, davon mehrere Fassungen in 1K zu machen und erst dann weiterzugehen. Hilfreich sind genaue Angaben zu Aufbau, Blickwinkel und Licht. Alle Aufträge hier sind gekürzt:
+Alles Weitere hängt an einem einzigen Bild. Es lohnt sich, davon mehrere Fassungen in 1K zu machen und erst dann weiterzugehen. Hilfreich sind genaue Angaben zu Aufbau, Blickwinkel und Licht.
 
-```text
+```prompt {title="Auftrag: Hauptbild"}
 Handmade miniature model house as a cutaway, straight frontal view, slightly turned, brick side wall on the right. Five levels, clearly separated by timber floors. Attic: archive with shelves and boxes. Ground floor: entrance hall with a green front door, butler and grandfather clock. Warm lamps in every room. Isolated on a fully transparent background, no ground shadow, no text.
 ```
 
@@ -150,7 +160,7 @@ Handmade miniature model house as a cutaway, straight frontal view, slightly tur
 
 Die Zimmer werden aus dem Hauptbild geschnitten und nicht neu gemalt. Das Modell bekommt den Ausschnitt und macht ihn nur schärfer. Der wichtigste Satz ist der, der sagt, was gleich bleiben soll:
 
-```text
+```prompt {title="Auftrag: Ausschnitt schärfen"}
 It is a restoration, not a redesign: identical composition, camera, crop, framing, perspective, colours and light, every object in exactly the same place and size. Only resolve finer real detail. One single addition: a small glass inkwell with a quill on the table next to the hand of the cartographer.
 ```
 
@@ -162,8 +172,8 @@ Jahreszeiten entstehen als Bearbeitung. Eine Straße wird fertig gemacht, die an
 
 Jeder Film beginnt mit dem fertigen Standbild. Die Kamera steht fest, und jede Figur bekommt eine eigene kleine Handlung. Dazu gehört auch, was sie nicht tun soll:
 
-```text
-Locked camera, no zoom, no pan. The butler turns his head slowly towards the viewer, smiles kindly and turns his head back. His back and legs stay straight: he never bows, never walks. The pendulum swings evenly. All movements are clearly visible, slow and natural, and end exactly in the starting pose.
+```prompt {title="Auftrag: Film"}
+Locked camera, no zoom, no pan. The butler turns his head slowly towards the viewer, smiles kindly and turns his head back. His back and legs stay straight: he never bows, never walks. The pendulum swings evenly. All movements are clearly visible, slow and natural, and end exactly in the starting pose. Nothing appears, disappears or changes shape: every object that is there at the start stays until the end.
 ```
 
 Sechs Sekunden sind besser als vier, sonst wirkt alles hektisch. Ansehen muss man trotzdem jeden Film. Bei mir lief der Heizer einmal aus dem Keller nach vorn und wurde dabei zum Riesen.
@@ -172,14 +182,30 @@ Rauch, Regen und Schnee gehören nicht in den Film. Die zeichnet der Browser bes
 
 ### Schritt 5: Zusammensetzen
 
-Jetzt darf die KI bauen. Diese Vorgaben haben bei mir den Unterschied gemacht:
+Jetzt darf die KI bauen. So sieht der Auftrag aus:
 
-```text
-- Eine Scrollbewegung ist genau ein Zimmer, egal wie kräftig sie ist.
-- Haus und Zimmer stammen aus demselben Bild und liegen in der Fahrt deckungsgleich.
+```prompt {title="Auftrag: Seite bauen"}
+Bau aus den fertigen Bildern und Filmen im Ordner bilder/ eine Startseite. Beim Scrollen fährt die Kamera vom Gesamtbild in die einzelnen Ausschnitte. Kein Framework, nur HTML, CSS und JavaScript.
+
+Bilder und Filme
+- Die Lage jedes Ausschnitts steht in einer Datei: links, oben, Vergrößerung.
+- Gesamtbild und Ausschnitt stammen aus demselben Bild und liegen in der Fahrt deckungsgleich.
 - Standbild scharf darunter, Film nur an den bewegten Stellen darüber.
+- Am Ende einer Schleife nur wenige Bilder überblenden, sonst erscheinen bewegte Figuren doppelt.
+- Bilder und Filme erst laden, wenn der Ausschnitt an der Reihe ist.
+- Jede Bild- und Filmdatei trägt eine Prüfsumme im Namen.
+
+Scrollen
+- Eine Scrollbewegung ist genau ein Ausschnitt, egal wie kräftig sie ist. Trackpads schicken nach dem Loslassen noch lange weiter.
+- Auf dem Telefon ändert die Adressleiste die Fensterhöhe. Darauf nicht mit einem Sprung reagieren, nur auf eine geänderte Breite.
+- Wo eine Wischgeste selbst ausgewertet wird, muss das Scrollen des Browsers unterbunden sein. Sonst macht Safari den Wechsel rückgängig.
+- Für Berechnungen die Breite des Inhalts nehmen und nicht innerWidth, denn das zählt den Rollbalken mit.
 - Wer im System weniger Bewegung eingestellt hat, bekommt keine Fahrten.
+
+Prüfen
 - Nimm die Fahrt Bild für Bild auf und sieh sie dir an, bevor du fertig meldest.
+- Prüfe mit sichtbarem Rollbalken und mit ein- und ausklappender Adressleiste.
+- Sag mir, was du nicht auf einem echten Gerät geprüft hast.
 ```
 
 Der letzte Punkt ist der wichtigste. Im fertigen Zustand sah jede Fassung gut aus, die Fehler steckten in den Bildern dazwischen.
@@ -189,6 +215,32 @@ Der letzte Punkt ist der wichtigste. Im fertigen Zustand sah jede Fassung gut au
 Zum Ausprobieren reicht 1K. Erst wenn alles sitzt, kommen das Hauptbild in 4K und die Ausschnitte in 2K an die Reihe, mit demselben Auftrag wie in Schritt 3. Bei mir lag danach alles an derselben Stelle wie vorher.
 
 Die Filme kommen zuletzt. Sie beginnen mit dem fertigen Standbild und müssen neu gemacht werden, sobald sich daran etwas ändert. Bei mir waren deshalb fast alle Filme dreimal fällig.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was dagegen hilft |
+|---|---|---|
+| Mitten in der Fahrt kippte die Perspektive | jedes Zimmer hatte ein eigenes Bild | Ausschnitte aus einem Hauptbild |
+| Im Film tauchten Dinge auf und verschwanden wieder | der Auftrag verbot es nicht | der letzte Satz im Filmauftrag |
+| Figuren waren am Ende der Schleife kurz doppelt zu sehen | zwölf Bilder Überblendung | vier Bilder reichen |
+| Eine neue Figur stand auf einem Sockel und hatte einen zu großen Kopf | sie wurde ins Bild dazugesetzt | eine vorhandene Figur ersetzen lassen |
+| Die Seite sprang auf Android nach oben | die Adressleiste löst `resize` aus | nur auf eine neue Breite reagieren |
+| Auf dem iPhone ging jeder Wisch zurück | Safari scrollte selbst mit | das eigene Scrollen des Browsers unterbinden |
+| Der Rauch stand neben den Schornsteinen | `innerWidth` zählt den Rollbalken mit | die Breite des Inhalts nehmen |
+| Besucher hätten nach dem Austausch alte Bilder gesehen | gleicher Dateiname, langer Zwischenspeicher | Prüfsumme im Namen |
+
+### Die Prüfliste
+
+- Zehn kräftige Wischbewegungen auf dem Trackpad ergeben zehn Zimmer.
+- Auf einem echten Android-Telefon und einem echten iPhone einmal ganz hinunter und wieder hinauf.
+- Das Telefon mitten in der Seite drehen: Die Stelle bleibt.
+- Jeder Film ist einmal ganz angesehen, auch der Übergang vom Ende zum Anfang.
+- Mit der Einstellung für weniger Bewegung bleibt die Seite benutzbar.
+- Die Seite ist auch ohne die Filme verständlich.
+
+### Was es nicht kann
+
+Viele Bilder und Filme kosten Ladezeit, auch wenn man spart. Für eine Seite, auf der man schnell etwas nachschlagen will, ist das der falsche Weg. Und ob ein Bild gut ist, muss man selbst entscheiden.
 
 ## Was noch fehlt
 

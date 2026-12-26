@@ -22,7 +22,7 @@ Angefangen hat es mit einer Frage an Claude Code: Du kannst doch kleine Software
 
 Genau das war der Punkt. Den [Taskwarrior-MCP-Server](https://github.com/hnsstrk/taskwarrior-mcp) gibt es schon länger, über ihn verwaltet Claude Code meine Tasks. Die App muss Taskwarrior also nicht nachbauen, sie fragt einfach den Server. Kein Rust, keine FFI-Brücke, keine Sandbox.
 
-Die erste Fassung stand um 15 Uhr und sie war wirklich hässlich. Eine Viertelstunde später gab es die zweite, ruhig und im Stil einer Mac-App, und mit der ging es weiter.
+Die erste Fassung stand am frühen Nachmittag und sie war wirklich hässlich. Eine Viertelstunde später gab es die zweite, ruhig und im Stil einer Mac-App, und mit der ging es weiter.
 
 ## Sagen statt klicken
 
@@ -47,3 +47,75 @@ Dann kam meine dumme Frage: Gibt es das eigentlich auch auf Englisch? Gab es nic
 Wer die App ausprobieren will, braucht drei Dinge: die Claude-Desktop-App, Taskwarrior 3 und den Taskwarrior-MCP-Server. Die Anleitung steht im [README des Servers](https://github.com/hnsstrk/taskwarrior-mcp#desktop-app-vergissmeinnicht), die App selbst liegt auf [claude.ai](https://claude.ai/artifact/YQX1H5WJiWVjDixKyGYmWc). Im Browser zeigt sie nur, was fehlt. Und jeder Auftrag an Claude geht aufs eigene Claude-Kontingent.
 
 Bis die Mac-Fassung bei Version 0.4.0 war, vergingen gut vier Monate. Die neue kam an einem Nachmittag auf 0.7.1 …
+
+*Nachtrag vom 26. Dezember 2026: Inzwischen ist es Version 0.10.0. Dazugekommen sind Berichte, also Auswertungen darüber, was erledigt wurde und was liegen bleibt.*
+
+## Mit einer KI nachbauen
+
+Die App selbst kann man einfach benutzen. Interessanter ist das Muster dahinter: Ein vorhandenes Programm bekommt einen MCP-Server, und davor sitzt eine kleine Oberfläche mit einem Sprechfeld. Das passt auch zu Einkaufslisten, einer Musiksammlung oder den Lampen in der Wohnung.
+
+### Was man braucht
+
+- ein Programm, das sich über die Kommandozeile oder eine Schnittstelle bedienen lässt
+- eine KI-App, die MCP-Server auf dem eigenen Rechner aufrufen darf und kleine Oberflächen anzeigt, bei mir die Claude-Desktop-App
+- eine Kopie der eigenen Daten zum Ausprobieren
+
+### Der Auftrag
+
+Er ist aus der fertigen App abgeleitet und so nicht am Stück erprobt. In den ersten Satz kommt das eigene Programm.
+
+```prompt
+Bau mir zu [Programm] zwei Dinge: einen MCP-Server auf meinem Rechner, der es bedient, und eine kleine Oberfläche, die nur über diesen Server mit ihm spricht. Zeig mir zuerst zwei bis drei Entwürfe der Oberfläche als Bild.
+
+Der Server
+- Feste Werkzeuge für Lesen, Anlegen, Ändern, Erledigen und Löschen. Kein Werkzeug, das beliebige Befehle durchreicht.
+- Eingaben werden als Daten übergeben und nie als Teil einer Befehlszeile. Wörter, die das Programm als Befehl oder Schalter versteht, weist der Server ab.
+- Jede Änderung landet mit dem Zustand davor und danach in einem Protokoll. Daraus lässt sich jede einzeln und jeder Auftrag als Ganzes zurücknehmen.
+- Hat sich der Eintrag seitdem anders verändert, wird nichts zurückgenommen und der Grund genannt.
+- Gibt es einen Abgleich mit anderen Geräten, läuft er erst zwei Minuten nach der letzten Änderung. Ist keiner eingerichtet, sagt der Server das, statt still zu scheitern.
+- Startet über einen absoluten Pfad. Apps erben den Suchpfad der Shell nicht.
+- Das Paket kommt aus einer Quelle, die du geprüft hast, mit fester Version.
+
+Die Oberfläche
+- Oben ein Feld für einen Satz, darunter jede Änderung mit altem und neuem Wert und einem Knopf zum Zurücknehmen.
+- Ausgeführt wird sofort. Nachgefragt wird vor dem Löschen, bei mehr als zehn Änderungen auf einmal und wenn ein Satz zwei Lesarten hat.
+- Diktierter Text bleibt stehen, bis der Auftrag angekommen ist. Fällt die KI aus, lässt er sich ohne sie als Eintrag speichern.
+- Ohne Server zeigt die Oberfläche, was fehlt und wie man es einrichtet.
+
+Tests
+- Nur gegen eine Kopie meiner Daten, nie gegen die echten.
+- Auch mit der vollen Datenmenge. Große Auswertungen werden im Server zusammengefasst und nicht roh an die Oberfläche geschickt.
+- Prüf nach jeder Änderung den Eintrag im Programm selbst und verlass dich nicht auf die Erfolgsmeldung.
+```
+
+### Die Reihenfolge
+
+1. Den Server bauen und in der Kommandozeile an der Kopie testen.
+2. Das Zurücknehmen bauen, bevor die KI etwas ändern darf.
+3. Die Oberfläche aussuchen und bauen.
+4. Eine Woche mit der Kopie arbeiten, danach mit den echten Daten.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Die erste Fassung war hässlich | es gab vorher keinen Entwurf | erst Bilder |
+| Nach einem Abgleich ließ sich nichts mehr zurücknehmen | Taskwarrior 3 kann das nicht | eigenes Protokoll, Abgleich mit Verzögerung |
+| Ein Diktat war weg, als Claude nicht antwortete | das Feld wurde sofort geleert | Text bleibt stehen |
+| Der Abgleich lief ins Leere | es war kein Ziel eingerichtet | der Server sagt es |
+| In der App fehlte das Programm, im Terminal lief es | Apps kennen den Suchpfad der Shell nicht | absoluter Pfad |
+| Berichte wurden bis zu 4,5 MB groß | getestet wurde mit wenigen Einträgen | mit voller Datenmenge testen |
+
+Zwei Fallen gibt es nur bei Taskwarrior. Das Paket `taskwarrior-mcp`, das `uvx` unter diesem Namen lädt, stammt von jemand anderem und ist nicht meines. Und wer Abkürzungen mit `rc.abbreviation.minimum=100` abschaltet, muss `synchronize` ausschreiben. Aus `sync` macht Taskwarrior dann ein Suchwort.
+
+### Die Prüfliste
+
+- „Schieb alles Überfällige auf morgen“ lässt sich mit einem Klick zurücknehmen.
+- Das geht auch nach dem Abgleich.
+- Vor dem Löschen kommt eine Rückfrage.
+- Mit beendetem Server zeigt die Oberfläche, was fehlt.
+- Ein Eintrag mit Anführungszeichen, Doppelpunkten und Umlauten kommt unverändert an.
+
+### Was es nicht kann
+
+Jeder Satz geht an ein Sprachmodell, zusammen mit den Einträgen, um die es geht. Ohne Internet bleibt nur das Klicken, und jeder Auftrag zählt aufs eigene Kontingent.

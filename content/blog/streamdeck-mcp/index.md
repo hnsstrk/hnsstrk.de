@@ -47,8 +47,10 @@ Ein MCP-Server bietet einer KI Werkzeuge an, die sie aufrufen kann. Beim Stream 
 Eingebunden ist der Server mit einer Zeile:
 
 ```bash
-claude mcp add streamdeck -- streamdeck-linux-gui-mcp
+claude mcp add --scope user streamdeck -- streamdeck-linux-gui-mcp
 ```
+
+Mit `--scope user` gilt das in jedem Ordner und nicht nur im aktuellen.
 
 Danach kann ich schreiben: „Tausch die Browser mit den Update-Tasten.“ Vorher hat Claude Code für so etwas ein Skript geschrieben und es danach wieder weggeworfen.
 
@@ -59,7 +61,8 @@ Auf meinen Tasten liegen Systemupdates und Uploads. Die sollte eine KI nicht aus
 Deshalb fehlen im Normalfall zwei Werkzeuge: eines, das Tasten drückt, und eines, das ändert, was eine Taste tut. Beide muss man beim Start ausdrücklich freischalten.
 
 ```bash
-claude mcp add streamdeck -- streamdeck-linux-gui-mcp --allow-actions --allow-press
+claude mcp remove --scope user streamdeck
+claude mcp add --scope user streamdeck -- streamdeck-linux-gui-mcp --allow-actions --allow-press
 ```
 
 Ich habe sie freigeschaltet. Claude Code muss bei beiden trotzdem jedes Mal um Erlaubnis fragen. Ob das stimmt, habe ich in einer Sitzung ohne mich testen lassen, in der sonst alle Rückfragen abgeschaltet sind. Der Aufruf wurde abgelehnt.
@@ -83,6 +86,77 @@ Am Nachmittag kam noch etwas dazu. Ein grüner Strich am linken Rand einer Taste
 Drücke ich die Taste eines offenen Programms, kommt sein Fenster nach vorn. Vorher startete dieselbe Taste das Programm noch einmal oder öffnete ein weiteres Fenster. Beim Terminal will ich das manchmal auch, deshalb gibt es dafür jetzt eine zweite Taste.
 
 Auch hier fragt nichts ständig nach. KDE meldet von sich aus, wenn ein Fenster auf- oder zugeht, und der Strich ändert sich in weniger als einer halben Sekunde. Im Fork steckt wieder nur die Anzeige. Das Skript für KDE gehört zu meiner eigenen Einrichtung.
+
+## Mit einer KI nachbauen
+
+Auf ein Stream Deck kommt es dabei nicht an. Es geht darum, einer KI ein Gerät oder Programm in die Hand zu geben, ohne dass sie damit Schaden anrichtet.
+
+### Was man braucht
+
+- ein Programm, das man von außen steuern kann. Für das Stream Deck unter Linux geht [mein Fork](https://github.com/hnsstrk/streamdeck-linux-gui-fork), unter Windows und macOS liefert Elgato selbst einen MCP-Server
+- eine KI, die MCP-Server einbinden kann
+- eine Sicherung der eigenen Belegung
+
+Alles, was auf den Tasten steht, bekommt die KI zu lesen, auch die hinterlegten Befehle. Passwörter und Schlüssel haben dort nichts zu suchen.
+
+### Der Auftrag
+
+Er ist aus dem fertigen Server abgeleitet und so nicht am Stück erprobt.
+
+```prompt
+Bau mir einen MCP-Server für [Gerät oder Programm], damit du dessen Belegung lesen und umbauen kannst.
+
+Werkzeuge
+- Lesen, Umziehen, Kopieren, Leeren, Texte und Farben ändern, eine Seite als Bild ansehen.
+- Zwei Werkzeuge gibt es nur mit einem eigenen Schalter beim Start: eine Taste auslösen und ändern, was eine Taste tut.
+- Rückgängig für die letzten 20 Änderungen. Wurde dieselbe Stelle seitdem anders verändert, passiert nichts, und du nennst den Grund.
+
+Verhalten
+- Unbekannte Feldnamen und ungültige Werte werden abgelehnt, mit dem Namen des Feldes. Nie ignorieren und trotzdem Erfolg melden.
+- Eine Liste von Änderungen wird ganz ausgeführt oder gar nicht.
+- Eine Taste gilt als leer, wenn sie nichts anzeigt und nichts tut, auch wenn noch alte Einstellungen gespeichert sind.
+- Zählweise vereinheitlichen: Seiten und Tasten zählen überall ab derselben Zahl. Schreib sie in die Beschreibung jedes Werkzeugs.
+- Die Konfigurationsdatei nie direkt ändern, solange das Programm läuft. Es überschreibt sie sonst mit seinem alten Stand.
+
+Eigene Tasten, die Programme starten
+- Befehle laufen ohne Shell. Wer Pipes oder Variablen braucht, ruft bash -c ausdrücklich auf.
+- Gestartete Programme überleben einen Neustart des Dienstes.
+- Langläufer bekommen ein Zeitlimit. Ein zweiter Druck startet nichts doppelt, und die Taste zeigt das.
+
+Prüfen
+- Teste mit einem simulierten Gerät. Danach zeigst du mir am echten jede Seite als Bild.
+- Leg eine Sicherung an, bevor du das erste Mal etwas änderst.
+```
+
+### Die Reihenfolge
+
+1. Die Belegung sichern.
+2. Nur die lesenden Werkzeuge bauen und sich eine Seite beschreiben lassen.
+3. Ändern und Rückgängig zusammen bauen.
+4. Am Schluss entscheiden, ob die KI Tasten drücken darf, und die Rückfrage dazu testen.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Erfolg gemeldet, nichts geändert | ein falscher Feldname wurde ignoriert | ablehnen und das Feld nennen |
+| Leere Tasten galten als belegt | alte Einstellungen waren noch gespeichert | „leer“ genau festlegen |
+| Das Deck zeichnete nichts, der Dienst meldete keinen Fehler | zwei Programmteile wurden in der falschen Reihenfolge geladen | am echten Gerät ansehen |
+| Der Neustart des Dienstes beendete auch die gestarteten Programme | sie hingen am selben Dienst | bei systemd hilft `KillMode=process` |
+| Ein Befehl mit Pipe tat nichts | es gibt keine Shell dazwischen | `bash -c` |
+| Eine Taste sprang auf die falsche Seite | ein Befehl zählt ab 0, der andere ab 1 | eine Zählweise |
+
+### Die Prüfliste
+
+- Ein erfundener Feldname führt zu einer Fehlermeldung.
+- Eine Liste mit einem falschen Eintrag ändert nichts.
+- Ohne die beiden Schalter fehlen die gefährlichen Werkzeuge ganz.
+- Mit ihnen fragt die KI vor jedem Druck.
+- Zwei Änderungen zurückgenommen, und die Belegung gleicht der Sicherung.
+
+### Was es nicht kann
+
+Die KI kann eine Belegung umbauen, aber nicht wissen, was gut in der Hand liegt. Dafür hilft es mehr, die eigenen Tastendrücke zu zählen.
 
 ## Noch offen
 

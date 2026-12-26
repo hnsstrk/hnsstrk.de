@@ -3,7 +3,7 @@ title: "Kein Handgriff"
 kurz: "Sauberes Deutsch in Claude Code"
 date: 2026-10-01
 draft: false
-description: "Claude Code ersetzt Umlaute durch ASCII und erfindet Wörter wie „Seitenmöbel“. Dagegen stehen ein Hook mit 958 Zeilen und eine Regel mit drei Punkten."
+description: "Claude Code ersetzt Umlaute durch ASCII und erfindet Wörter wie „Seitenmöbel“. Dagegen stehen ein Hook mit rund 960 Zeilen und eine Regel mit drei Punkten. Dazu ein Auftrag zum Nachbauen."
 tags: ["claude-code", "hook", "umlaut", "sprache", "hunspell", "erfahrungsbericht"]
 toc: true
 featured_image: ""
@@ -199,3 +199,80 @@ Es ist keins. Die Zahl der Einträge hat sich im selben Zeitraum verdoppelt, die
 Der fünfte Punkt ist der unangenehme. Gegen Umlaute steht ein Programm, das abweist. Gegen unverständliche Sätze steht ein Text. Dasselbe Modell, das die Sätze schreibt, soll ihn lesen und befolgen — und bemerkt haben sie bisher meist erst der Leser oder ein Prüf-Agent.
 
 Der Hook hat jetzt 958 Zeilen, die Regel drei Punkte. Ich wüsste gern, welche der beiden Zahlen in einem Jahr größer geworden ist …
+
+*Nachtrag vom 26. Dezember 2026: Der Hook läuft weiter, mit 961 Zeilen und 161 Prüffällen. Die Regeldatei gibt es nicht mehr. Ihre Punkte sind in einem Skill aufgegangen, den Claude Code vor jedem längeren Text lädt.*
+
+## Mit einer KI nachbauen
+
+Nachbauen lässt sich der erste Teil, also der gegen `fuer` und `Schluessel`. Das geht mit jedem Werkzeug, das vor einem Schreibvorgang ein eigenes Skript aufruft und auf dessen Antwort hört.
+
+### Was man braucht
+
+- eine KI für die Kommandozeile mit solchen Hooks, bei mir Claude Code
+- Python 3
+- `hunspell` mit einem deutschen und einem englischen Wörterbuch
+
+### Der Auftrag
+
+Er ist aus dem fertigen Hook abgeleitet und so nicht am Stück erprobt. Viele meiner 961 Zeilen gehen auf Eigenheiten meiner Ordner zurück. Mit weniger anzufangen ist kein Fehler.
+
+```prompt
+Bau mir einen Hook, der verhindert, dass du in deutschen Texten Umlaute und ß durch ae, oe, ue und ss ersetzt. Er läuft vor jedem Schreibvorgang und weist ihn ab, wenn er etwas findet. Die Meldung nennt das Wort und die richtige Schreibweise.
+
+Wie er entscheidet
+- Kein Suchmuster, sondern ein Wörterbuch. Ein Wort gilt nur dann als Fehler, wenn hunspell es weder deutsch noch englisch kennt und die Fassung mit Umlaut im deutschen Wörterbuch steht.
+- hunspell läuft ausdrücklich mit einer UTF-8-Spracheinstellung, egal was die Shell vorgibt.
+- Fehlt hunspell oder scheitert der Aufruf, lässt der Hook durch und meldet das sichtbar. Beim Start einer Sitzung prüft ein kurzer Test, ob er wirklich arbeitet.
+
+Was er prüft
+- Textdateien (.md, .txt) und Text, der über die Shell geschrieben wird: Commit-Nachrichten, Heredocs, Dateien auf anderen Rechnern.
+- In Quelltext nur Kommentare und Zeichenketten.
+
+Was er nicht prüft
+- Befehle, die nur lesen, etwa grep nach der falschen Schreibweise.
+- Code-Auszeichnung, Adressen, Pfade, Dateinamen, Schalter und Bezeichner mit Unterstrich.
+- Feste Werte im Kopf einer Datei. Welche das sind, steht in einer Liste, die ich dir gebe.
+- Zitate, wenn sie als solche gekennzeichnet sind.
+
+Tests
+- Zu jeder Ausnahme gehören zwei Fälle: einer, der durchgehen muss, und ein ähnlicher, der weiter abgewiesen wird.
+- Mach danach eine Gegenprobe: Schwäche jede Regel einzeln ab. Mindestens ein Test muss dabei rot werden.
+- Spiel den Hook gegen echte Befehle aus meinen letzten Sitzungen durch und zeig mir, was er abweisen würde.
+
+Vorher
+- Lies meine Anweisungsdateien und such nach Stellen, die selbst Namen ohne Umlaute verlangen.
+- Schalte den Hook erst ein, wenn ich die Liste der abgewiesenen Befehle gesehen habe.
+```
+
+### Die Reihenfolge
+
+1. Die eigenen Anweisungen durchsehen lassen. Vielleicht steht der Fehler dort als Vorschrift.
+2. Das Prüfskript bauen und an vorhandenen Texten laufen lassen, noch ohne Hook.
+3. Die Fehlalarme ansehen und daraus die Ausnahmen machen.
+4. Den Hook für Textdateien einschalten und eine neue Sitzung starten. In der laufenden greift er womöglich noch nicht.
+5. Erst danach die Shell dazunehmen.
+
+Alte Texte aufzuräumen ist eine eigene Aufgabe. Dort gehört jede Ersetzung einzeln angesehen, denn „Fehlerkennung“ ist manchmal kein Tippfehler.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| 3.899 Funde statt 1.220 | `LC_ALL=C` zerlegt Umlaute in einzelne Bytes | UTF-8 fest vorgeben |
+| Über 150 falsche Wörter blieben unbemerkt | der Hook prüfte die Schreibwerkzeuge, aber nicht die Shell | beide Wege prüfen |
+| `grep` nach dem Fehler wurde abgewiesen | Lesen und Schreiben nicht unterschieden | Lesebefehle ausnehmen |
+| Notizen mit festen Werten ließen sich nicht mehr speichern | eine Ausnahme lief vor der anderen | Liste fester Werte und ein Test dafür |
+| Eine Korrektur ließ zu viel durch | nur der gemeldete Fall wurde getestet | zu jeder Ausnahme ein Gegenbeispiel |
+| Sieben grüne Tests sagten wenig | keiner davon konnte die späteren Fehler zeigen | Gegenprobe und echte Befehle |
+
+### Die Prüfliste
+
+- Eine Notiz mit „Schluessel“ im Text wird abgewiesen, und die Meldung nennt „Schlüssel“.
+- „queue“, „issue“ und „muss“ gehen durch.
+- Eine Commit-Nachricht mit „fuer“ wird abgewiesen.
+- `grep fuer notiz.md` läuft.
+- Ohne `hunspell` erscheint ein Hinweis.
+
+### Was es nicht kann
+
+Ein Wörterbuch kennt keine Bedeutung. „Masse“ und „Maße“ sind beide richtig, also bleibt die Verwechslung stehen. Und gegen unverständliche Sätze hilft es gar nicht.

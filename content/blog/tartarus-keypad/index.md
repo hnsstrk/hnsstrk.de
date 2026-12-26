@@ -37,7 +37,7 @@ Die meiste Zeit arbeite ich allerdings in der Kommandozeile, und zwar in [herdr]
 
 Die wichtigste Taste ist die 13. Sie liegt unter dem Mittelfinger und hat eine kleine Erhebung, man findet sie also blind. Ich halte sie gedrückt, spreche meinen Auftrag ein und lasse wieder los. Mit dem Daumen schicke ich ihn dann ab.
 
-In der unteren Reihe liegen vier fertige Texte. Einer davon schickt einen Agenten los, der nächste gleich ein ganzes Team, ein dritter fragt nach dem aktuellen Stand.
+In der unteren Reihe liegen vier fertige Texte. Einer davon schickt einen Agenten los, der nächste gleich ein ganzes Team, ein dritter fragt nach dem aktuellen Stand. Die Taste 14 übernimmt inzwischen den Vorschlag, den die KI schon ins Eingabefeld geschrieben hat. Im Bild unten steht dort noch „Einfügen“.
 
 Und weil sich das niemand auf Anhieb merkt, gibt es einen Spickzettel. Solange ich das Steuerkreuz nach unten drücke, steht die Belegung auf dem Bildschirm. Zuerst war das eine schlichte Tabelle. Jetzt ist es ein 3D-Modell des Tartarus, und jede Taste steht dort, wo sie auch unter den Fingern liegt. Das Modell leuchtet in denselben Farben wie das Gerät daneben.
 
@@ -130,6 +130,84 @@ Geschrieben hat den Dienst Claude Code. Ich sage, was welche Taste tun soll, und
 Fragen und Fertigmeldungen kommen über Hooks. Das sind kleine Befehle, die Claude, ChatGPT und Antigravity bei bestimmten Ereignissen von selbst aufrufen. Für Hermes gibt es ein eigenes Plugin, und herdr sagt auf Nachfrage, was seine Agenten gerade machen.
 
 Zum Diktieren nehme ich in den KI-Programmen, was sie selbst mitbringen. Überall sonst springt Mundwerk ein.
+
+## Mit einer KI nachbauen
+
+Es muss kein Tartarus sein. Fast jedes alte Tastenfeld mit einzeln beleuchteten Tasten taugt dafür, zur Not auch eines ohne Licht. Mein Dienst ist auf meine Programme zugeschnitten und liegt deshalb nicht öffentlich.
+
+### Was man braucht
+
+- ein Tastenfeld, für die Farben eines, das [OpenRazer](https://openrazer.github.io/) kennt
+- Linux, für die Erkennung des Fensters bei mir KDE Plasma
+- eine KI, die Dateien schreiben und Befehle ausführen kann
+- Geduld am Gerät, denn die KI sieht und fühlt die Tasten nicht
+
+Wer nur Tasten umlegen will, braucht das alles nicht. Dafür gibt es fertige Programme wie Input Remapper. Das weiß allerdings nicht, welches Fenster gerade vorn ist.
+
+### Der Auftrag
+
+Er ist aus dem fertigen Dienst abgeleitet und so nicht am Stück erprobt.
+
+```prompt
+Bau mir unter Linux mit KDE Plasma einen kleinen Dienst, der mein Tastenfeld je nach aktivem Programm anders belegt und beleuchtet. Python mit evdev und OpenRazer, Start über systemd in meiner Sitzung.
+
+Belegung
+- Alles steht in einer Textdatei: je Taste Name, Wirkung und Farbe, dazu je Programm die Kürzel.
+- Gleiche Taste, gleiche Wirkung in jedem Programm.
+- Kommt ein Spiel nach vorn, gibt der Dienst das Gerät frei.
+
+Fenster erkennen
+- Ein KWin-Skript meldet jeden Wechsel. Kein ständiges Nachfragen.
+- Lies die Fensterklasse jedes Programms am laufenden Fenster aus und rate sie nicht.
+- Beim Neuladen zuerst das alte Skript entfernen, damit nicht zwei laufen.
+- Kommt eine Meldung mit falschem Datentyp an, schreib das ins Protokoll, statt sie zu verschlucken.
+
+Sicherheit beim Tippen
+- Die Taste zum Absenden liegt so, dass man sie nicht im Vorbeigehen trifft.
+- Bei Rückfragen der KI werden die Antworttasten erst nach einer halben Sekunde scharf. Nach der Ziffer wird nie zusätzlich Enter gesendet.
+- Beendet sich der Dienst, ist das Gerät wieder ein normales Tastenfeld.
+
+Farben
+- Nur satte Farben. Nachbartasten mit verschiedenen Aufgaben müssen sich deutlich unterscheiden, jede Taste mit Wirkung leuchtet. Prüf das mit einem Test für jedes Programm.
+
+Vorgehen
+- Frag mich zuerst nach den fünf Handgriffen, die ich am häufigsten brauche. Belege nur diese.
+- Nach jedem Schritt probiere ich am Gerät. Frag mich, was ich sehe und fühle.
+- Bau eine Anzeige, die die Belegung aus derselben Textdatei liest.
+```
+
+### Die Reihenfolge
+
+1. Eine Taste auslesen und etwas Harmloses auslösen lassen.
+2. Fensterwechsel melden lassen und zuschauen, ob jeder ankommt.
+3. Fünf Tasten für ein einziges Programm belegen und eine Woche benutzen.
+4. Farben und Spickzettel dazunehmen.
+5. Danach erst weitere Programme.
+
+Bei mir kam vieles auf einmal dazu, und einige Tasten habe ich noch gar nicht ausprobiert.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Der Daumen rutschte auf „Absenden“ | die Taste lag neben dem Chatwechsel | Lage zuerst am Gerät prüfen |
+| Farben waren nicht zu unterscheiden, Weiß wurde rosa | das Licht läuft unter dem Kunststoff ineinander | satte Farben und ein Test |
+| Das Profil wechselte nicht | die Fensterklasse war geraten, Obsidian heißt dort `md.obsidian.Obsidian` | am Fenster auslesen |
+| Jeder Wechsel kam doppelt an | zwei Fassungen des KWin-Skripts liefen | die alte erst entfernen |
+| Meldungen verschwanden spurlos | falscher Zahlentyp auf dem D-Bus | ins Protokoll schreiben |
+| Der Spickzettel verdeckte den Bildschirm | er erschien bei einer Taste, die man oft hält | nur auf ausdrücklichen Wunsch |
+
+### Die Prüfliste
+
+- Zehnmal schnell zwischen zwei Programmen wechseln: Die Farben stimmen am Ende.
+- Ein Spiel starten, das Tastenfeld verhält sich wie früher.
+- Den Dienst beenden, keine Taste hängt.
+- Eine Rückfrage der KI bekommt genau eine Antwort.
+- Im Dunkeln findet man die wichtigste Taste blind.
+
+### Was es nicht kann
+
+Antworten über die Kommandozeile liest der Dienst vom Bildschirm ab. Ändert ein Programm seine Darstellung, muss man nachbessern. Unter Windows und macOS funktioniert dieser Weg nicht.
 
 ## Gezählt wird auch hier
 

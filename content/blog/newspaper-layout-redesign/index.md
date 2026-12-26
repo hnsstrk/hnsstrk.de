@@ -165,6 +165,81 @@ Bedienen lässt sich die Seite trotzdem. Lange Listen klappen mit dem HTML-Eleme
 
 Das hat seinen Preis: Weil nichts nachgeladen wird, steckt jede Karte von Anfang an in der Seite. In der Ausgabe vom 26. Dezember machen die Karten fast die Hälfte der 29 KB aus. Dafür öffnet sich jede sofort, auch ohne Verbindung.
 
+## Mit einer KI nachbauen
+
+Der Auftrag passt zu jeder Seite, auf der vor allem gelesen wird, also auch zu einem Blog oder einer Dokumentation.
+
+### Was man braucht
+
+- eine Seite, deren Vorlagen man ändern kann, bei mir Hugo
+- eine KI, die Dateien schreiben und Bildschirmfotos im Browser machen kann
+- echte Inhalte, auch die längste Tabelle und den längsten Text
+
+### Der Auftrag
+
+Er ist aus dem zweiten Versuch abgeleitet und so nicht am Stück erprobt.
+
+```prompt
+Überarbeite den Satz meiner Webseite. Es geht ums Lesen langer Texte. Miss zuerst den heutigen Stand und zeig mir danach einen Entwurf für zwei Seiten, bevor du alles umstellst.
+
+Breite und Spalten
+- Alle Seiten sind gleich breit, und jeder Text beginnt an derselben linken Kante.
+- Eine Zeile hat höchstens 80 Zeichen. Leite die Breite davon ab.
+- Alle Aufteilungen rechnen mit denselben drei Variablen. In Rastern immer minmax(0, …), damit eine breite Tabelle nichts über den Rand schiebt.
+- Mehrspaltiger Text nur in Blöcken, die niedriger sind als der Bildschirm. Auf dem Telefon eine Spalte.
+
+Schrift und Farbe
+- Nur Schriften, die auf Windows und macOS schon vorhanden sind. Lesetext mindestens 17 Pixel.
+- Flattersatz, Silbentrennung nur bei langen Wörtern.
+- Text und Hintergrund mindestens 7:1.
+
+Gewicht
+- Kein JavaScript, nichts von fremden Servern. Aufklappen mit details, Karten mit popover.
+- Diagramme entstehen beim Bauen als SVG. Koordinaten auf eine Nachkommastelle runden.
+- Höchstens 40 KB komprimiertes HTML je Seite. Nenn mir jede, die darüber liegt.
+- Der RSS-Feed enthält nur die neuesten Beiträge.
+
+Prüfen
+- Sieh dir jede geänderte Seite bis zum Fuß an, breit und schmal, hell und dunkel. Einzelne Messwerte reichen nicht.
+- Miss auf jeder Seite, ob sie bei 360 Pixeln Breite seitlich rollt.
+- Vergleiche vorher und nachher mit denselben Inhalten.
+- Sag mir, welche Browser und Geräte du nicht geprüft hast.
+```
+
+### Die Reihenfolge
+
+1. Messen: Breiten, Zeilenlänge, Größe jeder Seite.
+2. Die Breite festlegen, danach die Schrift. Beides hängt zusammen.
+3. Zwei Seiten umbauen und ansehen.
+4. Alle übrigen nachziehen.
+5. Zuletzt das Gewicht senken.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Der erste Umbau gefiel mir schlechter als das Alte | geprüft waren Messwerte, nicht die ganze Seite | bis zum Fuß ansehen |
+| Der Text sprang von Kante zu Kante | jede Seite hatte mehrere Breiten | eine Breite |
+| Man rollte am Spaltenende wieder hoch | ein Block war über drei Bildschirme hoch | niedrige Blöcke |
+| Eine Tabelle schob das Telefon breit | `1fr` ohne `minmax(0, …)` | im Auftrag genannt |
+| Löcher im Blocksatz, dann zu viele Trennstriche | lange deutsche Wörter | Flattersatz, sparsame Trennung |
+| Die Titel sahen auf Windows anders aus | Didot gibt es dort nicht | vorhandene Schriften |
+| Der RSS-Feed hatte 2,5 MB | er enthielt alle Ausgaben ganz | nur die neuesten, danach 79 KB |
+
+### Die Prüfliste
+
+- Bei 360 Pixeln rollt keine Seite seitlich.
+- Die linke Kante bleibt beim Blättern an ihrer Stelle.
+- Mit abgeschaltetem JavaScript funktioniert alles.
+- Ausgedruckt ist die Seite lesbar.
+- Ein Windows-Rechner und ein echtes Telefon haben die Seite gesehen.
+
+Die letzten beiden Punkte habe ich selbst noch nicht abgehakt.
+
+### Was es nicht kann
+
+Ohne eigene Schrift sieht die Seite auf Linux und manchen Telefonen etwas anders aus. Und ob sie gefällt, misst kein Programm.
+
 ## Was noch fehlt
 
 Als Ziel gelten jetzt höchstens 40 KB komprimiertes HTML je Seite. Die Märkte-Seite hält das knapp ein. Die Übersicht des Registers liegt mit 81 KB noch darüber. Die Chronologie zu Deutschland hat 131 KB und wächst mit den Ausgaben weiter. Dort bietet sich eine Aufteilung an.

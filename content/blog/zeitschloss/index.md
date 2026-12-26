@@ -69,7 +69,7 @@ Weil die Sperre an der Uhrzeit hängt, öffnet der Helfer auch dann nicht, wenn 
 
 Die App ist in SwiftUI geschrieben und ruft das `ssh` auf, das der Mac schon mitbringt. Sie zeigt alle Server auf einmal, und zwar in einer von drei Ansichten.
 
-Bei den **Türen** hat jedes Konto eine Tür. Ist sie offen, fällt Licht auf den Boden, und die Länge des Lichtscheins zeigt die Restzeit. Ein Klick auf die offene Tür sperrt.
+Bei den **Türen** hat jedes Konto eine Tür. Ist sie offen, fällt Licht auf den Boden, und die Länge des Lichtscheins zeigt die Restzeit. Ein Klick auf die offene Tür sperrt, ein Knopf daneben setzt die Zeit neu.
 
 ![Fünf Türen nebeneinander. Eine steht weit offen und wirft Licht auf den Teppichboden, eine nur einen Spalt, eine ist zu, eine trägt ein Fragezeichen, die letzte ist nur gestrichelt.](tueren.webp "Türen: links bleibt lange offen, in der Mitte endet es bald. Alle Server in den Bildern sind erfunden.")
 
@@ -89,7 +89,7 @@ Ein Problem kam von `fail2ban`, das Adressen nach mehreren abgewiesenen Anmeldun
 
 Den Code hat Claude Code geschrieben. Das geht mit anderen Programmier-Assistenten ebenso, wenn sie Dateien anlegen und Befehle ausführen können. Meine Aufgabe war, zu sagen, was herauskommen soll, die Entwürfe anzusehen und die Eingriffe auf den Servern freizugeben.
 
-Nötig sind:
+### Was man braucht
 
 - ein Linux-Server mit systemd, Python 3 und dem klassischen `sudo` ab 1.8.20
 - ein Zugang mit `sudo` und Passwort, der bestehen bleibt
@@ -98,45 +98,33 @@ Nötig sind:
 
 ### Der Auftrag
 
-Mit der App würde ich nicht anfangen. Zuerst kommt der Teil auf dem Server, denn der entscheidet über die Sicherheit und lässt sich ganz ohne Oberfläche testen. Dieser Auftrag beschreibt ihn:
+Mit der App würde ich nicht anfangen. Zuerst kommt der Teil auf dem Server, denn der entscheidet über die Sicherheit und lässt sich ganz ohne Oberfläche testen. Dieser Auftrag beschreibt ihn. Er ist aus dem fertigen Projekt abgeleitet und so nicht am Stück erprobt.
 
-```text
-Baue mir ein Werkzeug, das auf einem Linux-Server sudo ohne Passwort
-auf Zeit erlaubt. Der Server muss selbst sperren, auch wenn mein
-Rechner aus ist.
+```prompt
+Baue mir ein Werkzeug, das auf einem Linux-Server sudo ohne Passwort auf Zeit erlaubt. Der Server muss selbst sperren, auch wenn mein Rechner aus ist.
 
 Aufbau
 - Konto „wartung“ ohne Passwort, Anmeldung nur mit SSH-Schlüssel.
-- In authorized_keys steht je Schlüssel restrict,command="…". Der
-  Statusschlüssel darf status und sperren, der Schaltschlüssel
-  zusätzlich offen <Minuten>. authorized_keys gehört root.
-- Ein Tor-Skript prüft SSH_ORIGINAL_COMMAND gegen ein festes Muster
-  und ruft über sudo genau einen Helfer auf.
-- Der Helfer läuft als root, nimmt nur 5 bis 480 Minuten und nur
-  Konten aus einer Konfigurationsdatei an, nie root. Er antwortet
-  mit einer Zeile JSON: Zustand und Restzeit in Sekunden.
+- In authorized_keys steht je Schlüssel restrict,command="…". Der Statusschlüssel darf status und sperren, der Schaltschlüssel zusätzlich offen <Minuten>. authorized_keys gehört root.
+- Ein Tor-Skript prüft SSH_ORIGINAL_COMMAND gegen ein festes Muster und ruft über sudo genau einen Helfer auf.
+- Der Helfer läuft als root, nimmt nur 5 bis 480 Minuten und nur Konten aus einer Konfigurationsdatei an, nie root. Er antwortet mit einer Zeile JSON: Zustand und Restzeit in Sekunden.
 
 Sperren, drei Wege unabhängig voneinander
 - NOTAFTER in der sudo-Regel, in UTC.
 - Ein Timer über systemd-run löscht die Regel zum Ende.
-- Ein systemd-Dienst löscht beim Hochfahren alle Regeln vor dem
-  Start von SSH.
+- Ein systemd-Dienst löscht beim Hochfahren alle Regeln vor dem Start von SSH.
+- Jedes Konto hat seine eigene Regel und seinen eigenen Timer.
+- Erneutes Öffnen setzt die Dauer neu ab jetzt, statt sie zu addieren. Vorher wird der alte Timer entfernt.
 
 Regeln
-- Neue sudo-Regel erst unter einem Namen mit Punkt schreiben, mit
-  visudo prüfen, Timer stellen, dann umbenennen. Ohne Timer nicht
-  öffnen.
-- Nicht öffnen, wenn die Uhr nicht abgeglichen ist oder das Konto
-  schon dauerhaft sudo ohne Passwort hat.
+- Neue sudo-Regel erst unter einem Namen mit Punkt schreiben, mit visudo prüfen, Timer stellen, dann umbenennen. Ohne Timer nicht öffnen.
+- Nicht öffnen, wenn die Uhr nicht abgeglichen ist oder das Konto schon dauerhaft sudo ohne Passwort hat.
 - Bei sudo-rs oder sudo unter 1.8.20 bricht die Einrichtung ab.
-- Nur Python-Standardbibliothek. Dazu je ein Skript zum Einrichten
-  und zum vollständigen Entfernen.
+- Nur Python-Standardbibliothek. Dazu je ein Skript zum Einrichten und zum vollständigen Entfernen.
 
 Vorgehen
-- Arbeite nur lokal und schreibe Tests, die ohne echten Server
-  laufen. Verbinde dich mit keinem Server, bevor ich zustimme.
-- Zeig mir danach, welche Dateien die Einrichtung anlegt und welche
-  Rechte sie bekommen.
+- Arbeite nur lokal und schreibe Tests, die ohne echten Server laufen. Verbinde dich mit keinem Server, bevor ich zustimme.
+- Zeig mir danach, welche Dateien die Einrichtung anlegt und welche Rechte sie bekommen.
 ```
 
 ### Die Reihenfolge
@@ -151,6 +139,19 @@ Vorgehen
 8. Zuletzt die Oberfläche bauen lassen. Ein Skript mit drei Befehlen genügt für den Anfang.
 
 Für die Oberfläche hat sich bewährt, zuerst mehrere Entwürfe als Bild zu verlangen und erst danach Code. Zwei Vorgaben gehören in jeden Fall dazu: Ohne Antwort ist der Zustand „unbekannt“, und nach einer abgewiesenen Anmeldung wird nicht automatisch weiter gefragt.
+
+### Fehler, die man sich sparen kann
+
+Auf dem Server lief es recht glatt. Die meisten Umwege gab es bei der App.
+
+| Was schiefging | Woran es lag | Was dagegen hilft |
+|---|---|---|
+| Der Server sperrte meinen eigenen Anschluss aus | Die App fragte nach einer abgewiesenen Anmeldung jede Minute weiter | nach der ersten Abweisung aufhören |
+| Eine Probe sah offen aus, obwohl gesperrt war | `sudo` merkt sich das Passwort eine Weile | `sudo -k` vor jeder Probe |
+| Verlängern war kaum zu finden, der Klick auf die Tür sperrte | Sperren und Verlängern lagen auf derselben Stelle | zwei getrennte Knöpfe verlangen |
+| Entwürfe wurden fertig programmiert und dann verworfen | erst Code, dann ansehen | mehrere Bilder zur Auswahl, danach Code |
+| Der Standort fürs Wetter wurde immer wieder abgefragt | macOS vergisst Freigaben bei Apps, die nur auf dem eigenen Mac signiert sind | den Ort in der App speichern |
+| Wetterdaten von Apple gab es nicht | WeatherKit verlangt eine bezahlte Mitgliedschaft | ein freier Dienst wie Open-Meteo |
 
 ### Die Prüfliste
 
@@ -172,6 +173,6 @@ Eine root-Sitzung, die beim Ablauf noch läuft, läuft weiter. Und die Neufassun
 
 ## Stand
 
-Zeitschloss läuft auf meinen beiden Servern. Öffnen, Verlängern und Sperren funktionieren, und nach Ablauf der Zeit hat der Server im Test von selbst gesperrt. Auch ein Neustart ist getestet: Danach war gesperrt, obwohl noch fast eine Stunde übrig war.
+Zeitschloss läuft auf meinen beiden Servern. Öffnen, Verlängern und Sperren funktionieren, und nach Ablauf der Zeit hat der Server im Test von selbst gesperrt. Auch ein Neustart ist auf einem der beiden getestet: Danach war gesperrt, obwohl noch fast eine Stunde übrig war.
 
 Als Nächstes folgt eine Fassung für Linux.
