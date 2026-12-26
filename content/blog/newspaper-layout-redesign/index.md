@@ -1,0 +1,148 @@
+---
+title: "Zeitungssatz im Browser"
+kurz: "Neues Layout für die Zeitung"
+date: 2026-12-26
+draft: false
+description: "Eine Breite, ein bis drei Spalten, kein JavaScript: wie die Webseiten meiner KI-Zeitung neu gesetzt wurden und was die Messwerte dazu sagen."
+tags: ["hugo", "css", "typografie", "webdesign", "datenschutz", "claude-code", "erfahrungsbericht"]
+toc: true
+featured_image: ""
+categories: ["Nachrichten"]
+series: ["Zeitung"]
+---
+
+Eine Zeile mit 120 Zeichen liest sich schlecht, eine mit 19 ebenfalls. Eine Zeitung im Browser braucht etwas dazwischen, und das auf jeder Seite. Am 26. Dezember habe ich die Webseiten meiner KI-Zeitung neu setzen lassen, und zwar zweimal.
+
+<!--more-->
+
+Es geht um die [Lage am Morgen](https://news.hnsstrk.de/) und ihr [Wochenblatt](https://wochenblatt.hnsstrk.de/). Wie die Ausgaben entstehen, steht in drei früheren Beiträgen: [Eine Zeitung, die sich selbst schreibt](/blog/self-writing-newspaper/), [Eine Zeitung, die sich selbst prüft](/blog/self-checking-newspaper/) und [Die Zeitung zieht aus](/blog/self-writing-newspaper-part-3/). Hier geht es um das, was im Browser ankommt.
+
+## Der erste Versuch
+
+Die erste Überarbeitung ging am Morgen online. Beide Blätter bekamen dieselben Bausteine, und die kleinen Schriften wurden größer. Mir gefiel das Ergebnis schlechter als vorher. Lange Texte liefen in einer dünnen Spalte, darüber und darunter standen breite Blöcke. Zwischen den Kästen der Abläufe saßen Pfeile, und die Hinweise hatten dunkle Balken am Rand.
+
+Geprüft worden waren nur einzelne Messwerte und nicht die Seite als Ganzes. Daraus wurde eine Regel: Vor dem Veröffentlichen wird jede betroffene Seite bis zum Fuß angesehen, auf großem und kleinem Bildschirm, hell und dunkel.
+
+Für den zweiten Versuch haben drei KI-Agenten die Seiten begutachtet, einer als Designer, einer für die Bedienung und einer für die Ergonomie. Umgesetzt hat das Claude Code, freigegeben habe ich den fertigen Entwurf. Von mir kamen auch die Vorgaben: Es bleibt eine Zeitung, alle Seiten sind gleich breit, die Schrift muss auf Windows vorhanden sein, und JavaScript gibt es nicht.
+
+## Eine Breite
+
+Vorher mischten sich auf einer Seite mehrere Breiten. Auf der Seite über die Recherche waren die Kästen 1.082 Pixel breit, der Text darunter 578 und die nächste Übersicht wieder 1.082. Bei jedem Wechsel begann der Text an einer anderen linken Kante.
+
+Jetzt ist jede Seite 65rem breit, das sind bei üblicher Einstellung 1.040 Pixel. Der Wert kommt vom Text. Zwei Drittel davon sind eine Spalte von 680 Pixeln, und in die passen bei 18 Pixeln Schriftgröße rund 79 Zeichen. Die [Richtlinien für barrierefreie Webinhalte](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation) nennen in ihrer strengsten Stufe 80 als Obergrenze. Das übrige Drittel reicht für eine Randspalte.
+
+| Aufteilung | Spalten in Pixeln | Verwendung |
+|---|---|---|
+| Haupt und Rand | 680 + 320 | Tagesausgabe, Kurstabelle mit Lesehilfe |
+| zwei Spalten | 500 + 500 | Erklärtexte, Wochenblatt, Diagrammpaare |
+| drei Spalten | 3 × 320 | Titelseite, Register, Glossar |
+| Zeilen | 320 + 680 | Errata und Chronologien: links die Kennung, rechts der Text |
+
+Im Stylesheet stehen dafür drei Variablen. Die Aufteilungen rechnen nur mit ihnen, hier gekürzt die der Tagesausgabe:
+
+```css
+:root {
+  --blatt: 65rem;
+  --luecke: 2.5rem;
+  --zwei-drittel: calc((200% - var(--luecke)) / 3);
+}
+
+.post-body {
+  display: grid;
+  grid-template-columns: minmax(0, var(--zwei-drittel)) minmax(0, 1fr);
+  gap: 0 var(--luecke);
+}
+```
+
+Das `minmax(0, …)` ist wichtig. Ein bloßes `1fr` darf nicht schmaler werden als sein Inhalt, und dann schiebt eine breite Tabelle die ganze Spalte über den Rand des Telefons.
+
+## Spalten zum Lesen
+
+Mehrspaltiger Text hat im Browser einen Nachteil: Eine Webseite hat keine feste Seitenhöhe. Ist ein Spaltenblock höher als der Bildschirm, rollt man am Ende der ersten Spalte wieder nach oben. In der ersten Fassung gab es einen Block von 3.013 Pixeln, also mehr als drei Bildschirmhöhen.
+
+Deshalb wird jeder Abschnitt für sich in zwei Spalten gesetzt. Die Überschrift läuft über beide, danach beginnt ein neuer Block:
+
+```css
+@media (min-width: 52.01em) {
+  .textsatz { columns: 2; column-gap: var(--luecke); }
+  .textsatz :is(h2, h3, table) { column-span: all; }
+}
+```
+
+Als Regel gilt: höchstens 650 Pixel je Block. Wird ein Abschnitt länger, braucht er eine Zwischenüberschrift. Auf schmalen Bildschirmen bleibt es bei einer Spalte.
+
+Die Tagesausgabe ist von dem Spaltensatz ausgenommen. Ihre Meldungen stehen weiter in einer Hauptspalte, mit dem Hinweis auf die KI und den Erklärungen zu den Namen am Rand.
+
+## Schrift, die schon da ist
+
+Die Titel standen bisher in Didot. Die gehört zu macOS. Auf Windows fehlt sie, und dort sprang eine andere Schrift ein. Dieselbe Zeitung sah also je nach Gerät anders aus. Jetzt stehen Titel und Text überall in Georgia, die Windows und macOS beide mitbringen. Fehlt sie, nimmt der Browser die nächste Serifenschrift aus der Liste.
+
+Eine Schriftdatei liefert die Seite nicht aus. Das spart Daten und auch das Umspringen des Texts, wenn eine Schrift erst nach dem Laden erscheint.
+
+Der Lesetext hat 18 Pixel und eine Zeilenhöhe von 1,6, auf dem Telefon sind es 17 Pixel. Den Blocksatz gibt es nicht mehr. Zur Zeitung hätte er gepasst, aber im Browser verteilt er den Rest einer Zeile auf die Wortabstände. In der alten Spalte war fast jede zweite Lücke mehr als anderthalbmal so breit wie normal, die größte gut fünfmal.
+
+Flattersatz allein löst das nicht. Deutsche Wörter sind lang, und ohne Silbentrennung blieben am Zeilenende bis zu 196 Pixel leer. Mit der automatischen Trennung endete dafür fast jede zweite Zeile mit einem Trennstrich. Geholfen hat die erste dieser beiden Zeilen:
+
+```css
+body          { hyphenate-limit-chars: 10 4 4; }
+.post-content { hyphens: auto; }
+```
+
+Getrennt werden damit nur Wörter ab zehn Buchstaben, und vor wie nach dem Trennstrich stehen mindestens vier. Im Versuch mit 16 Absätzen und einer Spalte von 664 Pixeln sank der Anteil getrennter Zeilen von 49 auf 27 Prozent. Ein Browser, der die Eigenschaft nicht kennt, trennt wie bisher.
+
+## Weniger Schwarz
+
+Nach dem Umbau wirkte der Text auf mich zu dunkel. Der Farbwert war aber seit Juli derselbe. Geändert hatte sich die Schrift: Georgia ist in den Titeln kräftiger als Didot, und der Lesetext ist einen Pixel größer. Dadurch steht mehr Farbe auf der Seite.
+
+Der Text hat jetzt den Braunton, den die Trennlinien schon hatten:
+
+```diff
+- --fg: #211c14;
++ --fg: #3b3226;
+```
+
+Der Kontrast zum Papierton sinkt damit von 15,4:1 auf 11,5:1. Die strengste Stufe der Richtlinien verlangt 7:1, es bleibt also genug Abstand. Die dunkle Ansicht ist unverändert.
+
+## Diagramme ohne Bibliothek
+
+Die Kursverläufe auf der [Märkte-Seite](https://news.hnsstrk.de/maerkte/) zeichnet Hugo beim Bauen der Seite. Die Vorlage rechnet die Werte in Koordinaten um und schreibt sie als SVG direkt ins HTML. Der Browser muss dafür nichts nachladen und nichts berechnen.
+
+Ein Diagramm trägt höchstens vier Linien. Sie unterscheiden sich durch Farbe und Strichart, und der Name steht am Ende der Linie. Eine Legende braucht es so nicht. Für Vorleseprogramme nennt jedes Diagramm Gegenstand, Linien und Endstände als Text.
+
+Beim Nachmessen fiel auf, wie genau die Vorlage gerechnet hatte. So begann eine Linie vorher und nachher:
+
+```diff
+- points="52,54.708571428571446 59.41573033707865,70.06095238095236 …"
++ points="40.0,54.7 43.7,70.1 …"
+```
+
+Eine Nachkommastelle reicht. Die x-Werte sind andere, weil die Diagramme jetzt schmaler sind und paarweise nebeneinander stehen. Das HTML der Seite schrumpfte komprimiert von rund 51 auf 34 KB, und das Runden hat daran den größten Anteil.
+
+## Was der Browser nicht bekommt
+
+Hugo erzeugt fertige HTML-Dateien. Beim Aufruf läuft keine Anwendung und keine Datenbankabfrage. Es gibt keine Cookies und kein Tracking, und Stylesheet und Grafiken kommen nie von fremden Servern. Das einzige Bild in den Seiten ist ein Porträt.
+
+Skripte sind sogar verboten. Der Server schickt mit jeder Seite eine Content-Security-Policy, und darin steht:
+
+```text
+script-src 'none'
+```
+
+Selbst wenn über eine Quelle einmal ein Skript in eine Ausgabe geriete, würde der Browser es nicht ausführen. Die Zeitung entsteht jeden Tag automatisch aus fremden Meldungen. Deshalb prüft vor dem Erscheinen ein Programm auf aktives HTML, und die Richtlinie ist die zweite Sicherung dahinter.
+
+Bedienen lässt sich die Seite trotzdem. Lange Listen klappen mit dem HTML-Element `details` auf. Ein Klick auf einen Namen im Text öffnet eine Karte mit der Erklärung, und auch das geht ohne Skript:
+
+```html
+<button type="button" popovertarget="karte-beispiel">Name</button>
+<span id="karte-beispiel" popover>Erklärung aus dem Register</span>
+```
+
+Das hat seinen Preis: Weil nichts nachgeladen wird, steckt jede Karte von Anfang an in der Seite. In der Ausgabe vom 26. Dezember machen die Karten fast die Hälfte der 24 KB aus.
+
+## Was noch fehlt
+
+Als Ziel gelten jetzt höchstens 40 KB komprimiertes HTML je Seite. Die Märkte-Seite hält das ein. Die Übersicht des Registers hat 68 KB, die Chronologie zu Deutschland 107, und sie wächst mit den Ausgaben weiter. Dort bietet sich eine Aufteilung an.
+
+In der Tagesausgabe bleibt die Randspalte neben langen Texten streckenweise leer. Geprüft wurde alles bisher nur auf einem Mac, obwohl Windows der Maßstab ist. Ein echter Windows-Rechner, Android und das iPhone stehen noch aus.
+
+Weitere Änderungen kommen einzeln und übers Jahr verteilt, damit die Leser ihre Zeitung wiedererkennen. Was sich jeweils ändert, steht im [Änderungsblog](https://news.hnsstrk.de/technik/).
