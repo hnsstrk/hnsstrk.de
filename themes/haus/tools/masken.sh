@@ -1,9 +1,10 @@
 #!/bin/bash
 # Masken für die Filme: Nur wo sich etwas bewegt, scheint der Film über das scharfe Standbild.
 # Aufruf im Projektordner: masken.sh <name> …   Der Himmel der Straßen bleibt frei, den Rauch zeichnet house.js.
+# Beginnt ein Film nicht mit Bild 0 des Rohfilms, zeigt das Standbild eine andere Haltung. Dann QUELLE=<Ordner mit f-<name>.mp4> davorsetzen, sonst schaut am Rand die alte Haltung hervor.
 H=$PWD/themes/haus/assets/house; A=$(mktemp -d)
-for n in "$@"; do (
-  ffmpeg -v error -y -i "$H/$n.mp4" -filter_complex "[0:v]scale=640:360,format=gray,gblur=1.3,split[a][b];[a]trim=end_frame=1,loop=-1:1:0,setpts=N/24/TB[s];[b]setpts=N/24/TB[f];[f][s]blend=all_mode=difference:shortest=1,lagfun=decay=1" -fps_mode passthrough -update 1 "$A/$n.png"
+for n in "$@"; do ( anfang=${QUELLE:-$H}/${QUELLE:+f-}$n.mp4
+  ffmpeg -v error -y -i "$H/$n.mp4" -i "$anfang" -filter_complex "[0:v]scale=640:360,format=gray,gblur=1.3[b];[1:v]scale=640:360,format=gray,gblur=1.3[a];[a]trim=end_frame=1,loop=-1:1:0,setpts=N/24/TB[s];[b]setpts=N/24/TB[f];[f][s]blend=all_mode=difference:shortest=1,lagfun=decay=1" -fps_mode passthrough -update 1 "$A/$n.png"
   # Straßen: Der Himmel bleibt Standbild. Im Haus zählen auch kleine Bewegungen, dort sind die Figuren winzig.
   sky=(); schwelle=6%
   case $n in *-tag|*-nacht) schwelle=7%; sky=(-fill black -draw "rectangle 0,0 640,62" -draw "rectangle 0,0 335,118" -draw "rectangle 495,0 640,100" -region 135x264+333+54 -evaluate multiply 2.6 +region);; esac
