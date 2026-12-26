@@ -1,6 +1,6 @@
 # Schreibstil — hnsstrk.de Blog
 
-**Stimme, Ton und Perspektive kommen aus dem globalen Skill `schreibwerkstatt`, Register Prosa** — die persönliche Ich-Stimme des Autors (ironisch, pointiert, konkret; destilliert aus 272 eigenen Blog-Beiträgen 2007–2018). Vor jedem Entwurf das Register Prosa der schreibwerkstatt laden; Stil-Prüfung über deren Werkzeuge (`stilcheck.sh`, `lesbarkeit.py`). Ich-Perspektive ist erwünscht (User-Entscheidung 2026-08-07; die frühere unpersönliche Fassung dieser Datei liegt in der Git-Historie).
+**Stimme, Ton und Perspektive kommen aus dem globalen Skill `schreibwerkstatt`, Register Prosa** — die persönliche Ich-Stimme des Autors (ironisch, pointiert, konkret; destilliert aus 272 eigenen Blog-Beiträgen 2007–2018). Vor jedem Entwurf das Register Prosa der schreibwerkstatt laden; Stil-Prüfung über deren Werkzeuge (`stilcheck.py`, `lesbarkeit.py`). Ich-Perspektive ist erwünscht (User-Entscheidung 2026-08-07; die frühere unpersönliche Fassung dieser Datei liegt in der Git-Historie).
 
 > [!important] Ohne `schreibwerkstatt` wird neutral geschrieben
 > Der Skill `schreibwerkstatt` liegt **global** (`~/.claude/skills/`) und wird nicht über dieses Repository verteilt — er enthält die persönliche Stimme des Autors und hat in einem öffentlichen Repo nichts verloren.
@@ -42,13 +42,19 @@ Vorgabe des Autors vom 20.12.2026: Auch ein locker geschriebener Beitrag behält
 - **Fehler und Sackgassen** gleichberechtigt neben Erfolgen dokumentieren
 - **False Modesty vermeiden** — sachlich statt übertrieben bescheiden; keine Relativierungen wie „Natürlich bin ich kein Experte, aber…"
 
+## Was nicht hineingehört
+
+- **Sicherheitsfehler der eigenen Systeme:** offene Zugänge, Vorfälle mit Schlüsseln, Lecks. Auch behobene nicht erwähnen und nicht andeuten. Abstürze, Datenverlust und Fehldiagnosen sind dagegen erwünscht
+- **Privates:** Namen und Gesichter anderer, Serveradressen, Kennungen, Kontaktdaten
+
 ## Konkretheit
 
 - **Zahlen statt Gefühle:** „3,2 Sekunden Build-Time" statt „deutlich schneller"
 - **Versionen angeben:** „Hugo 0.159.1", „Ollama 0.6.2"
 - **Konfigurationswerte:** Exakte Config-Zeilen, nicht „ein paar Einstellungen anpassen"
 - **Stand-Datum:** „Stand April 2026" bei versionsspezifischen Aussagen
-- **Dateipfade:** Vollständige Pfade wo relevant
+- **Dateipfade:** Vollständige Pfade wo relevant, aber ohne eigene Benutzer- und Rechnernamen
+- **Zeitangaben:** Datum, Tageszeit oder Dauer, nie Uhrzeiten. Zeitstempel aus dem Protokoll sind keine Ereigniszeiten
 
 ## Textrhythmus und Pacing
 

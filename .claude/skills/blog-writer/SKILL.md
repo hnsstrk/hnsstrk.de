@@ -20,18 +20,16 @@ Korrekte Umlaute in ALLEN Inhalten: ä, ö, ü, ß, Ä, Ö, Ü. Niemals ae, oe, 
 
 Vor jedem Schreibvorgang ALLE Referenzen lesen:
 
-```
-references/schreibstil.md        — Stil-Quelle (Register Prosa der schreibwerkstatt, mit Fallback) + blog-spezifische Sach-Regeln
-references/formate.md            — Format-Templates mit Struktur und Hooks
-references/qualitaetskriterien.md — Prüfcheckliste
-references/frontmatter-referenz.md — Hugo-Frontmatter und Shortcodes
-references/design-system.md      — Fluid Design System (Fonts, Farben, Spacing, Komponenten)
-```
+| Datei in `references/` | Inhalt |
+|---|---|
+| `schreibstil.md` | Stil-Quelle (Register Prosa der schreibwerkstatt, mit Fallback) und Sach-Regeln |
+| `formate.md` | Textformen mit Aufbau und Einstiegen, Aufbau des Nachbau-Teils |
+| `bilder.md` | Cover, Vorschaubild und Bilder im Text |
+| `frontmatter-referenz.md` | Frontmatter, Dateinamen, Schlagwörter |
+| `design-system.md` | Was das Theme „Haus“ aus einem Beitrag macht, Bausteine, Mermaid |
+| `qualitaetskriterien.md` | Prüfliste |
 
-Diese Dateien liegen im Skill-Verzeichnis. Pfad auflösen:
-```bash
-SKILL_DIR="$(find "$HOME/.claude/skills" -type d -name "blog-writer" 2>/dev/null | head -1)"
-```
+Die Pfade gelten ab dem Ordner dieses Skills.
 
 ## Workflow
 
@@ -52,13 +50,7 @@ SKILL_DIR="$(find "$HOME/.claude/skills" -type d -name "blog-writer" 2>/dev/null
 Frage den User nach:
 
 1. **Thema:** Worum geht es?
-2. **Format:** Vorschlag basierend auf dem Thema (User bestätigt/ändert):
-   - Longread / Deep Dive (2.000–4.000 Wörter) — Komplexe Themen mit Tiefgang
-   - Tutorial / How-To (1.000–2.500 Wörter) — Schritt-für-Schritt-Anleitungen
-   - Erfahrungsbericht / Lessons Learned (1.500–3.000 Wörter) — Rückblick mit Erkenntnissen
-   - Vergleichsartikel (1.500–3.000 Wörter) — Tools/Ansätze gegenüberstellen
-   - Problemlösungsartikel (800–1.500 Wörter) — Problem + Lösung dokumentieren
-   - Build Log (1.500–3.500 Wörter) — Bauprojekt dokumentieren
+2. **Format:** Vorschlag basierend auf dem Thema (User bestätigt/ändert): Erfahrungsbericht, Bauprojekt, Problemlösung, Anleitung, Vergleich, Longread oder Steckbrief — siehe `references/formate.md`
 3. **Besonderer Fokus?** — Gibt es Aspekte, die besonders wichtig sind?
 4. **Vault-Recherche?** — Soll der Obsidian Vault nach Material durchsucht werden?
 
@@ -68,7 +60,7 @@ Frage den User nach:
 
 Falls der User Vault-Recherche wünscht oder das Thema offensichtlich im Vault dokumentiert ist:
 
-Starte einen **blog-vault-rechercheur** Agent:
+Starte den Agenten **Blog Vault Researcher** (`.claude/agents/blog-vault-rechercheur.md`):
 ```
 Thema: [Thema des Blog-Artikels]
 Format: [Gewähltes Format]
@@ -85,36 +77,32 @@ Das Research-Briefing dient als Grundlage für den Entwurf.
 
 Jetzt den Artikel schreiben. Dabei:
 
-1. **Referenzen laden** — ALLE vier Reference-Dateien lesen
-2. **Format-Template** aus `references/formate.md` als Strukturvorlage verwenden
-3. **Schreibstil**: Register Prosa des globalen Skills `schreibwerkstatt` (persönliche Stimme) + Sach-Regeln aus `references/schreibstil.md`. **Ist `schreibwerkstatt` nicht verfügbar, neutral-sachlich schreiben und das im Ergebnis vermerken** — siehe Callout in `references/schreibstil.md`
-4. **Frontmatter** gemäß `references/frontmatter-referenz.md` erstellen
-5. **Bestehende Blog-Posts** lesen: `content/blog/*/index.md` im Hugo-Projekt — Stil und Tonalität abgleichen
-6. **Hugo-Features** gezielt einsetzen:
-   - `{{</* tldr */>}}` bei Longreads > 2.000 Wörter
-   - `toc: true` bei > 1.500 Wörter
-   - Mermaid-Diagramme bei Architektur/Pipeline
-   - Callouts sparsam (max. 2–3)
-   - Code-Blöcke immer mit Sprachangabe
-   - Diff-Blöcke bei Vorher/Nachher
-   - Bilder: Alt-Text Pflicht, Title-Attribut für Figcaption, responsive (Hugo liefert `loading="lazy"`)
-   - `<!--more-->` Marker nach dem Einstiegsabsatz — definiert die Card-Vorschau auf der Blog-Übersicht
-7. **Vault-Briefing** einarbeiten (falls vorhanden)
+1. **Referenzen laden** — alle sechs Dateien lesen
+2. **Drei neuere Beiträge lesen** (`content/blog/*/index.md`) — Stil und Aufbau abgleichen, Überschneidungen und mögliche Verweise notieren
+3. **Datei anlegen**, immer ohne `/index.md` am Ende:
+   ```bash
+   hugo new content blog/<englischer-slug>
+   ```
+4. **Frontmatter** nach `references/frontmatter-referenz.md`. Die erste Kategorie bestimmt das Zimmer im Kopf des Beitrags
+5. **Aufbau** nach `references/formate.md`. Der Kopf zeigt schon Titel und Beschreibung, der erste Absatz wiederholt sie nicht
+6. **Stil**: Register Prosa des globalen Skills `schreibwerkstatt` + Sach-Regeln aus `references/schreibstil.md`. **Ist `schreibwerkstatt` nicht verfügbar, neutral-sachlich schreiben und das im Ergebnis vermerken** — siehe Callout in `references/schreibstil.md`
+7. **Bilder und Cover** nach `references/bilder.md`. Das Wichtigste: Ein Cover aus `featured_image` steht immer zusätzlich im Text, weil der Kopf nur das Zimmer zeigt
+8. **Nachbau-Teil** „Mit einer KI nachbauen“, wenn Leser das Ergebnis selbst bauen könnten (Aufbau in `references/formate.md`)
+9. **Vault-Briefing** einarbeiten (falls vorhanden), ohne Uhrzeiten und Sicherheitsfehler zu übernehmen
+10. **Bauen** und die Warnungen lesen:
+   ```bash
+   hugo -D -d "$(mktemp -d)"
+   ```
 
-Den Entwurf als Datei erstellen:
-```
-content/blog/<englischer-slug>/index.md
-```
-
-**Entwurf dem User zeigen** mit Zusammenfassung (Wortanzahl, Format, verwendete Features).
+**Entwurf dem User zeigen** mit Zusammenfassung (Wortanzahl, Format, Zimmer, Cover) und den Bildern.
 
 **STOPP** — auf Feedback warten.
 
 #### Schritt 4 — Qualitätsprüfung
 
-Starte einen **blog-qualitaetspruefer** Agent:
+Starte den Agenten **Blog Quality Reviewer** (`.claude/agents/blog-qualitaetspruefer.md`):
 ```
-Pfad: /Users/hnsstrk/Repositories/hnsstrk.de/content/blog/<dateiname>/index.md
+Pfad: <absoluter Pfad des aktuellen Checkouts>/content/blog/<slug>/index.md
 Format: [Gewähltes Format]
 ```
 
@@ -129,34 +117,39 @@ Falls der Prüfbericht oder der User Änderungen wünscht:
 1. Alle Pflichtkriterien-Mängel beheben
 2. User-Feedback einarbeiten
 3. Hugo-Features ergänzen wo empfohlen
-4. Wortanzahl prüfen (Format-Minimum erreicht?)
 
 Geänderte Version dem User zeigen.
 
 Optional: erneute Qualitätsprüfung bei umfangreichen Änderungen.
 
-#### Schritt 6 — Finalisierung
+#### Schritt 6 — Veröffentlichen
 
-Wenn der User zufrieden ist:
-- `draft: true` belassen (User entscheidet über Veröffentlichung)
-- Zusammenfassung: Dateiname, Wortanzahl, Tags, verwendete Features
+**Der Push auf `main` ist die Veröffentlichung.** Er kommt erst nach ausdrücklicher Zusage des Nutzers.
+
+1. `draft: false` setzen, Datum prüfen
+2. In älteren Beiträgen zum selben Thema einen Verweis oder datierten Nachtrag ergänzen, wo sie durch den neuen überholt sind
+3. Bauen, keine Warnung offen lassen
+4. Commit `content(blog): <Titel>`, Push auf `main`
+5. Live prüfen: Beitrag, Bilder, Vorschaubild in der Liste, hell und dunkel, Telefonbreite
+6. Im Vault protokollieren (Skill `obsidian-vault`)
 
 ---
 
 ### Modus 2: Bestehenden Artikel überarbeiten
 
 1. **Artikel lesen** — Datei aus `content/blog/` laden
-2. **Referenzen laden** — alle vier Reference-Dateien
+2. **Referenzen laden** — alle sechs Dateien
 3. **User-Feedback** erfassen — was soll geändert werden?
-4. **Änderungen umsetzen** — unter Einhaltung aller Stilregeln
-5. **Qualitätsprüfung** anbieten (optional)
+4. **Änderungen umsetzen** — unter Einhaltung aller Stilregeln. Überholte Aussagen berichtigen oder mit datiertem Nachtrag versehen, nicht stillschweigend umschreiben
+5. **Cover prüfen** — steht das Bild aus `featured_image` auch im Text?
+6. **Qualitätsprüfung** anbieten (optional)
 
 ---
 
 ### Modus 3: Nur Qualitätsprüfung
 
 1. **Artikel identifizieren** — User gibt Dateiname oder Thema an
-2. **blog-qualitaetspruefer Agent** starten
+2. Agenten **Blog Quality Reviewer** starten
 3. **Prüfbericht** dem User präsentieren
 4. **Überarbeitung anbieten** — falls Mängel gefunden
 
@@ -166,11 +159,13 @@ Wenn der User zufrieden ist:
 
 | Eigenschaft | Wert |
 |-------------|------|
-| Projektpfad | `/Users/hnsstrk/Repositories/hnsstrk.de/` |
-| Blog-Content | `content/blog/` |
-| Archetype | `archetypes/blog.md` |
-| Theme | `themes/hnsstrk/` |
-| Sprache | Deutsch (`languageCode = "de"`) |
+| Projektpfad | der aktuelle Checkout (auch Worktrees), nie fest verdrahten |
+| Blog-Content | `content/blog/<slug>/index.md` |
+| Archetype | `archetypes/blog/index.md` |
+| Theme | „Haus“ unter `themes/haus/` |
+| Zimmer und Kategorien | `themes/haus/data/rooms.toml` |
+| Warnungen beim Bauen | `themes/haus/layouts/partials/check.html` |
+| Sprache | Deutsch |
 
 ## Regeln
 
@@ -184,11 +179,14 @@ Wenn der User zufrieden ist:
 - **Konkretheit** — Zahlen, Versionen, Konfigurationen statt vager Aussagen
 - **Ehrlichkeit** — Grenzen und Fehler gleichberechtigt dokumentieren
 - **Respekt** — andere Tools/Ansätze nicht abwerten
+- **Keine Uhrzeiten** — Datum, Tageszeit oder Dauer nennen
+- **Keine Sicherheitsfehler der eigenen Systeme** — auch behobene nicht, auch nicht angedeutet
+- **Nichts Privates** — keine fremden Namen, Gesichter, Serveradressen oder Kennungen, auch nicht in Bildern
 
 ### Technik
-- **draft: true** — immer, User entscheidet über Veröffentlichung
+- **draft: true** — bis der Nutzer die Veröffentlichung freigibt
 - **Dateinamen** — englisch, lowercase, Bindestriche, keine Umlaute
-- **Frontmatter** — immer vollständig gemäß Referenz
+- **Frontmatter** — vollständig gemäß Referenz, immer mit Kategorie
 - **Code-Blöcke** — immer mit Sprachangabe
 - **Page Bundles** — Blog-Posts als Ordner mit `index.md`, Bilder im gleichen Ordner
-- **Featured Image** — optional als `featured_image: "dateiname.webp"` im Frontmatter
+- **Cover** — freiwillig; wenn gesetzt, steht es auch im Text (`references/bilder.md`)

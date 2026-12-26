@@ -1,6 +1,10 @@
 # Format-Templates — hnsstrk.de Blog
 
-Diese Datei definiert die verfügbaren Blog-Formate mit Struktur, Anwendungshinweisen und Einstiegen.
+Diese Datei beschreibt die Blog-Formate mit Aufbau, Anwendungshinweisen und Einstiegen.
+
+**Länge:** so lang, wie die Sache trägt. Die Beiträge seit November 2026 liegen meist zwischen 600 und 2.500 Wörtern ohne Code. Es gibt keine Mindestlänge, und kein Abschnitt wird nur für die Gliederung gefüllt.
+
+**Gliederungen sind Vorschläge.** Abschnitte ohne Inhalt entfallen, die Reihenfolge folgt der Geschichte. Gleich bleibt nur der Nachbau-Teil am Ende.
 
 ---
 
@@ -8,13 +12,11 @@ Diese Datei definiert die verfügbaren Blog-Formate mit Struktur, Anwendungshinw
 
 **Wann passt es?** Komplexe Themen, die Kontext, Tiefgang und Code erfordern. Architekturentscheidungen, Systemdesign, umfangreiche Projekte.
 
-**Wortanzahl:** 2.000–4.000 Wörter
-
-**Pflicht:** TL;DR-Shortcode, Inhaltsverzeichnis (`toc: true`)
+**Hilfreich:** Kurzfassung mit `tldr`, wenn der Beitrag sonst erst spät zur Sache kommt
 
 **Struktur:**
 1. **Einstieg** — Problem oder Kontext, der Relevanz herstellt (3–5 Sätze, kein "In diesem Artikel")
-2. **TL;DR** — `{{</* tldr */>}}` mit 2–4 Sätzen Kernaussage
+2. **Kurzfassung** (freiwillig) — `{{< tldr >}}` mit 2–4 Sätzen Kernaussage
 3. **Kontext / Hintergrund** — Warum ist das Thema relevant? Was ist der Stand?
 4. **Lösungsraum** — Welche Ansätze gibt es? Kurze Einordnung der Alternativen
 5. **Tiefgang** — Detaillierte Beschreibung des gewählten Ansatzes mit Code
@@ -32,8 +34,6 @@ Diese Datei definiert die verfügbaren Blog-Formate mit Struktur, Anwendungshinw
 ## Tutorial / How-To
 
 **Wann passt es?** Schritt-für-Schritt-Anleitungen für konkrete technische Aufgaben.
-
-**Wortanzahl:** 1.000–2.500 Wörter
 
 **Pflicht:** Code-Beispiele mit Sprachangabe, erwartete Ergebnisse nach jedem Schritt
 
@@ -53,8 +53,8 @@ Diese Datei definiert die verfügbaren Blog-Formate mit Struktur, Anwendungshinw
 **Besondere Regeln:**
 - Jeder Code-Block hat eine Sprachangabe
 - Nach jedem Schritt: erwartete Ausgabe oder erwarteter Zustand
-- `{{</* callout type="warning" */>}}` für Stolpersteine
-- `{{</* callout type="tip" */>}}` für zeitsparende Alternativen
+- `{{< callout type="warning" >}}` für Stolpersteine
+- `{{< callout type="tip" >}}` für zeitsparende Alternativen
 - Diff-Blöcke (```diff) für Konfigurationsänderungen
 
 ---
@@ -62,8 +62,6 @@ Diese Datei definiert die verfügbaren Blog-Formate mit Struktur, Anwendungshinw
 ## Erfahrungsbericht / Lessons Learned
 
 **Wann passt es?** Rückblick auf ein Projekt, einen Prozess oder eine Entscheidung. Fokus auf Erkenntnisse.
-
-**Wortanzahl:** 1.500–3.000 Wörter
 
 **Struktur:**
 1. **Einstieg** — Ausgangssituation und Motivation
@@ -86,8 +84,6 @@ Diese Datei definiert die verfügbaren Blog-Formate mit Struktur, Anwendungshinw
 ## Vergleichsartikel
 
 **Wann passt es?** Zwei oder mehr Tools, Ansätze oder Technologien gegenüberstellen.
-
-**Wortanzahl:** 1.500–3.000 Wörter
 
 **Struktur:**
 1. **Einstieg** — Warum der Vergleich? Welches Problem wird gelöst?
@@ -114,8 +110,6 @@ Diese Datei definiert die verfügbaren Blog-Formate mit Struktur, Anwendungshinw
 
 **Wann passt es?** Ein konkretes technisches Problem mit Lösung dokumentieren. SEO-relevant für Fehlermeldungen.
 
-**Wortanzahl:** 800–1.500 Wörter
-
 **Struktur:**
 1. **Problem** — Fehlermeldung (als Code-Block), Kontext, wann es auftritt
 2. **Ursache** — Warum passiert das? Technische Erklärung
@@ -131,7 +125,7 @@ Diese Datei definiert die verfügbaren Blog-Formate mit Struktur, Anwendungshinw
 **Besondere Regeln:**
 - Fehlermeldung IMMER als Code-Block — SEO-relevant, copy-paste-fähig
 - Versionen und OS angeben: "macOS 15.1, Ollama 0.6.2"
-- `{{</* callout type="warning" */>}}` für Nebeneffekte der Lösung
+- `{{< callout type="warning" >}}` für Nebeneffekte der Lösung
 - Diff-Blöcke für Konfigurationsänderungen
 
 ---
@@ -140,11 +134,9 @@ Diese Datei definiert die verfügbaren Blog-Formate mit Struktur, Anwendungshinw
 
 **Wann passt es?** Dokumentation eines laufenden oder abgeschlossenen Bauprojekts (Software, Hardware, Infrastruktur).
 
-**Wortanzahl:** 1.500–3.500 Wörter
-
 **Struktur:**
 1. **Motivation** — Warum wurde das gebaut? Welches Problem wird gelöst?
-2. **Architektur** — Überblick mit Mermaid-Diagramm
+2. **Architektur** — Überblick, bei Bedarf mit Mermaid-Diagramm
 3. **Technologie-Entscheidungen** — Was wurde gewählt und warum (kurz, tabellarisch)
 4. **Implementierung** — Chronologisch oder nach Komponente, mit Code
 5. **Was schiefging** — Sackgassen, Bugs, unerwartete Probleme
@@ -156,15 +148,49 @@ Diese Datei definiert die verfügbaren Blog-Formate mit Struktur, Anwendungshinw
 - **Architektur-Hook:** "Rust-Backend, Svelte-Frontend, SQLite mit Vektorsuch — die Entscheidung fiel nicht sofort."
 
 **Besondere Regeln:**
-- Mermaid-Diagramm für Architekturüberblick ist Pflicht
+- Mermaid-Diagramm, wenn sich der Aufbau im Text schwer verfolgen lässt
 - Technologie-Entscheidungen als Tabelle: Komponente | Technologie | Begründung
 - "Was schiefging" ist eine PFLICHT-Sektion — kein Build Log ohne Probleme
 
 ---
 
+## Steckbrief
+
+**Wann passt es?** Ein Projekt bekommt eine eigene, dauerhaft gepflegte Übersicht. Die Geschichten dazu sind eigene Beiträge derselben `series`.
+
+**Frontmatter zusätzlich:** `profile: true`, `technologies`, `github` (falls öffentlich), `series`, bei beendeten Projekten `status: "abgelegt"`
+
+**Struktur:**
+1. **Ein Satz** — was es ist
+2. **Zeile in Fett** — Plattform, Version, Stand
+3. **Bild** — wie es aussieht
+4. **Worum es geht**, **Was es kann**, **Technik**
+
+---
+
+## Nachbau-Teil: „Mit einer KI nachbauen“
+
+Gehört ans Ende jedes Beitrags, dessen Ergebnis Leser selbst bauen könnten. Er entfällt bei Steckbriefen, Neuigkeiten und reinen Rückblicken. Der Aufbau ist überall gleich:
+
+1. `## Mit einer KI nachbauen` — ein bis zwei Sätze, wie groß das Vorhaben ist
+2. `### Was man braucht` — Liste
+3. `### Der Auftrag` — ein Satz, dass er aus dem fertigen Ergebnis abgeleitet und nicht am Stück erprobt ist, dann ein Codeblock vom Typ `prompt`
+4. `### Die Reihenfolge` — nummerierte Liste
+5. `### Fehler, die man sich sparen kann` — Tabelle: Was schiefging, Woran es lag, Was im Auftrag dagegen steht
+6. `### Die Prüfliste` — Liste mit prüfbaren Aussagen
+7. `### Was es nicht kann` — ehrliche Grenzen
+
+**Regeln für den Auftrag:**
+- neutral formuliert, ohne eigene Namen, Pfade und Adressen; Platzhalter in eckigen Klammern
+- jeder Punkt in einer Zeile, ohne feste Umbrüche
+- verlangt Rückfragen vor Installationen und eine Prüfung nach jedem Teil
+- wird aus dem Vorhandenen abgeleitet und nicht probeweise ausgeführt
+
+---
+
 ## Hooks und Einstiege — allgemein
 
-Jeder Artikel beginnt mit einem **Hook** — einem Einstieg, der Relevanz herstellt. NIEMALS mit "In diesem Artikel…" beginnen.
+Jeder Artikel beginnt mit einem Einstieg, der zur Sache kommt. Nie mit „In diesem Artikel…“ beginnen und nicht die `description` wiederholen, sie steht direkt darüber.
 
 | Hook-Typ | Beschreibung | Beispiel |
 |----------|-------------|---------|

@@ -1,105 +1,55 @@
-# Design-System — hnsstrk.de
+# Darstellung im Theme „Haus“
 
-Referenz zum Fluid Design System der Website. Relevant für den Blog-Writer, damit Artikel im Einklang mit dem visuellen System erstellt werden.
+Was ein Beitrag auf hnsstrk.de von selbst bekommt und was der Text dafür liefern muss. Bilder und Cover stehen in `bilder.md`.
 
-## Fluid Design (kein fester Wert ohne clamp/min/max)
+## Was die Seite aus einem Beitrag macht
 
-Die gesamte Website skaliert fluid zwischen 320px und 1240px Viewport. Keine harten Breakpoints für Typografie oder Spacing.
+| Angabe | Wirkung |
+|---|---|
+| erste Kategorie | Zimmer im Kopf, Farbe und Laden des Hauses in der Blogstraße |
+| Textlänge | Höhe des Hauses, von einem bis fünf Geschossen |
+| `date` | Platz in der Straße, im Archiv und im RSS-Feed |
+| `title`, `description` | Kopf des Beitrags, Listen, Suche, RSS |
+| `kurz` | Zusatz zum Titel, wo nur wenig Platz ist |
+| `tags`, `series` | „Weiter in dieser Reihe“ und „Passt dazu“ |
 
-## Typografie
+Die `description` steht im Kopf direkt über dem Text. Der erste Absatz darf sie deshalb nicht wiederholen.
 
-### Fonts (Monaspace-Superfamilie, lokal gehostet)
+## Überschriften
 
-| Font | CSS-Variable | Einsatz im Blog |
-|------|-------------|-----------------|
-| **Monaspace Neon** | `--font-heading`, `--font-ui` | Überschriften (h1–h6), Meta-Infos |
-| **Monaspace Argon** | `--font-body` | Fließtext, Listen |
-| **Monaspace Xenon** | `--font-code` | Code-Blöcke, Inline-Code |
-| **Monaspace Radon** | `--font-handwriting` | Blockquotes |
-| **Monaspace Krypton** | `--font-display` | Nur FlipBoard (nicht in Blog-Posts) |
+- `h1` setzt das Theme aus `title`, im Text nie verwenden.
+- `##` für Abschnitte, `###` für Unterabschnitte, `####` nur im Notfall.
+- Das Inhaltsverzeichnis entsteht von selbst, sobald es Überschriften gibt. Das Feld `toc` hat keine Wirkung.
+- Überschriften kurz halten, sie stehen auch in der schmalen Spalte neben dem Text.
 
-### Type Scale (fluid)
+## Bausteine
 
-| Stufe | Variable | Bereich | Verwendung im Blog |
-|-------|----------|---------|---------------------|
-| --step-4 | Content h1 | 2.07–3.05rem | Artikeltitel (aus Template) |
-| --step-3 | h2 | 1.73–2.44rem | Hauptabschnitte |
-| --step-2 | h3 | 1.44–1.95rem | Unterabschnitte |
-| --step-1 | h4 | 1.2–1.56rem | Tiefere Gliederung (selten) |
-| --step-0 | Body/p | 1–1.25rem | Fließtext, Listen |
-| --step--1 | Small | 0.83–1rem | Meta, Footer, Nav |
-| --step--2 | Tiny | 0.69–0.8rem | Tags, Labels |
+| Baustein | Schreibweise | Einsatz |
+|---|---|---|
+| Hinweis | `{{< callout type="info" title="Stand Dezember 2026" >}}…{{< /callout >}}` | höchstens zwei bis drei je Beitrag; Typen `info`, `warning`, `tip`, `note` |
+| Kurzfassung | `{{< tldr >}}…{{< /tldr >}}` | freiwillig, für lange Beiträge; Überschrift „Kurz gesagt“ kommt vom Theme |
+| Auftrag an eine KI | Codeblock `prompt`, andere Überschrift mit `{title="Regelblock"}` | nur für Aufträge zum Kopieren, nur er bekommt einen Kopierknopf |
+| Code | Codeblock mit Sprachangabe | immer mit Sprache, `diff` für Vorher und Nachher |
+| Tabelle | Markdown | scrollt auf dem Telefon seitlich; ab vier Spalten lieber aufteilen |
+| Diagramm | Codeblock `mermaid` | wo ein Ablauf im Text schwer zu verfolgen ist |
 
-### Heading-Hierarchie im Blog
+## Mermaid
 
-- **h1** wird vom Template gesetzt (`.Title` aus Frontmatter) — NIE im Markdown-Content verwenden
-- **h2** = Hauptabschnitte im Content (## Überschrift)
-- **h3** = Unterabschnitte (### Überschrift)
-- **h4** = Selten, nur bei tiefer Gliederung
-- **h5/h6** = Vermeiden in Blog-Posts
+- Die Farben kommen vom Theme. Keine eigenen Farben und keine `style`-Zeilen setzen, sonst passt das Diagramm nur hell oder nur dunkel.
+- `securityLevel` ist `strict`: kein HTML (`<br/>`), keine Entities (`&lt;`), keine spitzen Klammern in Beschriftungen.
+- Kurze Beschriftungen, Erklärungen gehören in den Text. Lieber von oben nach unten als breit, damit es auf dem Telefon lesbar bleibt.
+- Beispiele für jeden Typ: `content/blog/mermaid-test/index.md`.
 
-### Lesebreite
+## Hell und dunkel
 
-Kein `max-width` auf Absätzen. Content nutzt die volle Container-Breite (max 1200px). Bei Monospace ergibt das ~75–80 Zeichen pro Zeile — optimal lesbar.
+Die Seite wechselt mit dem Sonnenstand in Berlin. Im Text deshalb nie „oben im hellen Bereich“ oder Ähnliches schreiben und keine Farben oder HTML in Markdown setzen.
 
-## Farben
+## Prüfen
 
-### Theme-System (3 Themes: Light, Mirage, Dark)
+```bash
+hugo server -D
+```
 
-Alle Farben über CSS-Variablen. Blog-Posts brauchen KEINE Farben direkt zu setzen — das Theme-System regelt alles automatisch.
-
-### Link-Farben im Content
-
-| Element | Farbe | Underline |
-|---------|-------|-----------|
-| Content-Links | Akzent (Amber) | Ja, dezent |
-| Content-Links :visited | Sekundärtext | Ja, dezent |
-| Content-Links :hover | Akzent-Hover | Ja, voll |
-
-## Spacing
-
-Alle Abstände fluid. Die wichtigsten für Blog-Content:
-
-| Abstand | Wo |
-|---------|-----|
-| h2 margin-top: ~3–3.75rem | Großer Abstand vor Hauptabschnitten |
-| h3 margin-top: ~2–2.5rem | Mittlerer Abstand vor Unterabschnitten |
-| p margin-bottom: ~1–1.25rem | Absatzabstand |
-| li margin-bottom: ~0.5–0.63rem | Zwischen Listenpunkten |
-
-## Komponenten für Blog-Posts
-
-### Verfügbare Shortcodes
-
-1. **TL;DR** — `{{</* tldr */>}}...{{</* /tldr */>}}` — Pflicht bei > 2.000 Wörtern
-2. **Callouts** — `{{</* callout type="info|warning|tip|note" title="..." */>}}...{{</* /callout */>}}` — Max. 2–3 pro Artikel
-3. **Mermaid** — ` ```mermaid ` Code-Blöcke — Bei Architektur/Pipeline
-
-### TOC (Inhaltsverzeichnis)
-
-Automatisch bei `toc: true` im Frontmatter oder > 1.500 Wörter. Collapsible, zeigt h2 und h3.
-
-### Code-Blöcke
-
-Syntax-Highlighting via Chroma. Immer Sprachangabe verwenden. Diff-Blöcke mit `diff` als Sprache.
-
-### Bilder
-
-- Alt-Text ist Pflicht (Barrierefreiheit)
-- Title-Attribut wird zu `<figcaption>`
-- Bilder sind responsive (`loading="lazy"` automatisch)
-- Kein festes width/height in Markdown nötig
-
-## Accessibility
-
-- `prefers-reduced-motion: reduce` deaktiviert alle Animationen
-- `:focus-visible` für Tastatur-Navigation
-- `color-scheme` passt Browser-UI an Theme an
-- Semantisches HTML: Template setzt h1, Content beginnt bei h2
-
-## Was der Blog-Writer NICHT tun muss
-
-- Keine CSS-Klassen in Markdown setzen (Hugo-Attribut-Syntax funktioniert nicht zuverlässig mit Render-Hooks)
-- Keine Farben in Markdown angeben — das Theme regelt alles
-- Keine Breakpoints bedenken — alles ist fluid
-- Keine Bildgrößen angeben — responsive automatisch
+- Beim Bauen erscheinen keine Warnungen.
+- Der Beitrag steht in Liste und Straße, das Vorschaubild ist brauchbar zugeschnitten.
+- Einmal hell und einmal dunkel ansehen, einmal in Telefonbreite. Umschalten: `?szene=sommer-tag`, `?szene=winter-nacht`.

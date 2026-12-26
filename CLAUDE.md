@@ -24,7 +24,7 @@ hugo --minify           # Produktions-Build
 
 ## Content erstellen
 
-Neue Inhalte immer über die Hugo CLI anlegen — **ohne `/index.md`** am Ende, damit der Directory-Archetype korrekt aufgelöst wird:
+Beiträge entstehen mit dem Skill `blog-writer`, dort stehen Aufbau, Stil, Bilder und der Weg zur Veröffentlichung. Neue Inhalte immer über die Hugo CLI anlegen — **ohne `/index.md`** am Ende, damit der Directory-Archetype korrekt aufgelöst wird:
 
 ```bash
 hugo new content blog/mein-beitrag       # Blog-Post (Page Bundle)
@@ -40,7 +40,7 @@ Der Archetype liegt in `archetypes/blog/index.md`. Projekte haben keinen eigenen
 | `series` | nein | Projektname, verbindet Beiträge zum selben Projekt |
 | `status` | nein | `"abgelegt"` für beendete Projekte |
 | `profile`, `technologies`, `github` | nein | nur für Steckbriefe |
-| `featured_image`, `toc` | nein | Vorschaubild, Inhaltsverzeichnis |
+| `featured_image` | nein | Vorschaubild für die Listen, muss zusätzlich im Text stehen: Der Kopf zeigt immer das Zimmer |
 
 **Slug-Konvention:** kebab-case (z.B. `mein-erster-beitrag`)
 
@@ -65,7 +65,7 @@ Der Archetype liegt in `archetypes/blog/index.md`. Projekte haben keinen eigenen
 
 ## Architektur
 
-Das frühere Theme Splitflap liegt noch als Submodule unter `themes/splitflap/`, wird aber nicht mehr benutzt. Der Skill `ayu-theme` und die Referenz `design-system.md` im Skill `blog-writer` beschreiben Splitflap und gelten für das Haus nicht.
+Das frühere Theme Splitflap liegt noch als Submodule unter `themes/splitflap/`, wird aber nicht mehr benutzt. Der Skill `ayu-theme` beschreibt Splitflap und gilt für das Haus nicht.
 
 ### Hell, dunkel und Jahreszeit
 

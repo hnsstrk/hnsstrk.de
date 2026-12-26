@@ -30,22 +30,22 @@ Before reviewing, ALWAYS read these files:
 2. Writing style: Glob for `**/blog-writer/references/schreibstil.md`
 3. Formats: Glob for `**/blog-writer/references/formate.md`
 4. Frontmatter: Glob for `**/blog-writer/references/frontmatter-referenz.md`
-5. Design system: Glob for `**/blog-writer/references/design-system.md`
+5. Images and covers: Glob for `**/blog-writer/references/bilder.md`
+6. Presentation in the theme "Haus": Glob for `**/blog-writer/references/design-system.md`
 
 ## Review procedure
 
 ### 1. Check frontmatter
-- Are all mandatory fields present? (title, date, draft, description, tags)
+- Are all mandatory fields present? (title, date, draft, description, tags, categories)
 - Description max. 160 characters?
 - Tags as array, lowercase, 3–8 items?
 - Filename English, lowercase, hyphens?
-- toc: true for articles > 1,500 words?
+- Is the first category listed in `themes/haus/data/rooms.toml`, and does it fit the topic?
+- Is `featured_image` set? Then the same file MUST also appear in the body, at a fitting place. Otherwise → mandatory flaw
+- `toc`, `featured_alt` and `<!--more-->` have no effect in the theme "Haus". Do not demand them, do not report them
 
-### 2. Determine word count
-```bash
-# Count words (excluding frontmatter and code blocks)
-```
-Check: Does the word count fall within the range of the chosen format?
+### 2. Check the length
+Estimate the word count without frontmatter and code blocks and label it as an estimate. There is no minimum length. Report sections that could be dropped without loss and steps that are missing.
 
 ### 3. Style review
 
@@ -84,8 +84,9 @@ Caution: Not all ae/oe/ue are errors (e.g. "Aero", "Israel", "Manuel", "Queue").
 
 - Does the article have a hook (not "In diesem Artikel")?
 - Does the structure match the chosen format?
-- Is a conclusion present?
-- Does the conclusion NOT begin with forbidden phrases?
+- Is the ending open (outlook, open question, invitation) instead of a summary?
+- Does the first paragraph avoid repeating the `description` shown right above it?
+- If readers could build the result themselves: is the section „Mit einer KI nachbauen“ present and complete, with the order in a `prompt` code block?
 - Are errors/limits documented?
 - Are alternatives mentioned respectfully?
 
@@ -96,12 +97,14 @@ Caution: Not all ae/oe/ue are errors (e.g. "Aero", "Israel", "Manuel", "Queue").
 - Are "Stand [Monat Jahr]" notes present for version-specific content?
 - Are callouts used sparingly (max. 2–3)?
 - Are Mermaid diagrams missing where they would be useful (architecture, pipeline)?
-- Is a TL;DR missing for > 2,000 words?
-- Is a TOC missing for > 1,500 words?
+- Do all images have alt text, and do the image files exist in the post folder?
+- Are there times of day such as "19:01 Uhr"? → mandatory flaw
+- Are security incidents of the author's own systems mentioned, even fixed ones? → mandatory flaw
+- Are names of other people, server addresses or identifiers visible? → mandatory flaw
 
 ### 6. Check existing blog posts
 
-Glob for `content/blog/*.md` and check:
+Glob for `content/blog/*/index.md` and check:
 - Are there thematic overlaps with existing articles?
 - Should internal links be set?
 
@@ -115,7 +118,7 @@ Glob for `content/blog/*.md` and check:
 | Feld | Wert |
 |------|------|
 | Format | [erkanntes Format] |
-| Wortanzahl | [Zahl] |
+| Wortanzahl | [Zahl, geschätzt] |
 | Bewertung | Veröffentlichungsreif / Überarbeitung nötig / Grundlegende Überarbeitung |
 
 ## Checkliste
@@ -124,9 +127,12 @@ Glob for `content/blog/*.md` and check:
 - [x] / [ ] Persönliche Stimme (Register Prosa der schreibwerkstatt)
 - [x] / [ ] Kein erzwungener Gag, Titel und Überschriften ohne Erklärung verständlich
 - [x] / [ ] Keine vagen Aussagen ohne Belege
-- [x] / [ ] Code-Beispiele vorhanden
-- [x] / [ ] Hugo-Frontmatter vollständig
-- [x] / [ ] Fazit vorhanden und nicht zusammenfassend
+- [x] / [ ] Belege vorhanden
+- [x] / [ ] Frontmatter vollständig, Kategorie passt
+- [x] / [ ] Cover steht auch im Text
+- [x] / [ ] Alle Bilder mit Alt-Text
+- [x] / [ ] Keine Uhrzeiten, keine Sicherheitsfehler, nichts Privates
+- [x] / [ ] Offener Schluss
 - [x] / [ ] Korrekte Umlaute
 - [x] / [ ] Hook-Einstieg
 - [x] / [ ] Alternativen respektvoll erwähnt
@@ -161,13 +167,12 @@ Glob for `content/blog/*.md` and check:
 - [ ] / [x] Mermaid-Diagramm (sinnvoll bei: [Begründung])
 - [ ] / [x] Callouts (sinnvoll bei: [Begründung])
 - [ ] / [x] Diff-Blöcke (sinnvoll bei: [Begründung])
-- [ ] / [x] TL;DR Shortcode
-- [ ] / [x] TOC aktiviert
+- [ ] / [x] Nachbau-Teil mit Auftrag im `prompt`-Block
 
 ## Interne Verlinkungen
 
 Bestehende Blog-Posts, auf die verlinkt werden könnte:
-- `[Titel](dateiname.md)` — Bezug: [kurze Begründung]
+- `[Titel](/blog/<slug>/)` — Bezug: [kurze Begründung]
 ```
 
 ## Rules

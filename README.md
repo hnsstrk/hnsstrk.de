@@ -71,11 +71,13 @@ Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht
 
 1. **Kategorie setzen.** Ohne Kategorie erscheint der Beitrag nicht im Blog.
 2. **Rätselhafter Titel?** Dann `kurz` ausfüllen, etwa `Notizzettel für KDE Plasma` zu „Zettelwirtschaft“.
-3. **Auf Warnungen achten.** `hugo` nennt beim Bauen jeden Beitrag, dem Kategorie, Beschreibung oder Bilddatei fehlt.
+3. **Auf Warnungen achten.** `hugo` nennt beim Bauen jeden Beitrag, dem Kategorie, Beschreibung oder Bilddatei fehlt oder dessen Cover nicht im Text steht.
 
 **Auftrag zum Kopieren:** Ein Codeblock vom Typ `prompt` bekommt einen Kopierknopf. Die Überschrift ist „Auftrag“, mit `` ```prompt {title="Regelblock"} `` eine andere. Andere Codeblöcke bleiben ohne Knopf.
 
-Ein Bild ist nicht nötig. Fehlt es, zeigt die Liste einen Ausschnitt des Zimmers.
+**Cover:** Der Kopf eines Beitrags zeigt immer das Zimmer. Ein Cover aus `featured_image` erscheint in den Listen und muss zusätzlich im Text stehen. Ohne Cover nimmt die Liste das erste Bild im Text, sonst einen Ausschnitt des Zimmers.
+
+**Mit Claude Code schreiben:** Der Skill `blog-writer` unter `.claude/skills/` kennt Aufbau, Stil, Bilder und den Weg bis zur Veröffentlichung.
 
 **Neue Kategorie:** Zimmer in `rooms.toml` eintragen oder die Kategorie einem leeren Raum geben. Ohne `house` bekommt sie in der Straße das schlichte Wohnhaus.
 
@@ -86,9 +88,8 @@ Ein Bild ist nicht nötig. Fehlt es, zeigt die Liste einen Ausschnitt des Zimmer
 | `title` | ja | Beitragstitel |
 | `kurz` | nein | Erklärung zu rätselhaften Titeln, höchstens fünf Wörter |
 | `description` | ja | Kurzbeschreibung |
-| `tags` | ja | Tags in korrekter Schreibweise (z.B. `"KI"`, `"Hugo"`, `"CLI"`) |
+| `tags` | ja | drei bis acht Schlagwörter, klein geschrieben, mit Bindestrich (z.B. `"ki"`, `"hugo"`, `"claude-code"`) |
 | `featured_image` | nein | Dateiname des Vorschaubilds im Page Bundle. Es erscheint nur in den Listen, im Text muss es zusätzlich stehen |
-| `toc` | nein | Inhaltsverzeichnis anzeigen (`true`/`false`) |
 | `categories` | ja | Ein Zimmer des Hauses, die erste Kategorie zählt: `Agenten`, `Nachrichten`, `Notizen und Aufgaben`, `Karten und Bilder`, `Tasten und Technik`, `Server und Netz`, `Lernen und Spielen` |
 | `series` | nein | Projektname, verbindet Beiträge zum selben Projekt |
 | `status` | nein | `"abgelegt"` für beendete Projekte |

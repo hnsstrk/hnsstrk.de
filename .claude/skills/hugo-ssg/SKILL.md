@@ -43,31 +43,13 @@ project/
 
 ## Projekt: hnsstrk.de
 
-- Theme: `hnsstrk` (Custom Theme in `themes/hnsstrk/`)
+- Theme: „Haus“ unter `themes/haus/`, Teil des Repositorys
 - Hosting: Contabo Ubuntu Server + Nginx
-- CI/CD: GitHub Actions SSH-Trigger → Server baut mit Hugo
-- Design: Ayu Color Theme (Light/Mirage/Dark), Monaspace Fonts, FlipBoard Landing Page
-- Ziel: Persoenliche Profilseite, Theme ggf. zur Veroeffentlichung
+- CI/CD: GitHub Actions SSH-Trigger → Server baut mit Hugo (`deploy/build.sh`)
+- Neue Beiträge: `hugo new content blog/<slug>` ohne `/index.md`; Texte über den Skill `blog-writer`
+- Aufbau des Themes, Farben und Skripte: `CLAUDE.md` und `README.md` im Repository
 
-### Theme-Struktur (aktuell, alte Konvention)
-
-```
-themes/hnsstrk/
-├── layouts/
-│   ├── _default/
-│   │   ├── baseof.html      # Basis-Layout
-│   │   ├── single.html      # Einzelseiten
-│   │   ├── list.html        # Listen (Sections, Taxonomies)
-│   │   └── links.html       # Custom Layout
-│   ├── index.html            # Startseite
-│   └── partials/
-│       └── head.html
-├── static/
-│   ├── css/                  # Stylesheets
-│   ├── js/                   # JavaScript (FlipBoard)
-│   └── fonts/                # Monaspace Webfonts
-└── theme.toml
-```
+Das Theme nutzt die alte Ordnerstruktur (`layouts/_default/`, `layouts/partials/`), Hugo kommt damit zurecht. `themes/splitflap/` ist das frühere Theme und wird nicht mehr benutzt.
 
 ## Neues Template-System (v0.146.0) — KRITISCH
 
@@ -87,7 +69,7 @@ Hugo v0.146.0 hat das Template-System komplett ueberarbeitet. Dies betrifft Migr
 | `layouts/taxonomy/` | `layouts/taxonomy.html` + `layouts/term.html` | Dateien statt Ordner |
 | `{{ template "_internal/..." }}` | `{{ partial "..." }}` | Syntax aendern |
 
-**Hinweis:** Themes koennen BEIDE Strukturen verwenden. Hugo mappt intern "old to new". Fuer das hnsstrk-Theme ist die alte Struktur vorerst OK, aber bei Veroeffentlichung sollte auf die neue Struktur migriert werden.
+**Hinweis:** Themes koennen BEIDE Strukturen verwenden. Hugo mappt intern "old to new". Das Theme „Haus“ bleibt bei der alten Struktur.
 
 ### Neue Template-Identifikatoren
 

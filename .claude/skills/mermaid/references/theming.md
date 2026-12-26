@@ -224,47 +224,17 @@ config:
 ---
 ```
 
-## Ayu Theme Integration (hnsstrk.de)
+## Einbindung auf hnsstrk.de (Theme „Haus“)
 
-Auf hnsstrk.de werden **volle Ayu-Syntax-Farben** (100% Sättigung) als Node-Hintergründe verwendet. Text und Rahmen werden dynamisch per `darken(syntaxFarbe, faktor)` berechnet — Text auf 45 %, Border auf 65 % der Originalfarbe (gleicher Farbton).
+`themes/haus/assets/js/main.js` zeichnet mit `theme: 'base'` und holt die Farben aus den Custom Properties der Seite (`--panel`, `--ink`, `--soft`, `--bg`). Beim Wechsel zwischen hell und dunkel wird neu gezeichnet.
 
-Quelle: NPM-Paket `ayu` — `import { dark, light, mirage } from 'ayu'`
+### Regeln für neue Diagramme
 
-### cScale-Reihenfolge (Regenbogen)
-
-| cScale | Syntax-Rolle | Light | Mirage | Dark |
-| ------ | ------------ | ----- | ------ | ---- |
-| 0 | markup (rot) | `#F07171` | `#F28779` | `#F07178` |
-| 1 | keyword (orange) | `#FF7E33` | `#FFAD66` | `#FF8F40` |
-| 2 | func (gelb) | `#F2A300` | `#FFD173` | `#FFB454` |
-| 3 | string (gruen) | `#86B300` | `#D5FF80` | `#AAD94C` |
-| 4 | regexp (teal) | `#4CBF99` | `#95E6CB` | `#95E6CB` |
-| 5 | tag (blau) | `#55B4D4` | `#5CCFE6` | `#39BAE6` |
-| 6 | constant (violett) | `#A37ACC` | `#DFBFFF` | `#D2A6FF` |
-| 7 | operator (rosa) | `#ED9366` | `#F29E74` | `#F29668` |
-
-Dynamisch berechnete Variablen (nicht in Tabelle, zur Laufzeit per `darken()`):
-- `cScaleLabel0–11` = `darken(cScale, 0.45)` (Text pro Slot)
-- `cScalePeer0–11` = `darken(cScale, 0.65)` (Border pro Slot)
-- `classText`, `stateLabelColor`, `transitionLabelColor` = `darken(primaryColor, 0.45)`
-- `nodeBorder`, `actorBorder`, `noteBorderColor` = `darken(bgColor, 0.65)`
-
-### Pie-Farben
-
-`pie1`–`pie12` werden automatisch aus den cScale-Werten gesetzt (zyklisch). Texte:
-
-- `pieSectionTextColor` = `darken(_tints[0], 0.45)` (dynamisch, abgedunkelte Markup-Farbe)
-- `pieTitleTextColor` = `titleColor` (Theme-Textfarbe, auf Hintergrund)
-- `pieLegendTextColor` = `textColor` (Theme-Textfarbe, auf Hintergrund)
-
-### Regeln fuer neue Diagramme
-
-1. **Keine `style`-Direktiven** — Farben kommen aus themeVariables
-2. **Keine `classDef` mit Farbwerten** — Mermaid-Theme steuert alles
-3. **Gantt immer mit `axisFormat`, `tickInterval`, `useWidth: 960`**
-4. **Alle drei Themes testen** (Light, Mirage, Dark)
-5. **Pie Charts** nutzen automatisch die cScale-Farben via pie1-pie12
-6. **Mindmap-Nodes**: `fixMindmapText()` setzt Text und Stroke per JS — keine themeVariable noetig
+1. **Keine `style`-Zeilen und keine `classDef` mit Farbwerten** — sie passen nur zu hell oder nur zu dunkel
+2. **`securityLevel` ist `strict`** — kein HTML, keine Entities, keine spitzen Klammern in Beschriftungen
+3. **Gantt mit `axisFormat` und `tickInterval`**, die Breite setzt das Theme
+4. **Hell, dunkel und in Telefonbreite ansehen**
+5. Beispiele für jeden Typ: `content/blog/mermaid-test/index.md`
 
 ## Gotchas
 

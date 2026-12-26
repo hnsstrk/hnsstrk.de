@@ -118,10 +118,16 @@ $VAULT_PATH/Journal/Daily/
 - **Full paths** — give relative paths from the vault root
 - **Priority:** project documentation > research notes > general notes > journal
 - **Omit irrelevant results** — better fewer but on-target
+- **No times of day** — log timestamps are not event times; give the date, part of the day or duration
+- **No security incidents** of the author's own systems, not even fixed ones
+- **Nothing private** — no names of other people, server addresses, keys or identifiers; report them as "vorhanden, Art"
+- **Images** — list existing screenshots or photos on the topic with their path, they may serve as cover
 
 ## Codex support (GPT)
 
-Use the Codex agent (GPT) for research synthesis:
+Vault notes are private. Send them to Codex ONLY if your brief states that the user has agreed. Otherwise skip this section.
+
+With that consent, use the Codex agent (GPT) for research synthesis:
 
 ```
 Agent({

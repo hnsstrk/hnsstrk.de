@@ -8,13 +8,19 @@ Diese Datei definiert die Prüfkriterien für Blog-Entwürfe. Der blog-qualitaet
 
 ### Pflicht (Artikel wird nicht veröffentlicht ohne diese Punkte)
 
-- [ ] **Persönliche Stimme** — Text folgt dem Register Prosa der `schreibwerkstatt` (Ich-Perspektive erwünscht); Prüfung via `stilcheck.sh`
+- [ ] **Persönliche Stimme** — Text folgt dem Register Prosa der `schreibwerkstatt` (Ich-Perspektive erwünscht); Prüfung via `stilcheck.py`
 - [ ] **Kein erzwungener Gag** — jede Pointe, jedes Wortspiel und jeder Vergleich ergibt sich aus der Sache; Titel und Überschriften sind ohne Erklärung verständlich; keine erfundenen Gefühle des Autors (siehe schreibstil.md, „Locker, aber seriös“)
 - [ ] **Leseranrede nach Register** — direkte Anrede ist erlaubt und erwünscht, wo das Register Prosa sie vorsieht (Fragenkette an die Leser, Einladung zum Ausprobieren)
 - [ ] **Keine vagen Aussagen** ohne konkrete Belege oder Zahlen
-- [ ] **Code-Beispiele vorhanden** bei technischen Themen (Pflicht)
-- [ ] **Hugo-Frontmatter vollständig** — title, date, draft, description, tags
-- [ ] **`<!--more-->` Marker vorhanden** — nach dem Einstiegsabsatz, vor der ersten Überschrift
+- [ ] **Belege vorhanden** — Code, Messwerte, Bilder oder Ausgaben, wo die Sache sie braucht
+- [ ] **Frontmatter vollständig** — title, date, draft, description, tags, categories
+- [ ] **Kategorie passt** — die erste bestimmt Zimmer und Haus und steht in `themes/haus/data/rooms.toml`
+- [ ] **Cover im Text** — ein Bild aus `featured_image` ist zusätzlich im Text eingebunden, an passender Stelle
+- [ ] **Alle Bilder mit Alt-Text**, ohne private Angaben im Bild
+- [ ] **Einstieg wiederholt nicht** die `description`, die direkt darüber steht
+- [ ] **Keine Uhrzeiten** — Datum, Tageszeit oder Dauer stattdessen
+- [ ] **Keine Sicherheitsfehler der eigenen Systeme** — auch keine behobenen
+- [ ] **Bau ohne Warnungen** (vom aufrufenden Skill geprüft)
 - [ ] **Offener Schluss** — keine Zusammenfassung, kein förmliches Fazit; der Text endet nach dem Register Prosa (offene Frage, Ausblick oder Einladung)
 - [ ] **Korrekte deutsche Umlaute** — ä, ö, ü, ß (niemals ae, oe, ue, ss)
 - [ ] **Einstieg ohne "In diesem Artikel"** — Hook verwenden
@@ -23,9 +29,10 @@ Diese Datei definiert die Prüfkriterien für Blog-Entwürfe. Der blog-qualitaet
 
 ### Format-abhängig
 
-- [ ] **TL;DR** bei Longreads > 2.000 Wörter (via `{{</* tldr */>}}` Shortcode)
-- [ ] **TOC** bei Longreads > 1.500 Wörter (via `toc: true` im Frontmatter)
-- [ ] **Mermaid-Diagramme** bei Pipeline/Architektur-Beschreibungen
+- [ ] **Nachbau-Teil** nach `formate.md`, wenn Leser das Ergebnis selbst bauen könnten; Auftrag im Codeblock `prompt`
+- [ ] **Steckbrief** mit `profile`, `technologies` und `series`
+- [ ] **Kurzfassung** (`tldr`) höchstens, wenn ein langer Beitrag spät zur Sache kommt
+- [ ] **Mermaid-Diagramm**, wo ein Ablauf im Text schwer zu verfolgen ist; ohne eigene Farben
 - [ ] **Diff-Blöcke** bei Konfigurationsänderungen (```diff)
 - [ ] **Vergleichstabelle** bei Vergleichsartikeln
 - [ ] **Voraussetzungen-Liste** bei Tutorials
@@ -39,27 +46,20 @@ Diese Datei definiert die Prüfkriterien für Blog-Entwürfe. Der blog-qualitaet
 - [ ] **Absätze maximal 4–6 Sätze**
 - [ ] **Zwischenüberschriften** als Orientierungshilfe
 - [ ] **Keine Sperrlisten-Wörter** (siehe schreibstil.md) und keine Verbots-Phrasen des schreibwerkstatt-Profils
-- [ ] **Interne Verlinkung** zu verwandten Blog-Posts geprüft
+- [ ] **Interne Verlinkung** zu verwandten Blog-Posts geprüft, gleiche `series` gesetzt
 
-### SEO und Meta
+### Angaben zum Beitrag
 
 - [ ] **Description** max. 160 Zeichen, aussagekräftig
 - [ ] **Tags** relevant und nicht inflationär (3–8 Tags)
-- [ ] **Titel** prägnant und beschreibend (kein Clickbait)
+- [ ] **Titel** prägnant (kein Clickbait); ist er allein rätselhaft, erklärt ihn `kurz` in höchstens fünf Wörtern
 - [ ] **Slug** (Dateiname) englisch, lowercase, mit Bindestrichen
 
 ---
 
-## Mindestlängen nach Format
+## Länge
 
-| Format | Mindestlänge | Maximale Länge |
-|--------|-------------|----------------|
-| Longread / Deep Dive | 2.000 Wörter | 4.000 Wörter |
-| Tutorial / How-To | 1.000 Wörter | 2.500 Wörter |
-| Erfahrungsbericht | 1.500 Wörter | 3.000 Wörter |
-| Vergleichsartikel | 1.500 Wörter | 3.000 Wörter |
-| Problemlösungsartikel | 800 Wörter | 1.500 Wörter |
-| Build Log | 1.500 Wörter | 3.500 Wörter |
+Es gibt keine Mindestlänge. Zu lang ist ein Beitrag, wenn Abschnitte ohne Verlust entfallen können. Zu kurz ist er, wenn ein Schritt fehlt, den Leser zum Verstehen brauchen.
 
 ---
 

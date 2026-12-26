@@ -1,8 +1,10 @@
 ---
 name: ayu-theme
 description: |
-  Ayu-Theme-Konformität für hnsstrk.de sicherstellen. Drei Themes: Light, Mirage, Dark.
-  TRIGGER when: CSS-Variablen, Farben oder Theming bearbeitet werden, neue UI-Komponenten
+  Ayu-Farben für das frühere Theme Splitflap (`themes/splitflap/`). Drei Themes: Light, Mirage, Dark.
+  Gilt NICHT für hnsstrk.de: Die Seite läuft mit dem Theme „Haus“, dessen Farben am Anfang von
+  `themes/haus/assets/css/main.css` stehen.
+  TRIGGER when: am Theme Splitflap CSS-Variablen, Farben oder Theming bearbeitet werden, neue UI-Komponenten
   entstehen, Mermaid-Diagramme auf Farbkonformität geprüft werden, oder Fragen zu den
   korrekten Ayu-Farben für ein Element aufkommen.
   Quelle: https://github.com/ayu-theme/ayu-colors (MIT License)
