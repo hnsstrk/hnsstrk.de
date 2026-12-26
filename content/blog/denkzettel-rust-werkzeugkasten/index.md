@@ -1,7 +1,7 @@
 ---
 title: "Denkzettel zieht um"
 kurz: "Von C++ nach Rust"
-date: 2026-12-26
+date: 2026-12-22
 draft: false
 description: "Mein Notizprogramm Denkzettel ist neu in Rust geschrieben und teilt sich die Einstellungen mit Mundwerk. Was beim Neubau half und was schiefging."
 tags: ["denkzettel", "werkzeugkasten", "rust", "qt", "kde-plasma", "claude-code", "build-log"]

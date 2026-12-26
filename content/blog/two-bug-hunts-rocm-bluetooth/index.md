@@ -1,7 +1,7 @@
 ---
 title: "Zwei Fehlersuchen"
 kurz: "Ollama stürzt, Tastatur stockt"
-date: 2026-12-26
+date: 2026-12-23
 draft: false
 description: "Ollama lädt nach einem Update kein Modell mehr, und eine Tastatur verliert unter macOS die Verbindung. Zweimal lag es nicht an mir, und zweimal war Warten ein Teil der Lösung."
 tags: ["fehlersuche", "ollama", "rocm", "cachyos", "bluetooth", "macos", "nuphy", "claude-code"]
@@ -36,7 +36,7 @@ Einen Tag habe ich gewartet, dann die normale Fassung aus dem Arch-Paketarchiv g
 sudo pacman -S extra/hip-runtime-amd
 ```
 
-Danach lief alles wieder auf der Grafikkarte. Kurz vor Weihnachten bot CachyOS die fehlerhafte Fassung nicht mehr an, und die Sperre kam wieder weg.
+Danach lief alles wieder auf der Grafikkarte. Am 23. Dezember bot CachyOS die fehlerhafte Fassung nicht mehr an, und die Sperre kam wieder weg.
 
 ## Die Tastatur ist kurz mal weg
 

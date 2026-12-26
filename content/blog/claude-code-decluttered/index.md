@@ -1,7 +1,7 @@
 ---
 title: "Claude Code entrümpelt"
 kurz: "Regeln, die sich widersprechen"
-date: 2026-12-26
+date: 2026-12-22
 draft: false
 description: "Regeln, Skills und Protokolle sammeln sich an, und irgendwann widersprechen sie sich. Wie ich aufgeräumt habe und mit welchem Auftrag das auch bei anderen geht."
 tags: ["claude-code", "claude-md", "agents-md", "skills", "prompt-engineering", "aufräumen"]
@@ -14,7 +14,7 @@ Jedes Mal, wenn mein Assistent etwas falsch machte, habe ich eine Regel aufgesch
 
 <!--more-->
 
-Kurz vor Weihnachten habe ich deshalb aufgeräumt. Zwei Agenten haben sich angesehen, wie ich mit Claude Code arbeite: Einer suchte Fehler, der andere verglich meine Einrichtung mit den Empfehlungen des Herstellers. Geändert haben beide nichts, denn entscheiden wollte ich selbst.
+Am 21. Dezember habe ich deshalb angefangen aufzuräumen. Zwei Agenten haben sich angesehen, wie ich mit Claude Code arbeite: Einer suchte Fehler, der andere verglich meine Einrichtung mit den Empfehlungen des Herstellers. Geändert haben beide nichts, denn entscheiden wollte ich selbst.
 
 ## Was dabei herauskam
 

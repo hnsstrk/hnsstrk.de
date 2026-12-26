@@ -1,7 +1,7 @@
 ---
 title: "Der Fernseher hört auf den Rechner"
 kurz: "Fernseher per Skript"
-date: 2026-12-26
+date: 2026-11-12
 draft: false
 description: "Zwei kleine Python-Skripte steuern einen LG-Fernseher und den Google TV Streamer im Heimnetz, ohne Cloud und ohne Smart-Home-Zentrale."
 tags: ["lg-webos", "google-tv", "google-cast", "python", "heimnetz", "claude-code"]
@@ -14,7 +14,7 @@ Ein Fernseher von LG lässt sich aus dem eigenen Netz fernsteuern, und der Googl
 
 <!--more-->
 
-An einem Tag im November wollte ich wissen, was da eigentlich geht. Am Ende erschien auf dem Bildschirm eine Nachricht, die ich vom Rechner geschickt hatte. Seitdem kann der Rechner auch den Eingang umschalten und den Streamer aufwecken.
+Eigentlich wollte ich nur wissen, was da geht. Am Ende erschien auf dem Bildschirm eine Nachricht, die ich vom Rechner geschickt hatte. Den Eingang umschalten und den Streamer aufwecken kann er jetzt auch.
 
 ## Zwei Geräte, zwei Sprachen
 

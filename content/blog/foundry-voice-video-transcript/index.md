@@ -1,7 +1,7 @@
 ---
 title: "Foundry hört mit"
 kurz: "Ton, Bild und Transkript"
-date: 2026-12-26
+date: 2026-12-22
 draft: false
 description: "Ein Modul für Foundry VTT mit eigenem Ton und Bild, Aufnahme je Person und Transkript. Ein Zwischenstand, bevor die erste Runde damit gespielt hat."
 tags: ["foundry-vtt", "livekit", "rollenspiel", "speech-to-text", "self-hosting", "claude-code"]
@@ -14,7 +14,7 @@ Nach einem Rollenspielabend weiß am nächsten Tag niemand mehr, wie der Wirt hi
 
 <!--more-->
 
-{{< callout type="info" title="Zwischenstand vom 26. Dezember 2026" >}}
+{{< callout type="info" title="Zwischenstand vom 22. Dezember 2026" >}}
 Ton, Bild und Aufnahme laufen in meiner Testinstanz. Zwei kurze Probeaufnahmen sind auf dem eigenen Rechner zu Transkripten geworden. Mit den Anbietern im Netz steht der erste echte Lauf noch aus, und eine Runde hat noch nicht damit gespielt.
 {{< /callout >}}
 

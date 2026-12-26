@@ -1,7 +1,7 @@
 ---
 title: "Drei Modelle, eine Zeitung"
 kurz: "Die Zeitung vergleicht Modelle"
-date: 2026-12-26
+date: 2026-12-25
 draft: false
 description: "Teil vier über die Lage am Morgen: Drei Modelle schreiben dieselbe Ausgabe, Prüfer lesen verdeckt mit. Dazu ein Lagebild mit Live-Zahlen und eine Prüfung, die zu viel strich."
 tags: ["ki", "llm-agent", "modellvergleich", "automation", "monitoring", "erfahrungsbericht"]
