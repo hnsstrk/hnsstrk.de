@@ -1,5 +1,5 @@
 <figure{{ with .Attributes.class }} class="{{ . }}"{{ end }}>
-  <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy"{{ with .Title }} title="{{ . }}"{{ end }}>
+  <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy"{{ with .Page.Resources.GetMatch .Destination }}{{ if in (slice "png" "jpeg" "webp" "gif") .MediaType.SubType }} width="{{ .Width }}" height="{{ .Height }}" style="{{ printf "width:min(100%%,%dpx,%.4f*80vh)" .Width (div (float .Width) .Height) | safeCSS }}"{{ end }}{{ end }}{{ with .Title }} title="{{ . }}"{{ end }}>
   {{- with .Title }}
   <figcaption>{{ . }}</figcaption>
   {{- end }}

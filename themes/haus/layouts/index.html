@@ -19,9 +19,9 @@
       {{/* Erst die Beiträge, die hier wohnen, dann die mit diesem Zimmer als zweiter Kategorie */}}
       {{ with .category }}{{ $guests := slice }}{{ range where $posts "Params.categories" "intersect" (slice .) }}{{ if eq (index .Params.categories 0) $r.category }}{{ $list = $list | append . }}{{ else }}{{ $guests = $guests | append . }}{{ end }}{{ end }}{{ range $guests }}{{ $list = $list | append . }}{{ end }}{{ $link = printf "/categories/%s/" (urlize .) }}{{ end }}
       {{ if eq .source "recent" }}{{ $list = $posts }}{{ $link = "/blog/" }}{{ end }}
-      {{ if eq .source "archived" }}{{ $list = where $posts "Params.status" "abgelegt" }}{{ end }}
+      {{ if eq .source "archived" }}{{ $list = where $posts "Params.status" "abgelegt" }}{{ $link = "/blog/?thema=Abgelegt" }}{{ end }}
       <div class="copy"><h2>{{ .title }}</h2><p>{{ .text }}</p>
-      {{ with $list }}<ul>{{ range first 3 . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "line.html" . }}</li>{{ end }}</ul>{{ if and $link (gt (len .) 3) }}<p class="meta"><a href="{{ $link | relURL }}">Alle {{ len . }} Beiträge{{ if $r.category }} aus diesem Zimmer{{ end }}</a></p>{{ end }}{{ end }}</div>
+      {{ with $list }}<ul>{{ range first 3 . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "line.html" . }}</li>{{ end }}</ul>{{ if and $link (gt (len .) 3) }}<p class="meta"><a href="{{ $link | relURL }}">Alle {{ len . }} Beiträge{{ if $r.category }} aus diesem Zimmer{{ else if eq $r.source "archived" }} auf dem Dachboden{{ end }}</a></p>{{ end }}{{ end }}</div>
     {{ end }}
     <nav class="dots" aria-label="Rundgang"><a href="#start"><i></i><span>Das ganze Haus</span></a>{{ range $rooms }}<a href="#{{ .id }}"><i></i><span>{{ .name }}</span></a>{{ end }}</nav>
   </div>

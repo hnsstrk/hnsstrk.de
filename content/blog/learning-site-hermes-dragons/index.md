@@ -8,6 +8,7 @@ tags: ["hermes-agent", "sveltekit", "sqlite", "ki-agent", "gamification", "llm",
 featured_image: ""
 toc: true
 categories: ["Lernen und Spielen"]
+series: ["Lernseite"]
 ---
 
 Der Drache auf der Lernseite meiner Töchter kannte nur die letzten zwanzig Nachrichten. Alles davor war weg. Gewünscht haben sie sich einen, der sich erinnert und mit dem man richtig reden kann. Dafür habe ich die Seite umgebaut.

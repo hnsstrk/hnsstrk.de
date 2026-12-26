@@ -6,7 +6,10 @@ layout: "single"
 
 ## Lizenz
 
-Alle Inhalte dieser Website — einschließlich Quellcode, Templates, Stylesheets, Skripte und Texte — stehen unter der **Creative Commons Attribution 4.0 International (CC BY 4.0)** Lizenz, sofern nicht im Abschnitt „Drittanbieter-Lizenzen" abweichend angegeben.
+- **Texte, Bilder und Filme** stehen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
+- **Quellcode** steht unter der [MIT-Lizenz](https://github.com/hnsstrk/hnsstrk.de/blob/main/LICENSE). Dazu gehören Templates, Stylesheets und Skripte.
+
+Abweichungen stehen im Abschnitt „Drittanbieter-Lizenzen“.
 
 **Urheber:** Hans Jürgen Stark
 
@@ -17,6 +20,10 @@ Die CC BY 4.0 Lizenz erlaubt es, die Inhalte frei zu teilen und weiterzuverarbei
 Den vollständigen Lizenztext gibt es auf Deutsch unter:
 [https://creativecommons.org/licenses/by/4.0/deed.de](https://creativecommons.org/licenses/by/4.0/deed.de)
 
+### Was bedeutet MIT?
+
+Der Quellcode darf frei benutzt, verändert und weitergegeben werden, auch für kommerzielle Zwecke. Der Hinweis auf Urheber und Lizenz muss dabei erhalten bleiben.
+
 ---
 
 ## Drittanbieter-Lizenzen
@@ -26,6 +33,8 @@ Diese Website verwendet die folgenden Open-Source-Komponenten:
 | Komponente | Lizenz | Quelle |
 |---|---|---|
 | Hugo | Apache License 2.0 | [github.com/gohugoio/hugo](https://github.com/gohugoio/hugo/blob/master/LICENSE) |
+| Source Sans 3 | SIL Open Font License 1.1 | [github.com/adobe-fonts/source-sans](https://github.com/adobe-fonts/source-sans/blob/release/LICENSE.md) |
+| Source Serif 4 | SIL Open Font License 1.1 | [github.com/adobe-fonts/source-serif](https://github.com/adobe-fonts/source-serif/blob/release/LICENSE.md) |
 | Monaspace | SIL Open Font License 1.1 | [github.com/githubnext/monaspace](https://github.com/githubnext/monaspace/blob/main/LICENSE) |
 | Nerd Fonts | MIT License | [github.com/ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts/blob/master/LICENSE) |
 | Mermaid.js | MIT License | [github.com/mermaid-js/mermaid](https://github.com/mermaid-js/mermaid/blob/develop/LICENSE) |

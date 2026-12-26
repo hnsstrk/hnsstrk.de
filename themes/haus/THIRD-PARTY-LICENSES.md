@@ -1,6 +1,11 @@
 # Third-Party Licenses
 
-The theme bundles the following third-party works. The Open Font License is also shipped next to the font at `static/fonts/OFL.txt`.
+The theme bundles the following third-party works. The Open Font License is also shipped next to the fonts at `static/fonts/OFL-*.txt`.
+
+- **Source Sans 3** (`SourceSans3.woff2`), Copyright 2010-2020 Adobe, SIL Open Font License 1.1
+- **Source Serif 4** (`SourceSerif4.woff2`, `SourceSerif4-Italic.woff2`), Copyright 2014 The Source Serif 4 Project Authors, SIL Open Font License 1.1
+
+Both are the unchanged Latin files of the Fontsource packages, version 6.0.0.
 
 | Component | License | Source |
 |---|---|---|

@@ -47,7 +47,7 @@ function update() {
 const choose = b => { cat = b.dataset.cat; buttons.forEach(x => x.setAttribute('aria-pressed', x === b)); };
 buttons.forEach(b => b.addEventListener('click', () => { choose(b); update(); }));
 find.addEventListener('focus', fetchWords); find.addEventListener('input', () => { fetchWords(); update(); });
-$('reset').addEventListener('click', () => { find.value = ''; choose(buttons[0]); update(); find.focus(); });
+$('reset').addEventListener('click', () => { find.value = ''; choose(buttons[0]); update(); if (matchMedia('(hover:hover)').matches) find.focus(); });
 
 const asked = new URLSearchParams(location.search), wish = buttons.find(b => b.dataset.cat && b.dataset.cat === asked.get('thema'));
 if (wish) choose(wish); if (asked.get('suche')) { find.value = asked.get('suche'); fetchWords(); }

@@ -18,7 +18,7 @@ let mouse = { x: 0, y: 0 }, drift = { x: 0, y: 0 };
 function measure() {
   // Not innerWidth: that includes the scrollbar, and the canvas would be squeezed against the street
   W = stage.clientWidth; H = stage.clientHeight;
-  small = matchMedia('(max-width:820px),(max-aspect-ratio:11/10)').matches; const right = PLATE.x + PLATE.w, bottom = PLATE.y + PLATE.h;
+  small = matchMedia('(max-aspect-ratio:11/10),(max-width:820px) and (max-aspect-ratio:29/20)').matches; const right = PLATE.x + PLATE.w, bottom = PLATE.y + PLATE.h;
   box = { w: W, h: small ? H * .56 : H };
   if (small) {
     const z = Math.min(W * 1.04 / 864, H * .56 / 1152);
@@ -188,7 +188,7 @@ const wake = () => { if (!id) id = requestAnimationFrame(tick); };
 
 // Scrolling: every gesture leads to exactly one scene
 const at = n => tour.offsetTop + n * H;
-const go = n => { n = Math.min(END, Math.max(0, n)); const list = n === END || scrollY > at(LAST) + 2; scrollTo({ top: at(n), behavior: list && !calm ? 'smooth' : 'instant' }); };
+const go = n => { until = 0; n = Math.min(END, Math.max(0, n)); const list = n === END || scrollY > at(LAST) + 2; scrollTo({ top: at(n), behavior: list && !calm ? 'smooth' : 'instant' }); };
 const follow = () => { visit(Math.min(LAST, Math.max(0, Math.round((scrollY - tour.offsetTop) / H)))); wake(); };
 let seen = 0, stepped = 0, force = 0;
 addEventListener('wheel', e => {
@@ -233,14 +233,21 @@ const land = () => {
   go(y > LAST ? (rested >= at(END) - 2 && y < END - .15 ? LAST : END) : Math.round(y));
 };
 const settleSoon = () => { clearTimeout(rest); rest = setTimeout(land, 160); };
-addEventListener('scroll', () => { last = scrollY; follow(); settleSoon(); }, { passive: true });
+// Turning a phone makes Safari scroll on its own, before and after the resize. Until that is over the visitor stays where they were.
+let stay = 0, until = 0;
+const resizing = () => stage.clientWidth !== W || stage.clientHeight !== H;
+addEventListener('scroll', () => {
+  if (resizing()) return;
+  if (performance.now() < until && !held && Math.abs(scrollY - stay) > 2) { scrollTo({ top: stay, behavior: 'instant' }); return; }
+  last = scrollY; follow(); settleSoon();
+}, { passive: true });
 addEventListener('touchstart', () => { held = true; }, { passive: true });
 ['touchend', 'touchcancel'].forEach(n => addEventListener(n, e => { held = e.touches.length > 0; if (!held) settleSoon(); }, { passive: true }));
 // Phones report a new size whenever their address bar comes or goes. The stage keeps its size then, and so does the position.
 const resized = () => {
-  if (stage.clientWidth === W && stage.clientHeight === H) return;
+  if (!resizing()) return;
   const below = last - at(END), leaving = last > at(LAST) + 2;
-  measure(); if (below > 2) scrollTo({ top: at(END) + below, behavior: 'instant' }); else go(leaving ? END : now);
+  measure(); stay = Math.round(below > 2 ? at(END) + below : at(leaving ? END : now)); until = performance.now() + 600; last = stay; scrollTo({ top: stay, behavior: 'instant' });
   wake();
 };
 // A scrollbar that appears or vanishes changes the stage without a resize event

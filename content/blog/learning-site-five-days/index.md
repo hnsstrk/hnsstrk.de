@@ -8,6 +8,7 @@ tags: ["sveltekit", "sqlite", "claude-code", "agent-team", "gamification", "llm"
 featured_image: ""
 toc: true
 categories: ["Lernen und Spielen"]
+series: ["Lernseite"]
 ---
 
 Am Freitagabend hatte ich zwei Töchter, die Französisch lernen wollten. Heute, fünf Tage später, steht daraus eine Lernseite bei Version 1.9, und in ihr gibt es zwei Drachen. Dazwischen hat die Seite Korrekturen verschluckt, Erfolg gemeldet, wo keiner war, und einen der beiden Drachen zwei Tage zu spät schlüpfen lassen.

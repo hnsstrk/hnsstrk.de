@@ -10,6 +10,7 @@
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="16x16 32x32 48x48"><link rel="icon" href="{{ "images/favicon.png" | relURL }}" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="{{ "images/apple-touch-icon.png" | relURL }}">
 {{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}">{{ end }}
 {{ with resources.Get "js/berlin.js" | minify }}<script>{{ .Content | safeJS }}</script>{{ end }}
+{{ range slice "SourceSans3" "SourceSerif4" }}<link rel="preload" href="{{ printf "fonts/%s.woff2" . | relURL }}" as="font" type="font/woff2" crossorigin>{{ end }}
 {{ $css := resources.Get "css/main.css" }}{{ if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ partial "script.html" "main" }}
 {{ block "scripts" . }}{{ end }}

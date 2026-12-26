@@ -10,7 +10,7 @@
   {{ $words := dict }}{{ range $posts }}{{ $words = merge $words (dict .RelPermalink (delimit (uniq (findRE `[\p{L}\p{N}][\p{L}\p{N}.+#_/-]*` (lower .Plain))) " ")) }}{{ end }}
   {{ $index := $words | jsonify | resources.FromString "suche.json" | fingerprint }}
   <div class="tools"><h2><span id="count" role="status">Alle Beiträge</span></h2><label class="search">Suchen <input type="search" id="find" autocomplete="off" data-index="{{ $index.RelPermalink }}"></label>
-  <div class="filters" role="group" aria-label="Nach Thema filtern"><button type="button" data-cat="" aria-pressed="true">Alle</button>{{ range hugo.Data.rooms.rooms }}{{ if .category }}<button type="button" data-cat="{{ .category }}" aria-pressed="false"><span class="roof c{{ .color }}"></span>{{ .category }}</button>{{ end }}{{ end }}</div></div>
+  <div class="filters" role="group" aria-label="Nach Thema filtern"><button type="button" data-cat="" aria-pressed="true">Alle</button>{{ range hugo.Data.rooms.rooms }}{{ if .category }}<button type="button" data-cat="{{ .category }}" aria-pressed="false"><span class="roof c{{ .color }}"></span>{{ .category }}</button>{{ end }}{{ end }}{{ if where (partial "posts.html" .) "Params.status" "abgelegt" }}<button type="button" data-cat="Abgelegt" aria-pressed="false">Abgelegt</button>{{ end }}</div></div>
   <div id="list">{{ range $posts }}{{ partial "entry.html" . }}{{ end }}</div>
   <p id="none" hidden>Dazu gibt es noch keinen Beitrag. <button type="button" id="reset">Alle Beiträge zeigen</button></p>
   <p class="more"><a href="{{ "/series/" | relURL }}">Alle Reihen</a> <a href="{{ "/blog/archive/" | relURL }}">Archiv nach Jahren</a> <a href="{{ "/index.xml" | relURL }}">Per RSS abonnieren</a></p>

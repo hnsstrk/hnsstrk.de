@@ -59,13 +59,13 @@ Der Archetype liegt in `archetypes/blog/index.md`. Projekte haben keinen eigenen
 | CI/CD | GitHub Actions → SSH-Trigger → Server-seitiger Hugo-Build |
 | SSL | Let's Encrypt / Certbot |
 | Mermaid | Lokal gebündelt (`mermaid.min.js`), bedingt geladen |
-| Schriften | Systemschriften, für Code Monaspace Neon |
+| Schriften | Source Sans 3 und Source Serif 4, für Code Monaspace Neon, alle in `themes/haus/static/fonts/` |
 | Bilder und Filme | mit KI erzeugt, Skripte in `themes/haus/tools/` |
 
 
 ## Architektur
 
-Das frühere Theme Splitflap liegt noch als Submodule unter `themes/splitflap/`, wird aber nicht mehr benutzt. Der Skill `ayu-theme` beschreibt Splitflap und gilt für das Haus nicht.
+Das frühere Theme Splitflap hat ein eigenes Repository (`hnsstrk/splitflap`) und gehört nicht mehr zu dieser Seite. Der Skill `ayu-theme` beschreibt Splitflap und gilt für das Haus nicht.
 
 ### Hell, dunkel und Jahreszeit
 

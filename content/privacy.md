@@ -65,6 +65,8 @@ Wenn Sie oben rechts zwischen hellem und dunklem Design umschalten, wird Ihre Wa
 
 Bis Dezember 2026 lag diese Wahl im `localStorage` unter dem Schlüssel `theme`. Ein solcher Eintrag aus einem früheren Besuch wird nicht mehr gelesen. Sie können ihn über die Browsereinstellungen löschen.
 
+Die Suche im Blog läuft vollständig in Ihrem Browser. Suchbegriff und gewähltes Thema stehen dabei in der Adresszeile, damit der Weg zurück aus einem Beitrag zum selben Ergebnis führt. An den Server gelangen sie nur, wenn Sie diese Adresse neu laden oder direkt aufrufen. Sie stehen dann wie jede angeforderte URL in den unter Abschnitt 3 beschriebenen Server-Logfiles.
+
 ## 7. Ihre Rechte als betroffene Person
 
 Sie haben gemäß DSGVO folgende Rechte:

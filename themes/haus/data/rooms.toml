@@ -1,12 +1,14 @@
 # Die Zimmer in der Reihenfolge des Rundgangs. rect: Lage im Hausbild (864 × 1152) als x, y, Breite, Höhe.
 # fit: Wo das Zimmerbild (1344 breit) im Haus liegt, damit beide beim Überblenden deckungsgleich sind: x, y, Bildpunkte je Hauspunkt.
 # focus: Mitte des Wichtigen im Zimmerbild (0 links, 1 rechts), zoom: zusätzliche Vergrößerung am Handy und im Vorschaubild, wo sonst das Nachbarzimmer oder leere Fläche zu sehen wäre.
+# head: Kopf der Hauptfigur im Zimmerbild (x, y von 0 bis 1). Vorschaubilder schneiden stark vergrößerte Zimmer so zu, dass er immer im Bild ist. Nur zusammen mit zoom.
 # house: Haus in der Blogstraße, Spalte im Bogen street/haeuser-*.webp ab 0. Ohne Angabe steht dort das schlichte Wohnhaus.
 # `category` füllt das Zimmer von selbst mit Beiträgen. `source` gilt für Zimmer ohne Kategorie.
 [[rooms]]
 id = "halle"
 focus = 0.66
 zoom = 1.35
+head = [0.6, 0.41]
 house = 0
 name = "Eingangshalle"
 category = "Agenten"
@@ -32,6 +34,7 @@ text = "Eine Zeitung, die sich jeden Morgen selbst schreibt, ein RSS-Leser und e
 id = "schreibstube"
 focus = 0.68
 zoom = 1.5
+head = [0.78, 0.41]
 house = 2
 name = "Schreibstube"
 category = "Notizen und Aufgaben"
@@ -57,6 +60,7 @@ text = "Battlemaps fürs Rollenspiel, Titelbilder und Hintergrundbilder, gebaut 
 id = "kinderzimmer"
 focus = 0.78
 zoom = 1.35
+head = [0.75, 0.72]
 house = 4
 name = "Kinderzimmer"
 category = "Lernen und Spielen"
@@ -70,6 +74,7 @@ text = "Sie gehören zu einer Lernseite, die aus einer französischen Lektüre e
 id = "schaltraum"
 focus = 0.64
 zoom = 1.4
+head = [0.7, 0.44]
 house = 5
 name = "Schaltraum"
 category = "Tasten und Technik"

@@ -42,17 +42,18 @@ if (navigator.clipboard) document.querySelectorAll('.prompt').forEach(box => {
 });
 
 // Pictures and diagrams open in full size. What does not fit can be moved around.
-let zoom = null;
+let zoom = null, tapped = false;
 function enlarge(node, name, width) {
   if (!zoom) {
     zoom = document.createElement('dialog'); zoom.className = 'zoom'; zoom.innerHTML = '<div class="zoom-pane" tabindex="0"></div><button type="button">Schließen</button>'; document.body.append(zoom);
     zoom.lastChild.addEventListener('click', () => zoom.close()); zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); });
+    zoom.addEventListener('close', () => { if (tapped) document.activeElement?.blur(); });
   }
   const pane = zoom.firstChild; pane.replaceChildren(node); zoom.setAttribute('aria-label', name); node.style.width = width + 'px'; zoom.showModal();
   pane.scrollTo((pane.scrollWidth - pane.clientWidth) / 2, 0);
 }
 const opens = (el, name, open) => { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${name} (vergrößern)`);
-  el.onclick = open; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }; };
+  el.onclick = () => { tapped = true; open(); }; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapped = false; open(); } }; };
 const pics = document.querySelectorAll('.prose figure img');
 if (window.HTMLDialogElement) pics.forEach(p => opens(p, p.alt || 'Bild', () => {
   const img = new Image(); img.src = p.src; img.alt = p.alt;
@@ -78,8 +79,11 @@ addEventListener('load', () => {
     all.forEach((m, i) => { m.removeAttribute('data-processed'); m.textContent = source[i]; });
     mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', gantt: { useMaxWidth: false, useWidth: 960 }, themeVariables: {
       darkMode: dark, fontFamily: c('--head'), fontSize: '16px', background: c('--bg'), primaryColor: c('--panel'), primaryTextColor: c('--ink'), primaryBorderColor: c('--soft'),
-      secondaryColor: c('--bg'), tertiaryColor: c('--bg'), lineColor: c('--soft'), edgeLabelBackground: c('--bg'), textColor: c('--ink'), noteBkgColor: c('--panel'), noteTextColor: c('--ink') } });
+      secondaryColor: c('--bg'), tertiaryColor: c('--bg'), lineColor: c('--soft'), edgeLabelBackground: c('--bg'), textColor: c('--ink'), noteBkgColor: c('--panel'), noteTextColor: c('--ink'),
+      taskBkgColor: c('--panel'), activeTaskBkgColor: c('--panel'), doneTaskBkgColor: c('--line'), taskBorderColor: c('--soft'), activeTaskBorderColor: c('--lamp'), doneTaskBorderColor: c('--soft'),
+      taskTextColor: c('--ink'), taskTextDarkColor: c('--ink'), taskTextLightColor: c('--ink'), taskTextOutsideColor: c('--ink') } });
     mermaid.run({ nodes: all }).then(() => all.forEach(fit));
   };
-  draw(); addEventListener('themechange', draw);
+  // Mermaid measures its labels, so the font has to be there first
+  document.fonts.ready.then(draw); addEventListener('themechange', draw);
 });

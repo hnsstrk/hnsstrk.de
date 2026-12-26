@@ -10,7 +10,7 @@ Jedes Zimmer steht für eine Kategorie des Blogs.
 | Static Site Generator | Hugo (extended) |
 | Theme | „Haus“, liegt direkt im Repository (`themes/haus/`) |
 | CSS und JavaScript | Vanilla, ohne Framework |
-| Schriften | Systemschriften, für Code [Monaspace Neon](https://monaspace.githubnext.com/) |
+| Schriften | [Source Sans 3](https://github.com/adobe-fonts/source-sans), [Source Serif 4](https://github.com/adobe-fonts/source-serif), für Code [Monaspace Neon](https://monaspace.githubnext.com/) |
 | Bilder und Filme | mit KI erzeugt, zusammengesetzt mit ImageMagick und ffmpeg |
 | Diagramme | Mermaid.js (lokal gebündelt) |
 | Hosting | Contabo + Nginx |
@@ -27,11 +27,11 @@ hugo --minify            # Produktions-Build
 
 ### Theme „Haus“
 
-Das frühere Theme [Splitflap](https://github.com/hnsstrk/splitflap) ist noch als Submodule unter `themes/splitflap/` eingebunden, wird aber nicht mehr benutzt.
+Das frühere Theme [Splitflap](https://github.com/hnsstrk/splitflap) hat ein eigenes Repository und gehört nicht mehr zu dieser Seite.
 
 Zimmer, Texte und Kategorien stehen in `themes/haus/data/rooms.toml`. Die Zimmerbilder sind Ausschnitte des Hauses, `fit` nennt ihre Lage (links, oben, Vergrößerung). Haus, Zimmer und Straßen entstehen zusammen: `themes/haus/tools/schnitt.py` schneidet die Vorlagen, `bilder.py` macht sie scharf, `haus_bauen.py` setzt alles zusammen.
 
-Jedes Zimmer und jede Straße besteht in `themes/haus/assets/house/` aus drei Dateien: scharfes Standbild (`.webp`), Film (`.mp4`) und Maske (`-maske.webp`), die den Film nur an den bewegten Stellen zeigt. Nach einem neuen Rohfilm: `QUELLE=<Ordner> themes/haus/tools/schleife.sh <name>` schneidet die Schleife, `themes/haus/tools/masken.sh <name>` baut die Maske. `schleife.sh laden-post:84-15` lässt eine misslungene Stelle aus: Der Film läuft von Bild 84 bis zum Ende und dann von Bild 0 bis 15. Die Straßenfilme übernehmen die Bewegung der Zimmer, deshalb danach `schaerfen.sh` und `masken.sh` für alle acht Straßen. Rauch, Schnee, Blüten und Laub zeichnet `house.js`.
+Jedes Zimmer und jede Straße besteht in `themes/haus/assets/house/` aus drei Dateien: scharfes Standbild (`.webp`), Film (`.mp4`) und Maske (`-maske.webp`), die den Film nur an den bewegten Stellen zeigt. Nach einem neuen Rohfilm: `QUELLE=<Ordner> themes/haus/tools/schleife.sh <name>` schneidet die Schleife, `themes/haus/tools/masken.sh <name>` baut die Maske. Dreizehn Filme haben im Rohfilm Sprünge oder Fehler. Sie baut statt `schleife.sh` das Skript `QUELLE=<Ordner> python3 themes/haus/tools/glatt.py [name …]`, die Rezepte stehen am Anfang der Datei. Es braucht numpy, ffmpeg und einen Mac mit Apple-Chip. Danach `masken.sh`, für `laden-cafe`, `laden-post` und `laden-spiele` mit `QUELLE=<Ordner>` davor, weil diese Filme nicht mit dem ersten Bild des Rohfilms beginnen. Die Straßenfilme übernehmen die Bewegung der Zimmer, deshalb danach `schaerfen.sh` und `masken.sh` für alle acht Straßen. Rauch, Schnee, Blüten und Laub zeichnet `house.js`.
 
 Eine Endung `-ich` am Zimmernamen heißt: dasselbe Zimmer mit dem Hausherrn am Platz. „Über mich“ nutzt das für `schaltraum-ich`, weil er im Haus selbst nur einmal vorkommen soll, in der Schreibstube.
 
@@ -92,11 +92,11 @@ Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht
 | `featured_image` | nein | Dateiname des Vorschaubilds im Page Bundle. Es erscheint nur in den Listen, im Text muss es zusätzlich stehen |
 | `categories` | ja | Ein Zimmer des Hauses, die erste Kategorie zählt: `Agenten`, `Nachrichten`, `Notizen und Aufgaben`, `Karten und Bilder`, `Tasten und Technik`, `Server und Netz`, `Lernen und Spielen` |
 | `series` | nein | Projektname, verbindet Beiträge zum selben Projekt |
-| `status` | nein | `"abgelegt"` für beendete Projekte |
+| `status` | nein | `"abgelegt"` für beendete Projekte, sie stehen dann auf dem Dachboden und im Blog unter „Abgelegt“ |
 | `profile` | nein | `true` für den Steckbrief eines Projekts |
 | `technologies` | nein | Verwendete Technologien (Steckbrief) |
 | `github` | nein | Repository-URL, die Plattform wird automatisch erkannt |
 
 ## Lizenz
 
-MIT (Code) + CC BY 4.0 (Content) — siehe [LICENSE](LICENSE) und [Lizenzen](https://hnsstrk.de/licenses/)
+MIT (Code) + CC BY 4.0 (Content) — siehe [LICENSE](LICENSE), [LICENSE-CONTENT.md](LICENSE-CONTENT.md) und [Lizenzen](https://hnsstrk.de/licenses/)
