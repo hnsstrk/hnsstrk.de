@@ -3,7 +3,7 @@ title: "Zeitungssatz im Browser"
 kurz: "Neues Layout für die Zeitung"
 date: 2026-12-26
 draft: false
-description: "Eine Breite, ein bis drei Spalten, kein JavaScript: wie die Webseiten meiner KI-Zeitung neu gesetzt wurden und was die Messwerte dazu sagen."
+description: "Der Server soll vor allem Text schicken: wie die Webseiten meiner KI-Zeitung neu gesetzt wurden, mit einer Breite, Systemschrift und ohne JavaScript."
 tags: ["hugo", "css", "typografie", "webdesign", "datenschutz", "claude-code", "erfahrungsbericht"]
 toc: true
 featured_image: ""
@@ -16,6 +16,30 @@ Eine Zeile mit 120 Zeichen liest sich schlecht, eine mit 19 ebenfalls. Eine Zeit
 <!--more-->
 
 Es geht um die [Lage am Morgen](https://news.hnsstrk.de/) und ihr [Wochenblatt](https://wochenblatt.hnsstrk.de/). Wie die Ausgaben entstehen, steht in drei früheren Beiträgen: [Eine Zeitung, die sich selbst schreibt](/blog/self-writing-newspaper/), [Eine Zeitung, die sich selbst prüft](/blog/self-checking-newspaper/) und [Die Zeitung zieht aus](/blog/self-writing-newspaper-part-3/). Hier geht es um das, was im Browser ankommt.
+
+## Vor allem Inhalt
+
+Wer eine Zeitung aufschlägt, will lesen. Der Server soll deshalb vor allem Text schicken und möglichst wenig drumherum. Dann ist die Seite auch bei schlechtem Empfang schnell da, und sie verbraucht kaum Datenvolumen.
+
+Fast alles Weitere folgt aus diesem Ziel:
+
+- Die Schrift bringt das Gerät des Lesers mit.
+- Diagramme stehen als Zeichnung im HTML und nicht als Bild oder Programm.
+- JavaScript, Werbung und Zählpixel gibt es nicht.
+- Von fremden Servern wird nichts geladen.
+
+Zum Lesen braucht der Browser damit zwei Dateien, das HTML der Seite und ein Stylesheet für alle Seiten. Dazu kommt das kleine Symbol im Tab. Die Ausgabe vom 26. Dezember hat rund 3.300 Wörter und dazu 69 Erklärungen zum Aufklappen. Übertragen werden dafür 29 KB HTML.
+
+Der Umbau hat vor allem die schweren Seiten kleiner gemacht. Gemessen ist das komprimierte HTML bei gleichen Daten:
+
+| Seite | vor dem Umbau | jetzt |
+|---|---|---|
+| Märkte | 57 KB | 39 KB |
+| Übersicht des Registers | 117 KB | 81 KB |
+| Recherche | 28 KB | 25 KB |
+| Tagesausgabe | 28 KB | 29 KB |
+
+Die Tagesausgabe war schon vorher fast nur Text. Dort gab es nichts zu holen.
 
 ## Der erste Versuch
 
@@ -77,7 +101,9 @@ Die Tagesausgabe ist von dem Spaltensatz ausgenommen. Ihre Meldungen stehen weit
 
 Die Titel standen bisher in Didot. Die gehört zu macOS. Auf Windows fehlt sie, und dort sprang eine andere Schrift ein. Dieselbe Zeitung sah also je nach Gerät anders aus. Jetzt stehen Titel und Text überall in Georgia, die Windows und macOS beide mitbringen. Fehlt sie, nimmt der Browser die nächste Serifenschrift aus der Liste.
 
-Eine Schriftdatei liefert die Seite nicht aus. Das spart Daten und auch das Umspringen des Texts, wenn eine Schrift erst nach dem Laden erscheint.
+Es gab auch einen anderen Weg: eine Titelschrift als Datei mitliefern, dann sähe sie überall gleich aus. Dafür müsste jeder Leser beim ersten Besuch erst Schriftdateien laden, meist eine für jeden Schnitt. Bis sie da sind, zeigt der Browser entweder keinen Text oder eine Ersatzschrift, und beim Wechsel springt der Text um.
+
+Die Zeitung hat noch nie eine Schrift ausgeliefert, und mit Georgia muss sie es auch künftig nicht. Der Text steht sofort da, und kein Byte geht für die Schrift drauf.
 
 Der Lesetext hat 18 Pixel und eine Zeilenhöhe von 1,6, auf dem Telefon sind es 17 Pixel. Den Blocksatz gibt es nicht mehr. Zur Zeitung hätte er gepasst, aber im Browser verteilt er den Rest einer Zeile auf die Wortabstände. In der alten Spalte war fast jede zweite Lücke mehr als anderthalbmal so breit wie normal, die größte gut fünfmal.
 
@@ -116,7 +142,7 @@ Beim Nachmessen fiel auf, wie genau die Vorlage gerechnet hatte. So begann eine 
 + points="40.0,54.7 43.7,70.1 …"
 ```
 
-Eine Nachkommastelle reicht. Die x-Werte sind andere, weil die Diagramme jetzt schmaler sind und paarweise nebeneinander stehen. Das HTML der Seite schrumpfte komprimiert von rund 51 auf 34 KB, und das Runden hat daran den größten Anteil.
+Eine Nachkommastelle reicht. Die x-Werte sind andere, weil die Diagramme jetzt schmaler sind und paarweise nebeneinander stehen. Dass die Märkte-Seite von 57 auf 39 KB geschrumpft ist, liegt fast allein am Runden.
 
 ## Was der Browser nicht bekommt
 
@@ -137,11 +163,13 @@ Bedienen lässt sich die Seite trotzdem. Lange Listen klappen mit dem HTML-Eleme
 <span id="karte-beispiel" popover>Erklärung aus dem Register</span>
 ```
 
-Das hat seinen Preis: Weil nichts nachgeladen wird, steckt jede Karte von Anfang an in der Seite. In der Ausgabe vom 26. Dezember machen die Karten fast die Hälfte der 24 KB aus.
+Das hat seinen Preis: Weil nichts nachgeladen wird, steckt jede Karte von Anfang an in der Seite. In der Ausgabe vom 26. Dezember machen die Karten fast die Hälfte der 29 KB aus. Dafür öffnet sich jede sofort, auch ohne Verbindung.
 
 ## Was noch fehlt
 
-Als Ziel gelten jetzt höchstens 40 KB komprimiertes HTML je Seite. Die Märkte-Seite hält das ein. Die Übersicht des Registers hat 68 KB, die Chronologie zu Deutschland 107, und sie wächst mit den Ausgaben weiter. Dort bietet sich eine Aufteilung an.
+Als Ziel gelten jetzt höchstens 40 KB komprimiertes HTML je Seite. Die Märkte-Seite hält das knapp ein. Die Übersicht des Registers liegt mit 81 KB noch darüber. Die Chronologie zu Deutschland hat 131 KB und wächst mit den Ausgaben weiter. Dort bietet sich eine Aufteilung an.
+
+Auch das Stylesheet ist noch zu groß. Es geht unkomprimiert hinaus und hat 64 KB, komprimiert wären es 22. Das ist mehr als der Text einer ganzen Ausgabe und steht deshalb als Nächstes an.
 
 In der Tagesausgabe bleibt die Randspalte neben langen Texten streckenweise leer. Geprüft wurde alles bisher nur auf einem Mac, obwohl Windows der Maßstab ist. Ein echter Windows-Rechner, Android und das iPhone stehen noch aus.
 
