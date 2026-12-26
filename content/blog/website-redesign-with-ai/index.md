@@ -42,9 +42,11 @@ Das Haus gefiel mir, die Zuordnung nicht. Projekte kommen und gehen, und ein Hau
 
 Die Startseite zeigt das Haus in einer Berliner Straße. Jahreszeit und Tageslicht richten sich nach Berlin: Ist dort die Sonne untergegangen, brennen die Laternen. Im Winter liegt Schnee, im Frühling fallen Blütenblätter von den Bäumen, und die Schornsteine rauchen nur in der Heizperiode.
 
-![Vier Bilder einer Kamerafahrt: Straße mit Haus, die verblassende Stadt, das Haus aus der Nähe und zuletzt die Eingangshalle mit Butler, Haustür und Standuhr](kamerafahrt.webp "Eine Fahrt von der Straße in die Eingangshalle")
+![Startseite im Winter bei Nacht: ein aufgeschnittenes Miniaturhaus in einer verschneiten Berliner Straße, in jedem Zimmer brennt Licht.](haus.webp "Die Startseite in einer Winternacht")
 
 Beim Scrollen fährt die Kamera ins Zimmer, und die Stadt verschwindet. Die Punkte am Rand zeigen, wo man gerade ist.
+
+![Vier Bilder einer Kamerafahrt: Straße mit Haus, die verblassende Stadt, das Haus aus der Nähe und zuletzt die Eingangshalle mit Butler, Haustür und Standuhr](kamerafahrt.webp "Eine Fahrt von der Straße in die Eingangshalle")
 
 ## Woraus es besteht
 

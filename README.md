@@ -87,7 +87,7 @@ Ein Bild ist nicht nötig. Fehlt es, zeigt die Liste einen Ausschnitt des Zimmer
 | `kurz` | nein | Erklärung zu rätselhaften Titeln, höchstens fünf Wörter |
 | `description` | ja | Kurzbeschreibung |
 | `tags` | ja | Tags in korrekter Schreibweise (z.B. `"KI"`, `"Hugo"`, `"CLI"`) |
-| `featured_image` | nein | Dateiname des Vorschaubilds im Page Bundle |
+| `featured_image` | nein | Dateiname des Vorschaubilds im Page Bundle. Es erscheint nur in den Listen, im Text muss es zusätzlich stehen |
 | `toc` | nein | Inhaltsverzeichnis anzeigen (`true`/`false`) |
 | `categories` | ja | Ein Zimmer des Hauses, die erste Kategorie zählt: `Agenten`, `Nachrichten`, `Notizen und Aufgaben`, `Karten und Bilder`, `Tasten und Technik`, `Server und Netz`, `Lernen und Spielen` |
 | `series` | nein | Projektname, verbindet Beiträge zum selben Projekt |

@@ -44,7 +44,7 @@ toc: true
 | `series` | Nein | Projektname | Verbindet Beiträge zum selben Projekt, exakt gleich schreiben |
 | `status` | Nein | Stand des Projekts | `"abgelegt"` für beendete Projekte |
 | `toc` | Nein | Inhaltsverzeichnis | `true` bei Artikeln > 1.500 Wörter |
-| `featured_image` | Nein | Dateiname des Cover-Bilds | Im gleichen Ordner wie index.md, WebP bevorzugt. Fehlt es, zeigt die Liste ein Bild aus dem Zimmer |
+| `featured_image` | Nein | Dateiname des Cover-Bilds | Im gleichen Ordner wie index.md, WebP bevorzugt. Fehlt es, zeigt die Liste ein Bild aus dem Zimmer. Der Beitrag selbst zeigt oben immer das Zimmer, das Cover deshalb zusätzlich im Text einbinden |
 
 ## Tag-Konventionen
 

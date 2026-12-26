@@ -5,5 +5,5 @@
 {{- range .Params.categories }}{{ if not (in $known .) }}{{ warnf "%s: Kategorie %q hat kein Zimmer in rooms.toml" $p.File.Path . }}{{ end }}{{ end -}}
 {{- if not .Description }}{{ warnf "%s: description fehlt" .File.Path }}{{ end -}}
 {{- with .Params.kurz }}{{ if gt (len (split . " ")) 5 }}{{ warnf "%s: kurz hat mehr als fünf Wörter" $p.File.Path }}{{ end }}{{ end -}}
-{{- with .Params.featured_image }}{{ if not ($p.Resources.GetMatch .) }}{{ warnf "%s: Bild %q liegt nicht im Ordner" $p.File.Path . }}{{ end }}{{ end -}}
+{{- with .Params.featured_image }}{{ if not ($p.Resources.GetMatch .) }}{{ warnf "%s: Bild %q liegt nicht im Ordner" $p.File.Path . }}{{ else if not (in $p.RawContent .) }}{{ warnf "%s: Vorschaubild %q fehlt im Text, der Beitrag selbst zeigt oben nur das Zimmer" $p.File.Path . }}{{ end }}{{ end -}}
 {{- end }}{{ end -}}

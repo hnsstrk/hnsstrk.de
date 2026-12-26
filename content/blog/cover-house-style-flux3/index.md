@@ -151,7 +151,9 @@ Mit Stilbild und Setkarten standen dann die elf vorhandenen Cover der Reihe an. 
 
 ![Dieselbe Szene als Tuschezeichnung mit deckenden Farben: gleicher Wagen, gleiche Gasse, gleiche Tür, der Mann trägt jetzt den Ledermantel und das blaue Tuch am Arm aus seiner Setkarte](handwagen-house-style.webp "Nachher: dasselbe Motiv im Hausstil, Edric nach seiner Setkarte")
 
-Sechzehn Läufe in der Stufe 1K, 0,384 US-Dollar. Fünf davon waren Nachläufe: Drei Bilder kamen im ersten Lauf kaum umgezeichnet zurück, zwei hatten einen gezeichneten Papierrand bekommen. Die vier Cover für meine GURPS-Beiträge von 2006 und 2007 waren am Vormittag schon im selben Stil entstanden — eines davon ist das Titelbild dieses Beitrags.
+Sechzehn Läufe in der Stufe 1K, 0,384 US-Dollar. Fünf davon waren Nachläufe: Drei Bilder kamen im ersten Lauf kaum umgezeichnet zurück, zwei hatten einen gezeichneten Papierrand bekommen. Die vier Cover für meine GURPS-Beiträge von 2006 und 2007 waren am Vormittag schon im selben Stil entstanden, eines davon ist dieses hier:
+
+![Ein Zwerg mit Fackel und ein Mann im dunklen Mantel stehen in einem Minenstollen vor einem hohen Spiegel mit Runenrahmen, rechts grüne Kristalle](gurps-mirror.webp "Eines der vier GURPS-Cover")
 
 ## Was schiefging
 

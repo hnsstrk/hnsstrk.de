@@ -19,6 +19,8 @@ Work Louder baut mit dem [Codex Micro](https://www.worklouder.cc/codex-micro) ei
 
 KI habe ich ja sowieso schon am Start, es fehlten also nur die Tasten. Deshalb habe ich ein bisschen alte Hardware wiederbelebt: ein [Razer Tartarus V2](https://www.razer.com/de-de/gaming-keypads/razer-tartarus-v2). Das ist ein Tastenfeld für die linke Hand und eigentlich zum Spielen gedacht. Es hat 20 Tasten, ein Mausrad und ein kleines Steuerkreuz für den Daumen, und fast alles davon leuchtet einzeln in einer eigenen Farbe.
 
+![Razer Tartarus V2 von oben im Dunkeln: Taste 13 leuchtet weiß, die 6 rot, die 7 grün, die 12 blau, die 15 türkis und die untere Reihe orange, dazu das Mausrad und die schräge Daumentaste 20 in Weiß](tartarus-v2.webp "Der Tartarus V2 im Dunkeln")
+
 Unter Linux kümmert sich OpenRazer um das Licht. Für den Rest gibt es jetzt einen eigenen kleinen Dienst, den Claude Code nach meinen Vorgaben gebaut hat.
 
 Inzwischen versteht er auch den Orbweaver Chroma, ein älteres Tastenfeld von Razer. Der hat kein Mausrad, deshalb liegen dort ein paar Tasten anders und jedes Gerät bekommt seine eigene Ansicht.
