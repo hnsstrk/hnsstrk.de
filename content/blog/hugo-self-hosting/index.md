@@ -77,7 +77,7 @@ Ein verbreitetes Setup für das Self-Hosting statischer Seiten besteht aus:
 - **Hugo extended** für den Build — schnell, zuverlässig, keine Laufzeitabhängigkeiten
 - **Nginx** für die Auslieferung der statischen Dateien
 
-Nginx ist für statische Dateien sehr schnell. Mit aktiviertem Gzip und HTTP/2 lassen sich gute Ladezeiten erzielen — unter 100 ms TTFB aus Deutschland ist problemlos erreichbar. Für eine persönliche Seite, die hauptsächlich von Menschen in der DACH-Region besucht wird, ist ein globales Edge-Netzwerk in der Regel nicht notwendig.
+Nginx ist für statische Dateien sehr schnell. Gzip und HTTP/2 müssen dafür in der Konfiguration eingeschaltet sein. Damit lassen sich gute Ladezeiten erzielen — unter 100 ms TTFB aus Deutschland ist problemlos erreichbar. Für eine persönliche Seite, die hauptsächlich von Menschen in der DACH-Region besucht wird, ist ein globales Edge-Netzwerk in der Regel nicht notwendig.
 
 ### Hugo Pipes: Asset-Verarbeitung ohne externe Tools
 
@@ -87,7 +87,7 @@ Hugo bringt mit Hugo Pipes eine eigene Asset-Pipeline mit. CSS- und JavaScript-D
 - **Minification:** CSS und JS werden komprimiert, um die Dateigröße zu reduzieren.
 - **Bundling:** Mehrere CSS- oder JS-Dateien können zu einer einzigen zusammengefasst werden.
 
-Durch das Fingerprinting können Nginx-Cache-Header für Assets aggressiv gesetzt werden — ein Jahr Caching für CSS und JS, während HTML-Seiten immer frisch geladen werden. Die Kombination aus Hugo Pipes und Nginx macht externe Build-Tools wie Webpack oder PostCSS für viele Anwendungsfälle überflüssig.
+Durch das Fingerprinting können Nginx-Cache-Header für Assets aggressiv gesetzt werden — ein Jahr Caching für CSS und JS, während HTML-Seiten immer frisch geladen werden. Lang cachen darf man allerdings nur Dateien mit Hash im Namen. Das gilt auch für Bilder: Wird ein Bild unter demselben Namen ausgetauscht, sehen Besucher sonst weiter das alte. Die Kombination aus Hugo Pipes und Nginx macht externe Build-Tools wie Webpack oder PostCSS für viele Anwendungsfälle überflüssig.
 
 ## Der Gesamtworkflow: Vom Editor bis zur Live-Seite
 
@@ -98,8 +98,9 @@ graph TD
     A[Lokale Entwicklung] -->|git commit + push| B[GitHub Repository]
     B -->|Push auf main löst Workflow aus| C[GitHub Actions Runner]
     C -->|SSH-Verbindung| D[Server: git pull]
-    D --> E["Server: hugo --minify"]
-    E --> F[Nginx liefert neue Seite aus]
+    D --> E["Server: hugo baut in einen Zwischenordner"]
+    E --> F["rsync ins Webverzeichnis"]
+    F --> G[Nginx liefert neue Seite aus]
 
 ```
 
@@ -109,7 +110,7 @@ graph TD
 
 **GitHub Actions:** Der CI/CD-Runner stellt eine SSH-Verbindung zum Server her und führt dort ein Deploy-Script aus.
 
-**Server-Build:** Hugo baut die Seite direkt auf dem Server. Nginx liefert die neuen Dateien sofort aus.
+**Server-Build:** Hugo baut die Seite auf dem Server in einen Zwischenordner. Hat das geklappt, kommen die Dateien ins Webverzeichnis, und Nginx liefert sie sofort aus.
 
 **Rollback:** Da die gesamte Seite im Git-Repository liegt, ist ein Rollback ein `git revert` gefolgt von einem Push. Der gleiche Pipeline-Prozess baut die vorherige Version und stellt sie bereit. Kein Datenbank-Restore, kein Snapshot-Management — nur Git.
 
@@ -140,10 +141,10 @@ graph TD
     C -->|Ja| D[Deploy-Script ausführen]
     C -->|Nein| E[Workflow schlägt fehl / Benachrichtigung]
     D --> F[git pull im Repository]
-    F --> G["hugo --minify --destination /var/www/site"]
+    F --> G["hugo --minify in den Zwischenordner"]
     G --> H{Build erfolgreich?}
-    H -->|Ja| I[Neue Seite ist live]
-    H -->|Nein| J[Exit Code ≠ 0 / Workflow meldet Fehler]
+    H -->|Ja| I[rsync, neue Seite ist live]
+    H -->|Nein| J[Alte Seite bleibt, Workflow meldet Fehler]
 
 ```
 
@@ -167,25 +168,112 @@ jobs:
           SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
         run: |
-          mkdir -p ~/.ssh
+          install -m 600 -D /dev/null ~/.ssh/deploy_key
           echo "$SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh -o StrictHostKeyChecking=accept-new \
+          echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -o StrictHostKeyChecking=yes \
               -i ~/.ssh/deploy_key \
               "${SSH_USER}@${SSH_HOST}" \
               "/opt/deploy/build-site.sh"
 ```
 
-Das Deploy-Script auf dem Server (`build-site.sh`) übernimmt den Rest: `git pull`, `hugo --minify` mit dem Zielverzeichnis, optional eine Prüfung des Exit-Codes. Bei einem Fehler im Build bleibt die vorherige Version bestehen — Hugo schreibt erst in das Zielverzeichnis, wenn der Build erfolgreich abgeschlossen ist.
+In `SSH_KNOWN_HOSTS` steht die Zeile mit dem Host-Schlüssel des Servers, wie sie auch in der eigenen `known_hosts` steht. Der Runner startet jedes Mal leer und kennt den Server sonst nicht.
 
-## Unterstützung durch KI-Werkzeuge
+Den Rest übernimmt das Skript auf dem Server:
 
-Beim Aufbau der CI/CD-Pipeline, der Nginx-Konfiguration und der Deploy-Skripte können KI-gestützte Coding-Assistenten nützlich sein. Die Nginx-Konfiguration mit korrekten Cache-Headern, Security-Headers und CSP-Direktiven ist fehleranfällig und zeitraubend — eine generierte Ausgangsbasis lässt sich schneller anpassen als ein leeres Editor-Fenster zu füllen.
+```bash
+#!/bin/bash
+set -euo pipefail
 
-Auch das Durchdenken der CI/CD-Strategie eignet sich gut für das Gespräch mit einem Sprachmodell. Entscheidungen wie die Verlagerung des Builds auf den Server statt auf den Runner lassen sich im Dialog strukturiert durchdenken und begründen.
+REPO_DIR="/srv/site"
+DEPLOY_DIR="/var/www/site"
 
-Sinnvoll eingesetzt sind solche Werkzeuge: als Gesprächspartner und Generator von Ausgangsmaterial, nicht als Autopilot.
+BUILD_DIR="$(mktemp -d)"
+trap 'rm -rf "$BUILD_DIR"' EXIT
+
+cd "$REPO_DIR"
+git pull --ff-only origin main
+git submodule update --init --recursive
+hugo --minify --gc --destination "$BUILD_DIR"
+
+[ -s "$BUILD_DIR/index.html" ] || { echo "Startseite fehlt"; exit 1; }
+rsync -rl --checksum --delay-updates --delete-after "$BUILD_DIR/" "$DEPLOY_DIR/"
+```
+
+Der Umweg über den Zwischenordner ist nötig. Hier stand bis Dezember 2026, Hugo schreibe erst ins Ziel, wenn der Build erfolgreich war. Das stimmt nicht: In einem Test mit Hugo 0.172 hat ein Build mit einem Fehler in einer Vorlage trotzdem 299 von 300 Seiten überschrieben.
+
+## Mit einer KI nachbauen
+
+Das alles lässt sich gut mit einer KI einrichten, die Dateien schreiben und Befehle ausführen kann. Der Auftrag unten ist aus meinem fertigen Aufbau abgeleitet. Am Stück erprobt habe ich ihn nicht.
+
+### Was man braucht
+
+- einen Linux-Server mit SSH-Zugang und eine Domain, die auf ihn zeigt
+- ein Repository bei GitHub, auch ein privates geht
+- Hugo auf dem eigenen Rechner und auf dem Server, möglichst in derselben Version
+- etwas Übung im Terminal
+
+### Der Auftrag
+
+```prompt
+Richte mir eine Hugo-Seite ein, die sich bei jedem Push auf main selbst veröffentlicht. GitHub Actions löst nur aus, gebaut wird auf meinem Server.
+
+Aufbau
+- Nginx liefert ein Verzeichnis mit statischen Dateien aus, mit HTTPS, HTTP/2 und Gzip.
+- Ein eigenes Konto „deploy“ ohne sudo. Sein Schlüssel darf laut authorized_keys nur das Deploy-Skript starten.
+- Der Workflow kommt ohne fremde Actions aus. Host, Konto, Schlüssel und Host-Schlüssel des Servers stehen in den GitHub Secrets.
+
+Deploy-Skript
+- Bricht beim ersten Fehler ab (set -euo pipefail).
+- Holt den Stand mit git pull --ff-only und aktualisiert Submodule.
+- Baut in einen temporären Ordner, nie direkt ins Webverzeichnis.
+- Prüft, ob Startseite und eine Unterseite vorhanden und nicht leer sind.
+- Überträgt erst dann mit rsync. Dabei nicht die Rechte des temporären Ordners übernehmen, sonst kann Nginx die Seite nicht mehr lesen.
+
+Regeln
+- Der Host-Schlüssel wird fest hinterlegt und nicht im Workflow geholt.
+- Langes Caching nur für Dateien mit Hash im Namen, auch bei Bildern und Filmen. HTML wird immer neu geprüft.
+- Melde Erfolg erst, wenn du die neue Seite über ihre Adresse abgerufen und die Änderung darin gefunden hast.
+
+Vorgehen
+- Lege zuerst alles lokal an und erkläre mir jede Datei in zwei Sätzen.
+- Zeig mir die Befehle für den Server, bevor du dort etwas änderst.
+- Frag nach Domain, Pfaden und Kontonamen, statt sie zu erfinden.
+```
+
+### Die Reihenfolge
+
+1. Die Seite lokal bauen und mit `hugo server` ansehen.
+2. Nginx mit einer einzigen Testdatei einrichten, bis sie über HTTPS erreichbar ist.
+3. Das Deploy-Skript auf dem Server von Hand starten.
+4. Den Schlüssel für `deploy` anlegen und auf das Skript beschränken.
+5. Erst jetzt den Workflow dazunehmen.
+6. Die Prüfliste durchgehen.
+
+Wer mit dem Workflow anfängt, sucht Fehler an vier Stellen gleichzeitig.
+
+### Fehler, die man sich sparen kann
+
+| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
+|---|---|---|
+| Ein Fehler in einer Vorlage hätte die Seite überschrieben | Hugo baute direkt ins Webverzeichnis | temporärer Ordner, dann `rsync` |
+| Der Deploy kam nicht mehr auf den Server | Der Workflow holte den Host-Schlüssel mit `ssh-keyscan`. Das bricht Verbindungen ab, und `fail2ban` sperrte den Runner aus | fester Host-Schlüssel |
+| Ausgetauschte Bilder blieben die alten | langes Caching ohne Hash im Namen | Hash auch für Bilder |
+
+### Die Prüfliste
+
+- Eine kleine Textänderung ist nach dem Push auf der Seite zu sehen.
+- Ein absichtlicher Fehler in einer Vorlage lässt den Workflow scheitern, und die alte Seite bleibt stehen.
+- Mit dem Schlüssel von `deploy` bekommt man keine Shell.
+- `curl -sI --http2 https://…` zeigt HTTP/2, mit `-H "Accept-Encoding: gzip"` auch die Komprimierung.
+- Ein ausgetauschtes Bild erscheint, ohne dass man den Browser-Speicher leert.
+- Eine gelöschte Seite liefert nach dem Deploy einen 404.
+
+### Was es nicht kann
+
+Der Aufbau taugt für Seiten, die sich beim Bauen fertigstellen lassen. Kommentare, Formulare und Anmeldungen brauchen etwas anderes. Und der Server will gepflegt werden, das nimmt einem kein Skript ab.
 
 ## Abwägung: Kontrolle und Aufwand
 

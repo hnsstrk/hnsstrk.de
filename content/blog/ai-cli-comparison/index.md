@@ -293,7 +293,7 @@ Ein KI-CLI-Tool kann diesen Prozess unterstützen: Es kennt die Taskwarrior-Befe
 graph TD
     A["Tagesstart:<br/>KI-Agent wird gestartet"] --> B["Agent prüft Taskwarrior"]
     
-    B --> C["task dü:today list<br/>Was ist heute fällig?"]
+    B --> C["task due:today list<br/>Was ist heute fällig?"]
     B --> D["task +overdue list<br/>Was ist überfällig?"]
     B --> E["task +inbox list<br/>Unverarbeitete Eingänge?"]
     
@@ -304,8 +304,8 @@ graph TD
     F --> G{"Mensch entscheidet"}
     
     G -->|Aufgabe erledigt| H["task UUID done"]
-    G -->|Aufgabe verschoben| I["task UUID modify dü:tomorrow"]
-    G -->|Neue Aufgabe| J["task add 'Beschreibung'<br/>project:X dü:Y"]
+    G -->|Aufgabe verschoben| I["task UUID modify due:tomorrow"]
+    G -->|Neue Aufgabe| J["task add 'Beschreibung'<br/>project:X due:Y"]
     
     H --> K["Agent aktualisiert<br/>Taskwarrior und synchronisiert"]
     I --> K

@@ -81,10 +81,13 @@ Keines dieser Skripte erfindet Inhalt. Sie extrahieren, ordnen und zählen — m
 
 ## Auslieferung: Push-to-Build
 
-Die Veröffentlichung ist ein Git-Kniff. Die Auslieferungsmaschine hält ein bares Git-Repository; die Redaktionsmaschine pusht den fertigen Inhalt dorthin. Ein `post-receive`-Hook auf dem baren Repo lässt den Generator direkt in das Web-Verzeichnis bauen:
+Die Veröffentlichung ist ein Git-Kniff. Die Auslieferungsmaschine hält ein bares Git-Repository; die Redaktionsmaschine pusht den fertigen Inhalt dorthin. Ein `post-receive`-Hook auf dem baren Repo startet den Generator. Gebaut wird am besten in einen Zwischenordner, der erst nach einem fehlerfreien Lauf ins Web-Verzeichnis kommt. Hugo überschreibt sein Ziel nämlich auch dann, wenn der Build scheitert:
 
 ```bash
-hugo --minify
+BUILD_DIR="$(mktemp -d)"
+hugo --minify --destination "$BUILD_DIR" &&
+  [ -s "$BUILD_DIR/index.html" ] &&
+  rsync -rl --checksum --delay-updates --delete-after "$BUILD_DIR/" /var/www/zeitung/
 ```
 
 Anschließend serviert nginx das Ergebnis. Es gibt keine Datenbank, keinen Applikationsserver und keinen Build-Schritt im Request-Pfad — nur statische Dateien. Eine neue Ausgabe ist Sekunden nach dem Push live, und während Leser auf der Seite sind, kann kaum etwas kaputtgehen.

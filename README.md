@@ -73,6 +73,8 @@ Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht
 2. **Rätselhafter Titel?** Dann `kurz` ausfüllen, etwa `Notizzettel für KDE Plasma` zu „Zettelwirtschaft“.
 3. **Auf Warnungen achten.** `hugo` nennt beim Bauen jeden Beitrag, dem Kategorie, Beschreibung oder Bilddatei fehlt.
 
+**Auftrag zum Kopieren:** Ein Codeblock vom Typ `prompt` bekommt einen Kopierknopf. Die Überschrift ist „Auftrag“, mit `` ```prompt {title="Regelblock"} `` eine andere. Andere Codeblöcke bleiben ohne Knopf.
+
 Ein Bild ist nicht nötig. Fehlt es, zeigt die Liste einen Ausschnitt des Zimmers.
 
 **Neue Kategorie:** Zimmer in `rooms.toml` eintragen oder die Kategorie einem leeren Raum geben. Ohne `house` bekommt sie in der Straße das schlichte Wohnhaus.

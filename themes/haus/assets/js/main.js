@@ -32,6 +32,15 @@ if (links.size) {
   addEventListener('scroll', mark, { passive: true }); mark();
 }
 
+// Prompts in posts get a copy button
+if (navigator.clipboard) document.querySelectorAll('.prompt').forEach(box => {
+  const button = document.createElement('button'); let timer;
+  const say = text => { button.textContent = text; clearTimeout(timer); timer = setTimeout(() => button.textContent = 'Kopieren', 2000); };
+  button.type = 'button'; button.textContent = 'Kopieren'; button.setAttribute('aria-live', 'polite');
+  button.addEventListener('click', () => navigator.clipboard.writeText(box.querySelector('code').textContent.trim()).then(() => say('Kopiert'), () => say('Ging nicht')));
+  box.querySelector('.prompt-head').append(button);
+});
+
 // Pictures and diagrams open in full size. What does not fit can be moved around.
 let zoom = null;
 function enlarge(node, name, width) {

@@ -55,15 +55,16 @@ Die Open-Source-Modelllandschaft entwickelt sich schnell. Was vor sechs Monaten 
 | Modell | Parameter | Architektur | Kontextfenster | VRAM (Q4) | Stärken |
 |---|---|---|---|---|---|
 | Qwen 2.5 Coder 7B | 7B | Dense | 32K | ~5 GB | FIM, Tab-Autocomplete, kompakt |
-| Gemma 4 E4B | 8B total / 4B aktiv | MoE | 128K | ~8 GB | Vision, multimodal, effizient |
+| Gemma 4 E4B | 8B (4,5B effektiv) | Dense | 128K | ~10 GB | Bild und Ton, sparsam |
+| Gemma 4 26B | 25B (3,8B aktiv) | MoE | 256K | ~18 GB | Schnell für seine Größe, Bild |
 | Qwen 3.5 9B | 9B | Dense | 256K | ~6 GB | Schnell, gutes Allround-Modell |
 | Qwen 3.5 27B | 27B | Dense | 256K | ~16 GB | SWE-bench 72%, starkes Reasoning |
-| Qwen3-Coder 30B | 30B | Dense | 256K | ~19 GB | Coding-Spezialist, Tool Calling |
-| Gemma 4 31B | 31B (4B aktiv) | MoE | 128K | ~8 GB | Nur 4B aktive Parameter, Vision |
+| Qwen3-Coder 30B | 30B | MoE | 256K | ~19 GB | Coding-Spezialist, Tool Calling |
+| Gemma 4 31B | 31B | Dense | 256K | ~20 GB | Das größte Gemma 4, Bild |
 | Devstral Small 2 | 24B | Dense | 128K | ~15 GB | SWE-bench 68%, Agentic Coding |
 | GLM 4.7 Flash | 10B aktiv | MoE | 128K | ~12 GB | Gutes Tool Calling, schnell |
 
-**Wichtig zu MoE-Modellen:** Mixture-of-Experts-Architekturen wie Gemma 4 haben zwar viele Gesamtparameter, aktivieren aber nur einen Bruchteil davon pro Anfrage. Gemma 4 mit 31B Gesamtparametern nutzt pro Token nur etwa 4B aktive Parameter — das erklärt den niedrigen VRAM-Bedarf bei vergleichsweise hoher Qualität.
+**Wichtig zu MoE-Modellen:** Mixture-of-Experts-Architekturen wie Gemma 4 26B haben viele Parameter, rechnen pro Token aber nur mit einem Bruchteil davon. Das macht sie schnell. Speicher sparen sie nicht: Es müssen trotzdem alle Parameter in den Grafikspeicher. Gemma 4 26B rechnet mit 3,8B und belegt trotzdem rund 18 GB.
 
 ### Entscheidungsbaum: Welches Modell für welche Aufgabe?
 
@@ -78,7 +79,7 @@ graph TD
     B1 -->|Ja| B2["Qwen 2.5 Coder 7B<br/>FIM-Support, 5 GB"]
     B1 -->|Nein| B3{"VRAM > 16 GB?"}
     B3 -->|Ja| B4["Qwen3-Coder 30B<br/>oder Devstral Small 2"]
-    B3 -->|Nein| B5["Gemma 4 E4B<br/>8 GB, MoE-effizient"]
+    B3 -->|Nein| B5["Gemma 4 E4B<br/>rund 10 GB"]
 
     C --> C1{"Komplexes Reasoning?"}
     C1 -->|Ja| C2["Qwen 3.5 27B<br/>16 GB, SWE-bench 72%"]
@@ -94,7 +95,7 @@ graph TD
 
 Nicht jedes Modell hält, was Benchmarks versprechen. **Phi 4 (14B)** und **Llama 3.1 (8B)** haben sich in der Praxis nicht dauerhaft bewährt. Phi 4 bot kaum Vorteile gegenüber den Qwen-Modellen bei ähnlichem Speicherbedarf, Llama 3.1 wirkte im direkten Vergleich veraltet.
 
-**DeepSeek R1 32B** lief eine Weile als großes Reasoning-Modell. Als **Gemma 4** erschien — ein MoE-Modell mit nur 4B aktiven Parametern — war der Tausch schnell gemacht: schneller bei vergleichbarer Qualität, drastisch weniger Speicherbedarf.
+**DeepSeek R1 32B** lief eine Weile als großes Reasoning-Modell. Als **Gemma 4** erschien, war der Tausch schnell gemacht: Es war schneller und brauchte in der kleinen Fassung deutlich weniger Speicher.
 
 Die Erkenntnis: Modellgröße korreliert nicht linear mit Qualität. Ein spezialisiertes 8B-Modell übertrifft ein generisches 14B-Modell in der Praxis oft deutlich. Und: Die Bereinigung nicht genutzter Modelle ist genauso wichtig wie das Ausprobieren neuer — jedes heruntergeladene Modell belegt Festplattenspeicher, und bei 15+ Modellen summiert sich das auf 100+ GB.
 
@@ -115,7 +116,7 @@ Das Kontextfenster bestimmt, wie viel Text ein Modell gleichzeitig "sehen" kann 
 
 ### Das Kontextfenster-Problem
 
-Ollama setzt den Standard-Kontext (`num_ctx`) auf 2048 Token — unabhängig davon, was das Modell theoretisch unterstützt. Wer diese Einstellung nicht manuell anpasst, nutzt nur einen Bruchteil der Modellkapazität.
+Ollama wählt den Standard-Kontext nach dem Grafikspeicher: unter 24 GB sind es 4.096 Token, bis 48 GB 32.768, darüber 262.144 ([Ollama-Doku](https://docs.ollama.com/context-length)). Was darüber hinausgeht, schneidet Ollama ohne Meldung ab. `ollama ps` zeigt, welche Länge ein geladenes Modell wirklich hat.
 
 Aber auch das manuelle Hochsetzen hat Grenzen:
 
@@ -123,7 +124,7 @@ Aber auch das manuelle Hochsetzen hat Grenzen:
 
 2. **Qualitätsdegradation:** Selbst wenn ein Modell nominell 256K Token unterstützt: Die Antwortqualität fällt bei lokalen Modellen ab etwa 32K Token auf Consumer-Hardware messbar ab. Das liegt an der begrenzten Trainingstiefe für lange Kontexte und an Quantisierungseffekten.
 
-3. **Ollamas Default ist zu niedrig:** Der sinnvolle Mittelweg liegt je nach Hardware bei 8K bis 32K — nicht bei 2K (zu wenig) und nicht bei 128K (zu viel für die meisten Setups).
+3. **Auf kleinen Karten ist der Standard zu niedrig:** 4K reichen für kurze Fragen. Für Dokumente liegt der Mittelweg bei 8K bis 32K, für Coding-Agenten empfiehlt Ollama mindestens 64K.
 
 ### Kontext korrekt konfigurieren
 
@@ -138,11 +139,13 @@ EOF
 ollama create qwen3.5-27b-32k -f Modelfile
 ```
 
-Alternativ direkt beim Start:
+Für alle Modelle auf einmal geht es über den Server:
 
 ```bash
-ollama run qwen3.5:27b --num-ctx 32768
+OLLAMA_CONTEXT_LENGTH=32768 ollama serve
 ```
+
+Der Endpunkt `/v1` nimmt kein `num_ctx` an. Wer darüber geht, muss einen dieser beiden Wege nehmen.
 
 ## Claude Code + Ollama: Der Agent-Harness
 
@@ -208,14 +211,16 @@ Für dauerhafte Konfiguration oder OpenRouter-Integration:
     "ANTHROPIC_BASE_URL": "http://localhost:11434",
     "ANTHROPIC_AUTH_TOKEN": "ollama",
     "ANTHROPIC_API_KEY": "",
-    "CLAUDE_MODEL": "qwen3-coder:30b",
-    "CLAUDE_SMALL_MODEL": "qwen3.5:9b",
-    "CLAUDE_HAIKU_MODEL": "qwen3.5:9b"
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "qwen3-coder:30b",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "qwen3-coder:30b",
+    "ANTHROPIC_DEFAULT_FABLE_MODEL": "qwen3-coder:30b",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "qwen3.5:9b",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "qwen3-coder:30b"
   }
 }
 ```
 
-**Kritischer Fallstrick:** Alle drei Modellvariablen (`CLAUDE_MODEL`, `CLAUDE_SMALL_MODEL`, `CLAUDE_HAIKU_MODEL`) müssen gesetzt werden. Fehlt eine, fallen interne Tool-Calls auf kostenpflichtige Anthropic-Modelle zurück — die dann fehlschlagen oder unerwartete Kosten verursachen.
+**Alle Modellvariablen setzen.** Fehlt eine, laufen Hintergrundaufgaben oder Subagenten auf einem Modellnamen, den der eigene Server nicht kennt. In einer früheren Fassung standen hier `CLAUDE_MODEL`, `CLAUDE_SMALL_MODEL` und `CLAUDE_HAIKU_MODEL`. Die gibt es nicht, Claude Code übergeht sie ohne Meldung ([Doku](https://code.claude.com/docs/en/model-config)).
 
 ### Was funktioniert — und was nicht
 

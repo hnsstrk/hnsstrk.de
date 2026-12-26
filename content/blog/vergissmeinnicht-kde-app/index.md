@@ -15,13 +15,17 @@ series: ["Vergissmeinnicht"]
 
 Ein nativer KDE-Plasma-Client für Taskwarrior 3.x.
 
-**KDE Plasma 6 · MIT · v0.4.0 · aktiv entwickelt**
+**KDE Plasma 6 · MIT**
+
+{{< callout type="warning" title="Nicht mehr installieren" >}}
+Die Fassung auf GitHub (v0.4.0, August 2026) hat Fehler, die Daten kosten können. Behoben sind sie seit dem 22. Dezember 2026, aber bisher nur in meiner eigenen Fassung. Was ich heute zum Nachbauen empfehle, steht in [diesem Beitrag]({{< ref "blog/vergissmeinnicht-artefakt" >}}).
+{{< /callout >}}
 
 ![Vergissmeinnicht KDE — Hauptfenster mit Sidebar-Perspektiven, Task-Liste und Toolbar](main.png "Hauptfenster mit Sidebar, Task-Liste und Toolbar")
 
 ## Worum es geht
 
-Der Linux-Port der [macOS-App gleichen Namens]({{< ref "blog/vergissmeinnicht" >}}) — derselbe Rust-Kern, dieselbe Replica-plus-Sync-Architektur, aber eine eigene, native Oberfläche für Plasma statt SwiftUI. Statt die `task`-CLI per Subprocess aufzurufen, bindet die App TaskChampion über cxx-qt direkt in den eigenen Prozess ein. Der Sync läuft optional gegen einen self-hostbaren TaskChampion-Server — App und CLI gleichen sich über denselben Server ab, ohne sich die Datenhaltung zu teilen.
+Der Linux-Port der inzwischen eingestellten [macOS-App gleichen Namens]({{< ref "blog/vergissmeinnicht" >}}) — derselbe Rust-Kern, dieselbe Replica-plus-Sync-Architektur, aber eine eigene, native Oberfläche für Plasma statt SwiftUI. Statt die `task`-CLI per Subprocess aufzurufen, bindet die App TaskChampion über cxx-qt direkt in den eigenen Prozess ein. Der Sync läuft optional gegen einen self-hostbaren TaskChampion-Server — App und CLI gleichen sich über denselben Server ab, ohne sich die Datenhaltung zu teilen.
 
 ## Was die App kann
 
@@ -33,7 +37,7 @@ Der Linux-Port der [macOS-App gleichen Namens]({{< ref "blog/vergissmeinnicht" >
 
 **Diktieren.** Ein Mikrofon-Knopf nimmt auf und schreibt den erkannten Text ins Titelfeld. Die Spracherkennung läuft lokal über `openai-whisper` oder `whisper.cpp` und funktioniert auch ohne eingerichtetes Sprachmodell.
 
-**Abhängigkeiten und Wiederholung.** Report-Ansichten für blockierte, blockierende und freie Tasks, ein Abhängigkeits-Editor im Detaildialog, wiederkehrende Aufgaben nach CLI-Semantik — Vorlagen der `task`-CLI werden respektiert, nie dupliziert.
+**Abhängigkeiten und Wiederholung.** Report-Ansichten für blockierte, blockierende und freie Tasks, ein Abhängigkeits-Editor im Detaildialog, wiederkehrende Aufgaben.
 
 **Bulk-Operationen und Drag & Drop.** Mehrfachauswahl mit Kontextmenü für Erledigt, Löschen, Projekt, Tag, Priorität, Fälligkeit, Snooze.
 
@@ -43,16 +47,10 @@ Der Linux-Port der [macOS-App gleichen Namens]({{< ref "blog/vergissmeinnicht" >
 
 ## Technik
 
-Kirigami 6 und QML für die Oberfläche, Rust für den Kern — verbunden über cxx-qt 0.9. Datenmodell und CRDT-Sync übernimmt TaskChampion 3.x; die Replica liegt unter `~/.local/share/vergissmeinnicht/replica/` und bleibt von der Datenhaltung der `task`-CLI vollständig getrennt. Sync-Credentials liegen im Secret Service (KWallet). 200 Rust-Tests, dazu ein Flow-Test mit Ende-zu-Ende-Prüfungen, Clippy mit `-D warnings`. Die Koexistenz mit `task` 3.4.2 auf einem gemeinsamen Sync-Server ist end-to-end verifiziert: CLI-Recurrence-Vorlagen werden respektiert, nie dupliziert.
+Kirigami 6 und QML für die Oberfläche, Rust für den Kern — verbunden über cxx-qt 0.9. Datenmodell und CRDT-Sync übernimmt TaskChampion 3.x; die Replica liegt unter `~/.local/share/vergissmeinnicht/replica/` und bleibt von der Datenhaltung der `task`-CLI vollständig getrennt. Sync-Credentials liegen im Secret Service (KWallet). 200 Rust-Tests, dazu ein Flow-Test mit Ende-zu-Ende-Prüfungen, Clippy mit `-D warnings`.
 
-## Installation
+## Quelltext
 
-Release-Tarballs (dynamisch gelinkt, x86_64, auf Arch Linux gebaut) liegen auf der [Releases-Seite](https://github.com/hnsstrk/vergissmeinnicht-kde/releases) und brauchen Qt 6, Kirigami 6, Kirigami Addons, ki18n und qqc2-desktop-style zur Laufzeit. Auf allem außer einer aktuellen Rolling-Release-Distribution ist der Bau aus dem Quelltext der empfohlene Weg:
-
-```
-pacman -S --needed rust qt6-base qt6-declarative kirigami kirigami-addons \
-    ki18n qqc2-desktop-style breeze-icons gettext
-cargo build --release
-```
+Der Quelltext liegt auf [GitHub](https://github.com/hnsstrk/vergissmeinnicht-kde), dort noch mit den Fehlern von oben. Zum Lesen taugt er, für die eigenen Aufgaben nicht.
 
 Ein eigener TaskChampion-Sync-Server ist optional. Taskwarrior-Hooks sind bewusst außen vor — sie sind ein Feature der `task`-CLI, nicht der TaskChampion-Bibliothek. Äquivalente wie Erinnerungen und Validierung sind nativ umgesetzt, wie schon in der macOS-App.

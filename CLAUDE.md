@@ -85,7 +85,7 @@ Alle Farben stehen als Custom Properties am Anfang von `main.css`, je ein Block 
 | `data/rooms.toml` | Zimmer: Texte, Kategorie, Lage im Hausbild, Haus in der Blogstraße |
 | `data/shops.toml` | Räume des Kaufhauses unter `/links/` |
 | `layouts/partials/check.html` | Warnungen beim Bauen, wenn einem Beitrag etwas fehlt |
-| `assets/js/main.js` | alle Seiten: Lampe, Filme, Bildlupe, Mermaid |
+| `assets/js/main.js` | alle Seiten: Lampe, Filme, Bildlupe, Kopierknopf, Mermaid |
 | `assets/js/house.js` | Startseite: Kamerafahrt, Einrasten, Wetter |
 | `assets/js/town.js` | Blogstraße: Filter und Suche |
 | `assets/street/` | Bauteile der Häuser, Läden, Bäume, Tram |
@@ -100,7 +100,11 @@ Mermaid wird **nur geladen, wenn die Seite `mermaid`-Codeblöcke enthält** (Sto
 
 ### Deploy-Workflow
 
-Push auf `main` → GitHub Action baut SSH-Verbindung auf → triggert `build-hnsstrk` auf dem Contabo-Server. Der Hugo-Build findet **auf dem Server** statt, nicht in GitHub Actions.
+Push auf `main` → GitHub Action baut SSH-Verbindung auf → triggert `build-hnsstrk` auf dem Contabo-Server. Der Hugo-Build findet **auf dem Server** statt, nicht in GitHub Actions. Das Skript ist `deploy/build.sh`: Es baut in einen Zwischenordner und überträgt erst nach einem fehlerfreien Build per `rsync`. Änderungen daran müssen von Hand nach `/usr/local/bin/build-hnsstrk`.
+
+### Aufträge an eine KI
+
+Beiträge mit Nachbau-Teil („Mit einer KI nachbauen“) haben immer denselben Aufbau: Was man braucht, Der Auftrag, Die Reihenfolge, Fehler, Prüfliste, Was es nicht kann. Der Auftrag steht in einem Codeblock vom Typ `prompt`, nur der bekommt einen Kopierknopf. Jeder Punkt steht in einer Zeile, ohne feste Umbrüche. Die Aufträge sind neutral formuliert und enthalten den Satz, dass sie abgeleitet und nicht am Stück erprobt sind.
 
 
 ## Konventionen
