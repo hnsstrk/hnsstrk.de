@@ -14,7 +14,7 @@ for i,q in enumerate(R):
     g=f"crop={int(r-l)}:{int(u-o)}:{int(l)}:{int(o)},scale={round((r-l)*s)}:{round((u-o)*s)}:flags=area"
     f.append(f"[{2*i}:v]setpts=N/24/TB,format=gbrp,{g}[b{i}];[{2*i+1}:v]alphaextract,scale=1280:720,{g},format=gray[m{i}];[b{i}][m{i}]alphamerge,format=gbrap[d{i}]")
     f.append(f"[v{i}][d{i}]overlay={round((640+(x+l/m)*.58)*M)}:{round((44+(y+o/m)*.58)*M)}:format=gbrp:shortest=1[v{i+1}]")
-subprocess.run(c+['-filter_complex',';'.join(f),'-map',f'[v{len(R)}]','-frames:v','132','-c:v','ffv1','-pix_fmt','gbrap',ziel],check=True)
+subprocess.run(c+['-filter_complex',';'.join(f),'-map',f'[v{len(R)}]','-frames:v','143','-c:v','ffv1','-pix_fmt','gbrap',ziel],check=True)
 P
 N=$(ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$A/leben.mkv")
 for n in "$@"; do (

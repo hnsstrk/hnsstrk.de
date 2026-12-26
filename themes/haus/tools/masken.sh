@@ -8,7 +8,7 @@ for n in "$@"; do (
   sky=(); schwelle=6%
   case $n in *-tag|*-nacht) schwelle=7%; sky=(-fill black -draw "rectangle 0,0 640,62" -draw "rectangle 0,0 335,118" -draw "rectangle 495,0 640,100" -region 135x264+333+54 -evaluate multiply 2.6 +region);; esac
   magick "$A/$n.png" -colorspace gray "${sky[@]}" -threshold $schwelle -define connected-components:area-threshold=9 -define connected-components:mean-color=true -connected-components 8 -threshold 50% -morphology Dilate Disk:7 -blur 0x3.2 -set colorspace gray "$A/m.$n.png"
-  case $n in *-tag|*-nacht) ;; *) # Zimmer: nichts außerhalb des Hauses zeigen
+  case $n in *-tag|*-nacht|laden-*) ;; *) # Zimmer: nichts außerhalb des Hauses zeigen
     magick "$A/m.$n.png" -alpha off \( "$H/$n.webp" -alpha extract -alpha off -resize 640x360! -morphology Erode Disk:3 -blur 0x1.5 \) -compose Multiply -composite "$A/m.$n.png";; esac
   magick -size 640x360 xc:black \( "$A/m.$n.png" \) -alpha off -compose CopyOpacity -composite -quality 70 "$H/$n-maske.webp"
   echo "$n $(magick "$A/m.$n.png" -format '%[fx:round(100*mean)] %% bewegt' info:)" ) & done; wait
