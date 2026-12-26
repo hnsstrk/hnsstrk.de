@@ -14,7 +14,7 @@ Ein Fernseher von LG lässt sich aus dem eigenen Netz fernsteuern, und der Googl
 
 <!--more-->
 
-Eigentlich wollte ich nur wissen, was da geht. Am Ende erschien auf dem Bildschirm eine Nachricht, die ich vom Rechner geschickt hatte. Den Eingang umschalten und den Streamer aufwecken kann er jetzt auch.
+Eigentlich wollte ich nur wissen, was da geht. Am Ende erschien auf dem Bildschirm eine Nachricht, die ich vom Rechner geschickt hatte. Den Eingang umschalten und den Streamer aufwecken kann der Rechner jetzt auch.
 
 ## Zwei Geräte, zwei Sprachen
 
