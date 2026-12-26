@@ -52,6 +52,14 @@ Es nahm den Ton in Häppchen von 10 Millisekunden entgegen. Bei sechs Leuten sin
 
 Danach nahm ein einstündiger Testlauf sechs gleich lange Dateien auf. Kleine Stocker gab es trotzdem noch, und die kamen vom gemieteten Server selbst: Er setzte auch im Leerlauf immer wieder kurz aus.
 
+## Das erste Aufnahmefenster
+
+Starten und stoppen konnte man damit, mein Urteil war trotzdem „wirklich schlecht“. Fünf Einträge standen untereinander, und drei davon sahen gar nicht nach einem Knopf aus.
+
+![Zwei Aufnahmefenster nebeneinander: links eine schlichte Liste mit Start, Pause, Fortsetzen, Stopp, rechts eine Anzeige mit rotem Knopf „Aufnahme starten“](aufnahmefenster.png "Links der erste Versuch, rechts der zweite, beide in Foundry.")
+
+Das zweite entstand nach einem Entwurf, den ich vorher gesehen hatte. Jetzt steht oben, was gerade passiert, und darunter der eine Knopf, den man in diesem Moment braucht.
+
 ## Das erste Transkript
 
 Am 11. Dezember entstanden zwei echte Aufnahmen mit zwei Stimmen, elf und sechs Minuten lang. Die Spracherkennung auf der eigenen Grafikkarte brauchte dafür 26 und 15 Sekunden. Der Text war brauchbar, und bei jedem Satz stand der richtige Name.
@@ -59,6 +67,8 @@ Am 11. Dezember entstanden zwei echte Aufnahmen mit zwei Stimmen, elf und sechs 
 Nur die Reihenfolge stimmte stellenweise nicht. Macht jemand mitten im Satz eine Pause, zählte die Erkennung die Pause mit, und die Antwort des anderen rutschte dahinter.
 
 Fertige Transkripte landen in Foundry als Seiten in einem Journal, mit den Namen der Charaktere. Die Spieler sehen eine Seite erst, wenn sie freigegeben ist.
+
+![Entwurf des Transkriptfensters: oben die Besetzung, darunter Sätze mit Zeit und Charakternamen](transkript-entwurf.png "So war das Transkript entworfen. Die Namen und der Text sind erfunden.")
 
 ## Was ein Abend kostet
 
@@ -68,6 +78,10 @@ Für die Spracherkennung kann man zwischen Mistral, ElevenLabs, OpenRouter und O
 |---|---|
 | Mistral Voxtral Mini, nach dem Spiel | rund 0,15 Euro |
 | ElevenLabs, während des Spiels | 0,22 Dollar, mit Namensliste 0,27 Dollar |
+
+Im Modul steht der Preis neben jedem Modell, gerechnet auf einen Abend mit vier Stunden Sprache. Darunter steht, ob der Anbieter mit unseren Stimmen seine Modelle trainieren darf.
+
+![Auswahl der Modelle in Foundry: drei Modelle von Mistral mit Preisen zwischen 0,67 und 0,90 Euro je Abend und Hinweisen zum Training](preise.png "Die Auswahl in Foundry, Stand 12. Dezember. Der Aufschlag für Server in der EU ist eingerechnet.")
 
 Gesendet wird beim Mitschreiben nur, wenn jemand spricht. Damit das Guthaben nicht mitten im Endkampf ausgeht, zeigt Foundry an, wie lange es noch reicht.
 
