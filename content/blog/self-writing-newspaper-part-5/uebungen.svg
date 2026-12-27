@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="326" viewBox="0 0 520 326" role="img" font-family="'Source Sans 3', Seravek, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title>Militärübungen als alleiniger Auslöser</title>
+<desc>Mit einer Quelle löst die Übungsregel achtmal aus, mit zwei Quellen nie.</desc>
+<rect width="520" height="326" fill="#ecedee"/>
+<text x="28" y="40" font-size="22" fill="#1f2225" text-anchor="start" font-weight="600">Militärübungen als alleiniger Auslöser</text>
+<text x="28" y="66" font-size="16" fill="#555a60" text-anchor="start" font-weight="400">Auslösungen seit Juli, je nach Zahl der nötigen Quellen</text>
+<text x="28" y="116" font-size="17" fill="#1f2225" text-anchor="start" font-weight="600">eine Quelle</text>
+<text x="492" y="116" font-size="17" fill="#1f2225" text-anchor="end" font-weight="600">8</text>
+<line x1="28.0" y1="196.0" x2="492.0" y2="196.0" stroke="#8b9198" stroke-width="1"/>
+<text x="28" y="258" font-size="17" fill="#1f2225" text-anchor="start" font-weight="600">zwei Quellen</text>
+<text x="492" y="258" font-size="17" fill="#1f2225" text-anchor="end" font-weight="600">0</text>
+<line x1="28.0" y1="282.0" x2="492.0" y2="282.0" stroke="#8b9198" stroke-width="1"/>
+<circle cx="45.3" cy="196.0" r="7.5" fill="#1b5fae" stroke="#ecedee" stroke-width="2"/>
+<circle cx="103.7" cy="196.0" r="7.5" fill="#1b5fae" stroke="#ecedee" stroke-width="2"/>
+<circle cx="196.6" cy="196.0" r="7.5" fill="#1b5fae" stroke="#ecedee" stroke-width="2"/>
+<circle cx="196.6" cy="180.0" r="7.5" fill="#1b5fae" stroke="#ecedee" stroke-width="2"/>
+<circle cx="215.2" cy="196.0" r="7.5" fill="#1b5fae" stroke="#ecedee" stroke-width="2"/>
+<circle cx="345.3" cy="196.0" r="7.5" fill="#1b5fae" stroke="#ecedee" stroke-width="2"/>
+<circle cx="358.5" cy="196.0" r="7.5" fill="#1b5fae" stroke="#ecedee" stroke-width="2"/>
+<circle cx="464.7" cy="196.0" r="7.5" fill="#8f4c08" stroke="#ecedee" stroke-width="2"/>
+<text x="28" y="179" font-size="15" fill="#555a60" text-anchor="start" font-weight="400">Estland</text>
+<text x="89.6786" y="179" font-size="15" fill="#555a60" text-anchor="start" font-weight="400">Philippinen</text>
+<text x="196.595" y="158" font-size="15" fill="#555a60" text-anchor="middle" font-weight="400">Philippinen, Russland</text>
+<text x="227.179" y="186" font-size="15" fill="#555a60" text-anchor="start" font-weight="400">China</text>
+<text x="345.262" y="179" font-size="15" fill="#555a60" text-anchor="middle" font-weight="400">Taiwan, Nordkorea</text>
+<text x="464.726" y="178" font-size="15" fill="#1f2225" text-anchor="middle" font-weight="600">Kuba</text>
+<line x1="85.1" y1="196.0" x2="85.1" y2="202.0" stroke="#8b9198" stroke-width="1"/>
+<line x1="85.1" y1="282.0" x2="85.1" y2="288.0" stroke="#8b9198" stroke-width="1"/>
+<text x="85.0952" y="306" font-size="15" fill="#555a60" text-anchor="middle" font-weight="400">Aug.</text>
+<line x1="167.4" y1="196.0" x2="167.4" y2="202.0" stroke="#8b9198" stroke-width="1"/>
+<line x1="167.4" y1="282.0" x2="167.4" y2="288.0" stroke="#8b9198" stroke-width="1"/>
+<text x="167.393" y="306" font-size="15" fill="#555a60" text-anchor="middle" font-weight="400">Sept.</text>
+<line x1="247.0" y1="196.0" x2="247.0" y2="202.0" stroke="#8b9198" stroke-width="1"/>
+<line x1="247.0" y1="282.0" x2="247.0" y2="288.0" stroke="#8b9198" stroke-width="1"/>
+<text x="247.036" y="306" font-size="15" fill="#555a60" text-anchor="middle" font-weight="400">Okt.</text>
+<line x1="329.3" y1="196.0" x2="329.3" y2="202.0" stroke="#8b9198" stroke-width="1"/>
+<line x1="329.3" y1="282.0" x2="329.3" y2="288.0" stroke="#8b9198" stroke-width="1"/>
+<text x="329.333" y="306" font-size="15" fill="#555a60" text-anchor="middle" font-weight="400">Nov.</text>
+<line x1="409.0" y1="196.0" x2="409.0" y2="202.0" stroke="#8b9198" stroke-width="1"/>
+<line x1="409.0" y1="282.0" x2="409.0" y2="288.0" stroke="#8b9198" stroke-width="1"/>
+<text x="408.976" y="306" font-size="15" fill="#555a60" text-anchor="middle" font-weight="400">Dez.</text>
+</svg>

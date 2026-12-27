@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="352" viewBox="0 0 520 352" role="img" font-family="'Source Sans 3', Seravek, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title>Die Vorsortierung vor und nach der Änderung</title>
+<desc>Sanktionen, Embargos und Ausweisungen: vorher 0 von 10 sichtbar, nachher 10 von 10. Gegenfälle: 0 von 44, unverändert. Zufällige Meldungen: 131 und 128 von 500.</desc>
+<rect width="520" height="352" fill="#ecedee"/>
+<text x="28" y="40" font-size="22" fill="#1f2225" text-anchor="start" font-weight="600">Was die Vorsortierung durchlässt</text>
+<text x="28" y="66" font-size="16" fill="#555a60" text-anchor="start" font-weight="400">Anteil sichtbarer Meldungen vor und nach der Änderung</text>
+<rect x="28.0" y="86.0" width="14.0" height="14.0" fill="#8b9198" rx="2"/>
+<text x="48" y="99" font-size="15" fill="#555a60" text-anchor="start" font-weight="400">vorher</text>
+<rect x="120.0" y="86.0" width="14.0" height="14.0" fill="#1b5fae" rx="2"/>
+<text x="140" y="99" font-size="15" fill="#555a60" text-anchor="start" font-weight="400">nachher</text>
+<text x="28" y="136" font-size="17" fill="#1f2225" text-anchor="start" font-weight="400">Sanktionen, Embargos, abgebrochene Beziehungen</text>
+<path d="M28.0 146.0h1.0q1.0 0 1.0 1.0v14.0q0 1.0 -1.0 1.0h-1.0z" fill="#8b9198"/>
+<text x="38" y="159" font-size="15" fill="#555a60" text-anchor="start" font-weight="400">0 von 10</text>
+<path d="M28.0 164.0h346.0q4.0 0 4.0 4.0v8.0q0 4.0 -4.0 4.0h-346.0z" fill="#1b5fae"/>
+<text x="386" y="177" font-size="15" fill="#1f2225" text-anchor="start" font-weight="600">10 von 10</text>
+<text x="28" y="210" font-size="17" fill="#1f2225" text-anchor="start" font-weight="400">ähnlich klingend, aber ohne Belang</text>
+<path d="M28.0 220.0h1.0q1.0 0 1.0 1.0v14.0q0 1.0 -1.0 1.0h-1.0z" fill="#8b9198"/>
+<text x="38" y="233" font-size="15" fill="#555a60" text-anchor="start" font-weight="400">0 von 44</text>
+<path d="M28.0 238.0h1.0q1.0 0 1.0 1.0v14.0q0 1.0 -1.0 1.0h-1.0z" fill="#1b5fae"/>
+<text x="38" y="251" font-size="15" fill="#1f2225" text-anchor="start" font-weight="600">0 von 44</text>
+<text x="28" y="284" font-size="17" fill="#1f2225" text-anchor="start" font-weight="400">zufällig gezogene Meldungen</text>
+<path d="M28.0 294.0h87.7q4.0 0 4.0 4.0v8.0q0 4.0 -4.0 4.0h-87.7z" fill="#8b9198"/>
+<text x="127.7" y="307" font-size="15" fill="#555a60" text-anchor="start" font-weight="400">131 von 500</text>
+<path d="M28.0 312.0h85.6q4.0 0 4.0 4.0v8.0q0 4.0 -4.0 4.0h-85.6z" fill="#1b5fae"/>
+<text x="125.6" y="325" font-size="15" fill="#1f2225" text-anchor="start" font-weight="600">128 von 500</text>
+</svg>

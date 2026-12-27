@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="496" viewBox="0 0 520 496" role="img" font-family="'Source Sans 3', Seravek, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title>Was von 47.662 Meldungen übrig bleibt</title>
+<desc>47.662 erfasste Meldungen, 8.625 der KI vorgelegt, 246 als Drohung erkannt, 45 zählen. Daraus werden 5 Fälle mit zwei Quellen, 3 gehören zu laufenden Kriegen, 2 bleiben: Oman und Kuba.</desc>
+<rect width="520" height="496" fill="#ecedee"/>
+<text x="28" y="40" font-size="22" fill="#1f2225" text-anchor="start" font-weight="600">Was von den Meldungen übrig bleibt</text>
+<text x="28" y="66" font-size="16" fill="#555a60" text-anchor="start" font-weight="400">Drohung mit einem Militäreinsatz, 12. Juli bis 27. Dezember 2026</text>
+<text x="28" y="104" font-size="17" fill="#1f2225" text-anchor="start" font-weight="400">erfasst</text>
+<text x="492" y="104" font-size="17" fill="#1f2225" text-anchor="end" font-weight="600">47.662</text>
+<rect x="28.0" y="113.0" width="464.0" height="12.0" fill="#dfe1e3" rx="2"/>
+<path d="M28.0 113.0h460.0q4.0 0 4.0 4.0v4.0q0 4.0 -4.0 4.0h-460.0z" fill="#1b5fae"/>
+<text x="28" y="160" font-size="17" fill="#1f2225" text-anchor="start" font-weight="400">mit passenden Wörtern, der KI vorgelegt</text>
+<text x="492" y="160" font-size="17" fill="#1f2225" text-anchor="end" font-weight="600">8.625</text>
+<rect x="28.0" y="169.0" width="464.0" height="12.0" fill="#dfe1e3" rx="2"/>
+<path d="M28.0 169.0h80.0q4.0 0 4.0 4.0v4.0q0 4.0 -4.0 4.0h-80.0z" fill="#1b5fae"/>
+<text x="28" y="216" font-size="17" fill="#1f2225" text-anchor="start" font-weight="400">laut KI eine Drohung mit einem Angriff</text>
+<text x="492" y="216" font-size="17" fill="#1f2225" text-anchor="end" font-weight="600">246</text>
+<rect x="28.0" y="225.0" width="464.0" height="12.0" fill="#dfe1e3" rx="2"/>
+<path d="M28.0 225.0h1.2q1.2 0 1.2 1.2v9.6q0 1.2 -1.2 1.2h-1.2z" fill="#1b5fae"/>
+<text x="28" y="272" font-size="17" fill="#1f2225" text-anchor="start" font-weight="400">neu, beide Staaten klar, kein Krieg erwähnt</text>
+<text x="492" y="272" font-size="17" fill="#1f2225" text-anchor="end" font-weight="600">45</text>
+<rect x="28.0" y="281.0" width="464.0" height="12.0" fill="#dfe1e3" rx="2"/>
+<path d="M28.0 281.0h0.8q0.8 0 0.8 0.8v10.5q0 0.8 -0.8 0.8h-0.8z" fill="#1b5fae"/>
+<line x1="28.0" y1="318.0" x2="492.0" y2="318.0" stroke="#c9ccd0" stroke-width="1"/>
+<text x="28" y="348" font-size="17" fill="#1f2225" text-anchor="start" font-weight="400">Fälle, die zwei Quellen melden</text>
+<text x="492" y="348" font-size="17" fill="#1f2225" text-anchor="end" font-weight="600">5</text>
+<circle cx="74.0" cy="382.0" r="11" fill="#8b9198" stroke="#ecedee" stroke-width="2"/>
+<text x="74" y="414" font-size="16" fill="#555a60" text-anchor="middle" font-weight="400">Iran</text>
+<text x="74" y="433" font-size="15" fill="#555a60" text-anchor="middle" font-weight="400">25. Juli</text>
+<circle cx="167.0" cy="382.0" r="11" fill="#1b5fae" stroke="#ecedee" stroke-width="2"/>
+<text x="167" y="414" font-size="16" fill="#1f2225" text-anchor="middle" font-weight="600">Oman</text>
+<text x="167" y="433" font-size="15" fill="#555a60" text-anchor="middle" font-weight="400">17. Aug.</text>
+<circle cx="260.0" cy="382.0" r="11" fill="#8b9198" stroke="#ecedee" stroke-width="2"/>
+<text x="260" y="414" font-size="16" fill="#555a60" text-anchor="middle" font-weight="400">Iran</text>
+<text x="260" y="433" font-size="15" fill="#555a60" text-anchor="middle" font-weight="400">27. Okt.</text>
+<circle cx="353.0" cy="382.0" r="11" fill="#8b9198" stroke="#ecedee" stroke-width="2"/>
+<text x="353" y="414" font-size="16" fill="#555a60" text-anchor="middle" font-weight="400">Iran</text>
+<text x="353" y="433" font-size="15" fill="#555a60" text-anchor="middle" font-weight="400">24. Dez.</text>
+<circle cx="446.0" cy="382.0" r="11" fill="#1b5fae" stroke="#ecedee" stroke-width="2"/>
+<text x="446" y="414" font-size="16" fill="#1f2225" text-anchor="middle" font-weight="600">Kuba</text>
+<text x="446" y="433" font-size="15" fill="#555a60" text-anchor="middle" font-weight="400">26. Dez.</text>
+<circle cx="36.0" cy="465.0" r="7" fill="#8b9198" stroke="#ecedee" stroke-width="2"/>
+<text x="50" y="470" font-size="15" fill="#555a60" text-anchor="start" font-weight="400">laufender Krieg, zählt nicht</text>
+<circle cx="276.0" cy="465.0" r="7" fill="#1b5fae" stroke="#ecedee" stroke-width="2"/>
+<text x="290" y="470" font-size="15" fill="#555a60" text-anchor="start" font-weight="400">Auslösung</text>
+</svg>
