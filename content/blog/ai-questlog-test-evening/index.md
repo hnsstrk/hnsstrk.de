@@ -6,6 +6,7 @@ draft: false
 description: "Zwei erfundene Spielabende zeigen, ob eine KI aus einem Transkript eine lesbare Erzählung macht. Mit Foundry VTT ausprobiert, brauchbar auch ohne."
 tags: ["foundry-vtt", "rollenspiel", "questlog", "llm", "prompting", "erfahrungsbericht"]
 categories: ["Karten und Bilder", "Lernen und Spielen"]
+featured_image: "pizzabote-1733.webp"
 ---
 
 {{< callout type="warning" title="Spoilerwarnung für meine Spieler" >}}
@@ -58,6 +59,8 @@ Jetzt darf es Nebel und Pulverdampf dazugeben, wenn die Spielleitung das für ih
 Blieb noch die Tür. In dem Dorf klopft nachts ein Toter an die Häuser. Der Kaplan klopft und sagt, wer er ist, und die Frau streitet sofort ab, dass der Tote bei ihr war. Danach hatte noch niemand gefragt, sie verrät sich also selbst.
 
 Am Tisch wäre das jedem klar. Auf dem Papier klopft einer, und jemand antwortet, dass keiner geklopft hat.
+
+![Gezeichnete Nachtszene: Ein Pizzabote in roter Jacke hält einer Frau in Haube und Schultertuch einen dampfenden Karton hin, sie steht mit abwehrender Hand in der Tür ihres Fachwerkhauses, links parkt ein Motorroller im Nebel](pizzabote-1733.webp "Bestellt hat sie nichts. Das Bild ist mit FLUX 3.1 erzeugt.")
 
 Der erste Versuch war eine Regel: Schreib für Leser, die nicht dabei waren, und mach klar, worauf sich ein Satz bezieht. Das klingt vernünftig und hat an dieser Stelle nichts geändert.
 
