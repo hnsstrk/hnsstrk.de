@@ -1,0 +1,37 @@
+{{- /* Draws the open tasks per day and what came in and went out. Data: burndown.json in the page bundle, made from a Taskwarrior export */ -}}
+{{- $name := .Get 0 | default "burndown.json" -}}{{- $file := .Page.Resources.Get $name -}}{{- if not $file }}{{ errorf "burndown: %q fehlt in %s" $name .Page.File.Path }}{{ end -}}
+{{- $d := $file | transform.Unmarshal -}}{{- $slots := float $d.slots -}}
+{{- $last := index $d.open (sub (len $d.open) 1) -}}{{- $first := index $d.open 0 -}}{{- $peak := $first }}{{ range $d.open }}{{ if gt .value $peak.value }}{{ $peak = . }}{{ end }}{{ end -}}
+{{- $up := 0 }}{{ $down := 0 }}{{ $new := 0 }}{{ $done := 0 }}{{ $dropped := 0 -}}
+{{- range $d.moves }}{{ $up = math.Max $up .new }}{{ $down = math.Max $down (add .done .dropped) }}{{ $new = add $new .new }}{{ $done = add $done .done }}{{ $dropped = add $dropped .dropped }}{{ end -}}
+{{- /* Until June finished tasks were deleted, so both kinds share one bar */ -}}
+{{- $merged := eq (int $done) 0 -}}{{- $goneName := cond $merged "erledigt oder gestrichen" "erledigt" -}}{{- $per := cond (eq $d.by "week") "je Woche" "je Tag" -}}
+{{- $step := 100 }}{{ range slice 50 25 10 5 }}{{ if le (div (float $peak.value) .) 4.2 }}{{ $step = . }}{{ end }}{{ end -}}
+{{- $top := mul $step (math.Ceil (div (float $peak.value) $step)) }}{{ if lt (sub $top $peak.value) (mul $top 0.08) }}{{ $top = add $top (mul $step 0.5) }}{{ end -}}
+{{- $flow := math.Max 1 (add $up $down) }}{{ $flowStep := 100 }}{{ range slice 50 25 10 5 }}{{ if le (div (float $flow) .) 5 }}{{ $flowStep = . }}{{ end }}{{ end -}}
+{{- $line := slice }}{{ range $i, $p := $d.open }}{{ $line = $line | append (printf "%.1f,%.1f" (add $i 0.5) (sub (float $top) $p.value)) }}{{ end }}{{ $line = delimit $line " " -}}
+{{- $end := sub (len $d.open) 0.5 -}}
+<figure class="burndown">
+<p class="bd-title">Offene Aufgaben am Ende des Tages</p>
+<div class="bd-plot bd-stock" role="img" aria-label="Offene Aufgaben: {{ $first.value }} am {{ $first.label }}, höchstens {{ $peak.value }} am {{ $peak.label }}, {{ $last.value }} am {{ $last.label }}.">
+{{ range seq 0 $step (int $top) }}<b class="bd-y" style="bottom:{{ printf "%.2f" (mul 100 (div (float .) $top)) }}%">{{ . }}</b>{{ end }}
+<svg viewBox="0 0 {{ $d.slots }} {{ $top }}" preserveAspectRatio="none" aria-hidden="true"><polygon points="0.5,{{ $top }} {{ $line }} {{ printf "%.1f" $end }},{{ $top }}"/><polyline points="{{ $line }}"/></svg>
+{{- /* Numbers at both ends and at the peak, unless it sits next to one of them. Where the line runs above an end, its number goes below. */ -}}
+{{ $n := len $d.open }}{{ $before := index $d.open (int (math.Max 0 (sub $n (math.Ceil (div $slots 10)) 1))) }}{{ $after := index $d.open (int (math.Min (sub $n 1) (math.Ceil (div $slots 10)))) }}{{ $room := div $slots 8 -}}
+{{ range $i, $p := $d.open }}{{ $isLast := eq $i (sub $n 1) }}{{ $isPeak := and (eq $p.label $peak.label) (gt $i $room) (gt (sub $n $i) $room) }}{{ if or (eq $i 0) $isLast $isPeak }}{{ $x := mul 100 (div (add $i 0.5) $slots) }}<span class="bd-mark{{ if lt $x 6.0 }} bd-l{{ else if gt $x 94.0 }} bd-r{{ end }}{{ if or (and $isLast (gt $before.value $p.value)) (and (eq $i 0) (gt $after.value $p.value)) }} bd-b{{ end }}" style="left:{{ printf "%.2f" $x }}%;bottom:{{ printf "%.2f" (mul 100 (div (float $p.value) $top)) }}%">{{ $p.value }}</span>{{ end }}{{ end }}
+{{ range $i, $p := $d.open }}<i class="bd-hit{{ if gt $i (div $slots 2) }} bd-left{{ end }}" style="left:{{ printf "%.3f" (mul 100 (div $i $slots)) }}%;width:{{ printf "%.3f" (div 100 $slots) }}%" data-tip="{{ $p.label }}: {{ $p.value }} offen"></i>{{ end }}
+</div>
+<p class="bd-title">Zugang und Abgang {{ $per }}<span class="bd-key bd-new">neu</span><span class="bd-key bd-done">{{ $goneName }}</span>{{ if and (not $merged) (gt $dropped 0) }}<span class="bd-key bd-dropped">gestrichen</span>{{ end }}</p>
+<div class="bd-plot bd-flow" role="img" aria-label="Zugang und Abgang {{ $per }}: insgesamt {{ $new }} neu, {{ if $merged }}{{ $dropped }} erledigt oder gestrichen{{ else }}{{ $done }} erledigt, {{ $dropped }} gestrichen{{ end }}." style="--zero:{{ printf "%.2f" (mul 100 (div (float $down) $flow)) }}%">
+{{ range seq 0 $flowStep (int $up) }}<b class="bd-y" style="bottom:{{ printf "%.2f" (mul 100 (div (add (float $down) .) $flow)) }}%">{{ . }}</b>{{ end }}{{ if ge $down $flowStep }}{{ range seq $flowStep $flowStep (int $down) }}<b class="bd-y" style="bottom:{{ printf "%.2f" (mul 100 (div (sub (float $down) .) $flow)) }}%">{{ . }}</b>{{ end }}{{ end }}
+{{ range $d.moves }}{{ $gone := add .done .dropped }}<i class="bd-hit{{ if gt .at (div $slots 2) }} bd-left{{ end }}" style="left:{{ printf "%.3f" (mul 100 (div .at $slots)) }}%;width:{{ printf "%.3f" (mul 100 (div .span $slots)) }}%" data-tip="{{ .label }}: {{ .new }} neu, {{ if $merged }}{{ .dropped }} {{ $goneName }}{{ else }}{{ .done }} erledigt{{ with .dropped }}, {{ . }} gestrichen{{ end }}{{ end }}">
+{{- with .new }}<u class="bd-new" style="bottom:var(--zero);height:{{ printf "%.2f" (mul 100 (div (float .) $flow)) }}%"></u>{{ end -}}
+{{- if $merged }}{{ with .dropped }}<u class="bd-done" style="top:calc(100% - var(--zero));height:{{ printf "%.2f" (mul 100 (div (float .) $flow)) }}%"></u>{{ end }}{{ else -}}
+{{- $h := mul 100 (div (float .done) $flow) }}{{ with .done }}<u class="bd-done" style="top:calc(100% - var(--zero));height:{{ printf "%.2f" $h }}%"></u>{{ end }}{{ with .dropped }}<u class="bd-dropped" style="top:calc(100% - var(--zero) + {{ printf "%.2f" $h }}%{{ if gt $h 0.0 }} + 2px{{ end }});height:{{ printf "%.2f" (mul 100 (div (float .) $flow)) }}%"></u>{{ end }}{{ end }}</i>{{ end }}
+</div>
+<div class="bd-axis" aria-hidden="true">{{ range $d.ticks }}{{ if .label }}<span style="left:{{ printf "%.2f" (mul 100 (div (float .at) $slots)) }}%">{{ .label }}</span>{{ end }}{{ end }}</div>
+{{ with .Inner }}<figcaption>{{ . | $.Page.RenderString }}</figcaption>{{ end }}
+<details><summary>Zahlen als Tabelle</summary><div class="table-wrap"><table><thead><tr><th>{{ cond (eq $d.by "week") "Woche" "Tag" }}</th><th>neu</th><th>{{ $goneName }}</th>{{ if not $merged }}<th>gestrichen</th>{{ end }}<th>offen</th></tr></thead><tbody>
+{{ range $d.moves }}{{ if or .new .done .dropped }}<tr><td>{{ .label }}</td><td>{{ .new }}</td><td>{{ if $merged }}{{ .dropped }}{{ else }}{{ .done }}{{ end }}</td>{{ if not $merged }}<td>{{ .dropped }}</td>{{ end }}<td>{{ with index $d.open (int (sub (add .at .span) 1)) }}{{ .value }}{{ end }}</td></tr>{{ end }}{{ end }}
+</tbody></table></div></details>
+</figure>

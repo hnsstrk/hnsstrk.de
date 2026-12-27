@@ -55,7 +55,7 @@ Ohne Wirkung im Theme „Haus“ und in neuen Beiträgen nicht nötig: `toc`, `f
 - Keine Sonderzeichen: nur `a-z`, `0-9`, `-`
 - Beschreibend, aber kurz: 3–5 Wörter
 - Pfad: `content/blog/<ordnername>/index.md`
-- Ordnername: englisch, lowercase, Bindestriche
+- Ordnername: englisch, lowercase, Bindestriche. Ausnahme: Monatsrückblicke heißen deutsch, etwa `rueckblick-november-2026`
 - Bilder: siehe `bilder.md`
 
 ## Bausteine im Text

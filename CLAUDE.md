@@ -106,6 +106,10 @@ Mermaid wird **nur geladen, wenn die Seite `mermaid`-Codeblöcke enthält** (Sto
 
 Push auf `main` → GitHub Action baut SSH-Verbindung auf → triggert `build-hnsstrk` auf dem Contabo-Server. Der Hugo-Build findet **auf dem Server** statt, nicht in GitHub Actions. Das Skript ist `deploy/build.sh`: Es baut in einen Zwischenordner und überträgt erst nach einem fehlerfreien Build per `rsync`. Änderungen daran müssen von Hand nach `/usr/local/bin/build-hnsstrk`.
 
+### Monatsrückblicke
+
+Beiträge `rueckblick-<monat>-<jahr>` entstehen mit dem Skill `monatsrueckblick`. Sein Skript schreibt `burndown.json` aus Taskwarrior in den Ordner des Beitrags, der Shortcode `burndown` zeichnet daraus das Diagramm in den Farben des Themes. Private Projekte sind im Skript ausgeschlossen.
+
 ### Aufträge an eine KI
 
 Beiträge mit Nachbau-Teil („Mit einer KI nachbauen“) haben immer denselben Aufbau: Was man braucht, Der Auftrag, Die Reihenfolge, Fehler, Prüfliste, Was es nicht kann. Der Auftrag steht in einem Codeblock vom Typ `prompt`, einen Kopierknopf bekommen nur der und Dateien, die der Shortcode `source` einbindet. Jeder Punkt steht in einer Zeile, ohne feste Umbrüche. Die Aufträge sind neutral formuliert und enthalten den Satz, dass sie abgeleitet und nicht am Stück erprobt sind.

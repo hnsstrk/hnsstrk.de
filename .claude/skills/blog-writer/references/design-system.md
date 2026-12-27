@@ -32,6 +32,7 @@ Die `description` steht im Kopf direkt über dem Text. Der erste Absatz darf sie
 | Quelltext aus einer Datei | `{{< source "datei.ts" "angezeigter/pfad.ts" >}}` | lange Dateien aus dem Ordner des Beitrags, mit Kopierknopf und eigenem Rollbereich; `.ts` zählt nicht zur Lesezeit |
 | Code | Codeblock mit Sprachangabe | immer mit Sprache, `diff` für Vorher und Nachher |
 | Tabelle | Markdown | scrollt auf dem Telefon seitlich; ab vier Spalten lieber aufteilen |
+| Burndown-Chart | `{{< burndown >}}Bildunterschrift{{< /burndown >}}` | nur für Monatsrückblicke, Daten in `burndown.json`, siehe Skill `monatsrueckblick` |
 | Diagramm | Codeblock `mermaid` | wo ein Ablauf im Text schwer zu verfolgen ist |
 
 ## Mermaid
