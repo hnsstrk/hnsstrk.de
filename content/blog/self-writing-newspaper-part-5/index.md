@@ -2,7 +2,7 @@
 title: "Zwei Fähnchen auf der Karte"
 kurz: "Vorzeichen eines Krieges"
 date: 2026-12-27
-draft: true
+draft: false
 description: "Teil fünf über die Lage am Morgen: Regeln, die militärische Drohungen erkennen sollen, nachgerechnet an 47.662 Meldungen aus fast sechs Monaten."
 tags: ["ki", "llm-agent", "messung", "datenvisualisierung", "automation", "erfahrungsbericht"]
 categories: ["Nachrichten"]
