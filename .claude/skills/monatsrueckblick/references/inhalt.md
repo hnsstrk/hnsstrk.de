@@ -5,7 +5,7 @@ Diese Regeln gelten für jeden Rückblick, von Hand oder automatisch. Der automa
 ## Darf hinein
 
 - Fertiges an eigenen Programmen, Webseiten, Rollenspiel, Notizen, KI-Agenten, Rechnern und Heimnetz.
-- Alles, was ein veröffentlichter Beitrag des Monats erzählt, so allgemein wie dort.
+- Jeder veröffentlichte Beitrag des Monats, mit allem, was er selbst erzählt. Das geht den Verboten unten vor, denn es ist schon öffentlich.
 - Verworfenes, Rückschläge, Abstürze und Fehldiagnosen, wenn sie so genannt werden.
 - Nur Belegtes. „Erledigt“ heißt oft nur „geprüft“, „verworfen“ oder „überholt“. Es zählt, was laut Anmerkung und Protokoll wirklich passiert ist.
 - Aufgaben mit Fragezeichen, „Beobachtung“, „erster Lauf“ oder „greift“ sind Kontrollen. Dann heißt es „geprüft“ oder „ausgewertet“, nie „eingeführt“ oder „umgebaut“.
