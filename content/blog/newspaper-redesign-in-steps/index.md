@@ -2,7 +2,7 @@
 title: "Umbau in kleinen Schritten"
 kurz: "Neuer Aufbau für die Zeitung"
 date: 2026-12-27
-draft: true
+draft: false
 description: "Meine KI-Zeitung bekommt einen neuen Aufbau. Dazu gehören 15 Farbentwürfe, neue Schreibregeln und ein Plan mit 13 Schritten bis März."
 tags: ["webdesign", "claude-code", "ki-agenten", "farbe", "hugo", "erfahrungsbericht"]
 categories: ["Nachrichten"]
