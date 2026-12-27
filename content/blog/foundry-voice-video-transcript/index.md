@@ -89,6 +89,8 @@ Gesendet wird beim Mitschreiben nur, wenn jemand spricht. Damit das Guthaben nic
 
 Eine Zusammenfassung gab es bisher einmal zur Probe, aus dem älteren Mitschnitt eines ganzen Abends und mit einem Modell auf der eigenen Grafikkarte. Das dauerte knapp vier Minuten und ergab 602 Wörter.
 
+*Nachtrag vom 27. Dezember 2026: Aus der Zusammenfassung ist ein Questlog geworden, also eine Erzählung des Abends. Ausprobiert ist es mit zwei erfundenen Spielabenden, ein echter fehlt noch. Mehr dazu, mit Spoilern für meine Spieler, in [Hier hat keiner geklopft](/blog/ai-questlog-test-evening/).*
+
 ## Mit einer KI nachbauen
 
 Der Auftrag beschränkt sich auf den nützlichsten Teil: Aufnahme je Person und Transkript nach dem Spiel. Für den Ton selbst gibt es fertige LiveKit-Module für Foundry, damit sollte man anfangen.
