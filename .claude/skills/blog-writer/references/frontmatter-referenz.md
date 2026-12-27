@@ -36,6 +36,7 @@ featured_image: "bild.webp"
 | `status` | Nein | Stand des Projekts | `"abgelegt"` für beendete Projekte, der Beitrag bleibt in seinem Zimmer |
 | `profile`, `technologies`, `github` | Nein | Steckbrief eines Projekts | Nur für Steckbriefe, siehe `formate.md` |
 | `featured_image` | Nein | Vorschaubild für Listen und geteilte Links | Datei im Ordner des Beitrags. **Muss zusätzlich im Text stehen**, weil der Kopf nur das Zimmer zeigt. Regeln in `bilder.md` |
+| `ai_notice` | Nein | Hinweis am Beitragsende | Vorgabe für alle Beiträge: „persönlich geprüft“. `"auto"` setzt nur der automatische Monatsrückblick, er sagt, dass niemand vorher geprüft hat |
 
 Ohne Wirkung im Theme „Haus“ und in neuen Beiträgen nicht nötig: `toc`, `featured_alt` und der Marker `<!--more-->`. In alten Beiträgen dürfen sie stehen bleiben.
 

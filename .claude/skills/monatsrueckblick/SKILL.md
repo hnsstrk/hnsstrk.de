@@ -9,6 +9,8 @@ allowed-tools: Read, Write, Edit, Grep, Glob, Bash, Skill
 
 # Monatsrückblick — hnsstrk.de
 
+> **Läuft automatisch.** Am 1. jedes Monats schreibt und veröffentlicht ein Hermes-Job auf dem Heimserver den Rückblick auf den Vormonat, siehe [Automatischer Lauf](#automatischer-lauf). Von Hand nur, wenn der Lauf gescheitert ist, der Nutzer es verlangt oder ein Beitrag berichtigt werden soll.
+
 Ein Beitrag je Monat: kurzer Einstieg, Burndown-Chart, dann die Liste dessen, was fertig wurde. Jeder Punkt ist kurz erklärt und verlinkt, wenn es schon einen Beitrag gibt.
 
 **Muster:** `content/blog/rueckblick-november-2026/index.md`. Vor dem Schreiben lesen.
@@ -48,12 +50,7 @@ Passt ein Beitrag zum Punkt, wird er verlinkt (`/blog/<ordner>/`). Er darf auch 
 
 ### 4. Aussortieren
 
-Nicht in den Beitrag gehören, auch nicht angedeutet:
-
-- **Privates:** Gesundheit, Haushalt, Familie, Beruf, Prüfungen, Konten.
-- **Sicherheitsfehler eigener Systeme:** offene Zugänge, Schlüssel und Neuanmeldungen, Härtung, Lücken. Auch behobene nicht.
-- **Kennungen:** Serveradressen, Rechnernamen, fremde Namen, Job-Nummern.
-- **Uhrzeiten:** Datum oder Tageszeit genügt.
+Was hinein darf und was nicht, steht in [references/inhalt.md](references/inhalt.md). Vor dem Schreiben lesen, sie gilt auch für den automatischen Lauf. Themen, die selbst privat sind, stehen im Vault in `Projekte/hnsstrk.de/Monatsrückblick Sperrliste.md`. Diese Liste kommt nie ins Repository.
 
 Kleine Wartungsarbeiten entfallen. Der Beitrag sagt in einem Satz, dass sie und private Aufgaben fehlen.
 
@@ -103,7 +100,7 @@ hugo server -D -F
 
 ### 8. Vorlegen
 
-Entwurf (`draft: true`) zeigen und dazu nennen:
+Gilt für Rückblicke von Hand. Entwurf (`draft: true`) zeigen und dazu nennen:
 
 - was weggelassen wurde und warum, in einem Satz
 - welche Themen noch keinen Beitrag haben und einen wert wären
@@ -115,3 +112,25 @@ Veröffentlicht wird erst nach Zusage, Ablauf wie in `blog-writer`, Schritt 6. H
 Der Shortcode `burndown` liest `burndown.json` aus dem Ordner des Beitrags. Oben steht der offene Bestand, unten Zugang und Abgang je Tag, bei mehreren Monaten je Woche. Farben für hell und dunkel stehen in `themes/haus/assets/css/main.css` unter „Burndown chart“. Im Beitrag nie eigene Farben setzen.
 
 Bis Juni 2026 wurden fertige Aufgaben gelöscht statt abgehakt. Für diese Zeit zeigt das Chart „erledigt oder gestrichen“ als eine Farbe, und die Liste stammt aus dem Protokoll.
+
+## Automatischer Lauf
+
+`scripts/automatik.py` erledigt alle Schritte ohne Rückfrage. Der Nutzer hat am 27.12.2026 entschieden, dass diese Beiträge ohne Vorlage erscheinen. Für alle anderen Beiträge gilt weiter die Freigabe vor dem Push.
+
+1. Aufgaben abgleichen, Zahlen und Diagramm berechnen.
+2. Material sammeln: nur Projekte aus `ALLOWED`, ohne Treffer der privaten Sperrliste.
+3. Das Modell schreibt einzelne Punkte (`references/auftrag-schreiben.md`), ohne Werkzeuge.
+4. Feste Muster streichen Uhrzeiten, Adressen, Pfade, Kennungen, Aufgabenzahlen und unbekannte Links.
+5. Ein zweiter Lauf des Modells prüft jeden Punkt gegen das Material (`references/auftrag-kontrolle.md`). Beanstandetes entfällt.
+6. Das Skript setzt den Beitrag zusammen, baut die Seite zur Probe, überträgt genau diesen Ordner und wartet, bis er online ist.
+
+Bleiben weniger als sechs Punkte übrig oder scheitert ein Schritt, erscheint nichts. Dann kommt eine Störungsmeldung und eine Aufgabe in Taskwarrior.
+
+```bash
+python3 .claude/skills/monatsrueckblick/scripts/automatik.py material 2026-12   # nur das Material ansehen
+python3 .claude/skills/monatsrueckblick/scripts/automatik.py probe 2026-12      # alles außer Veröffentlichen
+```
+
+- **Hinweis am Beitragsende:** `ai_notice: "auto"` im Frontmatter sagt, dass niemand den Text vorher geprüft hat. Nach einer Durchsicht durch den Nutzer die Zeile löschen, dann erscheint der übliche Hinweis.
+- **Protokoll je Lauf:** Material, Aufträge, Antworten und Gestrichenes unter `~/.local/state/monatsrueckblick/` auf dem Rechner, der den Lauf ausgeführt hat.
+- **Neues Projekt:** Die Meldung nennt Projekte, die nicht freigegeben sind. Sollen sie vorkommen, gehören sie in `ALLOWED`, private in `PRIVATE` in `rueckblick.py`.

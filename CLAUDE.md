@@ -110,6 +110,8 @@ Push auf `main` → GitHub Action baut SSH-Verbindung auf → triggert `build-hn
 
 Beiträge `rueckblick-<monat>-<jahr>` entstehen mit dem Skill `monatsrueckblick`. Sein Skript schreibt `burndown.json` aus Taskwarrior in den Ordner des Beitrags, der Shortcode `burndown` zeichnet daraus das Diagramm in den Farben des Themes. Private Projekte sind im Skript ausgeschlossen.
 
+Am 1. jedes Monats erledigt das `automatik.py` aus demselben Skill auf dem Heimserver und veröffentlicht ohne Vorlage. Das ist die einzige Ausnahme von der Regel, dass ein Beitrag vor dem Push vorgelegt wird. Solche Beiträge tragen `ai_notice: "auto"`.
+
 ### Aufträge an eine KI
 
 Beiträge mit Nachbau-Teil („Mit einer KI nachbauen“) haben immer denselben Aufbau: Was man braucht, Der Auftrag, Die Reihenfolge, Fehler, Prüfliste, Was es nicht kann. Der Auftrag steht in einem Codeblock vom Typ `prompt`, einen Kopierknopf bekommen nur der und Dateien, die der Shortcode `source` einbindet. Jeder Punkt steht in einer Zeile, ohne feste Umbrüche. Die Aufträge sind neutral formuliert und enthalten den Satz, dass sie abgeleitet und nicht am Stück erprobt sind.
@@ -127,7 +129,7 @@ Beiträge mit Nachbau-Teil („Mit einer KI nachbauen“) haben immer denselben 
   gelassen (korrigiert am 11.08.2026)
 - **Veröffentlichen ist der Push:** Ein Push auf `main` triggert den Deploy und stellt den
   Text ins Netz. Ein fertiger Beitrag wird deshalb nicht ungefragt gepusht, sondern dem
-  Autor vorgelegt
+  Autor vorgelegt. Einzige Ausnahme ist der automatische Monatsrückblick
 
 
 ## Projektdokumentation

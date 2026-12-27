@@ -7,7 +7,7 @@
     <aside class="side">{{ with .GetTerms "series" }}{{ with index . 0 }}{{ if gt (len .Pages) 1 }}<nav class="series" aria-label="Beiträge zum selben Projekt"><h2><a href="{{ .RelPermalink }}">Reihe {{ .LinkTitle }}</a></h2><ul>{{ range .Pages.ByDate }}<li>{{ if eq .RelPermalink $.RelPermalink }}<span aria-current="page">{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ partial "line.html" . }}</li>{{ end }}</ul></nav>{{ end }}{{ end }}{{ end }}
     {{ if gt (len .Fragments.Headings) 0 }}<nav class="toc" aria-label="Inhalt"><h2>Inhalt</h2>{{ .TableOfContents }}</nav>{{ end }}</aside>
     <div class="prose">{{ .Content }}
-      {{ if .Params.ai_notice }}<aside class="note"><p><strong>Mit KI erstellt, persönlich geprüft.</strong> Dieser Beitrag wurde mit KI-Unterstützung erstellt und von mir persönlich redaktionell geprüft, überarbeitet und freigegeben, bevor er erschienen ist.</p></aside>{{ end }}
+      {{ if eq .Params.ai_notice "auto" }}<aside class="note"><p><strong>Automatisch mit KI erstellt.</strong> Dieser Beitrag wurde automatisch von einer KI aus meiner Aufgabenliste erstellt und vorher nicht redaktionell geprüft.</p></aside>{{ else if .Params.ai_notice }}<aside class="note"><p><strong>Mit KI erstellt, persönlich geprüft.</strong> Dieser Beitrag wurde mit KI-Unterstützung erstellt und von mir persönlich redaktionell geprüft, überarbeitet und freigegeben, bevor er erschienen ist.</p></aside>{{ end }}
       {{ with .GetTerms "tags" }}<p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>{{ end }}
     </div>
   </div>

@@ -77,7 +77,7 @@ Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht
 
 **Quelltext aus einer Datei:** `{{< source "datei.ts" "angezeigter/pfad.ts" >}}` zeigt eine Datei aus dem Ordner des Beitrags mit Kopierknopf. `.ts`-Dateien zählen dann nicht zur Lesezeit.
 
-**Monatsrückblick:** Der Skill `monatsrueckblick` holt die erledigten Aufgaben aus Taskwarrior und schreibt daraus einen Beitrag. Das Diagramm darin kommt vom Shortcode `{{< burndown >}}Bildunterschrift{{< /burndown >}}`, der `burndown.json` aus dem Ordner des Beitrags liest.
+**Monatsrückblick:** Der Skill `monatsrueckblick` holt die erledigten Aufgaben aus Taskwarrior und schreibt daraus einen Beitrag. Das Diagramm darin kommt vom Shortcode `{{< burndown >}}Bildunterschrift{{< /burndown >}}`, der `burndown.json` aus dem Ordner des Beitrags liest. Am 1. jedes Monats läuft das ohne Zutun: `scripts/automatik.py` im selben Skill schreibt, prüft und veröffentlicht den Vormonat.
 
 **Cover:** Der Kopf eines Beitrags zeigt immer das Zimmer. Ein Cover aus `featured_image` erscheint in den Listen und muss zusätzlich im Text stehen. Ohne Cover nimmt die Liste das erste Bild im Text, sonst einen Ausschnitt des Zimmers.
 
