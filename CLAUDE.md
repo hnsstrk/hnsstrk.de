@@ -104,7 +104,7 @@ Push auf `main` → GitHub Action baut SSH-Verbindung auf → triggert `build-hn
 
 ### Aufträge an eine KI
 
-Beiträge mit Nachbau-Teil („Mit einer KI nachbauen“) haben immer denselben Aufbau: Was man braucht, Der Auftrag, Die Reihenfolge, Fehler, Prüfliste, Was es nicht kann. Der Auftrag steht in einem Codeblock vom Typ `prompt`, nur der bekommt einen Kopierknopf. Jeder Punkt steht in einer Zeile, ohne feste Umbrüche. Die Aufträge sind neutral formuliert und enthalten den Satz, dass sie abgeleitet und nicht am Stück erprobt sind.
+Beiträge mit Nachbau-Teil („Mit einer KI nachbauen“) haben immer denselben Aufbau: Was man braucht, Der Auftrag, Die Reihenfolge, Fehler, Prüfliste, Was es nicht kann. Der Auftrag steht in einem Codeblock vom Typ `prompt`, einen Kopierknopf bekommen nur der und Dateien, die der Shortcode `source` einbindet. Jeder Punkt steht in einer Zeile, ohne feste Umbrüche. Die Aufträge sind neutral formuliert und enthalten den Satz, dass sie abgeleitet und nicht am Stück erprobt sind.
 
 
 ## Konventionen

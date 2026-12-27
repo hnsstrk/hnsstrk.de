@@ -75,6 +75,8 @@ Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht
 
 **Auftrag zum Kopieren:** Ein Codeblock vom Typ `prompt` bekommt einen Kopierknopf. Die Überschrift ist „Auftrag“, mit `` ```prompt {title="Regelblock"} `` eine andere. Andere Codeblöcke bleiben ohne Knopf.
 
+**Quelltext aus einer Datei:** `{{< source "datei.ts" "angezeigter/pfad.ts" >}}` zeigt eine Datei aus dem Ordner des Beitrags mit Kopierknopf. `.ts`-Dateien zählen dann nicht zur Lesezeit.
+
 **Cover:** Der Kopf eines Beitrags zeigt immer das Zimmer. Ein Cover aus `featured_image` erscheint in den Listen und muss zusätzlich im Text stehen. Ohne Cover nimmt die Liste das erste Bild im Text, sonst einen Ausschnitt des Zimmers.
 
 **Mit Claude Code schreiben:** Der Skill `blog-writer` unter `.claude/skills/` kennt Aufbau, Stil, Bilder und den Weg bis zur Veröffentlichung.

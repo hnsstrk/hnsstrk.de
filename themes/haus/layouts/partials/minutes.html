@@ -1,0 +1,4 @@
+{{- /* Lesezeit ohne die Dateien, die der Shortcode source einbindet */ -}}
+{{- $m := .ReadingTime -}}
+{{- if .HasShortcode "source" -}}{{- $m = div (add (partial "words.html" .) 212) 213 -}}{{- end -}}
+{{- return $m -}}

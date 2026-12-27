@@ -1,0 +1,4 @@
+{{- /* Wörter ohne die Dateien, die der Shortcode source einbindet */ -}}
+{{- $w := .WordCount -}}
+{{- if .HasShortcode "source" -}}{{- range .Resources.Match "*.ts" -}}{{- $w = sub $w (countwords .Content) -}}{{- end -}}{{- end -}}
+{{- return $w -}}

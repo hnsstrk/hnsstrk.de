@@ -1,0 +1,2 @@
+{{- $file := .Page.Resources.Get (.Get 0) -}}{{- if not $file }}{{ errorf "source: %q fehlt in %s" (.Get 0) .Page.File.Path }}{{ end -}}
+<div class="prompt source"><p class="prompt-head"><span>{{ .Get 1 | default (.Get 0) }}</span></p><pre tabindex="0"><code class="language-text">{{ $file.Content }}</code></pre></div>
