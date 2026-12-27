@@ -1,5 +1,5 @@
 <a href="{{ .Destination | safeURL }}"
   {{- with .Title }} title="{{ . }}"{{ end }}
-  {{- if strings.HasPrefix .Destination "http" }} rel="noopener noreferrer" target="_blank"{{ end }}>
+  {{- if strings.HasPrefix .Destination "http" }} rel="noopener noreferrer" target="_blank"{{ else if strings.HasSuffix .Destination ".ts" }} download{{ end }}>
   {{- .Text | safeHTML -}}
 </a>{{- /* kein Zeilenumbruch nach dem Link */ -}}
