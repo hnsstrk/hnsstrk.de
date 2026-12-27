@@ -151,6 +151,6 @@ Die Rechnung zeigt, was die Regel erkennt. Ob auf eine Drohung ein Angriff folgt
 
 ## Was noch offen ist
 
-Die Regeln sind entstanden, als Kuba und Oman schon bekannt waren. Dass sie dort anschlagen, beweist also nichts. Auf der Testseite stehen die beiden deshalb nicht, dort zählen nur Meldungen, die nach dem Einschalten kommen.
+Die Regeln sind entstanden, als Kuba und Oman schon bekannt waren. Dass sie dort anschlagen, beweist also nichts. Kuba steht auf der Testseite deshalb außer Wertung: mit Frist und Ergebnis, aber ohne mitzuzählen. Bei Oman war die Frist schon um.
 
 Nachsehen werde ich bei Kuba trotzdem. Vom 26. Dezember an gerechnet laufen die 49 Tage am 13. Februar ab.
