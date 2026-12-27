@@ -10,7 +10,7 @@ github: "https://github.com/hnsstrk/splitflap"
 featured_image: "splitflap-screenshot.png"
 aliases: ["/projects/splitflap/"]
 profile: true
-categories: ["Server und Netz"]
+categories: ["Schreiben und Aufgaben"]
 series: ["Splitflap"]
 ---
 

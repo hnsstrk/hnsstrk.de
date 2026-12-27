@@ -7,7 +7,7 @@ description: "Am 11.08. beschlossen, am 11.09. gestrichen: mein Obsidian-Vault s
 tags: ["obsidian", "open-knowledge-format", "wissensmanagement", "claude-code", "hermes-agent", "erfahrungsbericht"]
 featured_image: ""
 toc: true
-categories: ["Notizen und Aufgaben"]
+categories: ["Notizen und Wissen"]
 series: ["Obsidian"]
 status: "abgelegt"
 ---

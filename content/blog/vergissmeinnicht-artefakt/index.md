@@ -6,7 +6,7 @@ draft: false
 description: "An einem Nachmittag mit Claude Code ist Vergissmeinnicht ein Claude-Artefakt geworden: Man sagt, was zu tun ist, und jede Änderung lässt sich zurücknehmen."
 tags: ["vergissmeinnicht", "taskwarrior", "claude-code", "mcp", "ki", "build-log"]
 featured_image: ""
-categories: ["Notizen und Aufgaben"]
+categories: ["Schreiben und Aufgaben"]
 series: ["Vergissmeinnicht"]
 ---
 

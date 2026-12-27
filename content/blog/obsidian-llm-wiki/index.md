@@ -4,7 +4,7 @@ date: 2026-04-05
 draft: false
 description: "Wie sich mit Obsidian, Claude Code und spezialisierten Skills eine KI-gepflegte Wissensdatenbank aufbauen lässt — von der YouTube-Analyse-Pipeline über automatisierte Journalführung bis zur Trainingsauswertung"
 tags: ["Obsidian", "Claude Code", "KI", "Wissensmanagement", "LLM", "Automatisierung", "GTD", "Journal"]
-categories: ["Notizen und Aufgaben"]
+categories: ["Notizen und Wissen"]
 series: ["Obsidian"]
 ---
 

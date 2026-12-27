@@ -10,7 +10,7 @@ aliases: ["/projects/noctalia-custom-plugins/"]
 profile: true
 status: "abgelegt"
 draft: false
-categories: ["Notizen und Aufgaben"]
+categories: ["Schreiben und Aufgaben"]
 ---
 
 Plugin-Repository für Noctalia Shell, eine Desktop-Oberfläche auf Basis des Quickshell-Frameworks. Sie läuft auf einem Wayland-Compositor und ist selbst keiner. Das Repo enthält ein Plugin, weitere sind nicht mehr geplant.

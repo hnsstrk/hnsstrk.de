@@ -6,7 +6,7 @@ draft: false
 description: "Vergissmeinnicht gibt es jetzt auch für KDE Plasma: Taskwarrior mit nativer Oberfläche, KI-Schnelleingabe und friedlicher Koexistenz mit der CLI."
 tags: ["vergissmeinnicht", "kde-plasma", "taskwarrior", "rust", "kirigami", "claude-code"]
 featured_image: ""
-categories: ["Notizen und Aufgaben"]
+categories: ["Schreiben und Aufgaben"]
 series: ["Vergissmeinnicht"]
 ---
 

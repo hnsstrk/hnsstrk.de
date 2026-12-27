@@ -5,7 +5,7 @@ draft: false
 description: "Smart Connections, Karpathy KB oder lokales RAG: Welcher Ansatz zur semantischen Suche im Obsidian Vault passt — Vergleich mit Zahlen und offenen Fragen."
 tags: ["obsidian", "semantic-search", "embeddings", "ollama", "pkm", "rag", "wissensmanagement"]
 toc: true
-categories: ["Notizen und Aufgaben"]
+categories: ["Notizen und Wissen"]
 series: ["Obsidian"]
 ---
 

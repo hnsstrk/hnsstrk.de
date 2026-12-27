@@ -7,7 +7,7 @@ description: "Zwei Monate Vergissmeinnicht: Diktat unter KDE, ein Absturz unter 
 tags: ["vergissmeinnicht", "taskwarrior", "kde-plasma", "macos", "swiftui", "rust", "claude-code", "build-log"]
 toc: true
 featured_image: ""
-categories: ["Notizen und Aufgaben"]
+categories: ["Schreiben und Aufgaben"]
 series: ["Vergissmeinnicht"]
 ---
 

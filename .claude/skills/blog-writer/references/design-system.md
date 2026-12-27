@@ -6,7 +6,7 @@ Was ein Beitrag auf hnsstrk.de von selbst bekommt und was der Text dafür liefer
 
 | Angabe | Wirkung |
 |---|---|
-| erste Kategorie | Zimmer im Kopf, Farbe und Laden des Hauses in der Blogstraße |
+| Kategorie | Zimmer im Kopf, Farbe und Laden des Hauses in der Blogstraße |
 | Textlänge | Höhe des Hauses, von einem bis fünf Geschossen |
 | `date` | Platz in der Straße, im Archiv und im RSS-Feed |
 | `title`, `description` | Kopf des Beitrags, Listen, Suche, RSS |

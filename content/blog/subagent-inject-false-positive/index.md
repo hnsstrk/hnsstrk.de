@@ -5,7 +5,7 @@ draft: false
 description: "Fremde Texte können Anweisungen an eine KI enthalten. Wie man einen Agenten einrichtet, der solche Texte liest, ohne ihnen zu gehorchen – mit Auftrag und Regelblock zum Übernehmen."
 tags: ["claude-code", "agent", "subagent", "prompt-injection", "security", "hardening"]
 toc: true
-categories: ["Agenten"]
+categories: ["KI und Technik"]
 series: ["Pipeline härten"]
 ---
 

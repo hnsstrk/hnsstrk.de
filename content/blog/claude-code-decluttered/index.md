@@ -7,7 +7,7 @@ description: "Regeln, Skills und Protokolle sammeln sich an, und irgendwann wide
 tags: ["claude-code", "claude-md", "agents-md", "skills", "prompt-engineering", "aufräumen"]
 featured_image: ""
 toc: true
-categories: ["Agenten"]
+categories: ["KI und Technik"]
 ---
 
 Jedes Mal, wenn mein Assistent etwas falsch machte, habe ich eine Regel aufgeschrieben. Das hilft auch, nur hatte ich irgendwann so viele davon, dass sie sich gegenseitig widersprachen.

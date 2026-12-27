@@ -8,7 +8,7 @@ tags: ["hugo", "claude-code", "nano-banana", "webdesign", "animation", "bildgene
 toc: true
 featured_image: "haus.webp"
 featured_alt: "Startseite im Winter bei Nacht: ein aufgeschnittenes Miniaturhaus in einer verschneiten Berliner Straße, in jedem Zimmer brennt Licht."
-categories: ["Karten und Bilder", "Server und Netz"]
+categories: ["Schreiben und Aufgaben"]
 ---
 
 An der alten Seite, [der mit der Klapptafel](/blog/split-flap-landing-page/), haben mich vor allem die Schriftgrößen gestört, bei den Projekten und im Blog. Ihr fehlte das Feingefühl. Jetzt ist die Seite ein Haus. Man scrollt durch die Zimmer, und jedes Zimmer ist eine Kategorie des Blogs.
@@ -37,6 +37,8 @@ Die Zeit hat sich ungefähr so verteilt:
 Gut ein Drittel ging also für Fragen drauf, bevor überhaupt etwas gebaut wurde. Meine erste Idee war eine Seite, die sich beim Scrollen bewegt wie die Produktseiten von Apple. Claude hat dazu mehrere Entwürfe gezeichnet, darunter ein aufgeschnittenes Haus, in dem jedes Projekt ein Zimmer hat.
 
 Das Haus gefiel mir, die Zuordnung nicht. Projekte kommen und gehen, und ein Haus baut man nicht jedes Mal um. Kategorien bleiben. Deshalb gehören die Zimmer jetzt zu Kategorien: In der Eingangshalle geht es um Agenten, in der Druckerei um Nachrichten, im Keller um Server. Die sieben Projektseiten sind Blogbeiträge geworden. Zwei Zimmer stehen noch leer, falls ein Thema dazukommt.
+
+*Nachtrag vom 27. Dezember 2026: Die Zimmer sind neu verteilt. Agenten wohnen jetzt im Schaltraum, und in der Eingangshalle liegt das Neueste.*
 
 ## Was man sieht
 

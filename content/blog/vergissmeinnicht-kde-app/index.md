@@ -9,7 +9,7 @@ technologies: ["Kirigami 6", "QML", "Rust", "cxx-qt 0.9", "TaskChampion 3.x"]
 github: "https://github.com/hnsstrk/vergissmeinnicht-kde"
 aliases: ["/projects/vergissmeinnicht-kde/"]
 profile: true
-categories: ["Notizen und Aufgaben"]
+categories: ["Schreiben und Aufgaben"]
 series: ["Vergissmeinnicht"]
 ---
 

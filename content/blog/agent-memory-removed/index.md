@@ -7,7 +7,7 @@ description: "Dreieinhalb Wochen hatten meine Hermes-Agenten ein externes Gedäc
 tags: ["hermes-agent", "hindsight", "ki-agenten", "agenten-gedaechtnis", "erfahrungsbericht", "self-hosting"]
 featured_image: ""
 toc: true
-categories: ["Agenten"]
+categories: ["KI und Technik"]
 series: ["Hermes"]
 status: "abgelegt"
 ---

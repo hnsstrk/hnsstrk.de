@@ -4,7 +4,7 @@ date: 2026-04-09
 draft: false
 description: "Technischer Leitfaden für Mermaid im Blog: Diagrammtypen, Farben passend zur Seite, Wechsel zwischen hell und dunkel, Gantt-Konfiguration."
 tags: ["Mermaid", "Diagramme", "Hugo", "Dokumentation"]
-categories: ["Server und Netz"]
+categories: ["Schreiben und Aufgaben"]
 ---
 
 Mermaid ist eine textbasierte Diagrammsprache, mit der sich technische Zusammenhänge direkt in Markdown dokumentieren lassen. Für den Blog ist das besonders nützlich, weil Diagramme versionierbar bleiben, sich in Pull Requests prüfen lassen und im gleichen redaktionellen Workflow entstehen wie der restliche Inhalt.

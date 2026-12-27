@@ -7,7 +7,7 @@ description: "Mein Notizprogramm Denkzettel ist neu in Rust geschrieben und teil
 tags: ["denkzettel", "werkzeugkasten", "rust", "qt", "kde-plasma", "claude-code", "build-log"]
 featured_image: ""
 toc: true
-categories: ["Notizen und Aufgaben"]
+categories: ["Notizen und Wissen"]
 series: ["Denkzettel"]
 ---
 

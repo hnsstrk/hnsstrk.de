@@ -7,7 +7,7 @@ description: "Fünf Wochen Denkzettel: vier Versionen, Sprachnotizen und eine KI
 tags: ["denkzettel", "kde-plasma", "qt6", "claude-code", "agent-team", "whisper-cpp", "build-log"]
 toc: true
 featured_image: ""
-categories: ["Notizen und Aufgaben"]
+categories: ["Notizen und Wissen"]
 series: ["Denkzettel"]
 ---
 

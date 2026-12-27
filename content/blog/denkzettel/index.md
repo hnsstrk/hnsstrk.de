@@ -8,7 +8,7 @@ tags: ["C++", "Qt6", "KDE Plasma", "SQLite", "CMake"]
 technologies: ["C++", "Qt 6", "KDE Frameworks 6", "SQLite (FTS5)", "CMake"]
 aliases: ["/projects/denkzettel/"]
 profile: true
-categories: ["Notizen und Aufgaben"]
+categories: ["Notizen und Wissen"]
 series: ["Denkzettel"]
 ---
 

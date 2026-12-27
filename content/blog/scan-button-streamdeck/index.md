@@ -7,7 +7,7 @@ description: "Ein ScanSnap iX500 bekommt Tasten auf dem Stream Deck. Das Scannen
 tags: ["streamdeck", "linux", "scanner", "sane", "ocr", "automation", "erfahrungsbericht"]
 toc: true
 featured_image: ""
-categories: ["Tasten und Technik"]
+categories: ["KI und Technik"]
 series: ["Stream Deck"]
 ---
 

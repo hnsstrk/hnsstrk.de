@@ -5,7 +5,7 @@ date: 2026-12-27
 draft: false
 description: "Zwei erfundene Spielabende zeigen, ob eine KI aus einem Transkript eine lesbare Erzählung macht. Mit Foundry VTT ausprobiert, brauchbar auch ohne."
 tags: ["foundry-vtt", "rollenspiel", "questlog", "llm", "prompting", "erfahrungsbericht"]
-categories: ["Karten und Bilder", "Lernen und Spielen"]
+categories: ["Rollenspiel und Bilder"]
 featured_image: "pizzabote-1733.webp"
 ---
 

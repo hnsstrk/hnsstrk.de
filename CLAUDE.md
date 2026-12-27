@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Projektübersicht
 
 **Projektname:** hnsstrk.de
-**Beschreibung:** Persönliche Profilseite als begehbares Haus in einer Berliner Straße — jedes Zimmer steht für eine Kategorie des Blogs.
+**Beschreibung:** Persönliche Profilseite als begehbares Haus in einer Berliner Straße — acht Zimmer stehen für die Kategorien des Blogs.
 **Ziel:** Persönliche Online-Präsenz als Privatperson (KEIN berufliches Portfolio, KEIN Freelancer-Angebot)
 **Content:** Deutsch
 **Lizenz:** MIT (Code) + CC BY 4.0 (Content)
@@ -35,16 +35,20 @@ Der Archetype liegt in `archetypes/blog/index.md`. Projekte haben keinen eigenen
 | Feld | Pflicht | Zweck |
 |------|:-------:|-------|
 | `title`, `date`, `draft`, `description`, `tags` | ja | Grunddaten |
-| `categories` | ja | Zimmer des Hauses, die erste Kategorie zählt. Erlaubte Werte stehen in der README |
+| `categories` | ja | genau ein Zimmer des Hauses, siehe „Beiträge einsortieren“ |
 | `kurz` | nein | höchstens fünf Wörter, nur wenn der Titel allein rätselhaft ist |
 | `series` | nein | Projektname, verbindet Beiträge zum selben Projekt |
-| `status` | nein | `"abgelegt"` für beendete Projekte |
+| `status` | nein | `"abgelegt"` für beendete Projekte, der Beitrag bleibt in seinem Zimmer |
 | `profile`, `technologies`, `github` | nein | nur für Steckbriefe |
 | `featured_image` | nein | Vorschaubild für die Listen, muss zusätzlich im Text stehen: Der Kopf zeigt immer das Zimmer |
 
 **Slug-Konvention:** kebab-case (z.B. `mein-erster-beitrag`)
 
 **Wichtig:** `hugo new content blog/post/index.md` (mit `/index.md`) fällt auf `archetypes/default.md` zurück und erzeugt unvollständiges Frontmatter.
+
+### Beiträge einsortieren
+
+Jeden neuen Beitrag selbst einsortieren, nach `.claude/skills/blog-writer/references/kategorien.md`. Es zählt das Thema, nicht das Werkzeug. Zimmer und Grund dem Nutzer in einem Satz nennen. Fragen nur, wenn zwei Zimmer gleich gut passen. Das gilt auch, wenn ein Beitrag ohne den Skill `blog-writer` entsteht.
 
 
 ## Technologie

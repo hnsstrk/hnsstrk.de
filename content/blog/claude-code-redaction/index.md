@@ -5,7 +5,7 @@ date: 2026-12-27
 draft: false
 description: "Ein kleiner Mod für Claude Code schwärzt Schlüssel und Passwörter, bevor das Modell sie liest. Mit dem ganzen Code zum Kopieren."
 tags: ["claude-code", "sicherheit", "hook", "typescript", "datenschutz"]
-categories: ["Agenten"]
+categories: ["KI und Technik"]
 featured_image: "diener-schwaerzt.webp"
 ---
 

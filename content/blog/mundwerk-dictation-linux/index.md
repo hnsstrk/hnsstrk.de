@@ -7,7 +7,7 @@ description: "Ein eigenes Diktierprogramm für KDE Plasma: Taste drücken, sprec
 tags: ["mundwerk", "whisper-cpp", "kde-plasma", "rust", "ollama", "claude-code", "build-log"]
 featured_image: ""
 toc: true
-categories: ["Notizen und Aufgaben"]
+categories: ["Schreiben und Aufgaben"]
 series: ["Mundwerk"]
 ---
 

@@ -6,7 +6,7 @@ draft: false
 description: "Vier Wochen nach dem Kontext-Layout: drei Hauptseiten mit Luft, ein Update-Knopf, eine Nutzungsstatistik — und rotes Licht in den Kinderzimmern."
 tags: ["streamdeck", "linux", "kde-plasma", "claude-code", "automation", "follow-up"]
 featured_image: ""
-categories: ["Tasten und Technik"]
+categories: ["KI und Technik"]
 series: ["Stream Deck"]
 ---
 

@@ -7,7 +7,7 @@ description: "Ein Modul für Foundry VTT mit eigenem Ton und Bild, Aufnahme je P
 tags: ["foundry-vtt", "livekit", "rollenspiel", "speech-to-text", "self-hosting", "claude-code"]
 featured_image: ""
 toc: true
-categories: ["Lernen und Spielen", "Server und Netz"]
+categories: ["Rollenspiel und Bilder"]
 ---
 
 Nach einem Rollenspielabend weiß am nächsten Tag niemand mehr, wie der Wirt hieß. Ich baue deshalb an einem Modul für Foundry VTT, das den Abend aufnimmt und mitschreibt.

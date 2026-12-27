@@ -45,7 +45,7 @@ capitalizeListTitles = false  # Tags und Kategorien so anzeigen, wie sie im Beit
   lineNos = false
 
 # Taxonomies
-# Die erste Kategorie eines Beitrags bestimmt sein Zimmer im Haus,
+# Die Kategorie eines Beitrags bestimmt sein Zimmer im Haus,
 # die Zuordnung steht in themes/haus/data/rooms.toml.
 [taxonomies]
   tag = "tags"

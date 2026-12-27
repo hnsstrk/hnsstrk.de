@@ -9,7 +9,7 @@ technologies: ["Python", "PySide6", "MCP"]
 github: "https://github.com/hnsstrk/streamdeck-linux-gui-fork"
 aliases: ["/projects/streamdeck-linux-gui-fork/"]
 profile: true
-categories: ["Tasten und Technik"]
+categories: ["KI und Technik"]
 series: ["Stream Deck"]
 ---
 

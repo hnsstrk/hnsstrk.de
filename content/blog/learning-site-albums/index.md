@@ -6,6 +6,7 @@ draft: false
 description: "Die Lernseite für meine Töchter hat ein neues Layout: Jede Lektion bekommt ein Cover wie ein Musikalbum. Dazu ein Wörterbuch und Bilder im Gespräch."
 tags: ["webdesign", "svg", "catppuccin", "hermes-agent", "claude-code", "llm", "projekt"]
 categories: ["Lernen und Spielen"]
+series: ["Lernseite"]
 featured_image: "lektion.webp"
 ---
 

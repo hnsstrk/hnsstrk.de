@@ -6,7 +6,7 @@ draft: false
 description: "Was sich sonst noch getan hat: Vergissmeinnicht 0.3.0, achtundfünfzig neue Wallpaper, ein KI-Hinweis im Splitflap-Theme und ein gehärteter RSS-Leser."
 tags: ["vergissmeinnicht", "wallpapers", "splitflap", "fuckuprss", "projekte", "update"]
 featured_image: ""
-categories: ["Notizen und Aufgaben", "Karten und Bilder", "Server und Netz", "Nachrichten"]
+categories: ["Dies und das"]
 ---
 
 Nicht jedes Projekt bekommt einen eigenen Beitrag, wenn sich etwas tut — sonst bestünde dieser Blog nur noch aus Versionsnummern. Alle paar Monate lohnt aber ein Rundgang durch die Werkstatt.

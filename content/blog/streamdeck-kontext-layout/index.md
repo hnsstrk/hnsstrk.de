@@ -6,7 +6,7 @@ description: "Ein Stream Deck XL unter Linux als physische Oberfläche für Clau
 tags: ["streamdeck", "linux", "kde-plasma", "claude-code", "skill", "automation", "svg", "karpathy-principles"]
 toc: true
 featured_image: ""
-categories: ["Tasten und Technik"]
+categories: ["KI und Technik"]
 series: ["Stream Deck"]
 ---
 

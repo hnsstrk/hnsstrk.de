@@ -26,6 +26,7 @@ Vor jedem Schreibvorgang ALLE Referenzen lesen:
 | `formate.md` | Textformen mit Aufbau und Einstiegen, Aufbau des Nachbau-Teils |
 | `bilder.md` | Cover, Vorschaubild und Bilder im Text |
 | `frontmatter-referenz.md` | Frontmatter, Dateinamen, Schlagwörter |
+| `kategorien.md` | In welches Zimmer ein Beitrag gehört, mit Grenzfällen und Beispielen |
 | `design-system.md` | Was das Theme „Haus“ aus einem Beitrag macht, Bausteine, Mermaid |
 | `qualitaetskriterien.md` | Prüfliste |
 
@@ -77,13 +78,13 @@ Das Research-Briefing dient als Grundlage für den Entwurf.
 
 Jetzt den Artikel schreiben. Dabei:
 
-1. **Referenzen laden** — alle sechs Dateien lesen
+1. **Referenzen laden** — alle sieben Dateien lesen
 2. **Drei neuere Beiträge lesen** (`content/blog/*/index.md`) — Stil und Aufbau abgleichen, Überschneidungen und mögliche Verweise notieren
 3. **Datei anlegen**, immer ohne `/index.md` am Ende:
    ```bash
    hugo new content blog/<englischer-slug>
    ```
-4. **Frontmatter** nach `references/frontmatter-referenz.md`. Die erste Kategorie bestimmt das Zimmer im Kopf des Beitrags
+4. **Frontmatter** nach `references/frontmatter-referenz.md`. Die Kategorie nach `references/kategorien.md` selbst wählen: genau eine, sie bestimmt das Zimmer im Kopf des Beitrags
 5. **Aufbau** nach `references/formate.md`. Der Kopf zeigt schon Titel und Beschreibung, der erste Absatz wiederholt sie nicht
 6. **Stil**: Register Prosa des globalen Skills `schreibwerkstatt` + Sach-Regeln aus `references/schreibstil.md`. **Ist `schreibwerkstatt` nicht verfügbar, neutral-sachlich schreiben und das im Ergebnis vermerken** — siehe Callout in `references/schreibstil.md`
 7. **Bilder und Cover** nach `references/bilder.md`. Das Wichtigste: Ein Cover aus `featured_image` steht immer zusätzlich im Text, weil der Kopf nur das Zimmer zeigt
@@ -94,7 +95,7 @@ Jetzt den Artikel schreiben. Dabei:
    hugo -D -d "$(mktemp -d)"
    ```
 
-**Entwurf dem User zeigen** mit Zusammenfassung (Wortanzahl, Format, Zimmer, Cover) und den Bildern.
+**Entwurf dem User zeigen** mit Zusammenfassung (Wortanzahl, Format, Zimmer mit Begründung in einem Satz, Cover) und den Bildern.
 
 **STOPP** — auf Feedback warten.
 
@@ -138,11 +139,12 @@ Optional: erneute Qualitätsprüfung bei umfangreichen Änderungen.
 ### Modus 2: Bestehenden Artikel überarbeiten
 
 1. **Artikel lesen** — Datei aus `content/blog/` laden
-2. **Referenzen laden** — alle sechs Dateien
+2. **Referenzen laden** — alle sieben Dateien
 3. **User-Feedback** erfassen — was soll geändert werden?
 4. **Änderungen umsetzen** — unter Einhaltung aller Stilregeln. Überholte Aussagen berichtigen oder mit datiertem Nachtrag versehen, nicht stillschweigend umschreiben
 5. **Cover prüfen** — steht das Bild aus `featured_image` auch im Text?
-6. **Qualitätsprüfung** anbieten (optional)
+6. **Kategorie prüfen** nach `references/kategorien.md`, falls sich das Thema verschoben hat
+7. **Qualitätsprüfung** anbieten (optional)
 
 ---
 
@@ -163,7 +165,7 @@ Optional: erneute Qualitätsprüfung bei umfangreichen Änderungen.
 | Blog-Content | `content/blog/<slug>/index.md` |
 | Archetype | `archetypes/blog/index.md` |
 | Theme | „Haus“ unter `themes/haus/` |
-| Zimmer und Kategorien | `themes/haus/data/rooms.toml` |
+| Zimmer und Kategorien | `themes/haus/data/rooms.toml`, Regeln in `references/kategorien.md` |
 | Warnungen beim Bauen | `themes/haus/layouts/partials/check.html` |
 | Sprache | Deutsch |
 
@@ -186,7 +188,7 @@ Optional: erneute Qualitätsprüfung bei umfangreichen Änderungen.
 ### Technik
 - **draft: true** — bis der Nutzer die Veröffentlichung freigibt
 - **Dateinamen** — englisch, lowercase, Bindestriche, keine Umlaute
-- **Frontmatter** — vollständig gemäß Referenz, immer mit Kategorie
+- **Frontmatter** — vollständig gemäß Referenz, immer mit genau einer Kategorie
 - **Code-Blöcke** — immer mit Sprachangabe
 - **Page Bundles** — Blog-Posts als Ordner mit `index.md`, Bilder im gleichen Ordner
 - **Cover** — freiwillig; wenn gesetzt, steht es auch im Text (`references/bilder.md`)

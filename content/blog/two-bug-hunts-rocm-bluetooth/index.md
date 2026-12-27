@@ -7,7 +7,7 @@ description: "Ollama lädt nach einem Update kein Modell mehr, und eine Tastatur
 tags: ["fehlersuche", "ollama", "rocm", "cachyos", "bluetooth", "macos", "nuphy", "claude-code"]
 featured_image: ""
 toc: true
-categories: ["Tasten und Technik"]
+categories: ["KI und Technik"]
 ---
 
 Zwischen Oktober und Dezember gab es hier zwei Fehler, für die ich nichts konnte. Einmal stürzte nach einem Update jedes Sprachmodell ab, einmal verlor meine Tastatur immer wieder kurz die Verbindung.

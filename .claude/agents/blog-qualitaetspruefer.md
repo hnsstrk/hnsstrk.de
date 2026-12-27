@@ -128,7 +128,7 @@ Glob for `content/blog/*/index.md` and check:
 - [x] / [ ] Kein erzwungener Gag, Titel und Überschriften ohne Erklärung verständlich
 - [x] / [ ] Keine vagen Aussagen ohne Belege
 - [x] / [ ] Belege vorhanden
-- [x] / [ ] Frontmatter vollständig, Kategorie passt
+- [x] / [ ] Frontmatter vollständig, genau eine Kategorie, passend nach `.claude/skills/blog-writer/references/kategorien.md`
 - [x] / [ ] Cover steht auch im Text
 - [x] / [ ] Alle Bilder mit Alt-Text
 - [x] / [ ] Keine Uhrzeiten, keine Sicherheitsfehler, nichts Privates

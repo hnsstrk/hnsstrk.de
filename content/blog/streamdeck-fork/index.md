@@ -8,7 +8,7 @@ tags: ["streamdeck", "linux", "fork", "claude-code", "automation", "erfahrungsbe
 toc: true
 featured_image: "icons-vorher-nachher.webp"
 featured_alt: "Acht Tasten im Vergleich: oben die alten Icons in gemischten Stilen, unten die neuen im gemeinsamen Stil"
-categories: ["Tasten und Technik"]
+categories: ["KI und Technik"]
 series: ["Stream Deck"]
 ---
 

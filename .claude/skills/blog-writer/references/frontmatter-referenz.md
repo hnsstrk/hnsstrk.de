@@ -14,7 +14,7 @@ date: YYYY-MM-DD
 draft: true
 description: "Ein bis zwei Sätze, höchstens 160 Zeichen"
 tags: ["tag1", "tag2", "tag3"]
-categories: ["Agenten"]
+categories: ["KI und Technik"]
 featured_image: "bild.webp"
 ---
 ```
@@ -30,10 +30,10 @@ featured_image: "bild.webp"
 | `draft` | Ja | Entwurfsstatus | `true`, bis der Nutzer die Veröffentlichung freigibt |
 | `description` | Ja | Beschreibung im Kopf des Beitrags, in Listen, Suche und RSS | Höchstens 160 Zeichen, sagt schlicht, worum es geht |
 | `tags` | Ja | Taxonomie-Tags | Array, lowercase, Bindestriche für Mehrwort-Tags, 3–8 Stück |
-| `categories` | Ja | Zimmer des Hauses, die erste zählt | `Agenten`, `Nachrichten`, `Notizen und Aufgaben`, `Karten und Bilder`, `Tasten und Technik`, `Server und Netz`, `Lernen und Spielen`. Ohne Kategorie erscheint der Beitrag nicht im Blog |
+| `categories` | Ja | Zimmer des Hauses | Genau eine, gewählt nach `kategorien.md`. Ohne Kategorie erscheint der Beitrag nicht im Blog |
 | `kurz` | Nein | Erklärung zu rätselhaften Titeln | Höchstens fünf Wörter, etwa `Notizzettel für KDE Plasma` zu „Zettelwirtschaft“ |
 | `series` | Nein | Projektname | Verbindet Beiträge zum selben Projekt, exakt gleich schreiben |
-| `status` | Nein | Stand des Projekts | `"abgelegt"` für beendete Projekte |
+| `status` | Nein | Stand des Projekts | `"abgelegt"` für beendete Projekte, der Beitrag bleibt in seinem Zimmer |
 | `profile`, `technologies`, `github` | Nein | Steckbrief eines Projekts | Nur für Steckbriefe, siehe `formate.md` |
 | `featured_image` | Nein | Vorschaubild für Listen und geteilte Links | Datei im Ordner des Beitrags. **Muss zusätzlich im Text stehen**, weil der Kopf nur das Zimmer zeigt. Regeln in `bilder.md` |
 

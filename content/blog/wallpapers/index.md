@@ -10,7 +10,7 @@ featured_image: "beispiel-16x9-light-sleek.png"
 aliases: ["/projects/wallpapers/"]
 profile: true
 draft: false
-categories: ["Karten und Bilder"]
+categories: ["Rollenspiel und Bilder"]
 ---
 
 **[Midjourney](https://www.midjourney.com/@hnsstrk) · ElevenLabs · CC BY 4.0 · Stand August 2026**

@@ -10,7 +10,7 @@ github: "https://github.com/hnsstrk/Bandbreite"
 profile: true
 featured_image: "spectrum.webp"
 featured_alt: "Das elektromagnetische Spektrum als Skala von Radiowellen bis Gammastrahlung, darunter ein vergrößerter Ausschnitt mit den Frequenzbändern"
-categories: ["Lernen und Spielen"]
+categories: ["Dies und das"]
 series: ["Bandbreite"]
 ---
 

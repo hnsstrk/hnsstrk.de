@@ -6,7 +6,7 @@ draft: false
 description: "Denkzettel ist ein flüchtiges Scratchpad für KDE Plasma: erfassen mit einem Tastendruck, sortieren soll später eine KI — der Kopf bleibt frei."
 tags: ["denkzettel", "kde-plasma", "qt6", "claude-code", "agent-team", "quick-capture"]
 featured_image: ""
-categories: ["Notizen und Aufgaben"]
+categories: ["Notizen und Wissen"]
 series: ["Denkzettel"]
 ---
 

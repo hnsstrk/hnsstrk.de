@@ -7,7 +7,7 @@ description: "Zwei kleine Python-Skripte steuern einen LG-Fernseher und den Goog
 tags: ["lg-webos", "google-tv", "google-cast", "python", "heimnetz", "claude-code"]
 featured_image: ""
 toc: true
-categories: ["Tasten und Technik"]
+categories: ["KI und Technik"]
 ---
 
 Ein Fernseher von LG lässt sich aus dem eigenen Netz fernsteuern, und der Google TV Streamer daneben auch. Eine Smart-Home-Zentrale braucht es dafür nicht, zwei kleine Python-Skripte genügen.

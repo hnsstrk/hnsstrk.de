@@ -1,7 +1,7 @@
 # hnsstrk.de
 
 Persönliche Profilseite als begehbares Haus in einer Berliner Straße, gebaut mit [Hugo](https://gohugo.io/).
-Jedes Zimmer steht für eine Kategorie des Blogs.
+Acht Zimmer stehen für die Kategorien des Blogs, die Eingangshalle zeigt das Neueste.
 
 ## Technologie
 
@@ -42,7 +42,7 @@ Jahreszeit und Tageslicht folgen Berlin (`themes/haus/assets/js/berlin.js`). And
 Jeder Beitrag ist ein Haus. Hugo setzt es beim Bauen aus Dach, Geschossen und Laden zusammen:
 
 - **Höhe:** nach Wörtern, ein Obergeschoss bis 599, zwei bis 1.199, drei bis 1.999, vier bis 2.799, darüber fünf
-- **Haus:** nach der ersten Kategorie, Feld `house` in `rooms.toml`
+- **Haus:** nach der Kategorie, Feld `house` in `rooms.toml`
 - **Lage:** das Neueste links, je Monat eine Laterne mit Schild
 
 Die Teile liegen in `themes/haus/assets/street/`, je ein Bogen für Tag, Nacht, Schnee und Schnee bei Nacht. `python3 themes/haus/tools/bausatz.py <Vorlagen>` schneidet sie und baut daraus auch das Favicon. Danach immer `bash themes/haus/tools/fahrgaeste.sh <Ordner mit z-tram.jpg und f-tram.mp4>`: Es setzt die bewegten Fahrgäste in die Bahn. Ein Laden im Kaufhaus bewegt sich, sobald `house/laden-<shop>.mp4` und die Maske dazu vorliegen. Die Räder der Straßenbahn dreht `town.js` passend zur Strecke, die Bahn hält an einer Laterne und fährt dann zurück. Die Oberleitung besteht aus zwei Bildern: `mast-hinten.svg` steht hinter der Bahn, `oberleitung.svg` mit Fahrdraht, Querdraht und vorderem Mast davor.
@@ -67,11 +67,11 @@ hugo new content blog/mein-beitrag       # Blog-Post
 
 Der Archetype in `archetypes/blog/` liefert das Frontmatter. Projekte haben keinen eigenen Bereich mehr, ihr Steckbrief ist ein Blog-Beitrag mit `profile: true`. Immer **ohne** `/index.md` aufrufen.
 
-Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht in seinem Zimmer, im Wintergarten, in der Suche, im Archiv und im RSS-Feed. Drei Dinge sind zu beachten:
+Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht in seinem Zimmer, in der Eingangshalle, in der Suche, im Archiv und im RSS-Feed. Drei Dinge sind zu beachten:
 
-1. **Kategorie setzen.** Ohne Kategorie erscheint der Beitrag nicht im Blog.
+1. **Eine Kategorie setzen.** Ohne Kategorie erscheint der Beitrag nicht im Blog. Welche passt, steht in [kategorien.md](.claude/skills/blog-writer/references/kategorien.md).
 2. **Rätselhafter Titel?** Dann `kurz` ausfüllen, etwa `Notizzettel für KDE Plasma` zu „Zettelwirtschaft“.
-3. **Auf Warnungen achten.** `hugo` nennt beim Bauen jeden Beitrag, dem Kategorie, Beschreibung oder Bilddatei fehlt oder dessen Cover nicht im Text steht.
+3. **Auf Warnungen achten.** `hugo` nennt beim Bauen jeden Beitrag, dem Kategorie, Beschreibung oder Bilddatei fehlt, der mehrere Kategorien hat oder dessen Cover nicht im Text steht.
 
 **Auftrag zum Kopieren:** Ein Codeblock vom Typ `prompt` bekommt einen Kopierknopf. Die Überschrift ist „Auftrag“, mit `` ```prompt {title="Regelblock"} `` eine andere. Andere Codeblöcke bleiben ohne Knopf.
 
@@ -92,9 +92,9 @@ Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht
 | `description` | ja | Kurzbeschreibung |
 | `tags` | ja | drei bis acht Schlagwörter, klein geschrieben, mit Bindestrich (z.B. `"ki"`, `"hugo"`, `"claude-code"`) |
 | `featured_image` | nein | Dateiname des Vorschaubilds im Page Bundle. Es erscheint nur in den Listen, im Text muss es zusätzlich stehen |
-| `categories` | ja | Ein Zimmer des Hauses, die erste Kategorie zählt: `Agenten`, `Nachrichten`, `Notizen und Aufgaben`, `Karten und Bilder`, `Tasten und Technik`, `Server und Netz`, `Lernen und Spielen` |
+| `categories` | ja | Genau ein Zimmer des Hauses. Namen in `themes/haus/data/rooms.toml`, Regeln in [kategorien.md](.claude/skills/blog-writer/references/kategorien.md) |
 | `series` | nein | Projektname, verbindet Beiträge zum selben Projekt |
-| `status` | nein | `"abgelegt"` für beendete Projekte, sie stehen dann auf dem Dachboden und im Blog unter „Abgelegt“ |
+| `status` | nein | `"abgelegt"` für beendete Projekte, sie bleiben in ihrem Zimmer und stehen im Blog zusätzlich unter „Abgelegt“ |
 | `profile` | nein | `true` für den Steckbrief eines Projekts |
 | `technologies` | nein | Verwendete Technologien (Steckbrief) |
 | `github` | nein | Repository-URL, die Plattform wird automatisch erkannt |

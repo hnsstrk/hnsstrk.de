@@ -5,7 +5,7 @@ draft: false
 description: "Wie parallel zu einer persönlichen Website ein vollständiges Hugo-Theme entsteht — mit animierter Anzeigetafel, drei Farbvarianten, Blog-Sektion und Hugo Pipes."
 tags: ["Hugo", "Webdesign", "CSS", "JavaScript", "Theme-Entwicklung", "Open Source"]
 toc: true
-categories: ["Server und Netz"]
+categories: ["Schreiben und Aufgaben"]
 series: ["Splitflap"]
 status: "abgelegt"
 ---

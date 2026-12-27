@@ -8,7 +8,7 @@ tags: ["streamdeck", "linux", "fork", "mcp", "claude-code", "erfahrungsbericht"]
 toc: false
 featured_image: "klickzahlen.webp"
 featured_alt: "Dieselbe Stream-Deck-Seite zweimal: oben normal, unten mit einer gelben Klickzahl in der Ecke jeder Taste"
-categories: ["Tasten und Technik"]
+categories: ["KI und Technik"]
 series: ["Stream Deck"]
 ---
 

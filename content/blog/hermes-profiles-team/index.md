@@ -7,7 +7,7 @@ description: "Sechs Hermes-Profile mit eigener Persona: Haushofmeister, Amtsrat,
 tags: ["hermes-agent", "ki-agent", "persona", "kanban", "agent-team", "erfahrungsbericht"]
 featured_image: ""
 toc: true
-categories: ["Agenten"]
+categories: ["KI und Technik"]
 series: ["Hermes"]
 ---
 

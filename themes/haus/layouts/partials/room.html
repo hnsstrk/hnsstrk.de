@@ -1,4 +1,4 @@
-{{- /* Zimmer zu einer Seite: über die erste Kategorie */ -}}
+{{- /* Zimmer zu einer Seite: über die Kategorie */ -}}
 {{- $room := false -}}
 {{- $cat := "" -}}
 {{- if eq .Kind "term" }}{{ $cat = .Title }}{{ else }}{{ with .Params.categories }}{{ $cat = index . 0 }}{{ end }}{{ end -}}
