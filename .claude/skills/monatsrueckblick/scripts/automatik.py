@@ -8,8 +8,9 @@
 Läuft als Hermes-Cron auf dem Heimserver. Die Standardausgabe geht als Nachricht an den Nutzer,
 Einzelheiten jedes Laufs liegen unter ~/.local/state/monatsrueckblick/.
 
-Zahlen, Diagramm und Zusammenbau kommen aus diesem Skript, das Modell liefert nur einzelne Punkte.
-Was die Prüfung beanstandet, wird gestrichen. Bleibt zu wenig übrig, erscheint nichts.
+Zahlen, Diagramm, Themen und Zusammenbau kommen aus diesem Skript, das Modell schreibt nur die Punkte.
+Themen sind die Beiträge des Monats und die großen Vorhaben im Arbeitsprotokoll. Was die Prüfung
+beanstandet, wird einmal neu geschrieben. Bleibt zu wenig übrig, erscheint nichts.
 """
 import argparse
 import json
@@ -43,6 +44,9 @@ NEWSPAPER_POST = "self-checking-newspaper"
 EXAMPLES = ("rueckblick-november-2026", "rueckblick-august-2026")
 FIXED_TAGS = ["rückblick", "taskwarrior", "projekte"]
 MIN_POINTS = 6
+MIN_ENTRIES = 5        # ab so vielen Einträgen im Protokoll ist ein Vorhaben ein Thema
+NEWSPAPER_ROOM = "Nachrichten"
+NEWSPAPER_ENTRY = r"(Zeitung|news|Lage|Wochenblatt|ISW|Register)"
 
 # Gilt für jeden fertigen Textteil, unabhängig vom Urteil des Modells.
 FORBIDDEN_OUTPUT = [
@@ -53,6 +57,7 @@ FORBIDDEN_OUTPUT = [
     (r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", "Kennung"),
     (r"\b\d+\s+(der\s+|erledigten?\s+|offenen?\s+)*\w*[Aa]ufgaben\b", "Aufgabenzahl"),
     (r"<|\{\{|!\[", "Auszeichnung"),
+    (r"\b(nicht|un) ?belegt\b|\blaut (Protokoll|Material|Beitrag)", "Rede über Belege"),
 ]
 
 
@@ -82,7 +87,7 @@ def find_vault():
 
 
 def load_private_list(vault):
-    """Die Notiz hat drei Abschnitte: Sperrwörter und Ersetzungen als Codeblock, Zusatzregeln als Text."""
+    """Die Notiz hat vier Abschnitte: Sperrwörter, Ersetzungen und Themen als Codeblock, Zusatzregeln als Text."""
     path = vault / "Projekte/hnsstrk.de/Monatsrückblick Sperrliste.md"
     if not path.is_file():
         raise Abort("Die private Sperrliste im Vault fehlt.")
@@ -100,8 +105,22 @@ def load_private_list(vault):
     if len(words) < 10:
         raise Abort("Die private Sperrliste im Vault ist leer oder unlesbar.")
     swaps = [tuple(part.strip() for part in line.split("=", 1)) for line in block("Ersetzungen") if "=" in line]
+    topics, ignored = [], []
+    for line in block("Themen"):
+        label, _, names = line.partition("=")
+        names = [n.strip().lower() for n in names.split(",") if n.strip()]
+        label, _, room = (part.strip() for part in label.partition("|"))
+        if label == "ignorieren":
+            ignored += names
+        elif names and room:
+            topics.append({"label": label, "room": room, "names": names})
+        else:
+            raise Abort(f"In der Liste der Themen im Vault ist eine Zeile unvollständig: {line}")
+    if not topics:
+        raise Abort("Die Liste der Themen im Vault ist leer oder unlesbar.")
     try:
-        return re.compile("|".join(f"(?:{w})" for w in words), re.I), swaps, section("Zusatzregeln").strip()
+        return (re.compile("|".join(f"(?:{w})" for w in words), re.I), swaps, section("Zusatzregeln").strip(),
+                topics, ignored)
     except re.error as error:
         raise Abort(f"Die private Sperrliste enthält einen Fehler: {error}")
 
@@ -121,7 +140,12 @@ def make_cleaner(swaps):
     return clean
 
 
+def match_name(text, names):
+    return any(re.match(rf"{re.escape(name)}(?![\w])", text) for name in names)
+
+
 def read_journal(vault, start, end, blocked, clean):
+    """Einträge als (Vorhaben, Zeile). Das Vorhaben ist der Teil des Titels vor dem Doppelpunkt."""
     entries, held_back, last_day = [], 0, None
     for offset in range((end - start).days + 1):
         day = start + timedelta(offset)
@@ -131,7 +155,7 @@ def read_journal(vault, start, end, blocked, clean):
         last_day = day
         _, found, protocol = path.read_text(encoding="utf-8").partition("## Claude Code Protokoll")
         for entry in re.split(r"(?=^### )", protocol, flags=re.M)[1:] if found else []:
-            title = re.sub(r"^### [\d:]+\s*[—–-]\s*", "", entry.split("\n")[0])
+            title = re.sub(r"^### [\d:]+\s*(?:\([^)]*\)\s*)?[—–-]\s*", "", entry.split("\n")[0])
             summary = re.search(r"\*\*Zusammenfassung:\*\*(.*)", entry)
             status = re.search(r"\*\*Status:\*\*(.*)", entry)
             body = summary[1] if summary else ""
@@ -139,10 +163,9 @@ def read_journal(vault, start, end, blocked, clean):
                 held_back += 1
                 continue
             line = f"- [{day.day}.] {clean(title, 140)}"
-            if not re.match(r"(Zeitung|news|Lage|Wochenblatt)", title):
-                line += f": {clean(body, 330)}" if body else ""
-                line += f" (Status: {clean(status[1], 45)})" if status else ""
-            entries.append(line)
+            line += f": {clean(body, 330)}" if body else ""
+            line += f" (Status: {clean(status[1], 45)})" if status else ""
+            entries.append((title.partition(":")[0].strip().lower() if ":" in title else "", line))
     if last_day is None or (end - last_day).days > 3:
         raise Abort("Im Vault fehlen die letzten Tage des Monats. Läuft der Abgleich mit Google Drive?")
     return entries, held_back
@@ -151,18 +174,82 @@ def read_journal(vault, start, end, blocked, clean):
 def existing_posts():
     posts = {}
     for path in sorted(BLOG.glob("*/index.md")):
-        head = path.read_text(encoding="utf-8").split("\n---", 1)[0]
+        head, _, body = path.read_text(encoding="utf-8").partition("\n---")
         if path.parent.name.startswith("rueckblick-") or not re.search(r"^draft: *false", head, re.M):
             continue
 
         def field(name):
             hit = re.search(rf'^{name}: *"?(.*?)"?$', head, re.M)
             return hit[1] if hit else ""
-        posts[path.parent.name] = (field("title"), field("description"))
+
+        def items(name):
+            return re.findall(r'"([^"]+)"', field(name) + '"')
+        posts[path.parent.name] = {
+            "title": field("title"), "description": field("description"), "date": field("date")[:10],
+            "series": (items("series") or [""])[0], "room": (items("categories") or ["Dies und das"])[0],
+            "tags": [t.lower() for t in items("tags")], "body": body}
     return posts
 
 
-def collect(tasks, start, end, vault, blocked, clean, posts):
+def excerpt(body, start=2600, end=1400):
+    """Anfang und Schluss des Beitrags, ohne den Teil zum Nachbauen. Ergebnisse stehen oft erst am Ende."""
+    body = re.split(r"^#+ .*nachbauen.*$", body, maxsplit=1, flags=re.M | re.I)[0]
+    body = re.sub(r"```.*?```|\{\{[<%].*?[%>]\}\}|<!--.*?-->|!\[[^\]]*\]\([^)]*\)|<[^>]+>", " ", body, flags=re.S)
+    body = re.sub(r"\s+", " ", re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", body)).strip()
+    return body if len(body) <= start + end else f"{body[:start]} […] {body[-end:]}"
+
+
+def pick_topics(posts, journal, topics, ignored, start, end, blocked):
+    """Legt die Themen fest: erst die Beiträge des Monats, dann große Vorhaben ohne eigenen Beitrag."""
+    chosen, skipped = {}, []
+    for slug, post in sorted(posts.items(), key=lambda x: (x[1]["date"], x[0])):
+        if not str(start) <= post["date"] <= str(end):
+            continue
+        if blocked.search(post["title"] + " " + post["description"]):
+            skipped.append(post["title"])
+            continue
+        paper = post["room"] == NEWSPAPER_ROOM
+        key = post["series"] if post["series"] and not paper else slug
+        topic = chosen.setdefault(key, {"label": post["series"] if key != slug else post["title"],
+                                        "room": post["room"], "posts": [], "names": set()})
+        topic["posts"].append(slug)
+        topic["names"] |= {post["series"].lower(), *post["tags"], slug} - {""}
+    counts, unknown = Counter(), Counter()
+    for name, _ in journal:
+        if not name or re.match(NEWSPAPER_ENTRY, name, re.I) or match_name(name, ignored):
+            continue
+        entry = next((t for t in topics if match_name(name, t["names"])), None)
+        if entry:
+            counts[entry["label"]] += 1
+        else:
+            unknown[name] += 1
+    for entry in topics:
+        covered = [t for t in chosen.values() if t["posts"] and t["names"] & {entry["label"].lower(), *entry["names"]}]
+        for topic in covered:
+            topic.setdefault("entry", entry)
+        if not covered and counts[entry["label"]] >= MIN_ENTRIES:
+            chosen[entry["label"]] = {"label": entry["label"], "room": entry["room"], "posts": [], "entry": entry}
+    ordered = {f"T{i}": topic for i, topic in enumerate(chosen.values(), 1)}
+    return ordered, skipped, [f"{n} ({c})" for n, c in unknown.most_common() if c >= MIN_ENTRIES]
+
+
+def describe(key, topic, posts, journal, task_lines):
+    parts = [f'## {key}: {topic["label"]}']
+    for slug in topic["posts"]:
+        post = posts[slug]
+        parts.append(f'Beitrag dazu: [{post["title"]}](/blog/{slug}/). {post["description"]}\nAuszug: {excerpt(post["body"])}')
+    if "entry" in topic:
+        names = topic["entry"]["names"]
+        lines = [line for name, line in journal if name and match_name(name, names)]
+        lines += [line for text, line in task_lines if any(re.search(rf"(?<!\w){re.escape(n)}(?!\w)", text) for n in names)]
+        # Ohne eigenen Beitrag ist das Protokoll die einzige Quelle, sonst nur Ergänzung
+        limit = 25 if topic["posts"] else 90
+        parts.append("Aus dem Arbeitsprotokoll:\n" + "\n".join(lines[-limit:]))
+    return "\n".join(parts)
+
+
+def collect(tasks, start, end, vault, private, clean, posts):
+    blocked, _, _, names, ignored = private
     finished = [t for t in tasks if t["status"] == "completed" and t["end"] and start <= t["end"] <= end]
     paper = [t for t in finished if rb.NEWSPAPER in t["project"]]
     other = [t for t in finished if rb.NEWSPAPER not in t["project"]]
@@ -186,18 +273,24 @@ def collect(tasks, start, end, vault, blocked, clean, posts):
         f'- Offen: {facts["before"]} vor dem Monat, {facts["after"]} am Ende, höchstens {facts["peak"][0]} am {rb.day_label(facts["peak"][1])}',
         f'- Erledigt: {total["done"]}, neu: {total["new"]}, gestrichen: {total["dropped"]}',
         f'- Stärkster Tag: {rb.day_label(top_day)} mit {top} erledigten Aufgaben, davon {paper_day[top_day]} für die Zeitung',
-        f'- Tage ohne eine erledigte Aufgabe: {facts["quiet"]}',
-        f'- Gewünschte Anzahl der Punkte: {"18 bis 24" if total["done"] >= 100 else "9 bis 14"}']
+        f'- Tage ohne eine erledigte Aufgabe: {facts["quiet"]}']
     journal, held_back = read_journal(vault, start, end, blocked, clean)
-    parts = ["# Fakten zu den Zahlen\n", *fact_lines,
-             "\n# Erledigte Aufgaben ohne Zeitung\n",
-             *[line(t, 400) for t in sorted(other, key=lambda t: t["project"])
-               if allowed(t) and not blocked.search(t["text"])],
-             "\n# Erledigte Aufgaben der Zeitung\n",
-             *[line(t, 160) for t in paper if not blocked.search(t["text"])],
-             "\n# Arbeitsprotokoll des Monats\n", *journal]
-    unknown = sorted({t["project"] for t in other if t["project"] and not allowed(t)})
-    return "\n".join(parts) + "\n", facts, unknown, held_back
+    topics, skipped, unknown = pick_topics(posts, journal, names, ignored, start, end, blocked)
+    task_lines = [((t["project"] + " " + t["text"]).lower(), line(t, 400)) for t in other
+                  if allowed(t) and not blocked.search(t["text"])]
+    paper_lines = [line(t, 160) for t in paper if not blocked.search(t["text"])]
+    paper_lines += [text for name, text in journal if re.match(NEWSPAPER_ENTRY, name, re.I)]
+    material = {
+        "facts": "# Fakten zu den Zahlen\n\n" + "\n".join(fact_lines),
+        "topics": {key: describe(key, topic, posts, journal, task_lines) for key, topic in topics.items()},
+        "paper": "# Zeitung\n\n" + "\n".join(paper_lines) if paper else ""}
+    notes = {"held_back": held_back, "skipped": skipped, "unknown": unknown,
+             "projects": sorted({t["project"] for t in other if t["project"] and not allowed(t)})}
+    return material, topics, facts, notes
+
+
+def show(material):
+    return "\n\n".join([material["facts"], "# Themen", *material["topics"].values(), material["paper"]]) + "\n"
 
 
 # --- Modell ----------------------------------------------------------------------------------
@@ -238,63 +331,102 @@ def rule_break(text, posts, blocked, numbers_ok=False):
             continue
         if re.search(pattern, bare):
             return reason
-    return "Sperrwort" if blocked.search(bare) else None
+    hit = blocked.search(bare)
+    return f"Sperrwort „{hit[0]}“" if hit else None
 
 
-def write_parts(material, posts, blocked, extra, log):
-    refs = SKILL / "references"
-    rules = (refs / "inhalt.md").read_text(encoding="utf-8") + (f"\n## Weitere Regeln\n\n{extra}\n" if extra else "")
-    listing = "\n".join(f"- {slug} | {title} | {text[:150]}" for slug, (title, text) in posts.items())
-    examples = [BLOG / name / "index.md" for name in EXAMPLES]
-    prompt = "\n\n".join([
-        (refs / "auftrag-schreiben.md").read_text(encoding="utf-8"), rules,
-        *[f"# Muster, nur für Ton und Auswahl\n\n{p.read_text(encoding='utf-8')}" for p in examples if p.is_file()],
-        "# Vorhandene Beiträge (Ordner | Titel | Beschreibung)\n\n" + listing, material])
-    draft = ask(prompt, "schreiben", log)
+def read_point(raw):
+    """Macht aus {"fett", "text"} eine Zeile, sonst ein leerer Text."""
+    if not isinstance(raw, dict):
+        return ""
+    bold, text = str(raw.get("fett", "")).strip(" *"), str(raw.get("text", "")).strip()
+    return f"**{bold}** {text}" if bold and text else ""
 
-    parts = {}
-    for key in ("einstieg", "description", "kurz"):
-        parts[key] = str(draft.get(key, "")).strip()
-    number, sections = 0, []
-    for section in draft.get("abschnitte", []):
-        points = []
-        for point in section.get("punkte", []):
-            bold, text = str(point.get("fett", "")).strip(" *"), str(point.get("text", "")).strip()
-            if bold and text:
-                number += 1
-                points.append(str(number))
-                parts[str(number)] = f"**{bold}** {text}"
-        sections.append((str(section.get("titel", "")).strip(" #"), points))
 
-    dropped = {}
+def review(parts, posts, blocked, rules, sources, name, log):
+    """Feste Prüfung und Gegenlesen durch das Modell. Gibt {Teil: Grund} für alles Beanstandete zurück."""
+    faults = {}
     for key, text in parts.items():
-        reason = rule_break(text, posts, blocked, numbers_ok=key in ("einstieg", "description"))
-        if reason or not text:
-            dropped[key] = reason or "leer"
-    to_check = "\n".join(f"[{key}] {plain(text)}" for key, text in parts.items() if key not in dropped)
-    verdict = ask("\n\n".join([(refs / "auftrag-kontrolle.md").read_text(encoding="utf-8"), rules,
-                               "# Teile des Beitrags\n\n" + to_check,
-                               "# Veröffentlichte Beiträge (Ordner | Titel | Beschreibung)\n\n" + listing, material]), "kontrolle", log)
+        reason = "leer" if not text else rule_break(text, posts, blocked, numbers_ok=key in ("einstieg", "description"))
+        if reason:
+            faults[key] = reason
+    to_check = "\n".join(f"[{key}] {plain(text)}" for key, text in parts.items() if key not in faults)
+    if not to_check:
+        return faults
+    prompt = (SKILL / "references/auftrag-kontrolle.md").read_text(encoding="utf-8")
+    verdict = ask("\n\n".join([prompt, rules, "# Teile des Beitrags\n\n" + to_check, sources]), name, log)
     if not isinstance(verdict.get("streichen"), list):
         raise Abort("Die Prüfung hat kein verwertbares Ergebnis geliefert.")
     for item in verdict["streichen"]:
-        dropped[str(item.get("nr", "")).strip("[] ")] = f'{item.get("art", "")}: {item.get("grund", "")}'
-    (log / "gestrichen.json").write_text(json.dumps(
-        {k: [v, parts.get(k, "")] for k, v in dropped.items()}, ensure_ascii=False, indent=1), encoding="utf-8")
-    if set(dropped) - set(parts):
-        raise Abort("Die Prüfung hat Teile beanstandet, die es nicht gibt.")
+        key = str(item.get("nr", "")).strip("[] ")
+        if key not in parts:
+            raise Abort("Die Prüfung hat Teile beanstandet, die es nicht gibt.")
+        faults[key] = f'{item.get("art", "")}: {item.get("grund", "")}'
+    return faults
 
-    kept = [(title, [parts[p] for p in points if p not in dropped]) for title, points in sections
-            if title and not rule_break(title, posts, blocked)]
-    kept = [(title, points) for title, points in kept if points]
-    count = sum(len(points) for _, points in kept)
+
+def write_parts(material, topics, posts, private, log):
+    blocked, _, extra, _, _ = private
+    refs = SKILL / "references"
+    rules = (refs / "inhalt.md").read_text(encoding="utf-8") + (f"\n## Weitere Regeln\n\n{extra}\n" if extra else "")
+    listing = "# Vorhandene Beiträge (Ordner | Titel | Beschreibung)\n\n" + "\n".join(
+        f'- {slug} | {post["title"]} | {post["description"][:150]}' for slug, post in posts.items())
+    examples = [BLOG / name / "index.md" for name in EXAMPLES]
+    base = [(refs / "auftrag-schreiben.md").read_text(encoding="utf-8"), rules,
+            *[f"# Muster, nur für Ton und Länge der Punkte\n\n{p.read_text(encoding='utf-8')}" for p in examples if p.is_file()],
+            listing]
+    sources = show(material)
+    draft = ask("\n\n".join([*base, sources]), "schreiben", log)
+
+    def answers(reply, keys):
+        given = reply.get("punkte") if isinstance(reply.get("punkte"), dict) else {}
+        return {key: read_point(given.get(key)) for key in keys}
+    parts = {key: str(draft.get(key, "")).strip() for key in ("einstieg", "description", "kurz")}
+    parts.update(answers(draft, topics))
+    paper = draft.get("zeitung") if material["paper"] and isinstance(draft.get("zeitung"), list) else []
+    parts.update({f"Z{i}": read_point(raw) for i, raw in enumerate(paper[:4], 1)})
+    faults = review(parts, posts, blocked, rules, sources, "kontrolle", log)
+    history = {key: [reason, parts[key]] for key, reason in faults.items()}
+
+    # Ein Thema bekommt einen zweiten Versuch, freie Punkte der Zeitung nicht
+    again = [key for key in topics if key in faults]
+    if again:
+        some = {**material, "topics": {key: material["topics"][key] for key in again}, "paper": ""}
+        complaints = "# Neu zu schreiben\n\nSchreib nur diese Themen, der Rest ist fertig. Beanstandet wurde:\n\n" + "\n".join(
+            f"- {key}: {faults[key]}\n  Bisher: {parts[key] or 'fehlte'}" for key in again)
+        second = answers(ask("\n\n".join([*base, show(some), complaints]), "schreiben-2", log), again)
+        left = review(second, posts, blocked, rules, show(some), "kontrolle-2", log)
+        history.update({f"{key} (2)": [reason, second[key]] for key, reason in left.items()})
+        parts.update(second)
+        faults = {k: v for k, v in faults.items() if k not in again} | left
+    (log / "beanstandet.json").write_text(json.dumps(history, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    sections, lost, borrowed = {}, [], []
+    for key, topic in topics.items():
+        text, lead = parts[key], topic["posts"][-1] if topic["posts"] else None
+        if key in faults:
+            # Der Beitrag selbst ist geprüft und veröffentlicht, seine Beschreibung darf einspringen
+            text = lead and f'**[{posts[lead]["title"]}](/blog/{lead}/).** {posts[lead]["description"]}'
+            if not text or rule_break(text, posts, blocked):
+                lost.append(topic["label"])
+                continue
+            borrowed.append(topic["label"])
+        elif lead and not any(f"(/blog/{slug}/)" in text for slug in topic["posts"]):
+            text += f' Mehr dazu: [{posts[lead]["title"]}](/blog/{lead}/).'
+        sections.setdefault(topic["room"], []).append(text)
+    free = [parts[key] for key in parts if re.fullmatch(r"Z\d", key) and key not in faults]
+    news = sections.pop(NEWSPAPER_ROOM, []) + free
+    ordered = sorted(sections.items(), key=lambda x: -len(x[1]))
+    if news:
+        ordered.append(("Die Zeitung", news))
+    count = sum(len(points) for _, points in ordered)
     if count < MIN_POINTS:
         raise Abort(f"Nach der Prüfung sind nur {count} Punkte übrig, mindestens {MIN_POINTS} sollen es sein.")
     tags = [t.lower().strip() for t in map(str, draft.get("tags", []))
             if re.fullmatch(r"[\wäöüß-]{2,25}", t.strip(), re.I) and not blocked.search(t)]
     tags = [t for t in dict.fromkeys(tags) if t not in FIXED_TAGS]
-    texts = {k: parts[k] for k in ("einstieg", "description", "kurz") if k not in dropped}
-    return texts, tags[:3], kept, sum(k.isdigit() for k in dropped)
+    texts = {k: parts[k] for k in ("einstieg", "description", "kurz") if k not in faults}
+    return texts, tags[:3], ordered, lost, borrowed
 
 
 # --- Beitrag ---------------------------------------------------------------------------------
@@ -417,14 +549,15 @@ def main():
             return  # schon veröffentlicht, nichts zu melden
         last = min(end, date.today())
         vault = find_vault()
-        blocked, swaps, extra = load_private_list(vault)
+        private = load_private_list(vault)
         posts = existing_posts()
-        material, facts, unknown, held_back = collect(tasks, start, last, vault, blocked, make_cleaner(swaps), posts)
-        (log / "material.md").write_text(material, encoding="utf-8")
+        material, topics, facts, notes = collect(tasks, start, last, vault, private, make_cleaner(private[1]), posts)
+        (log / "material.md").write_text(show(material), encoding="utf-8")
         if args.befehl == "material":
-            print(material)
+            print(show(material))
+            print(json.dumps(notes, ensure_ascii=False, indent=1), file=sys.stderr)
             return
-        texts, tags, sections, struck = write_parts(material, posts, blocked, extra, log)
+        texts, tags, sections, lost, borrowed = write_parts(material, topics, posts, private, log)
         chart = rb.build_chart(tasks, start, end, False)
         if (BLOG / slug).exists():
             raise Abort("Den Ordner des Beitrags gibt es schon, er wird nicht überschrieben.")
@@ -439,9 +572,15 @@ def main():
         points = sum(len(p) for _, p in sections)
         print(f"{title} ist online:\n{SITE}/blog/{slug}/" if live else f"Probelauf bestanden, nichts veröffentlicht: {log / slug}")
         print(f'\n{facts["done"]} erledigt, {facts["new"]} neu, {facts["dropped"]} gestrichen, noch {facts["after"]} offen.')
-        print(f"{points} Punkte im Text, {struck} hat die Prüfung gestrichen, {held_back} Einträge im Protokoll waren gesperrt.")
-        if unknown:
-            print(f"Nicht erwähnt, weil nicht freigegeben: {', '.join(unknown)}.")
+        print(f"{points} Punkte im Text, {len(topics)} feste Themen.")
+        for text, names in (
+                ("Nur mit der Beschreibung des Beitrags dabei", borrowed),
+                ("Nach zwei Versuchen weggefallen", lost),
+                ("Beiträge, die wegen der Sperrliste fehlen", notes["skipped"]),
+                ("Viel im Protokoll, aber keinem Thema zugeordnet", notes["unknown"]),
+                ("Projekte ohne Freigabe", notes["projects"])):
+            if names:
+                print(f"{text}: {', '.join(names)}.")
     except (Abort, subprocess.SubprocessError, OSError, ValueError, KeyError) as error:
         reason = str(error) if isinstance(error, Abort) else f"Unerwarteter Fehler ({type(error).__name__})."
         (log / "fehler.txt").write_text(f"{type(error).__name__}: {error}\n", encoding="utf-8")

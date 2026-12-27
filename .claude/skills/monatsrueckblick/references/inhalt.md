@@ -5,6 +5,7 @@ Diese Regeln gelten für jeden Rückblick, von Hand oder automatisch. Der automa
 ## Darf hinein
 
 - Fertiges an eigenen Programmen, Webseiten, Rollenspiel, Notizen, KI-Agenten, Rechnern und Heimnetz.
+- Alles, was ein veröffentlichter Beitrag des Monats erzählt, so allgemein wie dort.
 - Verworfenes, Rückschläge, Abstürze und Fehldiagnosen, wenn sie so genannt werden.
 - Nur Belegtes. „Erledigt“ heißt oft nur „geprüft“, „verworfen“ oder „überholt“. Es zählt, was laut Anmerkung und Protokoll wirklich passiert ist.
 - Aufgaben mit Fragezeichen, „Beobachtung“, „erster Lauf“ oder „greift“ sind Kontrollen. Dann heißt es „geprüft“ oder „ausgewertet“, nie „eingeführt“ oder „umgebaut“.
@@ -17,4 +18,4 @@ Diese Regeln gelten für jeden Rückblick, von Hand oder automatisch. Der automa
 - **Uhrzeiten.** Datum oder Tageszeit genügt.
 - **Unfertiges**, das nur geplant, begonnen oder als Idee notiert ist.
 
-Im Zweifel bleibt ein Punkt draußen. Ein fehlender Punkt fällt niemandem auf, ein falscher oder privater schon.
+Im Zweifel bleibt ein Punkt draußen, wenn es keinen Beitrag dazu gibt. Ein fehlender Punkt fällt niemandem auf, ein falscher oder privater schon.

@@ -119,10 +119,12 @@ Bis Juni 2026 wurden fertige Aufgaben gelöscht statt abgehakt. Für diese Zeit 
 
 1. Aufgaben abgleichen, Zahlen und Diagramm berechnen.
 2. Material sammeln: nur Projekte aus `ALLOWED`, ohne Treffer der privaten Sperrliste.
-3. Das Modell schreibt einzelne Punkte (`references/auftrag-schreiben.md`), ohne Werkzeuge.
-4. Feste Muster streichen Uhrzeiten, Adressen, Pfade, Kennungen, Aufgabenzahlen und unbekannte Links.
-5. Ein zweiter Lauf des Modells prüft jeden Punkt gegen das Material (`references/auftrag-kontrolle.md`). Beanstandetes entfällt.
-6. Das Skript setzt den Beitrag zusammen, baut die Seite zur Probe, überträgt genau diesen Ordner und wartet, bis er online ist.
+3. Themen festlegen. Jeder Beitrag des Monats ist ein Thema, Beiträge einer Reihe zählen zusammen. Dazu kommen Vorhaben ohne Beitrag ab fünf Einträgen im Arbeitsprotokoll. Die Abschnitte heißen wie die Zimmer des Hauses.
+4. Das Modell schreibt je Thema einen Punkt (`references/auftrag-schreiben.md`), ohne Werkzeuge. Bei der Zeitung wählt es bis zu vier Punkte selbst.
+5. Feste Muster beanstanden Uhrzeiten, Adressen, Pfade, Kennungen, Aufgabenzahlen und unbekannte Links.
+6. Ein zweiter Lauf des Modells prüft jeden Punkt gegen das Material (`references/auftrag-kontrolle.md`).
+7. Beanstandete Themen schreibt das Modell einmal neu. Klappt es wieder nicht, steht dort die Beschreibung des Beitrags. Ohne Beitrag fällt das Thema weg, und die Meldung nennt es.
+8. Das Skript setzt den Beitrag zusammen, baut die Seite zur Probe, überträgt genau diesen Ordner und wartet, bis er online ist.
 
 Bleiben weniger als sechs Punkte übrig oder scheitert ein Schritt, erscheint nichts. Dann kommt eine Störungsmeldung und eine Aufgabe in Taskwarrior.
 
@@ -132,5 +134,6 @@ python3 .claude/skills/monatsrueckblick/scripts/automatik.py probe 2026-12      
 ```
 
 - **Hinweis am Beitragsende:** `ai_notice: "auto"` im Frontmatter sagt, dass niemand den Text vorher geprüft hat. Nach einer Durchsicht durch den Nutzer die Zeile löschen, dann erscheint der übliche Hinweis.
-- **Protokoll je Lauf:** Material, Aufträge, Antworten und Gestrichenes unter `~/.local/state/monatsrueckblick/` auf dem Rechner, der den Lauf ausgeführt hat.
+- **Protokoll je Lauf:** Material, Aufträge, Antworten und Beanstandetes unter `~/.local/state/monatsrueckblick/` auf dem Rechner, der den Lauf ausgeführt hat.
+- **Neues Vorhaben:** Die Zuordnung der Protokolltitel zu Thema und Zimmer steht in der privaten Sperrliste, Abschnitt „Themen“. Fehlt dort etwas mit vielen Einträgen, nennt es die Meldung.
 - **Neues Projekt:** Die Meldung nennt Projekte, die nicht freigegeben sind. Sollen sie vorkommen, gehören sie in `ALLOWED`, private in `PRIVATE` in `rueckblick.py`.
