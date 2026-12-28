@@ -59,7 +59,9 @@ Diese Webseite verwendet **keine Cookies** und **kein Tracking**. Es werden kein
 
 Es werden auch keine Inhalte von Dritten nachgeladen: Schriften, Skripte und Diagramme liegen auf demselben Server wie die Webseite. Beim Aufruf entsteht daher keine Verbindung zu externen Anbietern.
 
-Ob die Seite hell oder dunkel und in welcher Jahreszeit sie erscheint, berechnet Ihr Browser selbst aus Datum und Uhrzeit für Berlin. Ihr Standort wird dafür weder abgefragt noch übertragen.
+Ob die Seite hell oder dunkel und in welcher Jahreszeit sie erscheint, berechnet Ihr Browser selbst aus Datum und Uhrzeit für Bad Münstereifel. Ihr Standort wird dafür weder abgefragt noch übertragen.
+
+Die Startseite zeigt das aktuelle Wetter in Bad Münstereifel. Die Werte stammen von [Open-Meteo](https://open-meteo.com/) (Lizenz CC BY 4.0). Abgerufen werden sie allein vom Server dieser Webseite. Ihr Browser liest nur eine Datei von diesem Server und hat keinen Kontakt zu Open-Meteo.
 
 Wenn Sie oben rechts zwischen hellem und dunklem Design umschalten, wird Ihre Wahl im `sessionStorage` Ihres Browsers unter dem Schlüssel `haus-theme` abgelegt — gespeichert wird ausschließlich einer der beiden Werte `light` oder `dark`. Der Eintrag entsteht erst durch das Umschalten, verlässt Ihren Browser nicht und wird nicht an den Server übermittelt. Er verschwindet, sobald Sie den Tab schließen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Benutzerfreundlichkeit).
 

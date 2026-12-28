@@ -12,9 +12,9 @@ document.getElementById('lamp').addEventListener('click', () => {
   if (document.startViewTransition && !calm) document.startViewTransition(go); else go();
 });
 
-// Follow sunrise and sunset in Berlin while the page is open
+// Follow sunrise and sunset while the page is open
 setInterval(() => {
-  const at = window.berlin(); if (at.theme === root.dataset.theme && at.season === root.dataset.season) return;
+  const at = window.daylight(); if (at.theme === root.dataset.theme && at.season === root.dataset.season) return;
   root.dataset.theme = at.theme; root.dataset.season = at.season; dispatchEvent(new CustomEvent('themechange', { detail: at.theme }));
 }, 6e4);
 

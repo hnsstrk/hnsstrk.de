@@ -73,12 +73,14 @@ Das frühere Theme Splitflap hat ein eigenes Repository (`hnsstrk/splitflap`) un
 
 ### Hell, dunkel und Jahreszeit
 
-`berlin.js` läuft vor dem ersten Zeichnen im `<head>` und setzt zwei Attribute auf `<html>`:
+`daylight.js` läuft vor dem ersten Zeichnen im `<head>` und setzt zwei Attribute auf `<html>`:
 
-- `data-theme` – `light` oder `dark`, nach dem Sonnenstand in Berlin
+- `data-theme` – `light` oder `dark`, nach dem Sonnenstand in Bad Münstereifel
 - `data-season` – `fruehling`, `sommer`, `herbst` oder `winter`
 
 Die Lampe im Kopf überstimmt das Tageslicht bis zum Schließen des Tabs (`sessionStorage`, Schlüssel `haus-theme`) und feuert `themechange`. Wer daran etwas ändert, passt Abschnitt 6 in `content/privacy.md` mit an. Zum Testen: `?szene=herbst-nacht`.
+
+Die Startseite folgt zusätzlich dem Wetter in Bad Münstereifel (`deploy/wetter.py`, `house.js`), Einzelheiten in der README. Zum Testen: `&wetter=regen`.
 
 Alle Farben stehen als Custom Properties am Anfang von `main.css`, je ein Block für hell und dunkel.
 

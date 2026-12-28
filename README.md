@@ -31,11 +31,24 @@ Das frühere Theme [Splitflap](https://github.com/hnsstrk/splitflap) hat ein eig
 
 Zimmer, Texte und Kategorien stehen in `themes/haus/data/rooms.toml`. Die Zimmerbilder sind Ausschnitte des Hauses, `fit` nennt ihre Lage (links, oben, Vergrößerung). Haus, Zimmer und Straßen entstehen zusammen: `themes/haus/tools/schnitt.py` schneidet die Vorlagen, `bilder.py` macht sie scharf, `haus_bauen.py` setzt alles zusammen.
 
-Jedes Zimmer und jede Straße besteht in `themes/haus/assets/house/` aus drei Dateien: scharfes Standbild (`.webp`), Film (`.mp4`) und Maske (`-maske.webp`), die den Film nur an den bewegten Stellen zeigt. Nach einem neuen Rohfilm: `QUELLE=<Ordner> themes/haus/tools/schleife.sh <name>` schneidet die Schleife, `themes/haus/tools/masken.sh <name>` baut die Maske. Dreizehn Filme haben im Rohfilm Sprünge oder Fehler. Sie baut statt `schleife.sh` das Skript `QUELLE=<Ordner> python3 themes/haus/tools/glatt.py [name …]`, die Rezepte stehen am Anfang der Datei. Es braucht numpy, ffmpeg und einen Mac mit Apple-Chip. Danach `masken.sh`, für `laden-cafe`, `laden-post` und `laden-spiele` mit `QUELLE=<Ordner>` davor, weil diese Filme nicht mit dem ersten Bild des Rohfilms beginnen. Die Straßenfilme übernehmen die Bewegung der Zimmer, deshalb danach `schaerfen.sh` und `masken.sh` für alle acht Straßen. Rauch, Schnee, Blüten und Laub zeichnet `house.js`.
+Jedes Zimmer und jede Straße besteht in `themes/haus/assets/house/` aus drei Dateien: scharfes Standbild (`.webp`), Film (`.mp4`) und Maske (`-maske.webp`), die den Film nur an den bewegten Stellen zeigt. Nach einem neuen Rohfilm: `QUELLE=<Ordner> themes/haus/tools/schleife.sh <name>` schneidet die Schleife, `themes/haus/tools/masken.sh <name>` baut die Maske. Dreizehn Filme haben im Rohfilm Sprünge oder Fehler. Sie baut statt `schleife.sh` das Skript `QUELLE=<Ordner> python3 themes/haus/tools/glatt.py [name …]`, die Rezepte stehen am Anfang der Datei. Es braucht numpy, ffmpeg und einen Mac mit Apple-Chip. Danach `masken.sh`, für `laden-cafe`, `laden-post` und `laden-spiele` mit `QUELLE=<Ordner>` davor, weil diese Filme nicht mit dem ersten Bild des Rohfilms beginnen. Die Straßenfilme übernehmen die Bewegung der Zimmer, deshalb danach `schaerfen.sh` und `masken.sh` für alle acht Straßen. Rauch, Blüten und Laub zeichnet `house.js`.
 
 Eine Endung `-ich` am Zimmernamen heißt: dasselbe Zimmer mit dem Hausherrn am Platz. „Über mich“ nutzt das für `schaltraum-ich`, weil er im Haus selbst nur einmal vorkommen soll, in der Schreibstube.
 
-Jahreszeit und Tageslicht folgen Berlin (`themes/haus/assets/js/berlin.js`). Andere Fassungen zeigt `?szene=<jahreszeit>-<tag|nacht>`, etwa `?szene=herbst-nacht`. Jahreszeiten: `fruehling`, `sommer`, `herbst`, `winter`.
+Jahreszeit und Tageslicht folgen Bad Münstereifel (`themes/haus/assets/js/daylight.js`). Andere Fassungen zeigt `?szene=<jahreszeit>-<tag|nacht>`, etwa `?szene=herbst-nacht`. Jahreszeiten: `fruehling`, `sommer`, `herbst`, `winter`.
+
+### Wetter auf der Startseite
+
+Die Startseite zeigt das Wetter in Bad Münstereifel. `deploy/wetter.py` holt es auf dem Server von Open-Meteo und legt es als `wetter.json` ins Webverzeichnis, `house.js` liest nur diese Datei. Fehlt sie oder ist sie älter als drei Stunden, entscheidet allein die Jahreszeit. Cron-Eintrag unter `hans`:
+
+```
+*/5 * * * * python3 /home/hans/Repositories/hnsstrk.de/deploy/wetter.py
+```
+
+- **Straßenbild:** Ab einem Zentimeter Schnee gilt `winter`, sonst im Winter `kahl`. `kahl` leiht sich den Film des Herbsts.
+- **Himmel:** Sonne, Wolken, Sterne und Mond liegen als eigene Schicht hinter den Dächern. Ihre Maske `himmel.webp` baut `themes/haus/tools/himmel.sh`.
+- **Regen, Schnee, Nebel, Wind, Blitze:** zeichnet `house.js`.
+- **Testen:** `?szene=winter-tag&wetter=regen`. Möglich sind `sonne`, `heiter`, `wolken`, `sturm`, `nebel`, `niesel`, `regen`, `gewitter`, `schnee`.
 
 ### Straßen unter `/blog/` und `/links/`
 
