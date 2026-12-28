@@ -8,9 +8,15 @@ on:
 permissions:
   contents: read
 
+# Ein Lauf nach dem anderen. Der laufende wird nicht abgebrochen, sonst baut der Server ohne Aufsicht weiter.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       # Der Host-Schlüssel steht fest im Workflow, statt ihn per ssh-keyscan zu
       # holen. Das fail2ban des Servers zählt die Abbrüche des Keyscans als

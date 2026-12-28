@@ -10,14 +10,12 @@ Both are the unchanged Latin files of the Fontsource packages, version 6.0.0.
 | Component | License | Source |
 |---|---|---|
 | Monaspace Neon (font) | SIL Open Font License 1.1 | https://github.com/githubnext/monaspace |
-| Nerd Fonts (font patching) | MIT | https://github.com/ryanoasis/nerd-fonts |
 | Mermaid.js (minified) | MIT | https://github.com/mermaid-js/mermaid |
 
 ## Monaspace (SIL Open Font License 1.1)
 
-Applies to all `Monaspace * Var.woff2` files in `static/fonts/`. The Nerd Font
-variants (`Monaspace*NF-Regular.woff2`) are Monaspace fonts patched with the
-Nerd Fonts patcher; the base fonts remain under the OFL.
+Applies to `static/fonts/MonaspaceNeon-Var.woff2` (version 1.400), the variable
+web font as published by the project, only the file was renamed.
 
 Copyright (c) 2023, GitHub https://github.com/githubnext/monaspace
 with Reserved Font Name "Monaspace", including subfamilies: "Argon", "Neon", "Xenon", "Radon", and "Krypton"
@@ -142,12 +140,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-## Nerd Fonts (MIT)
-
-The `Monaspace*NF-Regular.woff2` files were patched with the Nerd Fonts patcher
-(MIT). The icon glyphs embedded by the patcher originate from various icon sets
-with their own free licenses; see https://github.com/ryanoasis/nerd-fonts#license
-for the complete list.

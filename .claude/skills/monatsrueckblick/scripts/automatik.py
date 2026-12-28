@@ -457,7 +457,7 @@ def compose(start, end, facts, texts, tags, sections, posts):
              f"description: {json.dumps(description, ensure_ascii=False)}",
              f"tags: {json.dumps([*FIXED_TAGS, *tags], ensure_ascii=False)}",
              'featured_image: ""', 'categories: ["Dies und das"]', 'series: ["Monatsrückblick"]']
-    body = [intro, "<!--more-->",
+    body = [intro,
             f'{{{{< burndown >}}}}{facts["done"]} Aufgaben erledigt, {amount(facts["dropped"], "gestrichen")}, '
             f'{amount(facts["new"], "neue")}. Die meisten am {top}.{{{{< /burndown >}}}}',
             "Private Aufgaben zähle ich nicht mit. Kleine Wartungsarbeiten fehlen in den Listen."]

@@ -1,5 +1,5 @@
 """Schneidet die Zimmer aus dem 4K-Haus. Ausgabe: r-<zimmer>.png als Vorlage, auftraege.json für bilder.py
-Aufruf im Projektordner: schnitt.py <Ordner mit haus.png>. Danach bilder.py dort laufen lassen, dann haus_bauen.py.
+Aufruf im Projektordner: schnitt.py <Ordner mit haus.png>. Danach bilder.py <Ordner>/auftraege.json, dann haus_bauen.py.
 Die Schreibstube nutzt als zweite Vorlage alt-schreibstube.png im selben Ordner."""
 import subprocess,json,sys,tomllib
 S=sys.argv[1].rstrip('/')+'/'

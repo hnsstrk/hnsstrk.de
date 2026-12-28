@@ -1,0 +1,7 @@
+{{- /* Beschreibung einer Seite für Suchmaschinen, Vorschau und RSS: Text des Zimmers, eigene Beschreibung, bei Schlagwörtern und Reihen die Zahl der Beiträge */ -}}
+{{- $text := .Description -}}
+{{- if eq .Kind "term" -}}
+  {{- $n := len .Pages -}}{{- $kind := index (dict "tags" "zum Schlagwort" "series" "der Reihe" "categories" "der Kategorie") .Data.Plural -}}
+  {{- with partial "room.html" . }}{{ $text = .text }}{{ else }}{{ $text = $text | default (printf "%d %s %s „%s“" $n (cond (eq $n 1) "Beitrag" "Beiträge") $kind .Title) }}{{ end -}}
+{{- end -}}
+{{- return (default site.Params.description $text) -}}

@@ -1,6 +1,6 @@
-# Hugo Funktionen — Kurzuebersicht (Top 30)
+# Hugo Funktionen — Kurzübersicht (Top 30)
 
-Fuer detaillierte Signaturen, Optionen und Beispiele: **context7** verwenden mit Library-ID `/gohugoio/hugodocs`.
+Für detaillierte Signaturen, Optionen und Beispiele: **context7** verwenden mit Library-ID `/gohugoio/hugodocs`.
 
 Beispiel-Queries:
 - "How to use collections.Where with operators"
@@ -13,12 +13,12 @@ Beispiel-Queries:
 
 | Funktion | Beschreibung | Beispiel |
 |----------|-------------|---------|
-| `strings.Contains` | Enthaelt Teilstring | `{{ strings.Contains "hugo" "ug" }}` → true |
-| `strings.HasPrefix` | Beginnt mit Praefix | `{{ strings.HasPrefix "hugo" "hu" }}` → true |
+| `strings.Contains` | Enthält Teilstring | `{{ strings.Contains "hugo" "ug" }}` → true |
+| `strings.HasPrefix` | Beginnt mit Präfix | `{{ strings.HasPrefix "hugo" "hu" }}` → true |
 | `strings.Replace` | Ersetzen | `{{ strings.Replace "hallo" "a" "e" }}` → "hello" |
 | `strings.FindRE` | Regex-Suche (Liste) | `{{ strings.FindRE "\\d+" "abc123" }}` → ["123"] |
-| `strings.Truncate` | Kuerzen mit Ellipsis | `{{ "Langer Text" \| truncate 10 }}` → "Langer ..." |
-| `strings.Title` | Erster Buchstabe gross | `{{ "hallo welt" \| strings.Title }}` → "Hallo Welt" |
+| `strings.Truncate` | Kürzen mit Ellipsis | `{{ "Langer Text" \| truncate 10 }}` → "Langer ..." |
+| `strings.Title` | Erster Buchstabe groß | `{{ "hallo welt" \| strings.Title }}` → "Hallo Welt" |
 | `split` | Aufteilen | `{{ split "a,b,c" "," }}` → ["a","b","c"] |
 
 ## collections
@@ -33,19 +33,19 @@ Beispiel-Queries:
 | `dict` | Dictionary erstellen | `{{ dict "key" "val" "key2" "val2" }}` |
 | `slice` | Slice erstellen | `{{ slice "a" "b" "c" }}` |
 | `in` | Enthalten in | `{{ in (slice "a" "b") "a" }}` → true |
-| `len` | Laenge | `{{ len .Pages }}` |
-| `merge` | Maps zusammenfuehren | `{{ merge $defaults $custom }}` |
+| `len` | Länge | `{{ len .Pages }}` |
+| `merge` | Maps zusammenführen | `{{ merge $defaults $custom }}` |
 
-### where-Operatoren (haeufigste)
+### where-Operatoren (häufigste)
 
 ```go-html-template
 {{ where .Pages "Section" "eq" "blog" }}          # Gleich (Standard)
 {{ where .Pages "Section" "ne" "blog" }}           # Nicht gleich
-{{ where .Pages "Weight" "gt" 10 }}                # Groesser als
+{{ where .Pages "Weight" "gt" 10 }}                # Größer als
 {{ where .Pages "Params.tags" "intersect" (slice "hugo" "web") }}
 ```
 
-Fuer alle Operatoren → context7: "where operators"
+Für alle Operatoren → context7: "where operators"
 
 ## compare
 
@@ -60,7 +60,7 @@ Fuer alle Operatoren → context7: "where operators"
 | Funktion | Beschreibung | Beispiel |
 |----------|-------------|---------|
 | `printf` | Formatierte Ausgabe | `{{ printf "Seite: %s" .Title }}` |
-| `warnf` | Warnung (Build laeuft) | `{{ warnf "Kein Bild: %s" .Title }}` |
+| `warnf` | Warnung (Build läuft) | `{{ warnf "Kein Bild: %s" .Title }}` |
 | `errorf` | Fehler (Build bricht ab) | `{{ errorf "Fehlt: %s" .Title }}` |
 
 ## transform
@@ -92,7 +92,7 @@ Fuer alle Operatoren → context7: "where operators"
 
 **Go-Referenz-Datum:** `Mon Jan 2 15:04:05 MST 2006`
 
-Haeufige Formate:
+Häufige Formate:
 
 | Format | Ausgabe |
 |--------|---------|
@@ -118,8 +118,8 @@ Haeufige Formate:
 ```
 site.Title  site.BaseURL  site.Language  site.Menus
 site.Taxonomies  site.Pages  site.RegularPages
-site.Params  site.Data  site.Home  site.MainSections
-site.IsServer  site.BuildDrafts  site.LastChange
+site.Params  hugo.Data  site.Home  site.MainSections
+site.Lastmod  hugo.IsServer
 ```
 
 ## hugo Object
@@ -132,4 +132,4 @@ site.IsServer  site.BuildDrafts  site.LastChange
 {{ hugo.Generator }}      # <meta>-Tag
 ```
 
-Fuer alles Weitere → context7 mit `/gohugoio/hugodocs`
+Für alles Weitere → context7 mit `/gohugoio/hugodocs`

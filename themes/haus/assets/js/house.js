@@ -1,4 +1,4 @@
-// Camera ride through the house. World units are pixels of haus.png (864 × 1152).
+// Camera ride through the house. World units are pixels of the house (864 × 1152).
 // Scrolling only picks a scene, the camera then always flies the whole way.
 const { calm, load, play, weather } = window.haus;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -18,6 +18,7 @@ let mouse = { x: 0, y: 0 }, drift = { x: 0, y: 0 };
 function measure() {
   // Not innerWidth: that includes the scrollbar, and the canvas would be squeezed against the street
   W = stage.clientWidth; H = stage.clientHeight;
+  // The same query as in main.css, there with .copy and .city: change both together
   small = matchMedia('(max-aspect-ratio:11/10),(max-width:820px) and (max-aspect-ratio:29/20)').matches; const right = PLATE.x + PLATE.w, bottom = PLATE.y + PLATE.h;
   box = { w: W, h: small ? H * .56 : H };
   if (small) {
@@ -131,7 +132,7 @@ function dress() {
   Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none' }); v.dataset.src = s.video; v.style.setProperty('--mask', `url(${s.mask})`);
   box.append(img, v, weather.heaven(2720, 640, 2210, 175, 1400));
   // The old street stays until the new one can be painted
-  img.decode().catch(() => {}).then(() => { if (scene !== name) return; city.replaceChildren(box); city.classList.add('ready'); if (!now) play(v); wake(); });
+  img.decode().catch(() => {}).then(() => { if (scene !== name) return; city.replaceChildren(box); if (!now) play(v); wake(); });
 }
 // What is in the air. Petals and leaves come from the trees, rain and snow from the sky, fireflies from the garden.
 // Trees and chimneys are given in pixels of the street picture.
@@ -172,7 +173,11 @@ function air(time) {
 const spark = document.createElement('canvas'); spark.width = spark.height = 64;
 { const g = spark.getContext('2d'), f = g.createRadialGradient(32, 32, 0, 32, 32, 32); f.addColorStop(0, '#fffbe0'); f.addColorStop(.2, 'rgba(255,220,110,.9)'); f.addColorStop(1, 'rgba(255,200,60,0)'); g.fillStyle = f; g.fillRect(0, 0, 64, 64); }
 let on = false, id = 0;
-const tick = time => { id = 0; frame(time); air(time); if (on && (!calm || flight)) wake(); };
+// In a room nothing moves but the film. The loop then rests until the mouse, a step or the weather wakes it.
+const tick = time => {
+  const flying = flight; id = 0; frame(time); air(time);
+  if (on && (flying || !calm && (cityShow || Math.abs(mouse.x - drift.x) + Math.abs(mouse.y - drift.y) > .001))) wake();
+};
 const wake = () => { if (!id) id = requestAnimationFrame(tick); };
 
 // Scrolling: every gesture leads to exactly one scene
@@ -242,7 +247,7 @@ const resized = () => {
 // A scrollbar that appears or vanishes changes the stage without a resize event
 addEventListener('resize', resized); new ResizeObserver(resized).observe(stage);
 addEventListener('themechange', () => { dress(); wake(); });
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse = { x: e.clientX / W - .5, y: e.clientY / H - .5 }; }, { passive: true });
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse = { x: e.clientX / W - .5, y: e.clientY / H - .5 }; if (on && !calm) wake(); } }, { passive: true });
 new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) { wake(); mark(); settle(); } else $$('.stage video').forEach(v => v.pause()); }).observe(tour);
 measure();
 // Wait a moment for the weather, so that the street is not painted twice

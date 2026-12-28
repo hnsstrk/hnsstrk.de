@@ -2,9 +2,9 @@
 
 ## Neues Template-System (v0.146.0+)
 
-Hugo v0.146.0 hat das Template-System grundlegend ueberarbeitet. Die wichtigste Aenderung: Templates liegen direkt in `layouts/`, nicht mehr in Unterverzeichnissen wie `_default/`.
+Hugo v0.146.0 hat das Template-System grundlegend überarbeitet. Die wichtigste Änderung: Templates liegen direkt in `layouts/`, nicht mehr in Unterverzeichnissen wie `_default/`.
 
-### Vollstaendige Migrationstabelle
+### Vollständige Migrationstabelle
 
 | Alt (vor v0.146.0) | Neu (ab v0.146.0) | Beschreibung |
 |---------------------|-------------------|--------------|
@@ -14,10 +14,10 @@ Hugo v0.146.0 hat das Template-System grundlegend ueberarbeitet. Die wichtigste 
 | `layouts/_default/list.html` | `layouts/section.html` | Sektionslisten |
 | `layouts/_default/taxonomy.html` | `layouts/taxonomy.html` | Taxonomie-Listen |
 | `layouts/_default/terms.html` | `layouts/term.html` | Term-Listen |
-| `layouts/partials/` | `layouts/_partials/` | Partials (Unterstrich-Praefix) |
-| `layouts/shortcodes/` | `layouts/_shortcodes/` | Shortcodes (Unterstrich-Praefix) |
+| `layouts/partials/` | `layouts/_partials/` | Partials (Unterstrich-Präfix) |
+| `layouts/shortcodes/` | `layouts/_shortcodes/` | Shortcodes (Unterstrich-Präfix) |
 | `layouts/_default/_markup/` | `layouts/_markup/` | Render Hooks |
-| `layouts/404.html` | `layouts/404.html` | Fehlerseite (unveraendert) |
+| `layouts/404.html` | `layouts/404.html` | Fehlerseite (unverändert) |
 
 ### Template-Identifikatoren
 
@@ -26,9 +26,9 @@ Jeder Seitentyp hat einen eindeutigen Identifikator:
 | Identifikator | Page Kind | Beschreibung |
 |---------------|-----------|--------------|
 | `home` | home | Startseite (`content/_index.md`) |
-| `page` | page | Einzelseite (regulaere Content-Datei) |
+| `page` | page | Einzelseite (reguläre Content-Datei) |
 | `section` | section | Sektionsliste (`content/blog/_index.md`) |
-| `taxonomy` | taxonomy | Taxonomie-Uebersicht (z.B. `/tags/`) |
+| `taxonomy` | taxonomy | Taxonomie-Übersicht (z.B. `/tags/`) |
 | `term` | term | Einzelner Term (z.B. `/tags/hugo/`) |
 
 ### Beispiel-Ordnerstruktur (neues System)
@@ -39,7 +39,7 @@ layouts/
 ├── home.html                # Startseite
 ├── page.html                # Standard-Einzelseite
 ├── section.html             # Standard-Sektionsliste
-├── taxonomy.html            # Taxonomie-Uebersicht
+├── taxonomy.html            # Taxonomie-Übersicht
 ├── term.html                # Einzelner Taxonomie-Term
 ├── 404.html                 # Fehlerseite
 ├── robots.txt               # robots.txt Template
@@ -72,20 +72,20 @@ layouts/
 
 ### Migration-Hinweise
 
-- Die alte Struktur wird weiterhin unterstuetzt (Mapping auf neue Pfade)
-- Themes koennen beide Strukturen verwenden
+- Die alte Struktur wird weiterhin unterstützt (Mapping auf neue Pfade)
+- Themes können beide Strukturen verwenden
 - Bei Konflikten hat das neue System Vorrang
-- `hugo config` zeigt die aufgeloeste Template-Zuordnung
+- `hugo config` zeigt die aufgelöste Template-Zuordnung
 
 ## Template-Typen im Detail
 
 ### Base Template (baseof.html)
 
-Das Basis-Template definiert die HTML-Grundstruktur. Alle anderen Templates erweitern es ueber `block`/`define`.
+Das Basis-Template definiert die HTML-Grundstruktur. Alle anderen Templates erweitern es über `block`/`define`.
 
 ```go-html-template
 <!DOCTYPE html>
-<html lang="{{ site.Language.LanguageCode }}">
+<html lang="{{ site.Language.Locale }}">
 <head>
   {{ partial "head.html" . }}
 </head>
@@ -119,7 +119,7 @@ Das Basis-Template definiert die HTML-Grundstruktur. Alle anderen Templates erwe
   <h1>{{ .Title }}</h1>
   {{ .Content }}
 
-  <h2>Neueste Beitraege</h2>
+  <h2>Neueste Beiträge</h2>
   {{ range first 5 site.RegularPages }}
     <article>
       <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
@@ -181,7 +181,7 @@ Das Basis-Template definiert die HTML-Grundstruktur. Alle anderen Templates erwe
   {{ range .Pages }}
     <div>
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      ({{ len .Pages }} Eintraege)
+      ({{ len .Pages }} Einträge)
     </div>
   {{ end }}
 {{ end }}
@@ -203,9 +203,9 @@ Das Basis-Template definiert die HTML-Grundstruktur. Alle anderen Templates erwe
 
 ## Template Lookup Order
 
-Hugo sucht Templates in einer definierten Reihenfolge. Die erste Uebereinstimmung gewinnt.
+Hugo sucht Templates in einer definierten Reihenfolge. Die erste Übereinstimmung gewinnt.
 
-### Prioritaet (absteigend)
+### Priorität (absteigend)
 
 1. **Layout** (aus Front Matter: `layout: "custom"`)
 2. **Type** (aus Front Matter oder Section-Name)
@@ -254,7 +254,7 @@ Wiederverwendbare Template-Fragmente.
 {{ partialCached "sidebar.html" . .Section }}  # Cache-Key: Section
 ```
 
-### Partial mit Rueckgabewert
+### Partial mit Rückgabewert
 
 ```go-html-template
 {{/* _partials/get-title.html */}}
@@ -322,7 +322,7 @@ Dies ist eine **Warnung**.
 - `{{%/* name */%}}` — Inhalt wird durch Markdown-Prozessor geschickt
 - `.Get 0`, `.Get 1` — Positionale Parameter
 - `.Get "name"` — Benannte Parameter
-- `.Inner` — Inhalt zwischen oeffnendem und schliessendem Tag
+- `.Inner` — Inhalt zwischen öffnendem und schließendem Tag
 - `.Page` — Zugriff auf die umgebende Seite
 
 ## Template-Syntax Vertiefung
@@ -376,7 +376,7 @@ Dies ist eine **Warnung**.
 {{ end }}
 
 {{ if and .IsPage (not .Draft) }}
-  Veroeffentlichte Seite
+  Veröffentlichte Seite
 {{ end }}
 
 {{ if or .IsHome .IsSection }}
@@ -395,7 +395,7 @@ Dies ist eine **Warnung**.
     {{/* . = author string */}}
     {{ . }}
 
-    {{/* Zurueck zum Root-Kontext */}}
+    {{/* Zurück zum Root-Kontext */}}
     {{ $.Title }}
   {{ end }}
 {{ end }}

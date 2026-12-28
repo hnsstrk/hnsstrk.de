@@ -1,6 +1,6 @@
 #!/bin/bash
 # Masken für die Filme: Nur wo sich etwas bewegt, scheint der Film über das scharfe Standbild.
-# Aufruf im Projektordner: masken.sh <name> …   Der Himmel der Straßen bleibt frei, den Rauch zeichnet house.js.
+# Aufruf im Projektordner: masken.sh <name> …   Der Himmel der Straßen bleibt frei, den Rauch zeichnet weather.js.
 # Beginnt ein Film nicht mit Bild 0 des Rohfilms, zeigt das Standbild eine andere Haltung. Dann QUELLE=<Ordner mit f-<name>.mp4> davorsetzen, sonst schaut am Rand die alte Haltung hervor.
 H=$PWD/themes/haus/assets/house; A=$(mktemp -d)
 for n in "$@"; do ( anfang=${QUELLE:-$H}/${QUELLE:+f-}$n.mp4
@@ -13,4 +13,4 @@ for n in "$@"; do ( anfang=${QUELLE:-$H}/${QUELLE:+f-}$n.mp4
     magick "$A/m.$n.png" -alpha off \( "$H/$n.webp" -alpha extract -alpha off -resize 640x360! -morphology Erode Disk:3 -blur 0x1.5 \) -compose Multiply -composite "$A/m.$n.png";; esac
   magick -size 640x360 xc:black \( "$A/m.$n.png" \) -alpha off -compose CopyOpacity -composite -quality 70 "$H/$n-maske.webp"
   echo "$n $(magick "$A/m.$n.png" -format '%[fx:round(100*mean)] %% bewegt' info:)" ) & done; wait
-[ -n "$UEBERSICHT" ] && magick montage "$A"/m.*.png -colorspace sRGB -tile 5x -geometry 380x214+2+2 "$UEBERSICHT"
+if [ -n "$UEBERSICHT" ]; then magick montage "$A"/m.*.png -colorspace sRGB -tile 5x -geometry 380x214+2+2 "$UEBERSICHT"; fi

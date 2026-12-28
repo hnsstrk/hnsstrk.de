@@ -36,7 +36,6 @@ Diese Website verwendet die folgenden Open-Source-Komponenten:
 | Source Sans 3 | SIL Open Font License 1.1 | [github.com/adobe-fonts/source-sans](https://github.com/adobe-fonts/source-sans/blob/release/LICENSE.md) |
 | Source Serif 4 | SIL Open Font License 1.1 | [github.com/adobe-fonts/source-serif](https://github.com/adobe-fonts/source-serif/blob/release/LICENSE.md) |
 | Monaspace | SIL Open Font License 1.1 | [github.com/githubnext/monaspace](https://github.com/githubnext/monaspace/blob/main/LICENSE) |
-| Nerd Fonts | MIT License | [github.com/ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts/blob/master/LICENSE) |
 | Mermaid.js | MIT License | [github.com/mermaid-js/mermaid](https://github.com/mermaid-js/mermaid/blob/develop/LICENSE) |
 
 ### Battlemaps

@@ -1,4 +1,5 @@
-"""Bilder über Nano Banana 3. Schlüssel kommt über stdin, wird nie ausgegeben. Aufruf: bilder.py auftraege.json"""
+"""Bilder über Nano Banana 3. Schlüssel kommt über stdin, wird nie ausgegeben. Aufruf: bilder.py <Ordner>/auftraege.json
+Vorlagen und fertige Bilder liegen im Ordner der Auftragsdatei."""
 import base64
 import json
 import pathlib
@@ -9,7 +10,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 KEY = sys.stdin.read().strip()
-HERE = pathlib.Path(__file__).resolve().parent
+JOBS = pathlib.Path(sys.argv[1]).resolve()
+HERE = JOBS.parent
 URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 MIME = {".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
 
@@ -44,7 +46,7 @@ def bild(job):
 
 if len(KEY) < 30:
     sys.exit("Kein Schlüssel erhalten")
-jobs = json.loads((HERE / sys.argv[1]).read_text(encoding="utf-8"))
+jobs = json.loads(JOBS.read_text(encoding="utf-8"))
 with ThreadPoolExecutor(7) as pool:
     for zeile in pool.map(bild, jobs):
         print(zeile)

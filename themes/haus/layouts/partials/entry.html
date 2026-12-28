@@ -1,5 +1,5 @@
 {{- $room := partial "room.html" . -}}{{- $img := partial "thumb.html" . -}}
-<article class="entry" data-cat="{{ with $room }}{{ .id }}{{ end }}" data-cats="{{ delimit (.Params.categories | default slice) "|" }}{{ if eq .Params.status "abgelegt" }}|Abgelegt{{ end }}" data-date="{{ .Date | time.Format ":date_long" }}" data-min="{{ (partial "minutes.html" .) }}" data-color="{{ with $room }}{{ .color }}{{ end }}" data-find="{{ lower (printf "%s %s %s %s %s" .Title .Description (.Params.kurz | default "") (delimit (.Params.tags | default slice) " ") (delimit (.Params.series | default slice) " ")) }}">
+<article class="entry" data-cats="{{ delimit (.Params.categories | default slice) "|" }}{{ if eq .Params.status "abgelegt" }}|Abgelegt{{ end }}" data-date="{{ .Date | time.Format ":date_long" }}" data-min="{{ (partial "minutes.html" .) }}" data-find="{{ lower (printf "%s %s %s %s %s" .Title .Description (.Params.kurz | default "") (delimit (.Params.tags | default slice) " ") (delimit (.Params.series | default slice) " ")) }}">
   <div class="entry-text">
     <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     <p class="meta">{{ with $room }}<span class="roof c{{ .color }}"></span>{{ .category }}, {{ end }}{{ partial "date.html" . }}</p>

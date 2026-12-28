@@ -59,7 +59,7 @@ min_version = "0.146.0"
 
 ```
 go.mod:
-module github.com/hnsstrk/hugo-theme-hnsstrk
+module github.com/user/hugo-theme-name
 
 go 1.21
 ```
@@ -68,7 +68,7 @@ Nutzer installieren dann:
 ```toml
 [module]
   [[module.imports]]
-    path = "github.com/hnsstrk/hugo-theme-hnsstrk"
+    path = "github.com/user/hugo-theme-name"
 ```
 
 ## Theme-Konfigurationsoptionen bereitstellen
@@ -78,17 +78,15 @@ Im Theme defaults setzen, die der Nutzer überschreiben kann:
 ```toml
 # theme.toml oder config/_default/params.toml
 [params]
-  defaultTheme = "light"      # light, mirage, dark
-  flipboardEnabled = true
-  flipboardMessages = []      # Nutzer kann eigene definieren
+  defaultTheme = "light"      # light, dark
+  searchEnabled = true
   showFooterCredits = true
   dateFormat = "2. January 2006"
 
 [params.fonts]
-  body = "Monaspace Argon"
-  heading = "Monaspace Neon"
-  code = "Monaspace Xenon"
-  display = "Monaspace Krypton"
+  body = "Source Serif 4"
+  heading = "Source Sans 3"
+  code = "Monaspace Neon"
 ```
 
 ## Partials für Theme-Nutzer anpassbar machen
@@ -99,8 +97,8 @@ Verwende Params für Konfigurierbarkeit:
   <link rel="stylesheet" href="{{ . }}">
 {{ end }}
 
-{{ if site.Params.flipboardEnabled | default true }}
-  <script src="{{ "js/main.js" | relURL }}" type="module"></script>
+{{ if site.Params.searchEnabled | default true }}
+  <script src="{{ "js/search.js" | relURL }}" type="module"></script>
 {{ end }}
 ```
 

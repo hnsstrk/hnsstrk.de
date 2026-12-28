@@ -12,6 +12,14 @@ BUILD_DIR="$(mktemp -d)"
 trap 'rm -rf "$BUILD_DIR"' EXIT
 
 cd "$REPO_DIR"
+# Immer nur ein Lauf, von der Abfrage bis zur Übertragung. Gesperrt wird der Ordner .git selbst,
+# so braucht es keine Sperrdatei und keine Schreibrechte. Ohne flock geht es ungesperrt weiter.
+if command -v flock >/dev/null; then
+  exec 9<.git
+  flock -w 300 9 || { echo "Ein anderer Lauf ist nach fünf Minuten noch nicht fertig"; exit 1; }
+else
+  echo "Hinweis: flock fehlt, der Lauf ist nicht gegen gleichzeitige Läufe gesperrt"
+fi
 git pull --ff-only origin main
 hugo --minify --gc --destination "$BUILD_DIR"
 

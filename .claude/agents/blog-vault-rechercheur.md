@@ -57,6 +57,7 @@ $VAULT_PATH/Notes/
 ```
 - Computer/AI/, Computer/Software/, Entwicklung/ etc.
 - Reference notes, error analyses, howtos, setup documentation
+- Also `$VAULT_PATH/Wissen/`: topic notes with the current state of knowledge
 
 ### 4. Claude Code documentation
 ```

@@ -8,9 +8,6 @@ categories:
       - title: "GitHub"
         url: "https://github.com/hnsstrk"
         description: "Meine öffentlichen Projekte und Repositories"
-        icon: "github"
-        featured: true
-        rss: true
 
   - name: "Social Media"
     shop: cafe
@@ -19,20 +16,15 @@ categories:
       - title: "Mastodon"
         url: "https://mastodon.social/@hnsstrk"
         handle: "@hnsstrk@mastodon.social"
-        icon: "mastodon"
-        rss: true
       - title: "X / Twitter"
         url: "https://x.com/hnsstrk"
         handle: "@hnsstrk"
-        icon: "twitter"
       - title: "Instagram"
         url: "https://instagram.com/hnsstrk"
         handle: "@hnsstrk"
-        icon: "instagram"
       - title: "Reddit"
         url: "https://reddit.com/u/hnsstrk"
         handle: "u/hnsstrk"
-        icon: "reddit"
 
   - name: "Gaming"
     shop: spiele
@@ -41,11 +33,9 @@ categories:
       - title: "Twitch"
         url: "https://twitch.tv/hnsstrk"
         handle: "hnsstrk"
-        icon: "twitch"
       - title: "Steam"
         url: "https://steamcommunity.com/id/hnsstrk"
         handle: "hnsstrk"
-        icon: "steam"
 
   - name: "Webseiten"
     shop: buchladen
@@ -54,23 +44,22 @@ categories:
       - title: "news.hnsstrk.de"
         url: "https://news.hnsstrk.de"
         description: "Lage am Morgen, eine Zeitung zur Sicherheitspolitik, die eine KI schreibt"
-        icon: "link"
-        featured: true
       - title: "online-resources.de"
         url: "https://online-resources.de"
         description: "Rollenspiel mit DSA, Fallout und mehr"
-        icon: "rpg"
-        featured: true
 
   - name: "Kreativ"
     shop: galerie
-    subtitle: "Bilder aus der KI"
+    subtitle: "Bilder und Videos"
     links:
+      - title: "YouTube"
+        url: "https://www.youtube.com/@hnsstrk"
+        handle: "@hnsstrk"
+        description: "Technik und Kugelbahn"
       - title: "Midjourney"
         url: "https://www.midjourney.com/@hnsstrk"
         handle: "@hnsstrk"
-        description: "Archiv, bis Sommer 2026"
-        icon: "link"
+        description: "KI-Bilder bis Sommer 2026"
 
   - name: "Kontakt"
     shop: post
@@ -79,4 +68,3 @@ categories:
       - title: "E-Mail"
         url: "mailto:hans.juergen.stark@gmail.com"
         description: "hans.juergen.stark [at] gmail.com"
-        icon: "mail"

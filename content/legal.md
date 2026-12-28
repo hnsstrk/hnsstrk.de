@@ -7,8 +7,8 @@ layout: "single"
 
 ## Angaben gemäß § 5 DDG
 
-Hans Jürgen Stark
-Zum Steinberg 23
+Hans Jürgen Stark  
+Zum Steinberg 23  
 53902 Bad Münstereifel
 
 E-Mail: hans.juergen.stark@gmail.com

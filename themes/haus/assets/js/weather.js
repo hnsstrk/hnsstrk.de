@@ -9,9 +9,12 @@ const samples = {
 };
 // WMO weather codes up to: rain, snow, clear sky
 const codes = [[0, 0, 0, 1], [1, 0, 0, 1], [2, 0, 0, .6], [3], [48], [51, .22], [57, .35], [61, .45], [63, .7], [65, 1], [67, .5], [71, 0, .45], [73, 0, .75], [77, 0, 1], [80, .55], [82, .9], [86, 0, .7], [99, .85]];
+// A failed request changes nothing, the last values stay good for three hours
+let kept = null;
 async function read() {
   const wish = samples[query.get('wetter')]; if (wish || query.has('szene')) return wish || null;
-  try { const w = await (await fetch('/wetter.json', { cache: 'no-cache', signal: AbortSignal.timeout(4000) })).json(); return Date.now() / 1000 - w.time < 10800 ? w : null; } catch { return null; }
+  try { kept = await (await fetch('/wetter.json', { cache: 'no-cache', signal: AbortSignal.timeout(4000) })).json(); } catch {}
+  return kept && Date.now() / 1000 - kept.time < 10800 ? kept : null;
 }
 function sky(live) {
   const season = root.dataset.season, [, rain = 0, snow = 0, clear = 0] = live ? codes.find(c => live.code <= c[0]) || codes[3] : [0, 0, season === 'winter' ? .75 : 0];
@@ -91,13 +94,15 @@ window.haus.weather = { read, sky, heaven, chimneys, smoke, fog, fall };
 // The two streets, /blog/ and /links/: sky behind the houses, weather in front of them. The home page paints itself, see house.js.
 const place = document.querySelector('.outdoors'); if (!place) return;
 const canvas = place.querySelector('.air'), ctx = canvas.getContext('2d'), store = place.querySelector('.store-in'), stalls = [...place.querySelectorAll('.stall')], quiet = window.haus.calm;
-let live = null, now = null, drawn = '', paint = null, puffs = [], W = 0, H = 0, id = 0, on = false;
+let live = null, now = null, drawn = '', night = null, paint = null, puffs = [], W = 0, H = 0, id = 0, on = false;
 function dress() {
   now = sky(live); root.dataset.ground = now.ground; root.style.setProperty('--clear', now.clear);
   place.classList.toggle('fair', now.clear > 0); place.classList.toggle('grim', now.rain >= .7);
-  const state = JSON.stringify(now) + dark(); if (state === drawn) return; drawn = state;
-  paint = fall(now, Math.min(1.4, W * H / 1.1e6)); puffs = store ? chimneys([[1106, 2, 1.5]], now.heat) : [];
-  place.querySelector('.heaven')?.remove(); place.prepend(heaven(2000, 700, store ? 1640 : 1700, store ? 210 : 250, 900));
+  // Only day and night change the sky, otherwise the stars would jump with every new value
+  if (night !== dark()) { night = dark(); place.querySelector('.heaven')?.remove(); place.prepend(heaven(2000, 700, store ? 1640 : 1700, store ? 210 : 250, 900)); }
+  const state = JSON.stringify(now); if (state === drawn) return; drawn = state;
+  // Narrow screens show the shops without the building, so there is no chimney
+  paint = fall(now, Math.min(1.4, W * H / 1.1e6)); puffs = store?.firstElementChild.clientWidth ? chimneys([[1106, 2, 1.5]], now.heat) : [];
 }
 function measure() {
   W = canvas.clientWidth; H = canvas.clientHeight; const d = Math.min(2, devicePixelRatio || 1);
@@ -106,7 +111,7 @@ function measure() {
 function frame(time) {
   id = 0; const s = time / 1000; ctx.clearRect(0, 0, W, H); if (!now || quiet) return;
   const from = canvas.getBoundingClientRect(), wind = now.wind * (1 + .5 * Math.sin(s * .21) + .3 * Math.sin(s * .57 + 1));
-  if (puffs.length && store.firstElementChild.clientWidth) {
+  if (puffs.length) {
     const b = store.firstElementChild.getBoundingClientRect(), u = b.width / 1204;
     smoke(ctx, puffs, s, x => b.left - from.left + x * u, y => b.top - from.top + y * u, u, 1, wind);
   }

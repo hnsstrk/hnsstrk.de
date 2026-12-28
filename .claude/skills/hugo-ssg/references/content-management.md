@@ -28,24 +28,24 @@ title = "TOML Front Matter"
 |------|-----|-------------|
 | `title` | String | Seitentitel |
 | `date` | Datum | Erstellungsdatum |
-| `draft` | Bool | Entwurf (nicht veroeffentlicht) |
+| `draft` | Bool | Entwurf (nicht veröffentlicht) |
 | `description` | String | Meta-Description |
 | `summary` | String | Manuelle Zusammenfassung |
 | `weight` | Int | Sortiergewicht (kleiner = weiter oben) |
 | `layout` | String | Erzwingt bestimmtes Template |
-| `type` | String | Content-Typ (ueberschreibt Section) |
-| `url` | String | Vollstaendige URL (ueberschreibt Permalink) |
+| `type` | String | Content-Typ (überschreibt Section) |
+| `url` | String | Vollständige URL (überschreibt Permalink) |
 | `slug` | String | URL-Segment (statt Dateiname) |
 | `aliases` | []String | Redirect-Pfade zur aktuellen Seite |
 | `keywords` | []String | Meta-Keywords |
-| `publishDate` | Datum | Veroeffentlichungsdatum (zukuenftig moeglich) |
+| `publishDate` | Datum | Veröffentlichungsdatum (zukünftig möglich) |
 | `expiryDate` | Datum | Ablaufdatum |
-| `lastmod` | Datum | Letzte Aenderung (oder via Git) |
+| `lastmod` | Datum | Letzte Änderung (oder via Git) |
 | `markup` | String | Markup-Sprache (md, html, org, etc.) |
-| `outputs` | []String | Output-Formate fuer diese Seite |
-| `linkTitle` | String | Kurztitel fuer Links/Menues |
-| `isCJKLanguage` | Bool | CJK-Sprache fuer WordCount |
-| `translationKey` | String | Uebersetzungs-Schluessel |
+| `outputs` | []String | Output-Formate für diese Seite |
+| `linkTitle` | String | Kurztitel für Links/Menüs |
+| `isCJKLanguage` | Bool | CJK-Sprache für WordCount |
+| `translationKey` | String | Übersetzungs-Schlüssel |
 | `headless` | Bool | Headless Bundle (kein eigenes URL) |
 
 ### Cascade (Vererbung)
@@ -135,7 +135,7 @@ content/blog/mein-post/
 
 - Hat `index.md` (ohne Unterstrich)
 - Kann keine Unterseiten haben
-- Ressourcen gehoeren nur zu dieser Seite
+- Ressourcen gehören nur zu dieser Seite
 
 #### Branch Bundle (Sektion mit Unterseiten)
 
@@ -208,9 +208,9 @@ series: ["hugo-grundlagen"]
 ### Taxonomie-URLs
 
 ```
-/tags/              # Taxonomie-Uebersicht (taxonomy.html)
+/tags/              # Taxonomie-Übersicht (taxonomy.html)
 /tags/hugo/         # Einzelner Term (term.html)
-/categories/        # Taxonomie-Uebersicht
+/categories/        # Taxonomie-Übersicht
 /categories/tutorials/  # Einzelner Term
 ```
 
@@ -242,7 +242,7 @@ series: ["hugo-grundlagen"]
 
 ### Automatisch
 
-Hugo generiert automatisch eine Summary aus den ersten ~70 Woertern (`summaryLength` in `hugo.toml`).
+Hugo generiert automatisch eine Summary aus den ersten ~70 Wörtern (`summaryLength` in `hugo.toml`).
 
 ### Manuell
 
@@ -263,7 +263,7 @@ Dies ist der restliche Content, der nur auf der Einzelseite erscheint.
 ```go-html-template
 {{ .Summary }}           # Summary (automatisch oder manuell)
 {{ .Truncated }}         # true wenn Content nach Summary weitergeht
-{{ .Content }}           # Vollstaendiger Content
+{{ .Content }}           # Vollständiger Content
 
 {{ if .Truncated }}
   <a href="{{ .RelPermalink }}">Weiterlesen...</a>
@@ -272,14 +272,14 @@ Dies ist der restliche Content, der nur auf der Einzelseite erscheint.
 
 ## Archetypes
 
-Vorlagen fuer neue Content-Dateien in `archetypes/`:
+Vorlagen für neue Content-Dateien in `archetypes/`:
 
 ```
 archetypes/
 ├── default.md           # Standard-Vorlage
-├── blog.md              # Vorlage fuer content/blog/
+├── blog.md              # Vorlage für content/blog/
 └── projekte/
-    └── index.md         # Vorlage fuer Projekt-Bundles
+    └── index.md         # Vorlage für Projekt-Bundles
 ```
 
 ### Beispiel-Archetype
@@ -304,7 +304,7 @@ hugo new content projekte/neues-projekt/index.md
 # Verwendet archetypes/projekte/index.md
 ```
 
-### Verfuegbare Variablen in Archetypes
+### Verfügbare Variablen in Archetypes
 
 - `{{ .Date }}` — Aktuelles Datum
 - `{{ .Name }}` — Dateiname ohne Erweiterung
@@ -337,16 +337,16 @@ hugo new content projekte/neues-projekt/index.md
 ```go-html-template
 {{ $image := .Resources.GetMatch "hero.jpg" }}
 
-{{/* Groesse aendern */}}
-{{ $resized := $image.Resize "800x" }}        # Breite 800px, Hoehe proportional
-{{ $resized := $image.Resize "x600" }}        # Hoehe 600px, Breite proportional
-{{ $resized := $image.Resize "800x600" }}     # Exakte Groesse (verzerrt)
+{{/* Größe ändern */}}
+{{ $resized := $image.Resize "800x" }}        # Breite 800px, Höhe proportional
+{{ $resized := $image.Resize "x600" }}        # Höhe 600px, Breite proportional
+{{ $resized := $image.Resize "800x600" }}     # Exakte Größe (verzerrt)
 
 {{/* Einpassen */}}
-{{ $fit := $image.Fit "800x600" }}            # Passt in Box, behaelt Proportionen
+{{ $fit := $image.Fit "800x600" }}            # Passt in Box, behält Proportionen
 
-{{/* Fuellen */}}
-{{ $fill := $image.Fill "800x600 Center" }}   # Fuellt Box, schneidet ueber
+{{/* Füllen */}}
+{{ $fill := $image.Fill "800x600 Center" }}   # Füllt Box, schneidet über
 {{/* Positionen: Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight, Smart */}}
 
 {{/* Zuschneiden */}}
@@ -384,23 +384,23 @@ hugo new content projekte/neues-projekt/index.md
 
 ```
 data/
-├── social.yaml          # site.Data.social
-├── navigation.json      # site.Data.navigation
+├── social.yaml          # hugo.Data.social
+├── navigation.json      # hugo.Data.navigation
 └── team/
-    ├── alice.toml       # site.Data.team.alice
-    └── bob.toml         # site.Data.team.bob
+    ├── alice.toml       # hugo.Data.team.alice
+    └── bob.toml         # hugo.Data.team.bob
 ```
 
 ### Zugriff im Template
 
 ```go-html-template
 {{/* data/social.yaml */}}
-{{ range site.Data.social }}
+{{ range hugo.Data.social }}
   <a href="{{ .url }}">{{ .name }}</a>
 {{ end }}
 
 {{/* Verschachtelt: data/team/*.toml */}}
-{{ range site.Data.team }}
+{{ range hugo.Data.team }}
   <div>{{ .name }} — {{ .role }}</div>
 {{ end }}
 ```

@@ -1,4 +1,4 @@
-// Theme switch, looping videos, table of contents, image zoom, Mermaid
+// Theme switch, looping videos, table of contents, copy buttons, image zoom, Mermaid
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const load = v => { if (calm || !v?.dataset.src) return false; if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('on'), { once: true }); } return true; };
@@ -6,20 +6,25 @@ const play = v => { if (load(v)) v.play().catch(() => {}); };
 window.haus = { calm, load, play };
 
 document.getElementById('lamp').addEventListener('click', () => {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  const go = () => { root.dataset.theme = next; dispatchEvent(new CustomEvent('themechange', { detail: next })); };
-  try { sessionStorage.setItem('haus-theme', next); } catch (e) {}
+  // A view transition calls this a little later, so a second quick click has to look at the theme then
+  const go = () => {
+    const next = root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { sessionStorage.setItem('haus-theme', next); } catch (e) {}
+    dispatchEvent(new Event('themechange'));
+  };
   if (document.startViewTransition && !calm) document.startViewTransition(go); else go();
 });
 
-// Follow sunrise and sunset while the page is open
-setInterval(() => {
+// Follow sunrise and sunset while the page is open, and the lamp when the way back leads to a page kept in memory
+const follow = () => {
   const at = window.daylight(); if (at.theme === root.dataset.theme && at.season === root.dataset.season) return;
-  root.dataset.theme = at.theme; root.dataset.season = at.season; dispatchEvent(new CustomEvent('themechange', { detail: at.theme }));
-}, 6e4);
+  root.dataset.theme = at.theme; root.dataset.season = at.season; dispatchEvent(new Event('themechange'));
+};
+setInterval(follow, 6e4); addEventListener('pageshow', follow);
 
 const seen = new IntersectionObserver(list => list.forEach(e => e.isIntersecting ? play(e.target) : e.target.pause()));
-document.querySelectorAll('.post-room video, .stall video').forEach(v => seen.observe(v));
+// After the page itself: a film or its mask that hangs must not keep the browser loading
+addEventListener('load', () => document.querySelectorAll('.post-room video, .stall video').forEach(v => seen.observe(v)));
 
 const links = new Map([...document.querySelectorAll('.toc a')].map(a => [decodeURIComponent(a.hash.slice(1)), a]));
 if (links.size) {
@@ -56,10 +61,12 @@ const opens = (el, name, open) => { el.tabIndex = 0; el.setAttribute('role', 'bu
   el.onclick = () => { tapped = true; open(); }; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapped = false; open(); } }; };
 const pics = document.querySelectorAll('.prose figure img');
 if (window.HTMLDialogElement) pics.forEach(p => opens(p, p.alt || 'Bild', () => {
-  const img = new Image(); img.src = p.src; img.alt = p.alt;
+  const img = new Image(), full = p.dataset.full; img.src = p.src; img.alt = p.alt;
   // Desktop: as large as the window allows. Phone: at least twice the size in the text.
-  const fit = Math.min(p.naturalWidth, innerWidth * .94, innerHeight * .88 * p.naturalWidth / p.naturalHeight);
-  enlarge(img, p.alt || 'Bild', innerWidth <= 820 ? Math.max(fit, Math.min(p.naturalWidth, p.clientWidth * 2.4)) : fit);
+  const size = wide => { const fit = Math.min(wide, innerWidth * .94, innerHeight * .88 * p.naturalWidth / p.naturalHeight); return innerWidth <= 820 ? Math.max(fit, Math.min(wide, p.clientWidth * 2.4)) : fit; };
+  enlarge(img, p.alt || 'Bild', size(p.naturalWidth));
+  // The text shows a smaller copy. It stands in until the original has arrived.
+  if (full) { const big = new Image(); big.onload = () => { img.src = big.src; img.style.width = size(big.naturalWidth) + 'px'; }; big.src = full; }
 }));
 
 addEventListener('load', () => {

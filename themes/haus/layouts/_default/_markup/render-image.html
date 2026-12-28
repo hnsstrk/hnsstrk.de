@@ -1,5 +1,12 @@
+{{- /* PNG und JPG gehen als WebP mit höchstens 1600 Bildpunkten Breite raus, außer das Original ist kleiner.
+       Ist das Original breiter, steht sein Pfad in data-full, die Bildlupe lädt es von dort. */ -}}
+{{- $src := .Destination }}{{ $size := false }}{{ $full := "" -}}
+{{- with .Page.Resources.GetMatch .Destination }}{{ if in (slice "png" "jpeg" "webp" "gif") .MediaType.SubType }}{{ $size = . -}}
+  {{- if in (slice "png" "jpeg") .MediaType.SubType }}{{ $wide := gt .Width 1600 }}{{ $web := .Process (cond $wide "resize 1600x webp q85" "webp q85") -}}
+    {{- if lt (len $web.Content) (len .Content) }}{{ $size = $web }}{{ $src = $web.RelPermalink }}{{ if $wide }}{{ $full = .RelPermalink }}{{ end }}{{ end -}}
+  {{- end }}{{ end }}{{ end -}}
 <figure{{ with .Attributes.class }} class="{{ . }}"{{ end }}>
-  <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy"{{ with .Page.Resources.GetMatch .Destination }}{{ if in (slice "png" "jpeg" "webp" "gif") .MediaType.SubType }} width="{{ .Width }}" height="{{ .Height }}" style="{{ printf "width:min(100%%,%dpx,%.4f*80vh)" .Width (div (float .Width) .Height) | safeCSS }}"{{ end }}{{ end }}{{ with .Title }} title="{{ . }}"{{ end }}>
+  <img src="{{ $src | safeURL }}" alt="{{ .Text }}" loading="lazy"{{ with $size }} width="{{ .Width }}" height="{{ .Height }}" style="{{ printf "width:min(100%%,%dpx,%.4f*80vh)" .Width (div (float .Width) .Height) | safeCSS }}"{{ end }}{{ with $full }} data-full="{{ . }}"{{ end }}{{ with .Title }} title="{{ . }}"{{ end }}>
   {{- with .Title }}
   <figcaption>{{ . }}</figcaption>
   {{- end }}

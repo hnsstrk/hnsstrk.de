@@ -1,7 +1,8 @@
-"""Nahtlose Zimmerschleifen über Gemini Omni 1.2 Flash. Erstes und letztes Bild sind gleich. Schlüssel über stdin."""
-import base64,json,pathlib,sys,time,urllib.error,urllib.request
+"""Nahtlose Straßenschleifen über Gemini Omni 1.2 Flash. Erstes und letztes Bild sind gleich. Schlüssel über stdin.
+Aufruf: QUELLE=<Ordner mit <name>.jpg> video-strassen.py <name> …   Schreibt f-<name>.mp4 in denselben Ordner."""
+import base64,json,os,pathlib,sys,time,urllib.error,urllib.request
 from concurrent.futures import ThreadPoolExecutor
-KEY=sys.stdin.read().strip();H=pathlib.Path(__file__).resolve().parent
+KEY=sys.stdin.read().strip();H=pathlib.Path(os.environ['QUELLE'])
 R="In the cutaway house the printing press wheel turns slowly, the small figures move their hands a little, the coloured control panel buttons and the cellar server lights blink. Thin smoke rises from two chimneys. "
 A={
 'fruehling-tag':R+"The blossoming trees and garden flowers sway gently in a light breeze.",

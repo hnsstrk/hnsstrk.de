@@ -74,7 +74,7 @@ python3 .claude/skills/monatsrueckblick/scripts/rueckblick.py chart 2026-12
 
 ### 6. Schreiben
 
-1. **Einstieg** mit einer Beobachtung aus den Zahlen, zwei bis drei Sätze, danach `<!--more-->`.
+1. **Einstieg** mit einer Beobachtung aus den Zahlen, zwei bis drei Sätze.
 2. **Chart:** `{{< burndown >}}Bildunterschrift mit den drei Summen und dem auffälligsten Tag.{{< /burndown >}}`
 3. **Abschnitte nach Themen** (Die Zeitung, Rollenspiel, Agenten, Rechner und Netz …), nicht nach Projektnamen aus Taskwarrior.
 4. **Listenpunkte:** fett steht, was fertig wurde, als kurzer Satz mit Punkt. Danach ein bis drei Sätze Erklärung für Leser, die das Projekt nicht kennen.
@@ -126,7 +126,7 @@ Bis Juni 2026 wurden fertige Aufgaben gelöscht statt abgehakt. Für diese Zeit 
 7. Beanstandete Themen schreibt das Modell einmal neu. Klappt es wieder nicht, steht dort die Beschreibung des Beitrags. Ohne Beitrag fällt das Thema weg, und die Meldung nennt es.
 8. Das Skript setzt den Beitrag zusammen, baut die Seite zur Probe, überträgt genau diesen Ordner und wartet, bis er online ist.
 
-Bleiben weniger als sechs Punkte übrig oder scheitert ein Schritt, erscheint nichts. Dann kommt eine Störungsmeldung und eine Aufgabe in Taskwarrior.
+Bleiben weniger als sechs Punkte übrig oder scheitert ein Schritt, erscheint nichts. Dann kommt eine Störungsmeldung und eine Aufgabe in Taskwarrior. Der Lauf arbeitet auf dem Heimserver in einer eigenen Kopie des Repositorys. Das Startskript setzt sie vor jedem Lauf auf den Stand von `main` zurück, Reste eines gescheiterten Laufs sind damit weg.
 
 ```bash
 python3 .claude/skills/monatsrueckblick/scripts/automatik.py material 2026-12   # nur das Material ansehen

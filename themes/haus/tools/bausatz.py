@@ -2,8 +2,8 @@
 
 Aufruf im Projektordner: python3 themes/haus/tools/bausatz.py <Ordner mit den Vorlagen>
 Vorlagen (1344 × 756): h1, h2 (je vier Wohnhäuser) als -tag, -nacht und -schnee,
-dazu beiwerk (Bäume, Laterne, Litfaßsäule). In voller Größe: tram (2720 × 1530) gleis (3061 × 1312) und kaufhaus (5440 × 3060).
-Neues Haus: Spalte in HAEUSER ergänzen, danach in main.css die Zahl hinter --houses anpassen.
+dazu beiwerk (Bäume, Laterne). In voller Größe: tram (2720 × 1530) gleis (3061 × 1312) und kaufhaus (5440 × 3060).
+Neues Haus: Spalte in HAEUSER ergänzen, die Zahl der Häuser rechnet street-style.html aus.
 """
 import pathlib
 import subprocess
@@ -98,7 +98,7 @@ with ThreadPoolExecutor(4) as p:
     list(p.map(freistellen, ("h1", "h2")))
     list(p.map(bogen, ("tag", "nacht", "schnee", "schneenacht")))
 STUECKE = {"baum-sommer": "200x352+54+224", "baum-fruehling": "200x352+290+224", "baum-herbst": "200x352+528+224",
-           "baum-winter": "216x352+758+224", "laterne": "60x352+1014+224", "saeule": "116x352+1149+224"}
+           "baum-winter": "216x352+758+224", "laterne": "60x352+1014+224"}
 for name, schnitt in STUECKE.items():
     weich(Q / "beiwerk.png", schnitt, ZIEL / f"{name}.webp")
 # Bahn: Wagen und Rad getrennt, damit sich die Räder drehen. Unter dem Wagen bleiben nur die Bremsen stehen, Räder und Schatten fallen weg.
@@ -113,10 +113,9 @@ magick(T / "wagen.png", "(", "+clone", "-alpha", "extract", T / "wagenmaske.png"
 # Die obere Radhälfte steckt hinter dem Wagen, sie entsteht aus der gedrehten unteren
 magick(Q / "tram.png", "-crop", "238x119+845+1100", "+repage", "(", "+clone", "-rotate", 180, ")", "+swap", "-append", "-fuzz", "34%", "-fill", "#24211e", "-opaque", "#e6e6e6", "(", "-size", "238x238", "xc:black", "-fill", "white",
        "-draw", "circle 118.5,118.5 118.5,1.5", ")", "-alpha", "off", "-compose", "CopyOpacity", "-composite", "-resize", "120x", "-quality", 88, ZIEL / "rad.webp")
-# Straße: Platten, Mosaik, Bordstein, dann zwei Schienen und Pflaster enger zusammengerückt. Je Lage oben, Höhe, Neigung der Fugen am Rand.
+# Straße unter /blog/, den Gehweg vor dem Kaufhaus rechnet gehweg.py. Platten, Mosaik, Bordstein, dann zwei Schienen und Pflaster enger zusammengerückt. Je Lage oben, Höhe, Neigung der Fugen am Rand.
 BORD = [(0, 66, .82), (66, 58, .5), (124, 38, 0)]
 streifen([*BORD, (162, 52, .6), (392, 109, .6), (842, 143, .6), (985, 86, .6)], 216, "pflaster.webp")
-streifen([*BORD, (162, 138, .6)], 240, "gehweg.webp")
 # Kaufhaus unter /links/: auf das Gebäude beschnitten, die Lage der Räume steht in main.css
 breite = int(subprocess.run(["magick", "identify", "-format", "%w", Q / "kaufhaus.png"], capture_output=True, text=True, check=True).stdout)
 b, h, l, o = (round(n * breite / 1344) for n in (1204, 686, 70, 34))

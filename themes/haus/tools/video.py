@@ -1,7 +1,8 @@
-"""Nahtlose Zimmerschleifen über Gemini Omni 1.2 Flash. Erstes und letztes Bild sind gleich. Schlüssel über stdin."""
-import base64,json,pathlib,sys,time,urllib.error,urllib.request
+"""Nahtlose Zimmerschleifen über Gemini Omni 1.2 Flash. Erstes und letztes Bild sind gleich. Schlüssel über stdin.
+Aufruf: QUELLE=<Ordner mit z-<name>.jpg> video.py <name> …   Schreibt f-<name>.mp4 in denselben Ordner."""
+import base64,json,os,pathlib,sys,time,urllib.error,urllib.request
 from concurrent.futures import ThreadPoolExecutor
-KEY=sys.stdin.read().strip();H=pathlib.Path(__file__).resolve().parent
+KEY=sys.stdin.read().strip();H=pathlib.Path(os.environ['QUELLE'])
 A={'druckerei':'The printer at the press moves both arms: he pulls the printing sheet towards himself and pushes it back, his shoulders and head follow. The big black flywheel turns steadily. The typesetter on the right sets letters with quick small movements of his hands and nods. The woman in the doorway on the left turns her head and looks around the room. The hanging lamp sways slightly.',
 'schreibstube':'The bearded man with glasses reads: he raises the sheet of paper to his eyes, his head follows the lines, then he lowers it, taps a few keys of the typewriter with one hand and returns to his first pose. One paper note on the wall flutters. His face, full grey beard, black glasses, hair and clothes stay exactly as in the first image.',
 'karten':'The cartographer paints on the map: the tip of the brush in his right hand stays on the paper and draws one short slow line back and forth within a very small area, his forearm follows. His left hand lies still on the paper. His head tilts a little and he blinks, his chest breathes. He always holds the same brush in the same hand. The map, compasses, ruler, inkwell, the desk lamp and the hanging lamp stay completely still.',

@@ -69,7 +69,7 @@ Jeden neuen Beitrag selbst einsortieren, nach `.claude/skills/blog-writer/refere
 
 ## Architektur
 
-Das frühere Theme Splitflap hat ein eigenes Repository (`hnsstrk/splitflap`) und gehört nicht mehr zu dieser Seite. Der Skill `ayu-theme` beschreibt Splitflap und gilt für das Haus nicht.
+Das frühere Theme Splitflap hat ein eigenes Repository (`hnsstrk/splitflap`) und gehört nicht mehr zu dieser Seite.
 
 ### Hell, dunkel und Jahreszeit
 
@@ -107,7 +107,7 @@ Mermaid wird **nur geladen, wenn die Seite `mermaid`-Codeblöcke enthält** (Sto
 
 ### Deploy-Workflow
 
-Push auf `main` → GitHub Action baut SSH-Verbindung auf → triggert `build-hnsstrk` auf dem Contabo-Server. Der Hugo-Build findet **auf dem Server** statt, nicht in GitHub Actions. Das Skript ist `deploy/build.sh`: Es baut in einen Zwischenordner und überträgt erst nach einem fehlerfreien Build per `rsync`. Der Server startet es direkt aus seiner Kopie des Repositorys. Eine Änderung am Skript wirkt erst beim Push danach, weil der laufende Build noch die alte Fassung benutzt. `/usr/local/bin/build-hnsstrk` ist nur eine Kopie für den Aufruf von Hand.
+Push auf `main` → GitHub Action baut SSH-Verbindung auf → triggert `build-hnsstrk` auf dem Contabo-Server. Der Hugo-Build findet **auf dem Server** statt, nicht in GitHub Actions. Das Skript ist `deploy/build.sh`: Es baut in einen Zwischenordner und überträgt erst nach einem fehlerfreien Build per `rsync`. Gleichzeitige Läufe warten aufeinander. Der Server startet es direkt aus seiner Kopie des Repositorys. Eine Änderung am Skript wirkt erst beim Push danach, weil der laufende Build noch die alte Fassung benutzt. `/usr/local/bin/build-hnsstrk` ist nur eine Kopie für den Aufruf von Hand.
 
 ### Monatsrückblicke
 
@@ -122,7 +122,7 @@ Beiträge mit Nachbau-Teil („Mit einer KI nachbauen“) haben immer denselben 
 
 ## Konventionen
 
-- **Dokumentation:** Deutsch (Kommentare, Commit-Messages, Changelogs)
+- **Dokumentation:** Deutsch (Kommentare, Commit-Messages)
 - **Code:** Englisch (Variablen, Funktionen, HTML-Attribute, CSS-Klassen)
 - **Commits:** Konventionelle Commits (`feat:`, `fix:`, `docs:`, `style:`, `chore:`)
 - **Branches:** `main` als Produktionsbranch

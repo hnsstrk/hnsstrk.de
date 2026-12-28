@@ -44,7 +44,7 @@ Die `description` steht im Kopf direkt über dem Text. Der erste Absatz darf sie
 
 ## Hell und dunkel
 
-Die Seite wechselt mit dem Sonnenstand in Berlin. Im Text deshalb nie „oben im hellen Bereich“ oder Ähnliches schreiben und keine Farben oder HTML in Markdown setzen.
+Die Seite wechselt mit dem Sonnenstand in Bad Münstereifel. Im Text deshalb nie „oben im hellen Bereich“ oder Ähnliches schreiben und keine Farben oder HTML in Markdown setzen.
 
 ## Prüfen
 

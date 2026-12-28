@@ -42,7 +42,9 @@ function place() {
 // Filter and search live in the address, so the way back from a post leads to the same result
 function update() {
   const q = new URLSearchParams(location.search); cat ? q.set('thema', cat) : q.delete('thema'); find.value.trim() ? q.set('suche', find.value.trim()) : q.delete('suche');
-  history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '')); hide(); street.scrollTo({ left: 0 }); place();
+  // Safari throws after 100 changes within ten seconds, a held key gets there
+  try { history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '')); } catch {}
+  hide(); street.scrollTo({ left: 0 }); place();
 }
 const choose = b => { cat = b.dataset.cat; buttons.forEach(x => x.setAttribute('aria-pressed', x === b)); };
 buttons.forEach(b => b.addEventListener('click', () => { choose(b); update(); }));

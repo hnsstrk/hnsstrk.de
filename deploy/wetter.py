@@ -3,7 +3,7 @@
 
 Die Seite liest nur diese Datei, Besucher haben nie Kontakt zum Wetterdienst.
 Läuft auf dem Server alle fünf Minuten per Cron unter `hans`. Gefragt wird der Dienst höchstens
-alle 15 Minuten. Die übrigen Läufe legen die Datei wieder hin, falls ein Deploy sie entfernt hat.
+alle 15 Minuten. Die übrigen Läufe legen die Datei wieder hin, falls sie fehlt.
 """
 import json
 import os

@@ -12,7 +12,7 @@ description: |
 
 Hugo v0.160+ Static Site Generator (Go-basiert, extended edition).
 
-**Dokumentations-Strategie:** Fuer spezifische Hugo-Funktionen, -Methods und -Konfigurationsoptionen das **context7 MCP-Tool** verwenden (`/gohugoio/hugodocs`). Dieser Skill enthaelt Ueberblickswissen, Entscheidungshilfen, das neue Template-System und projekt-spezifische Konventionen.
+**Dokumentations-Strategie:** Für spezifische Hugo-Funktionen, -Methods und -Konfigurationsoptionen das **context7 MCP-Tool** verwenden (`/gohugoio/hugodocs`). Dieser Skill enthält Überblickswissen, Entscheidungshilfen, das neue Template-System und projekt-spezifische Konventionen.
 
 ## CLI Quick Reference
 
@@ -34,7 +34,7 @@ project/
 ├── assets/              # Hugo Pipes (SCSS, JS bundling)
 ├── content/             # Markdown-Inhalte
 ├── data/                # Datendateien (YAML, JSON, TOML)
-├── i18n/                # Uebersetzungstabellen
+├── i18n/                # Übersetzungstabellen
 ├── layouts/             # Templates
 ├── static/              # Statische Dateien (CSS, JS, Bilder)
 ├── themes/              # Theme-Verzeichnis
@@ -53,7 +53,7 @@ Das Theme nutzt die alte Ordnerstruktur (`layouts/_default/`, `layouts/partials/
 
 ## Neues Template-System (v0.146.0) — KRITISCH
 
-Hugo v0.146.0 hat das Template-System komplett ueberarbeitet. Dies betrifft Migration und neue Projekte.
+Hugo v0.146.0 hat das Template-System komplett überarbeitet. Dies betrifft Migration und neue Projekte.
 
 ### Migrations-Tabelle
 
@@ -67,13 +67,13 @@ Hugo v0.146.0 hat das Template-System komplett ueberarbeitet. Dies betrifft Migr
 | `layouts/_default/list.html` | `layouts/section.html` | Verschieben + Umbenennen |
 | `layouts/_default/baseof.html` | `layouts/baseof.html` | Verschieben |
 | `layouts/taxonomy/` | `layouts/taxonomy.html` + `layouts/term.html` | Dateien statt Ordner |
-| `{{ template "_internal/..." }}` | `{{ partial "..." }}` | Syntax aendern |
+| `{{ template "_internal/..." }}` | `{{ partial "..." }}` | Syntax ändern |
 
-**Hinweis:** Themes koennen BEIDE Strukturen verwenden. Hugo mappt intern "old to new". Das Theme „Haus“ bleibt bei der alten Struktur.
+**Hinweis:** Themes können BEIDE Strukturen verwenden. Hugo mappt intern "old to new". Das Theme „Haus“ bleibt bei der alten Struktur.
 
 ### Neue Template-Identifikatoren
 
-Template-Dateinamen koennen diese Identifikatoren kombinieren:
+Template-Dateinamen können diese Identifikatoren kombinieren:
 - **Page Kind:** `home`, `page`, `section`, `taxonomy`, `term`
 - **Standard Layout:** `list`, `single`, `all` (catch-all)
 - **Custom Layout:** Wert aus `layout` Front Matter
@@ -91,10 +91,10 @@ Beispiel: `term.mylayout.de.rss.xml`
 5. All (catch-all)
 6. Sprache
 7. Media Type
-8. Page Path (naeher = besser)
+8. Page Path (näher = besser)
 9. Type (aus Front Matter)
 
-Fuer Details: [references/template-system.md](references/template-system.md)
+Für Details: [references/template-system.md](references/template-system.md)
 
 ## Template-Syntax Crashkurs
 
@@ -102,7 +102,7 @@ Fuer Details: [references/template-system.md](references/template-system.md)
 
 ```go-html-template
 {{ . }}     # Aktueller Kontext (meist Page-Objekt)
-{{ $ }}     # Root-Kontext (immer verfuegbar)
+{{ $ }}     # Root-Kontext (immer verfügbar)
 {{ site }}  # Site-Objekt (global)
 
 {{ with .Description }}
@@ -113,7 +113,7 @@ Fuer Details: [references/template-system.md](references/template-system.md)
 {{ range .Pages }}
   {{/* . ist jetzt das aktuelle Page-Element */}}
   <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-  {{/* $.Title = Titel der UEBERGEORDNETEN Seite */}}
+  {{/* $.Title = Titel der ÜBERGEORDNETEN Seite */}}
 {{ end }}
 ```
 
@@ -122,7 +122,7 @@ Fuer Details: [references/template-system.md](references/template-system.md)
 ```go-html-template
 {{/* baseof.html */}}
 <!DOCTYPE html>
-<html lang="{{ site.Language.LanguageCode }}">
+<html lang="{{ site.Language.Locale }}">
 <head>{{ partial "head.html" . }}</head>
 <body>
   {{ block "main" . }}Fallback{{ end }}
@@ -144,7 +144,7 @@ Fuer Details: [references/template-system.md](references/template-system.md)
 {{- /* Trimmed comment */ -}}
 ```
 
-### Haeufige Patterns
+### Häufige Patterns
 
 ```go-html-template
 # Conditional mit Default
@@ -157,7 +157,7 @@ Fuer Details: [references/template-system.md](references/template-system.md)
 {{ .Destination | safeURL }}
 {{ .Inner | safeHTML }}
 
-# printf fuer Debugging
+# printf für Debugging
 {{ printf "%#v" . }}
 ```
 
@@ -203,8 +203,8 @@ content/
 |---|---------|-----------|
 | **Aufruf** | In Templates | In Markdown-Content |
 | **Zweck** | Template-Wiederverwendung (Header, Footer, Meta) | Content-Erweiterung (Figures, Videos, Embeds) |
-| **Context** | Bekommt `.` uebergeben | Hat `.Inner`, `.Get`, `.Page` |
-| **Caching** | `partialCached` moeglich | Nicht cachebar |
+| **Context** | Bekommt `.` übergeben | Hat `.Inner`, `.Get`, `.Page` |
+| **Caching** | `partialCached` möglich | Nicht cachebar |
 | **Wann** | Layout-Bestandteile | Content-Autoren-Features |
 
 ### assets/ vs static/
@@ -224,18 +224,18 @@ content/
 | **Page Resources** | Nein (nur eigene) | Ja (alle Dateien im Ordner) |
 | **Wann** | Sections, Listings, Taxonomien | Einzelseiten mit eigenen Assets |
 
-### Theme-Veroeffentlichung — Checkliste
+### Theme-Veröffentlichung — Checkliste
 
 - [ ] Auf neue Template-Struktur (v0.146.0) migrieren
-- [ ] `theme.toml` mit vollstaendigen Metadaten
+- [ ] `theme.toml` mit vollständigen Metadaten
 - [ ] `exampleSite/` mit Demo-Content
 - [ ] `images/` mit Screenshot und Thumbnail
 - [ ] README.md mit Installations- und Konfigurationsanleitung
-- [ ] Alle Abhaengigkeiten dokumentieren (Fonts, JS-Libraries)
-- [ ] `go.mod` fuer Hugo Modules (optional aber empfohlen)
-- [ ] Lizenz (MIT, Apache-2.0 oder aehnlich)
+- [ ] Alle Abhängigkeiten dokumentieren (Fonts, JS-Libraries)
+- [ ] `go.mod` für Hugo Modules (optional aber empfohlen)
+- [ ] Lizenz (MIT, Apache-2.0 oder ähnlich)
 - [ ] Responsive Design testen
-- [ ] Accessibility pruefen (ARIA, Semantic HTML)
+- [ ] Accessibility prüfen (ARIA, Semantic HTML)
 - [ ] Performance: Lighthouse-Score > 90
 
 ## Hugo Pipes (Asset Pipeline)
@@ -259,9 +259,9 @@ content/
 {{ end }}
 ```
 
-Assets muessen im `assets/`-Verzeichnis liegen (nicht `static/`).
+Assets müssen im `assets/`-Verzeichnis liegen (nicht `static/`).
 
-Fuer Details: [references/hugo-pipes-detail.md](references/hugo-pipes-detail.md)
+Für Details: [references/hugo-pipes-detail.md](references/hugo-pipes-detail.md)
 
 ## Render Hooks
 
@@ -271,24 +271,24 @@ Markdown→HTML anpassen via `layouts/_markup/`:
 layouts/_markup/
 ├── render-link.html        # Links (rel="external", target="_blank")
 ├── render-image.html       # Bilder (lazy loading, responsive)
-├── render-heading.html     # Ueberschriften (Anchor-Links)
-├── render-codeblock.html   # Code-Bloecke (Syntax Highlighting)
+├── render-heading.html     # Überschriften (Anchor-Links)
+├── render-codeblock.html   # Code-Blöcke (Syntax Highlighting)
 ├── render-codeblock-goat.html  # GoAT ASCII-Diagramme
 ├── render-blockquote.html  # Blockquotes
 └── render-table.html       # Tabellen
 ```
 
-Fuer Details: [references/render-hooks.md](references/render-hooks.md)
+Für Details: [references/render-hooks.md](references/render-hooks.md)
 
 ## Funktionen und Methods — Quick Lookup
 
-**Fuer spezifische Funktions-Signaturen und -Optionen: context7 verwenden.**
+**Für spezifische Funktions-Signaturen und -Optionen: context7 verwenden.**
 ```
 context7 libraryId: /gohugoio/hugodocs
 query: "collections.Where operators examples"
 ```
 
-Haeufigste Funktionen: [references/functions-reference.md](references/functions-reference.md)
+Häufigste Funktionen: [references/functions-reference.md](references/functions-reference.md)
 
 ### Page Methods (Top 20)
 
@@ -305,7 +305,7 @@ Haeufigste Funktionen: [references/functions-reference.md](references/functions-
 ```
 site.Title site.BaseURL site.Language site.Menus
 site.Taxonomies site.Pages site.RegularPages
-site.Params site.Data site.Home site.MainSections
+site.Params hugo.Data site.Home site.MainSections
 ```
 
 ## Konfiguration (hugo.toml)
@@ -313,7 +313,7 @@ site.Params site.Data site.Home site.MainSections
 ```toml
 baseURL = "https://example.com/"
 title = "Seitentitel"
-languageCode = "de"
+locale = "de"
 theme = "themename"
 enableRobotsTXT = true
 enableGitInfo = true
@@ -336,7 +336,7 @@ enableGitInfo = true
   category = "categories"
 ```
 
-Fuer alle Settings: [references/configuration.md](references/configuration.md)
+Für alle Settings: [references/configuration.md](references/configuration.md)
 
 ## Troubleshooting
 
@@ -358,9 +358,9 @@ Fuer alle Settings: [references/configuration.md](references/configuration.md)
 hugo --templateMetrics --templateMetricsHints
 ```
 
-### Haeufige Fehler
+### Häufige Fehler
 
 - `can't evaluate field X`: Feld existiert nicht im Context → `.Params.x` statt `.X`
 - `nil pointer`: `with`-Check fehlt → `{{ with .Params.x }}...{{ end }}`
-- `partial not found`: Pfad pruefen — `_partials/` (neu) vs `partials/` (alt)
-- `execute of template failed`: Oft fehlende Schliess-Tags (`{{ end }}`)
+- `partial not found`: Pfad prüfen — `_partials/` (neu) vs `partials/` (alt)
+- `execute of template failed`: Oft fehlende Schließ-Tags (`{{ end }}`)
