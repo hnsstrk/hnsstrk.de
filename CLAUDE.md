@@ -106,7 +106,7 @@ Mermaid wird **nur geladen, wenn die Seite `mermaid`-Codeblöcke enthält** (Sto
 
 ### Deploy-Workflow
 
-Push auf `main` → GitHub Action baut SSH-Verbindung auf → triggert `build-hnsstrk` auf dem Contabo-Server. Der Hugo-Build findet **auf dem Server** statt, nicht in GitHub Actions. Das Skript ist `deploy/build.sh`: Es baut in einen Zwischenordner und überträgt erst nach einem fehlerfreien Build per `rsync`. Änderungen daran müssen von Hand nach `/usr/local/bin/build-hnsstrk`.
+Push auf `main` → GitHub Action baut SSH-Verbindung auf → triggert `build-hnsstrk` auf dem Contabo-Server. Der Hugo-Build findet **auf dem Server** statt, nicht in GitHub Actions. Das Skript ist `deploy/build.sh`: Es baut in einen Zwischenordner und überträgt erst nach einem fehlerfreien Build per `rsync`. Der Server startet es direkt aus seiner Kopie des Repositorys. Eine Änderung am Skript wirkt erst beim Push danach, weil der laufende Build noch die alte Fassung benutzt. `/usr/local/bin/build-hnsstrk` ist nur eine Kopie für den Aufruf von Hand.
 
 ### Monatsrückblicke
 

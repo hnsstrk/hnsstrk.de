@@ -2,7 +2,7 @@
 # Baut die Seite zuerst in einen Zwischenordner. Erst wenn der Build geklappt
 # hat, kommen die Dateien ins Webverzeichnis. Hugo überschreibt sein Ziel auch
 # bei einem Fehler, die alte Seite bliebe sonst nicht heil.
-# Auf dem Server liegt das Skript als /usr/local/bin/build-hnsstrk.
+# Der Server startet das Skript direkt aus seiner Kopie des Repositorys.
 set -euo pipefail
 
 REPO_DIR="${REPO_DIR:-/home/hans/Repositories/hnsstrk.de}"
