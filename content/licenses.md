@@ -39,6 +39,12 @@ Diese Website verwendet die folgenden Open-Source-Komponenten:
 | Nerd Fonts | MIT License | [github.com/ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts/blob/master/LICENSE) |
 | Mermaid.js | MIT License | [github.com/mermaid-js/mermaid](https://github.com/mermaid-js/mermaid/blob/develop/LICENSE) |
 
-### Bilder im Beitrag „Karten aus Einzelteilen"
+### Battlemaps
 
-Die Battlemaps in diesem Beitrag wurden mit Grafiken und Figuren von [Forgotten Adventures](https://www.forgotten-adventures.net/) erstellt. Die Bilder des Beitrags stehen **nicht** unter CC BY 4.0. Für die Grafiken und Figuren gilt die [Lizenz von Forgotten Adventures](https://www.forgotten-adventures.net/info/).
+Die Battlemaps in den folgenden Beiträgen wurden mit Grafiken und Figuren von [Forgotten Adventures](https://www.forgotten-adventures.net/) erstellt:
+
+- [Karten aus Einzelteilen](/blog/battlemaps-claude-code/)
+- [Das Stadthaus](/blog/battlemap-town-house/)
+- [Das Badhaus](/blog/battlemap-bathhouse/)
+
+Die Bilder dieser Beiträge stehen **nicht** unter CC BY 4.0. Für die Grafiken und Figuren gilt die [Lizenz von Forgotten Adventures](https://www.forgotten-adventures.net/info/).
