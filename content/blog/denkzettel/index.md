@@ -4,7 +4,7 @@ kurz: "Notizzettel für KDE Plasma"
 date: 2026-08-06
 draft: false
 description: "Flüchtiger Notizzettel für KDE Plasma — ein Tastendruck öffnet, ein Tastendruck speichert und schließt"
-tags: ["C++", "Qt6", "KDE Plasma", "SQLite", "CMake"]
+tags: ["c++", "qt6", "kde-plasma", "sqlite", "cmake"]
 technologies: ["C++", "Qt 6", "KDE Frameworks 6", "SQLite (FTS5)", "CMake"]
 aliases: ["/projects/denkzettel/"]
 profile: true

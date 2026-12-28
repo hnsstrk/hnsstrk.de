@@ -3,7 +3,7 @@ title: "CLAUDE.md richtig schreiben"
 date: 2026-03-26
 draft: false
 description: "Best Practices für die Konfiguration von Claude Code — was in die CLAUDE.md gehört, was in Rules, settings.json, Hooks und Memory ausgelagert wird, und warum weniger oft mehr ist"
-tags: ["Claude Code", "KI", "Konfiguration", "Best Practices"]
+tags: ["claude-code", "ki", "konfiguration", "best-practices"]
 categories: ["KI und Technik"]
 ---
 

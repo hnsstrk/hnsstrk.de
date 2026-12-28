@@ -4,7 +4,7 @@ kurz: "KDE-Client mit Rust-Kern"
 date: 2026-08-06
 draft: false
 description: "Nativer KDE-Plasma-Client für Taskwarrior 3.x — Kirigami-UI auf Rust-Core, TaskChampion-Replica mit Sync"
-tags: ["Kirigami", "Rust", "cxx-qt", "Taskwarrior", "TaskChampion", "KDE Plasma"]
+tags: ["kirigami", "rust", "cxx-qt", "taskwarrior", "taskchampion", "kde-plasma"]
 technologies: ["Kirigami 6", "QML", "Rust", "cxx-qt 0.9", "TaskChampion 3.x"]
 github: "https://github.com/hnsstrk/vergissmeinnicht-kde"
 aliases: ["/projects/vergissmeinnicht-kde/"]

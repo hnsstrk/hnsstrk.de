@@ -3,7 +3,7 @@ title: "noctalia-custom-plugins"
 kurz: "Erweiterungen für Noctalia Shell"
 description: "Plugin-Repository für Noctalia Shell — ein Taskwarrior-Client für die Leiste, nicht mehr weiterentwickelt"
 date: 2024-03-01
-tags: ["QML", "KDE", "Wayland", "Linux", "Desktop"]
+tags: ["qml", "kde", "wayland", "linux", "desktop"]
 technologies: ["QML", "JavaScript", "Quickshell"]
 github: "https://github.com/hnsstrk/noctalia-custom-plugins"
 aliases: ["/projects/noctalia-custom-plugins/"]

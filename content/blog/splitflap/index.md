@@ -4,7 +4,7 @@ kurz: "Hugo-Theme mit Anzeigetafel"
 description: "Hugo-Theme mit animierter Split-Flap-Landingpage, drei Ayu-Themes und Monaspace-Typografie — bis Dezember 2026 das Theme hinter dieser Seite"
 date: 2026-06-16
 draft: false
-tags: ["Hugo", "JavaScript", "CSS", "Theme", "Web", "Ayu"]
+tags: ["hugo", "javascript", "css", "theme", "web", "ayu"]
 technologies: ["Hugo", "Vanilla JS", "CSS", "Go Modules"]
 github: "https://github.com/hnsstrk/splitflap"
 featured_image: "splitflap-screenshot.png"

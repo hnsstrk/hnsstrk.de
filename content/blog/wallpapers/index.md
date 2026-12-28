@@ -3,7 +3,7 @@ title: "wallpapers"
 kurz: "Hintergrundbilder aus der KI"
 description: "KI-generierte Wallpaper-Sammlung in mehreren Formaten für Einzel- und Dual-Monitor-Setups"
 date: 2026-03-28
-tags: ["Midjourney", "ElevenLabs", "Wallpaper", "KI", "Design"]
+tags: ["midjourney", "elevenlabs", "wallpaper", "ki", "design"]
 technologies: ["Midjourney", "ElevenLabs"]
 github: "https://github.com/hnsstrk/wallpapers"
 featured_image: "beispiel-16x9-light-sleek.png"

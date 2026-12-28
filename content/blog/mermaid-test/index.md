@@ -3,7 +3,7 @@ title: "Mermaid-Diagramme: Praxisleitfaden für den Blog"
 date: 2026-04-09
 draft: false
 description: "Technischer Leitfaden für Mermaid im Blog: Diagrammtypen, Farben passend zur Seite, Wechsel zwischen hell und dunkel, Gantt-Konfiguration."
-tags: ["Mermaid", "Diagramme", "Hugo", "Dokumentation"]
+tags: ["mermaid", "diagramme", "hugo", "dokumentation"]
 categories: ["Schreiben und Aufgaben"]
 ---
 

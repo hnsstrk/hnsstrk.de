@@ -4,7 +4,7 @@ kurz: "RSS-Reader mit lokaler KI"
 description: "RSS-Aggregator mit lokaler KI-Analyse-Pipeline — lokal, ohne Cloud, nicht mehr weiterentwickelt"
 date: 2026-03-01
 draft: false
-tags: ["Svelte", "Tauri", "Ollama", "KI", "RSS", "Rust"]
+tags: ["svelte", "tauri", "ollama", "ki", "rss", "rust"]
 technologies: ["Svelte 5", "Tauri 2", "Rust", "Ollama", "SQLite"]
 github: "https://github.com/hnsstrk/fuckupRSS"
 aliases: ["/projects/fuckuprss/"]
