@@ -14,7 +14,7 @@
     {{ range $rooms }}<div class="room" data-rect="{{ delimit .rect "," }}" data-fit="{{ delimit .fit "," }}">{{ partial "loop.html" (dict "id" .id "later" true) }}</div>{{ end }}
     <div class="veil"></div>
     <nav class="spots" aria-label="Zimmer">{{ range $rooms }}<a href="#{{ .id }}"><span>{{ .name }}</span></a>{{ end }}</nav>
-    <div class="copy copy-home"><h1>{{ site.Params.claim }}</h1>{{ with site.Params.claimText }}<p>{{ . }}</p>{{ end }}<p class="meta">Scroll durchs Haus oder klick ein Zimmer an. <a href="#latest">Direkt zum Neuesten</a></p></div>
+    <div class="copy copy-home"><h1>{{ site.Params.claim }}</h1>{{ with site.Params.claimText }}<p>{{ . }}</p>{{ end }}<p class="meta"><span class="hint">Scroll durchs Haus oder klick ein Zimmer an. </span><a href="#latest">Direkt zum Neuesten</a></p></div>
     {{ range $rooms }}{{ $r := . }}{{ $list := slice }}{{ $link := "" }}
       {{ with .category }}{{ $list = where $posts "Params.categories" "intersect" (slice .) }}{{ $link = printf "/categories/%s/" (urlize .) }}{{ end }}
       {{ if eq .source "recent" }}{{ $list = $posts }}{{ $link = "/blog/" }}{{ end }}
