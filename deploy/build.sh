@@ -21,5 +21,6 @@ done
 
 # Ohne -a: mktemp legt den Ordner mit Rechten 700 an, die dürfen nicht mit.
 # --checksum lässt unveränderte Dateien samt Änderungszeit in Ruhe.
-rsync -rl --checksum --delay-updates --delete-after "$BUILD_DIR/" "$DEPLOY_DIR/"
+# wetter.json schreibt deploy/wetter.py, sie gehört nicht zum Build und bleibt stehen.
+rsync -rl --checksum --delay-updates --delete-after --exclude=/wetter.json "$BUILD_DIR/" "$DEPLOY_DIR/"
 echo "Deploy erfolgreich: $(date)"
