@@ -154,3 +154,13 @@ Die Rechnung zeigt, was die Regel erkennt. Ob auf eine Drohung ein Angriff folgt
 Die Regeln sind entstanden, als Kuba und Oman schon bekannt waren. Dass sie dort anschlagen, beweist also nichts. Kuba steht auf der Testseite deshalb außer Wertung: mit Frist und Ergebnis, aber ohne mitzuzählen. Bei Oman war die Frist schon um.
 
 Nachsehen werde ich bei Kuba trotzdem. Vom 26. Dezember an gerechnet laufen die 49 Tage am 13. Februar ab.
+
+## Nachtrag vom 28. Dezember
+
+So lange musste ich gar nicht warten. Am Tag darauf haben die USA Ziele in Kuba angegriffen, so sagt es jedenfalls Präsident Trump. Kuba hatte das am Vormittag noch nicht bestätigt.
+
+Auf der Testseite steht Kuba jetzt als „eingetreten“, mitgezählt wird es aber trotzdem nicht. Die Zeitung selbst hat den Angriff verpasst: Redaktionsschluss ist um sechs, und gemeldet wurde er erst, als die Ausgabe schon fertig war. Aufgefallen ist mir das selbst, ein Programm dafür gab es noch nicht.
+
+Jetzt sieht tagsüber jede Stunde ein Lauf nach, ob ein Staat einen anderen neu angreift. Zwei Häuser müssen es melden, und laufende Kriege zählen nicht. Nachgerechnet an 3.004 Meldungen seit Juli hätte er fünfmal Bescheid gesagt, einmal davon zu Unrecht: In Libyen wurde ein russisches Schiff getroffen, und das Programm machte daraus einen Angriff auf Libyen.
+
+Ich bekomme dann eine Nachricht mit einem fertigen Hinweis für die Titelseite, und freigeben muss ich ihn dann noch selbst.
