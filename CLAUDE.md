@@ -80,7 +80,7 @@ Das frühere Theme Splitflap hat ein eigenes Repository (`hnsstrk/splitflap`) un
 
 Die Lampe im Kopf überstimmt das Tageslicht bis zum Schließen des Tabs (`sessionStorage`, Schlüssel `haus-theme`) und feuert `themechange`. Wer daran etwas ändert, passt Abschnitt 6 in `content/privacy.md` mit an. Zum Testen: `?szene=herbst-nacht`.
 
-Die Startseite folgt zusätzlich dem Wetter in Bad Münstereifel (`deploy/wetter.py`, `house.js`), Einzelheiten in der README. Zum Testen: `&wetter=regen`.
+Startseite, Blogstraße und Kaufhaus folgen zusätzlich dem Wetter in Bad Münstereifel (`deploy/wetter.py`, `weather.js`), Einzelheiten in der README. Zum Testen: `&wetter=regen`.
 
 Alle Farben stehen als Custom Properties am Anfang von `main.css`, je ein Block für hell und dunkel.
 
@@ -92,7 +92,8 @@ Alle Farben stehen als Custom Properties am Anfang von `main.css`, je ein Block 
 | `data/shops.toml` | Räume des Kaufhauses unter `/links/` |
 | `layouts/partials/check.html` | Warnungen beim Bauen, wenn einem Beitrag etwas fehlt |
 | `assets/js/main.js` | alle Seiten: Lampe, Filme, Bildlupe, Kopierknopf, Mermaid |
-| `assets/js/house.js` | Startseite: Kamerafahrt, Einrasten, Wetter |
+| `assets/js/weather.js` | Wetter für Startseite, `/blog/` und `/links/` |
+| `assets/js/house.js` | Startseite: Kamerafahrt, Einrasten |
 | `assets/js/town.js` | Blogstraße: Filter und Suche |
 | `assets/street/` | Bauteile der Häuser, Läden, Bäume, Tram |
 | `assets/house/` | je Zimmer und Straße Standbild, Film und Maske |

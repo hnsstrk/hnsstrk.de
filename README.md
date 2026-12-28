@@ -37,9 +37,9 @@ Eine Endung `-ich` am Zimmernamen heißt: dasselbe Zimmer mit dem Hausherrn am P
 
 Jahreszeit und Tageslicht folgen Bad Münstereifel (`themes/haus/assets/js/daylight.js`). Andere Fassungen zeigt `?szene=<jahreszeit>-<tag|nacht>`, etwa `?szene=herbst-nacht`. Jahreszeiten: `fruehling`, `sommer`, `herbst`, `winter`.
 
-### Wetter auf der Startseite
+### Wetter
 
-Das Bild der Startseite folgt dem Wetter in Bad Münstereifel, ohne Text dazu. `deploy/wetter.py` holt es auf dem Server von Open-Meteo und legt es als `wetter.json` ins Webverzeichnis, `house.js` liest nur diese Datei. `deploy/build.sh` nimmt sie vom Löschen aus. Fehlt sie oder ist sie älter als drei Stunden, entscheidet allein die Jahreszeit. Auf dem Server läuft eine Kopie unter `~/.local/bin/`, Änderungen am Skript müssen von Hand dorthin. Cron-Eintrag unter `hans`:
+Startseite, Blogstraße und Kaufhaus folgen dem Wetter in Bad Münstereifel, ohne Text dazu. `deploy/wetter.py` holt es auf dem Server von Open-Meteo und legt es als `wetter.json` ins Webverzeichnis, `weather.js` liest nur diese Datei. `deploy/build.sh` nimmt sie vom Löschen aus. Fehlt sie oder ist sie älter als drei Stunden, entscheidet allein die Jahreszeit. Auf dem Server läuft eine Kopie unter `~/.local/bin/`, Änderungen am Skript müssen von Hand dorthin. Cron-Eintrag unter `hans`:
 
 ```
 */5 * * * * python3 /home/hans/.local/bin/wetter.py
@@ -47,7 +47,8 @@ Das Bild der Startseite folgt dem Wetter in Bad Münstereifel, ohne Text dazu. `
 
 - **Straßenbild:** Ab einem Zentimeter Schnee gilt `winter`, sonst im Winter `kahl`. `kahl` leiht sich den Film des Herbsts.
 - **Himmel:** Sonne, Wolken, Sterne und Mond liegen als eigene Schicht hinter den Dächern. Ihre Maske `himmel.webp` baut `themes/haus/tools/himmel.sh`.
-- **Regen, Schnee, Nebel, Wind, Blitze:** zeichnet `house.js`.
+- **Regen, Schnee, Nebel, Rauch, Blitze:** zeichnet `weather.js`. Die Startseite ruft es aus `house.js` auf, `/blog/` und `/links/` brauchen dafür ein Element `.outdoors` mit der Leinwand `.air`.
+- **Boden:** Das Attribut `data-ground` auf `<html>` ist `winter`, sobald Schnee liegt, sonst `kahl` oder die Jahreszeit. Daran hängen verschneite Häuser, Bäume und der Schnee auf dem Kaufhaus.
 - **Testen:** `?szene=winter-tag&wetter=regen`. Möglich sind `sonne`, `heiter`, `wolken`, `sturm`, `nebel`, `niesel`, `regen`, `gewitter`, `schnee`.
 
 ### Straßen unter `/blog/` und `/links/`
@@ -58,7 +59,7 @@ Jeder Beitrag ist ein Haus. Hugo setzt es beim Bauen aus Dach, Geschossen und La
 - **Haus:** nach der Kategorie, Feld `house` in `rooms.toml`
 - **Lage:** das Neueste links, je Monat eine Laterne mit Schild
 
-Die Teile liegen in `themes/haus/assets/street/`, je ein Bogen für Tag, Nacht, Schnee und Schnee bei Nacht. `python3 themes/haus/tools/bausatz.py <Vorlagen>` schneidet sie und baut daraus auch das Favicon. Danach immer `bash themes/haus/tools/fahrgaeste.sh <Ordner mit z-tram.jpg und f-tram.mp4>`: Es setzt die bewegten Fahrgäste in die Bahn. Ein Laden im Kaufhaus bewegt sich, sobald `house/laden-<shop>.mp4` und die Maske dazu vorliegen. Die Räder der Straßenbahn dreht `town.js` passend zur Strecke, die Bahn hält an einer Laterne und fährt dann zurück. Die Oberleitung besteht aus zwei Bildern: `mast-hinten.svg` steht hinter der Bahn, `oberleitung.svg` mit Fahrdraht, Querdraht und vorderem Mast davor.
+Die Teile liegen in `themes/haus/assets/street/`, je ein Bogen für Tag, Nacht, Schnee und Schnee bei Nacht. `python3 themes/haus/tools/bausatz.py <Vorlagen>` schneidet sie und baut daraus auch das Favicon. Danach `baum-kahl.py` für den Baum ohne Schnee und `kaufhaus-schnee.py <Vorlagen>` für den Schnee auf dem Kaufhaus, beide im selben Ordner; sie brauchen numpy und Pillow. Zuletzt immer `bash themes/haus/tools/fahrgaeste.sh <Ordner mit z-tram.jpg und f-tram.mp4>`: Es setzt die bewegten Fahrgäste in die Bahn. Ein Laden im Kaufhaus bewegt sich, sobald `house/laden-<shop>.mp4` und die Maske dazu vorliegen. Die Räder der Straßenbahn dreht `town.js` passend zur Strecke, die Bahn hält an einer Laterne und fährt dann zurück. Die Oberleitung besteht aus zwei Bildern: `mast-hinten.svg` steht hinter der Bahn, `oberleitung.svg` mit Fahrdraht, Querdraht und vorderem Mast davor.
 
 `/links/` ist ein aufgeschnittenes Kaufhaus mit sechs Räumen (`kaufhaus.webp`). Namen und Links stehen in `data/links.yaml`, `shop` wählt den Raum. In einen Raum passen vier Links. Eine siebte Rubrik erscheint unter dem Gebäude.
 

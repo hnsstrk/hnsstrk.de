@@ -1,9 +1,9 @@
-{{ define "scripts" }}{{ partial "street-style.html" . }}{{ partial "script.html" "town" }}{{ end }}
+{{ define "scripts" }}{{ partial "street-style.html" . }}{{ partial "script.html" "weather" }}{{ partial "script.html" "town" }}{{ end }}
 {{ define "main" }}{{ $posts := partial "posts.html" . }}
-<div class="wrap blog-head"><h1>Eine Straße aus {{ len $posts }} Beiträgen</h1><p class="lead">Jedes Haus ist ein Text, die höchsten sind die längsten. Der Laden im Erdgeschoss zeigt das Thema.</p></div>
+<div class="outdoors"><div class="wrap blog-head"><h1>Eine Straße aus {{ len $posts }} Beiträgen</h1><p class="lead">Jedes Haus ist ein Text, die höchsten sind die längsten. Der Laden im Erdgeschoss zeigt das Thema.</p></div>
 <div class="town" id="town"><div class="street" aria-hidden="true"><div class="row">
 {{- range $posts.GroupByDate "2006-01" }}<div class="month"><span class="post-lamp"><b>{{ (index .Pages 0).Date | time.Format "January 2006" }}</b></span>{{ range .Pages }}{{ partial "building.html" . }}{{ end }}<span class="tree"></span></div>{{ end -}}
-<span class="lane"><span class="tram" id="tram"><i></i><i></i><span class="tram-car"></span></span></span></div></div><div class="tip" id="tip"></div></div>
+<span class="lane"><span class="tram" id="tram"><i></i><i></i><span class="tram-car"></span></span></span></div></div><div class="tip" id="tip"></div></div><canvas class="air" aria-hidden="true"></canvas></div>
 <div class="wrap">
   <div class="walk"><p class="meta">Links steht das Neueste, nach rechts geht es zurück bis {{ (index $posts.Reverse 0).Date | time.Format "January 2006" }}.</p><div><button type="button" id="newer">Neuere</button><button type="button" id="older">Ältere</button></div></div>
   {{- /* Alle Wörter je Beitrag in einer eigenen Datei, sie lädt erst beim Suchen */ -}}

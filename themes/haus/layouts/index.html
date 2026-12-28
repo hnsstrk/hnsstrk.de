@@ -1,4 +1,4 @@
-{{ define "scripts" }}{{ partial "script.html" "house" }}{{ end }}
+{{ define "scripts" }}{{ partial "script.html" "weather" }}{{ partial "script.html" "house" }}{{ end }}
 {{ define "main" }}{{ partial "check.html" . }}
 {{ $posts := partial "posts.html" . }}{{ $rooms := hugo.Data.rooms.rooms }}
 {{ $scenes := dict }}{{/* „kahl“ ist der Winter ohne Schnee. Er leiht sich den Film des Herbsts, seine Maske lässt Bäume und Boden aus. */}}{{ range slice "fruehling" "sommer" "herbst" "winter" "kahl" }}{{ $s := . }}{{ range slice "tag" "nacht" }}{{ $n := printf "%s-%s" $s . }}{{ $film := replace $n "kahl" "herbst" }}

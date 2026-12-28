@@ -1,6 +1,6 @@
 // Camera ride through the house. World units are pixels of haus.png (864 × 1152).
 // Scrolling only picks a scene, the camera then always flies the whole way.
-const { calm, load, play } = window.haus;
+const { calm, load, play, weather } = window.haus;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const root = document.documentElement;
 const tour = $('#tour'), stage = $('.stage'), house = $('.house'), city = $('.city'), veil = $('.veil');
@@ -114,50 +114,22 @@ function settle() {
   const v = city.querySelector('video'); if (v) now ? v.pause() : play(v);
 }
 
-// Weather in Bad Münstereifel. Our own server fetches it, see deploy/wetter.py. Without fresh values the season alone decides.
-// `?wetter=regen` shows any other weather, `?szene=` without it keeps the plain season.
-const query = new URLSearchParams(location.search);
-const samples = {
-  sonne: { temp: 24, code: 0, snow: 0, wind: 7 }, heiter: { temp: 19, code: 2, snow: 0, wind: 12 }, wolken: { temp: 11, code: 3, snow: 0, wind: 14 }, sturm: { temp: 9, code: 3, snow: 0, wind: 62 },
-  nebel: { temp: 4, code: 45, snow: 0, wind: 3 }, niesel: { temp: 8, code: 51, snow: 0, wind: 14 }, regen: { temp: 10, code: 65, snow: 0, wind: 22 }, gewitter: { temp: 18, code: 95, snow: 0, wind: 34 }, schnee: { temp: -2, code: 73, snow: 6, wind: 10 }
-};
-// WMO weather codes up to: rain, snow, clear sky
-const codes = [[0, 0, 0, 1], [1, 0, 0, 1], [2, 0, 0, .6], [3], [48], [51, .22], [57, .35], [61, .45], [63, .7], [65, 1], [67, .5], [71, 0, .45], [73, 0, .75], [77, 0, 1], [80, .55], [82, .9], [86, 0, .7], [99, .85]];
+// Weather in Bad Münstereifel, see weather.js. Without fresh values the season alone decides.
 let live = null, sky = {};
-async function read() {
-  const wish = samples[query.get('wetter')]; if (wish || query.has('szene')) return wish || null;
-  try { const w = await (await fetch('/wetter.json', { cache: 'no-cache', signal: AbortSignal.timeout(4000) })).json(); return Date.now() / 1000 - w.time < 10800 ? w : null; } catch { return null; }
-}
 async function look() {
-  live = await read(); clearTimeout(patience); dress(); wake();
-}
-// Blue sky or stars above the roofs. The layer only tints the plain sky of the street picture, a mask keeps the roofs out.
-// Its clouds drift, its stars are drawn once, and the moon shows its real phase.
-function heaven() {
-  const c = document.createElement('div'), night = root.dataset.theme === 'dark'; c.className = 'heaven';
-  if (!night) { c.innerHTML = '<i></i><i></i><i></i>'; return c; }
-  const p = document.createElement('canvas'), g = p.getContext('2d'); p.width = 2720; p.height = 640;
-  for (let i = 0; i < 260; i++) { const r = .8 + chance() ** 4 * 2.4; const x = chance() * 2720; g.globalAlpha = (.25 + chance() * .6) * (x < 1400 ? .2 : 1); g.fillStyle = i % 5 ? '#fff' : '#ffe9c4'; g.beginPath(); g.arc(x, chance() ** 1.3 * 560, r, 0, 7); g.fill(); }
-  const age = (Date.now() / 864e5 - 10962.76) / 29.530589 % 1, R = 34, lit = Math.cos(2 * Math.PI * age), side = age < .5 ? 1 : -1;
-  // The lit half is a half circle, the edge between light and shadow half an ellipse
-  g.globalAlpha = .95; g.fillStyle = '#f3ead2'; g.shadowColor = '#f3ead2'; g.shadowBlur = 26; g.translate(2210, 175); g.rotate(.35 * side); g.scale(side, 1);
-  if (Math.abs(age - .5) < .47) { g.beginPath(); g.arc(0, 0, R, -Math.PI / 2, Math.PI / 2); g.ellipse(0, 0, Math.abs(lit) * R, R, 0, Math.PI / 2, -Math.PI / 2, lit > 0); g.fill(); }
-  c.append(p); return c;
+  live = await weather.read(); clearTimeout(patience); dress(); wake();
 }
 // Street picture for the current season, weather and time of day
 let scene = '', dressed = '';
 function dress() {
-  const [, rain = 0, snow = 0, clear = 0] = live ? codes.find(c => live.code <= c[0]) || codes[3] : [0, 0, root.dataset.season === 'winter' ? .75 : 0];
-  // Lying snow decides about the winter picture, whatever the calendar says
-  const ground = !live ? root.dataset.season : live.snow >= 1 ? 'winter' : root.dataset.season === 'winter' ? 'kahl' : root.dataset.season;
-  sky = { ground, rain, snow, clear, fog: live ? +(live.code === 45 || live.code === 48) : 0, storm: live?.code >= 95, wind: live ? Math.min(3, .35 + live.wind / 20) : 1, heat: live ? (live.temp <= 6 ? 8 : live.temp <= 13 ? 4 : 0) : { winter: 8, herbst: 4 }[ground] || 0 };
+  sky = weather.sky(live); const { ground, rain, clear } = sky;
   root.style.setProperty('--clear', clear); city.classList.toggle('fair', clear > 0); city.classList.toggle('grim', rain >= .7);
-  const state = JSON.stringify(sky); if (state !== dressed) { dressed = state; bits = weather(); clouds = smoke(); }
+  const state = JSON.stringify(sky); if (state !== dressed) { dressed = state; bits = scatter(); clouds = weather.chimneys(chimneys, sky.heat); }
   const name = `${ground}-${root.dataset.theme === 'dark' ? 'nacht' : 'tag'}`; if (name === scene) return;
   scene = name; const s = scenes[name], box = document.createElement('div'), img = new Image(), v = document.createElement('video');
   box.className = 'pic'; img.alt = ''; img.src = innerWidth <= 820 ? s.small : s.img;
   Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none' }); v.dataset.src = s.video; v.style.setProperty('--mask', `url(${s.mask})`);
-  box.append(img, v, heaven());
+  box.append(img, v, weather.heaven(2720, 640, 2210, 175, 1400));
   // The old street stays until the new one can be painted
   img.decode().catch(() => {}).then(() => { if (scene !== name) return; city.replaceChildren(box); city.classList.add('ready'); if (!now) play(v); wake(); });
 }
@@ -170,35 +142,18 @@ const kinds = {
   sommer: { n: 16, size: 1.5 },
   herbst: { n: 34, size: 3.2, colours: ['#c9772b', '#a85220', '#d9a03c', '#8c4a22'] }
 };
-let bits = [], clouds = [], drops = [], flakes = [];
+let bits = [], clouds = [], fall = null;
 const chance = Math.random;
-function weather() {
-  const few = W < 700 ? .6 : 1, k = !sky.rain && kinds[sky.ground], many = n => Array.from({ length: Math.round(n * few) }, () => ({ x: chance(), y: chance(), s: .6 + chance() * .8, w: chance() * 6.28 }));
-  drops = many(560 * sky.rain); flakes = many(174 * sky.snow);
+function scatter() {
+  const few = W < 700 ? .6 : 1, k = !sky.rain && kinds[sky.ground]; fall = weather.fall(sky, few);
   return !k ? [] : Array.from({ length: Math.round(k.n * few) }, (_, i) => ({ x: chance(), y: chance(), s: k.size * (.6 + chance() * .8), w: chance() * 6.28, life: 7 + chance() * 6, tree: trees[i % trees.length], c: k.colours?.[i % k.colours.length] }));
 }
-// Chimneys only smoke while people heat. Every puff gets new values, so nothing repeats.
-function smoke() {
-  return chimneys.slice(0, sky.heat).flatMap(c => Array.from({ length: 28 }, (_, i) => ({ c, i })));
-}
-const puff = (p, born) => Object.assign(p, { born, life: 8.2 + chance() * .6, w: chance() * 6.28, dir: .7 + chance() * .6, r: .8 + chance() * .5 });
-const soft = document.createElement('canvas'); soft.width = soft.height = 64;
-{ const g = soft.getContext('2d'), f = g.createRadialGradient(32, 32, 0, 32, 32, 32); f.addColorStop(0, 'rgba(255,255,255,1)'); f.addColorStop(.45, 'rgba(255,255,255,.45)'); f.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = f; g.fillRect(0, 0, 64, 64); }
-const grey = document.createElement('canvas'); grey.width = grey.height = 64;
-{ const g = grey.getContext('2d'); g.drawImage(soft, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#8b9196'; g.fillRect(0, 0, 64, 64); }
 function air(time) {
   ctx.clearRect(0, 0, W, H); if (!cityShow || calm) return;
   const s = time / 1000, dark = root.dataset.theme === 'dark', season = sky.ground, u = cam.z / .58;
   const X = x => cam.a + (PLATE.x + x / .58 - cam.x) * cam.z + drift.x * 12, Y = y => cam.b + (PLATE.y + y / .58 - cam.y) * cam.z + drift.y * 5;
   const wind = sky.wind * (1 + .5 * Math.sin(s * .21) + .3 * Math.sin(s * .57 + 1));
-  for (const p of clouds) {
-    let age = s - p.born;
-    if (!(age < p.life + 1)) { puff(p, 0); age = (p.i + chance() * .6) / 28 * p.life; p.born = s - age; } // first time or after a break: already in full swing
-    else if (age > p.life) { puff(p, s); age = 0; }
-    const a = age / p.life, k = p.c[2], r = (3.2 + 21 * a ** .8) * p.r * k * u, rise = 92 * k * (1 - (1 - a) ** 1.5), blow = 62 * k * a ** 1.6 * p.dir * Math.min(1.9, wind) + Math.sin(s * .8 + p.w) * 3.5 * a;
-    ctx.globalAlpha = cityShow * Math.min(1, a * 9) * (1 - a) ** 1.4 * (dark ? .17 : .3);
-    ctx.drawImage(dark ? soft : grey, X(p.c[0] + blow) - r, Y(p.c[1] - rise) - r, 2 * r, 2 * r);
-  }
+  weather.smoke(ctx, clouds, s, X, Y, u, cityShow, wind);
   for (const b of bits) {
     const a = (s / b.life + b.y) % 1, turn = Math.sin(s * 1.6 + b.w);
     if (season === 'sommer') {
@@ -210,34 +165,10 @@ function air(time) {
       const l = b.s * u, f = l * (.35 + .3 * Math.abs(turn)); ctx.fillStyle = b.c; ctx.beginPath(); ctx.moveTo(-l, 0); ctx.quadraticCurveTo(0, -f * 2, l, 0); ctx.quadraticCurveTo(0, f * 2, -l, 0); ctx.fill(); ctx.restore();
     }
   }
-  // The drift follows the steady wind: a gust must not make everything jump, the way is time multiplied by speed
-  ctx.fillStyle = '#fff'; ctx.globalAlpha = cityShow * (dark ? .65 : .9);
-  for (const f of flakes) {
-    const r = f.s * 1.9, x = (((f.x + Math.sin(s * .5 + f.w) * .02 + s * .004 * sky.wind ** 2) % 1) + 1) % 1 * W, y = (f.y + s * .04 * (.6 + r / 4)) % 1 * H;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
-  }
-  if (drops.length) {
-    const lean = .16 * sky.wind; ctx.strokeStyle = dark ? '#c9d4dd' : '#66717b'; ctx.lineWidth = 1; ctx.globalAlpha = cityShow * (dark ? .36 : .42); ctx.beginPath();
-    for (const d of drops) {
-      const l = 13 * d.s + 5, fall = (d.y + s * (.75 + d.s * .55)) % 1 * (H + 60) - 30, x = (d.x * (W + H * lean) + fall * lean) % (W + H * lean) - H * lean * .5;
-      ctx.moveTo(x, fall); ctx.lineTo(x + l * lean, fall + l);
-    }
-    ctx.stroke();
-  }
-  if (sky.fog) for (let i = 0; i < 16; i++) {
-    const r = (150 + i * 37 % 110) * u, x = ((i * .618 + s * .0045 * (1 + i % 3 * .4)) % 1) * 1700 - 180, y = 250 + i * 71 % 260;
-    ctx.globalAlpha = cityShow * (dark ? .13 : .42) * (.8 + .2 * Math.sin(s * .2 + i)); ctx.drawImage(soft, X(x) - r * 1.6, Y(y) - r * .6, r * 3.2, r * 1.2);
-  }
-  // Sheet lightning, two soft flickers, never faster than the eye likes
-  if (sky.storm) {
-    if (s > strike + 1) strike = s + 7 + chance() * 12;
-    const a = s - strike; if (a > 0) { ctx.globalAlpha = cityShow * (dark ? .42 : .6) * Math.max(0, 1 - Math.abs(a - .06) / .09, .7 * (1 - Math.abs(a - .55) / .4)); ctx.drawImage(sheet, 0, 0, W, H * .75); }
-  }
+  if (sky.fog) weather.fog(ctx, s, X, Y, u, cityShow);
+  fall(ctx, W, H, s, cityShow);
   ctx.globalAlpha = 1;
 }
-let strike = 0;
-const sheet = document.createElement('canvas'); sheet.width = 1; sheet.height = 64;
-{ const g = sheet.getContext('2d'), f = g.createLinearGradient(0, 0, 0, 64); f.addColorStop(0, '#f4f7ff'); f.addColorStop(1, 'rgba(244,247,255,0)'); g.fillStyle = f; g.fillRect(0, 0, 1, 64); }
 const spark = document.createElement('canvas'); spark.width = spark.height = 64;
 { const g = spark.getContext('2d'), f = g.createRadialGradient(32, 32, 0, 32, 32, 32); f.addColorStop(0, '#fffbe0'); f.addColorStop(.2, 'rgba(255,220,110,.9)'); f.addColorStop(1, 'rgba(255,200,60,0)'); g.fillStyle = f; g.fillRect(0, 0, 64, 64); }
 let on = false, id = 0;
