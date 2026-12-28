@@ -215,7 +215,7 @@ Tiere dürfen als Kulisse ins Bild. Menschen und Gegner kommen erst in Foundry d
 
 Daraus wurde Regel 25: Kamin, Herd und Ofen schließen bündig an die Wand an, Eckkamine an beide Wände. Die neue Prüfung meldete denselben Fehler sofort auch im Verhörzimmer. Dort hatte ich ihn nicht angesprochen, und auf den Bildern weiter oben ist er noch drin. Genau dafür sind die Regeln da: Ich sage es einmal, und geprüft wird es auf jeder Karte.
 
-![Das überarbeitete Stadthaus von oben: Der Gartenweg schwingt sich an den Beeten vorbei, im Garten laufen Hühner, der Bürgersteig ist breiter, hinter der Mauer wachsen Bäume und Büsche in lockeren Gruppen](12-stadthaus-aufgelockert.webp "Das Stadthaus mit richtigem Kamin. 18 × 16 Felder, 619 Teile.")
+![Das überarbeitete Stadthaus von oben: Der Gartenweg schwingt sich an den Beeten vorbei, im Garten laufen Hühner, der Bürgersteig ist breiter, hinter der Mauer wachsen Bäume und Büsche in lockeren Gruppen](12-stadthaus-aufgelockert.webp "Das Stadthaus mit richtigem Kamin. 18 × 16 Felder, 624 Teile. Am 28. Dezember 2026 kam unten rechts eine längere Treppe mit Geländer dazu.")
 
 24 der 25 Regeln prüft das Programm, die übrige steckt in der Bildsuche. Auf beiden Karten findet es jetzt keinen Verstoß mehr.
 
