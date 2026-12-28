@@ -39,10 +39,10 @@ Jahreszeit und Tageslicht folgen Bad Münstereifel (`themes/haus/assets/js/dayli
 
 ### Wetter auf der Startseite
 
-Die Startseite zeigt das Wetter in Bad Münstereifel. `deploy/wetter.py` holt es auf dem Server von Open-Meteo und legt es als `wetter.json` ins Webverzeichnis, `house.js` liest nur diese Datei. Fehlt sie oder ist sie älter als drei Stunden, entscheidet allein die Jahreszeit. Cron-Eintrag unter `hans`:
+Die Startseite zeigt das Wetter in Bad Münstereifel. `deploy/wetter.py` holt es auf dem Server von Open-Meteo und legt es als `wetter.json` ins Webverzeichnis, `house.js` liest nur diese Datei. Fehlt sie oder ist sie älter als drei Stunden, entscheidet allein die Jahreszeit. Auf dem Server läuft eine Kopie unter `~/.local/bin/`, Änderungen am Skript müssen von Hand dorthin. Cron-Eintrag unter `hans`:
 
 ```
-*/5 * * * * python3 /home/hans/Repositories/hnsstrk.de/deploy/wetter.py
+*/5 * * * * python3 /home/hans/.local/bin/wetter.py
 ```
 
 - **Straßenbild:** Ab einem Zentimeter Schnee gilt `winter`, sonst im Winter `kahl`. `kahl` leiht sich den Film des Herbsts.
