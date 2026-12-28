@@ -149,7 +149,7 @@ function scatter() {
   return !k ? [] : Array.from({ length: Math.round(k.n * few) }, (_, i) => ({ x: chance(), y: chance(), s: k.size * (.6 + chance() * .8), w: chance() * 6.28, life: 7 + chance() * 6, tree: trees[i % trees.length], c: k.colours?.[i % k.colours.length] }));
 }
 function air(time) {
-  ctx.clearRect(0, 0, W, H); if (!cityShow || calm) return;
+  ctx.clearRect(0, 0, W, H); if (!fall || !cityShow || calm) return;
   const s = time / 1000, dark = root.dataset.theme === 'dark', season = sky.ground, u = cam.z / .58;
   const X = x => cam.a + (PLATE.x + x / .58 - cam.x) * cam.z + drift.x * 12, Y = y => cam.b + (PLATE.y + y / .58 - cam.y) * cam.z + drift.y * 5;
   const wind = sky.wind * (1 + .5 * Math.sin(s * .21) + .3 * Math.sin(s * .57 + 1));
