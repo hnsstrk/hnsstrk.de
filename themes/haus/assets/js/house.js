@@ -116,13 +116,13 @@ function settle() {
 
 // Weather in Bad Münstereifel. Our own server fetches it, see deploy/wetter.py. Without fresh values the season alone decides.
 // `?wetter=regen` shows any other weather, `?szene=` without it keeps the plain season.
-const query = new URLSearchParams(location.search), line = $('#weather');
+const query = new URLSearchParams(location.search);
 const samples = {
   sonne: { temp: 24, code: 0, snow: 0, wind: 7 }, heiter: { temp: 19, code: 2, snow: 0, wind: 12 }, wolken: { temp: 11, code: 3, snow: 0, wind: 14 }, sturm: { temp: 9, code: 3, snow: 0, wind: 62 },
   nebel: { temp: 4, code: 45, snow: 0, wind: 3 }, niesel: { temp: 8, code: 51, snow: 0, wind: 14 }, regen: { temp: 10, code: 65, snow: 0, wind: 22 }, gewitter: { temp: 18, code: 95, snow: 0, wind: 34 }, schnee: { temp: -2, code: 73, snow: 6, wind: 10 }
 };
-// WMO weather codes: words, rain, snow, clear sky
-const codes = [[0, 'sonnig', 0, 0, 1], [1, 'meist sonnig', 0, 0, 1], [2, 'heiter bis wolkig', 0, 0, .6], [3, 'bedeckt'], [48, 'Nebel'], [51, 'Nieselregen', .22], [57, 'Nieselregen', .35], [61, 'leichter Regen', .45], [63, 'Regen', .7], [65, 'starker Regen', 1], [67, 'gefrierender Regen', .5], [71, 'leichter Schneefall', 0, .45], [73, 'Schneefall', 0, .75], [77, 'starker Schneefall', 0, 1], [80, 'Regenschauer', .55], [82, 'kräftige Schauer', .9], [86, 'Schneeschauer', 0, .7], [99, 'Gewitter', .85]];
+// WMO weather codes up to: rain, snow, clear sky
+const codes = [[0, 0, 0, 1], [1, 0, 0, 1], [2, 0, 0, .6], [3], [48], [51, .22], [57, .35], [61, .45], [63, .7], [65, 1], [67, .5], [71, 0, .45], [73, 0, .75], [77, 0, 1], [80, .55], [82, .9], [86, 0, .7], [99, .85]];
 let live = null, sky = {};
 async function read() {
   const wish = samples[query.get('wetter')]; if (wish || query.has('szene')) return wish || null;
@@ -130,11 +130,6 @@ async function read() {
 }
 async function look() {
   live = await read(); clearTimeout(patience); dress(); wake();
-}
-function tell(words) {
-  if (!live) { line.hidden = true; return; }
-  const night = root.dataset.theme === 'dark', said = night ? words.replace('meist sonnig', 'meist klar').replace('sonnig', 'klar') : words;
-  line.innerHTML = `Bad Münstereifel<span>: ${said}${live.wind >= 50 ? ', stürmisch' : ''}</span>, ${String(live.temp).replace('-', '−')} °C`; line.hidden = false;
 }
 // Blue sky or stars above the roofs. The layer only tints the plain sky of the street picture, a mask keeps the roofs out.
 // Its clouds drift, its stars are drawn once, and the moon shows its real phase.
@@ -152,11 +147,11 @@ function heaven() {
 // Street picture for the current season, weather and time of day
 let scene = '', dressed = '';
 function dress() {
-  const [, words, rain = 0, snow = 0, clear = 0] = live ? codes.find(c => live.code <= c[0]) || codes[3] : [0, '', 0, root.dataset.season === 'winter' ? .75 : 0];
+  const [, rain = 0, snow = 0, clear = 0] = live ? codes.find(c => live.code <= c[0]) || codes[3] : [0, 0, root.dataset.season === 'winter' ? .75 : 0];
   // Lying snow decides about the winter picture, whatever the calendar says
   const ground = !live ? root.dataset.season : live.snow >= 1 ? 'winter' : root.dataset.season === 'winter' ? 'kahl' : root.dataset.season;
   sky = { ground, rain, snow, clear, fog: live ? +(live.code === 45 || live.code === 48) : 0, storm: live?.code >= 95, wind: live ? Math.min(3, .35 + live.wind / 20) : 1, heat: live ? (live.temp <= 6 ? 8 : live.temp <= 13 ? 4 : 0) : { winter: 8, herbst: 4 }[ground] || 0 };
-  tell(words); root.style.setProperty('--clear', clear); city.classList.toggle('fair', clear > 0); city.classList.toggle('grim', rain >= .7);
+  root.style.setProperty('--clear', clear); city.classList.toggle('fair', clear > 0); city.classList.toggle('grim', rain >= .7);
   const state = JSON.stringify(sky); if (state !== dressed) { dressed = state; bits = weather(); clouds = smoke(); }
   const name = `${ground}-${root.dataset.theme === 'dark' ? 'nacht' : 'tag'}`; if (name === scene) return;
   scene = name; const s = scenes[name], box = document.createElement('div'), img = new Image(), v = document.createElement('video');
