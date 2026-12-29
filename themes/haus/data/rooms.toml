@@ -53,7 +53,7 @@ color = 2
 rect = [105, 520, 225, 162]
 fit = [63.9, 524, 5.0]
 title = "Die Kartenwerkstatt baut Schauplätze"
-text = "Battlemaps, Foundry und was sonst zum Rollenspiel gehört. Dazu Titelbilder und Hintergrundbilder, gebaut mit KI."
+text = "Battlemaps, Foundry und was sonst zum Rollenspiel gehört. Dazu Titelbilder, gebaut mit KI."
 
 [[rooms]]
 id = "kinderzimmer"
@@ -104,7 +104,7 @@ color = 8
 rect = [620, 665, 186, 225]
 fit = [462, 672, 3.5]
 title = "Im Wintergarten wächst alles andere"
-text = "Allgemeines und Themen, die in kein anderes Zimmer passen, zum Beispiel Funktechnik."
+text = "Allgemeines und Themen, die in kein anderes Zimmer passen, zum Beispiel Hintergrundbilder und Funktechnik."
 
 [[rooms]]
 id = "dachboden"

@@ -16,11 +16,11 @@ Jeder Beitrag gehört in genau ein Zimmer. Diese Datei sagt, in welches. Abgespr
 | `Nachrichten` | Druckerei | Was kommt von außen und wird aufbereitet? | die Zeitung samt Layout und Betrieb, RSS, Videos auswerten, Quellen prüfen |
 | `Schreiben und Aufgaben` | Schreibstube | Was schreibe oder erledige ich? | eigene Texte, Blog, eigene Webseiten und ihre Gestaltung, Diktat, Aufgaben |
 | `Notizen und Wissen` | Dachboden | Was hebe ich auf? | alle Notizen, Obsidian, LLM-Wiki, Karpathy-Wiki, Mind Garden, Zettelkasten |
-| `Rollenspiel und Bilder` | Kartenwerkstatt | Was brauche ich am Spieltisch, was ist zum Ansehen? | Rollenspiel, Foundry, virtuelle Spieltische, Battlemaps, Bilder mit KI, Hintergrundbilder |
+| `Rollenspiel und Bilder` | Kartenwerkstatt | Was brauche ich am Spieltisch, was ist zum Ansehen? | Rollenspiel, Foundry, virtuelle Spieltische, Battlemaps, Titelbilder und andere Bilder mit KI |
 | `Lernen und Spielen` | Kinderzimmer | Womit lernen oder spielen die Kinder? | Lernseiten und Lern-Apps für die Kinder, Spiele außer Rollenspiel |
 | `KI und Technik` | Schaltraum | Wie richte ich KI oder ein Gerät ein? | KI-Modelle, Agenten, Bots, Skills, Hooks, Stream Deck, Tastenfelder, Scanner, Licht, Fernseher, Fehlersuche an Geräten |
 | `Server und Netz` | Keller | Was läuft im Hintergrund? | Server, Hosting, Heimnetz, Router, Zugriffsrechte |
-| `Dies und das` | Wintergarten | Passt sonst nichts? | Allgemeines, eigene Lernthemen, Sammelbeiträge über mehrere Projekte |
+| `Dies und das` | Wintergarten | Passt sonst nichts? | Allgemeines, Hintergrundbilder, eigene Lernthemen, Sammelbeiträge über mehrere Projekte |
 
 Zwei Räume haben keine Kategorie:
 
@@ -38,7 +38,7 @@ Zwei Räume haben keine Kategorie:
 | Webseite oder Server? | Was Leser sehen: Schreibstube. Was dafür im Hintergrund läuft: Keller. Die Zeitung ist ausgenommen, sie bleibt ganz in der Druckerei. |
 | Spiel oder Rollenspiel? | Rollenspiel und Foundry in die Kartenwerkstatt, andere Spiele ins Kinderzimmer. |
 | Lernen für wen? | Für die Kinder: Kinderzimmer. Eigenes Lernthema: Wintergarten. |
-| Sprachmodell oder Bildmodell? | Sprachmodelle in den Schaltraum, Bilder mit KI in die Kartenwerkstatt. |
+| Sprachmodell oder Bildmodell? | Sprachmodelle in den Schaltraum, Bilder mit KI in die Kartenwerkstatt. Hintergrundbilder für den Schreibtisch gehören in den Wintergarten. |
 | Gerät oder Netz? | Router und Netzwerk in den Keller, alles andere am Schreibtisch und in der Wohnung in den Schaltraum. |
 | Reihe? | Eine Reihe darf über mehrere Zimmer gehen. Jeder Beitrag wird für sich einsortiert. |
 
@@ -57,6 +57,7 @@ Der Wintergarten kommt erst dran, wenn wirklich kein anderes Zimmer passt.
 | „Vom Prototyp zur Pipeline“ | Druckerei | wertet Videos aus, der Skill ist nur das Mittel |
 | „Eine KI schreibt das Questlog“ | Kartenwerkstatt | Questlog für das Rollenspiel |
 | „Bandbreite“ | Wintergarten | eigenes Lernthema |
+| „wallpapers“ | Wintergarten | Hintergrundbilder, kein Rollenspiel |
 
 ## Abgelegte Projekte
 

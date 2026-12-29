@@ -10,7 +10,7 @@ featured_image: "beispiel-16x9-light-sleek.png"
 aliases: ["/projects/wallpapers/"]
 profile: true
 draft: false
-categories: ["Rollenspiel und Bilder"]
+categories: ["Dies und das"]
 series: ["Bilder mit KI"]
 ---
 
@@ -21,6 +21,8 @@ series: ["Bilder mit KI"]
 Eine Sammlung von Hintergrundbildern, generiert mit Midjourney und ElevenLabs. Die Bilder entstehen ohne konkreten Verwendungszweck – als gestalterisches Experiment mit KI-Bildgeneratoren. Die Themen reichen von minimalistischen Slate-Texturen über Naturmakros bis zu cinematischen Tokyo-Night- und Everforest-Serien, zuletzt ergänzt um eine umfangreiche Bonsai-Serie und dunkle Purple-/Grimdark-Motive. Frei verfügbar für private und kommerzielle Nutzung.
 
 *Nachtrag vom 26. Dezember 2026: Midjourney habe ich im Sommer gekündigt. Neue Bilder mache ich seitdem mit FLUX, in dieser Sammlung sind davon noch keine. Wie das geht, steht in [diesem Beitrag](/blog/cover-house-style-flux3/).*
+
+*Nachtrag vom 29. Dezember 2026: [Jupiter und seine Monde](/blog/jupiter-moons-wallpapers/) gibt es als sieben neue Bilder in 4K, zum Herunterladen direkt im Beitrag.*
 
 ## Formate
 

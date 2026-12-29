@@ -39,6 +39,8 @@ Die Programme benutzen auch dasselbe Sprachmodell. Es belegt knapp 10 GB auf der
 
 Seine eigene Spracheingabe hat Denkzettel dabei verloren, weil dafür jetzt Mundwerk da ist.
 
+*Nachtrag vom 29. Dezember 2026: Auch Aufgaben gehen inzwischen direkt von Mundwerk an Vergissmeinnicht. Wie das Sprachmodell daraus Projekt und Datum macht, steht in [Aufgaben einsprechen, die KI füllt die Felder](/blog/spoken-tasks-taskwarrior/).*
+
 ## Beweisen, dass es dasselbe ist
 
 Eine Neufassung hat ein eigenes Problem: Alles, was vorher ging, kann hinterher kaputt sein, und man merkt es erst nach Wochen. Zwei Dinge haben geholfen.

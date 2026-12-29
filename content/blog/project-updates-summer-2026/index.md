@@ -3,7 +3,7 @@ title: "Neues aus vier Projekten"
 date: 2026-08-06
 draft: false
 description: "Was sich sonst noch getan hat: Vergissmeinnicht 0.3.0, achtundfünfzig neue Wallpaper, ein KI-Hinweis im Splitflap-Theme und Wartung am RSS-Leser."
-tags: ["vergissmeinnicht", "wallpapers", "splitflap", "fuckuprss", "projekte", "update"]
+tags: ["vergissmeinnicht", "wallpaper", "splitflap", "fuckuprss", "projekte", "update"]
 featured_image: ""
 categories: ["Dies und das"]
 ---
