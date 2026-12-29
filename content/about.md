@@ -55,6 +55,6 @@ Beim Programmieren und bei den Bildern hilft sie ebenfalls. Wer das selbst versu
 
 Dann sitze ich wahrscheinlich am Spieltisch, bei einer Runde DSA oder Fallout Pen-and-Paper. Für den Rollenspielteil gibt es eine eigene Seite: [online-resources.de](https://online-resources.de).
 
-Bei HeXXen 1733 leite ich selbst, eine Kampagne rund um die Stadt Dieburg. Die Karten dafür baue ich mit Claude Code, und zwei davon kannst du [herunterladen](/battlemaps/).
+Bei HeXXen 1733 leite ich selbst, eine Kampagne rund um die Stadt Dieburg. Die Karten dafür baue ich mit Claude Code. Auf der Seite [Battlemaps](/battlemaps/) kannst du Karten von mir herunterladen.
 
 Ganz ohne Bildschirm geht es dann doch nicht, denn die Karten liegen in Foundry, einem virtuellen Spieltisch. Und weil am nächsten Tag niemand mehr weiß, wie der Wirt hieß, baue ich gerade an einem [Modul](/blog/foundry-voice-video-transcript/), das den Abend aufnimmt und mitschreibt.
