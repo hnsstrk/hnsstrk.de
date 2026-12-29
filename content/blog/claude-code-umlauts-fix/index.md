@@ -1,7 +1,7 @@
 ---
 title: "Wenn Claude Code ae statt ä schreibt"
 date: 2026-12-29
-draft: true
+draft: false
 description: "Claude Code ersetzt in deutschen Texten manchmal Umlaute durch ae, oe und ue. Drei Dinge helfen: die eigenen Anweisungen prüfen, ein Satz in der CLAUDE.md und ein kleines Skript, das vor dem Speichern nachsieht."
 tags: ["claude-code", "hook", "umlaut", "hunspell", "anleitung"]
 featured_image: ""
@@ -40,7 +40,16 @@ Das hilft meistens, aber nicht immer. Bei einem einzelnen Text fällt der Rest k
 
 ## Und ein Skript, das nachsieht
 
-Claude Code kann vor jedem Schreibvorgang ein eigenes Programm aufrufen, einen [Hook](https://code.claude.com/docs/en/hooks). Endet das Programm mit dem Wert 2, wird nicht geschrieben, und die Meldung geht zurück an das Modell. Das bessert nach und versucht es noch einmal.
+Claude Code kann vor jedem Schreibvorgang ein eigenes Programm aufrufen, einen [Hook](https://code.claude.com/docs/en/hooks). Endet das Programm mit dem Wert 2, wird nicht geschrieben, und die Meldung geht zurück an das Modell. Das bessert nach und versucht es noch einmal:
+
+{{< session caption="Aus einem echten Lauf mit dem Skript von hier, nachgezeichnet und gekürzt." >}}
+* Write(notiz.md)
+Der Schluessel liegt fuer dich bereit.
+- Bitte mit Umlauten und ß schreiben: Schluessel → Schlüssel, fuer → für
+* Write(notiz.md)
+Der Schlüssel liegt für dich bereit.
++ File created successfully
+{{< /session >}}
 
 Man könnte dort einfach nach `ae`, `oe`, `ue` und `ss` suchen. Dann wären aber auch „neue“, „muss“ und „queue“ verboten. Das Skript fragt deshalb die freie Rechtschreibprüfung [Hunspell](https://hunspell.github.io/). Ein Wort gilt nur als Fehler, wenn es weder deutsch noch englisch ist und mit Umlaut im deutschen Wörterbuch steht.
 
@@ -75,7 +84,7 @@ Bitte mit Umlauten und ß schreiben: Schluessel → Schlüssel
 
 ## Was es nicht findet
 
-Das Skript ist eine gekürzte Fassung meines eigenen Hooks. Neun Probefälle hat es auf dem Mac bestanden, im Alltag läuft bei mir die lange Fassung mit gut 1.000 Zeilen.
+Das Skript ist eine gekürzte Fassung meines eigenen Hooks. Neun Probefälle hat es auf dem Mac und unter Linux bestanden, im Alltag läuft bei mir aber die lange Fassung mit gut 1.000 Zeilen.
 
 - **Die Shell:** Commit-Nachrichten und Texte, die per Befehl geschrieben werden, prüft es nicht. Gerade dort standen bei mir über 150 verschiedene falsche Wörter.
 - **Dateinamen:** Es liest nur den Inhalt von `.md` und `.txt`.

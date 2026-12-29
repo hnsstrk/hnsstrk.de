@@ -1,7 +1,7 @@
 ---
 title: "Eine KI soll so schreiben wie ich"
 date: 2026-12-29
-draft: true
+draft: false
 description: "Die Texte auf dieser Seite formuliert eine KI. Damit sie nach mir klingen, hat sie mein altes Blog ausgemessen. Was dabei herauskam und warum Regeln allein nicht reichen."
 tags: ["claude-code", "skill", "schreibstil", "blog", "anleitung"]
 featured_image: ""
@@ -48,7 +48,11 @@ Ende Dezember habe ich meine Beiträge mit denen anderer Blogs vergleichen lasse
 | März bis Mitte Juli | 13,7 Wörter | 9,4 % |
 | November und Dezember | 10,8 Wörter | 0,5 % |
 
-Bei den anderen lag die mittlere Länge zwischen 12 und 24 Wörtern. Lange Sätze waren bei mir fast verschwunden, und viele Absätze klangen abgehackt. Warum das so gekommen ist, habe ich nicht untersucht.
+Bei den anderen lag die mittlere Länge zwischen 12 und 24 Wörtern. Lange Sätze waren bei mir fast verschwunden, und viele Absätze klangen abgehackt. Neben einem alten Text sieht man das sofort:
+
+{{< bars "satzlaengen.json" >}}Jeder Balken ist ein Satz, die Höhe ist die Zahl der Wörter. Der untere Text ist die Fassung vor der Überarbeitung.{{< /bars >}}
+
+Warum die Sätze so kurz geworden sind, habe ich nicht untersucht.
 
 Außerdem erzählten viele Beiträge einfach das Protokoll nach, am 13., am 17. und am 21. Für die KI liegt das nahe, denn genau so bekommt sie ihr Material. Seit dem Vergleich steht im Skill deshalb auch, wie man eine Fehlersuche erzählt: erst das Symptom, dann der falsche Verdacht und am Ende die Ursache. Danach hat Claude Code die älteren Beiträge auf dieser Seite noch einmal durchgesehen, und manche sind dabei halb so lang geworden.
 
@@ -62,7 +66,7 @@ Die Fragen sind gut. Beantworten muss ich sie selbst.
 
 ## Mit einer KI nachbauen
 
-Man braucht dafür vor allem eigene Texte aus einer Zeit, in der noch keine KI mitgeschrieben hat. Der Rest ist an einem Nachmittag erledigt.
+Am wichtigsten sind eigene Texte aus einer Zeit, in der noch keine KI mitgeschrieben hat.
 
 ### Was man braucht
 
@@ -78,36 +82,28 @@ Er ist aus meinem fertigen Skill abgeleitet und so nicht am Stück erprobt.
 Werte meine eigenen Texte aus und bau daraus einen Skill, mit dem du in meinem Stil schreibst. Die Texte liegen in [Ordner]. Entstehen sollen [Textsorte, etwa Blogbeiträge].
 
 Material prüfen
-- Lies zuerst eine Stichprobe und sag mir, was darin nicht von mir stammt: Kommentare, Zitate, Fehlermeldungen, Vorlagen.
-- Entferne das in einer Kopie. Die Originale bleiben unverändert.
-- Nenn mir die Zahl der übrigen Wörter und was du entfernt hast.
+- Sag mir nach einer Stichprobe, was nicht von mir stammt, und entferne es in einer Kopie.
 - Warne mich, wenn die Texte zu einer anderen Textsorte gehören als der, die entstehen soll.
 
-Messen
-- Miss Satzlänge, Absatzlänge, häufige Bindewörter, Ausrufezeichen und Fragen, getrennt nach Jahren.
-- Nenn mir, was dich überrascht hat. Schreib dazu, ob die Menge für die Aussage reicht.
-
-Beispiele auswählen
-- Such 10 bis 20 kurze Stellen, die typisch sind, mit Fundstelle und einem Satz, was daran typisch ist.
-- Warte, bis ich sie durchgesehen habe.
+Messen und auswählen
+- Miss Satzlänge, Absatzlänge und häufige Bindewörter, getrennt nach Jahren.
+- Such 10 bis 20 typische Stellen mit Fundstelle. Warte, bis ich sie durchgesehen habe.
 
 Skill schreiben
-- Eine kurze Hauptdatei, daneben eine Datei mit den Beispielen und eine mit den Messwerten.
-- Widersprechen sich Regel und Beispiel, gilt das Beispiel. Nichts davon wird erzwungen.
-- Nimm eine Regel auf: Anlass, Gefühl und Urteil werden erfragt und nie ergänzt.
+- Eine kurze Hauptdatei, dazu die Beispiele und die Messwerte. Widersprechen sich Regel und Beispiel, gilt das Beispiel.
+- Anlass, Gefühl und Urteil werden erfragt und nie ergänzt.
 
 Prüfen
-- Schreib ein Skript, das Satzlängen misst und Wendungen meldet, die ich nicht will.
+- Schreib ein Skript, das Satzlängen misst und unerwünschte Wendungen meldet.
 - Zeig mir, dass es bei einem absichtlich schlechten Text anschlägt und bei meinen Beispielen still bleibt.
 ```
 
 ### Die Reihenfolge
 
 1. Texte sammeln und fremde Teile entfernen.
-2. Messen lassen und die Ergebnisse lesen.
-3. Beispiele selbst durchsehen und streichen, was nicht mehr passt.
-4. Den Skill an einem echten Text ausprobieren.
-5. Nach einigen Wochen neue Texte mit den alten vergleichen.
+2. Messen lassen, Beispiele selbst durchsehen.
+3. Den Skill an einem echten Text ausprobieren.
+4. Nach einigen Wochen neue Texte mit den alten vergleichen.
 
 ### Fehler, die man sich sparen kann
 
@@ -116,13 +112,11 @@ Prüfen
 | Sätze mit sechs Wörtern | Grundlage waren Befehle an die KI | Warnung bei falscher Textsorte |
 | Fremder Stil im Material | Kommentare standen in denselben Dateien | Stichprobe vor dem Messen |
 | Prüfung meldete immer „OK“ | Der Abbruch wurde nicht bemerkt | Test mit einem schlechten Text |
-| Sätze wurden immer kürzer | nicht untersucht | Vergleich nach einigen Wochen |
 | Erfundene Gefühle | im Protokoll stehen keine | Anlass, Gefühl und Urteil erfragen |
 
 ### Die Prüfliste
 
 - In einer Stichprobe aus dem bereinigten Material stammt jeder Satz von dir.
-- Jedes Beispiel hat eine Fundstelle.
 - Das Skript meldet den schlechten Text und lässt deine Beispiele durch.
 - Zu jedem „ich habe“ im ersten neuen Text kannst du sagen, dass es stimmt.
 

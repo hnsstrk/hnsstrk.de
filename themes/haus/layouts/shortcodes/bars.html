@@ -1,0 +1,16 @@
+{{- /* Bars from a JSON file in the page bundle: panels with title, optional keys, and bars with values (bottom to top). Bars with a label get a number on top, an axis and a table. */ -}}
+{{- $name := .Get 0 -}}{{- $file := .Page.Resources.Get $name -}}{{- if not $file }}{{ errorf "bars: %q fehlt in %s" $name .Page.File.Path }}{{ end -}}
+{{- $d := $file | transform.Unmarshal -}}
+{{- $peak := 0.0 }}{{ range $d.panels }}{{ range .bars }}{{ $t := 0.0 }}{{ range .values }}{{ $t = add $t . }}{{ end }}{{ $peak = math.Max $peak $t }}{{ end }}{{ end -}}
+<figure class="bars">
+{{ range $i, $p := $d.panels }}{{ $labels := isset (index $p.bars 0) "label" }}
+<p class="bd-title">{{ $p.title }}{{ range $k, $key := $p.keys }}<span class="bd-key bar-{{ $k }}">{{ $key }}</span>{{ end }}</p>
+<div class="bar-plot{{ if $labels }} bar-named{{ end }}" role="img" aria-label="{{ $p.alt }}">
+{{- range $p.bars }}<div>{{ with .total }}<b>{{ . }}</b>{{ end }}{{ $n := len .values }}{{ range $k, $v := collections.Reverse .values }}<i class="bar-{{ if $p.keys }}{{ sub $n $k 1 }}{{ else }}{{ $i }}{{ end }}" style="height:{{ printf "%.2f" (mul 100 (div (float $v) $peak)) }}%"></i>{{ end }}</div>{{ end -}}
+</div>
+{{ if $labels }}<div class="bar-axis" aria-hidden="true">{{ range $p.bars }}<span>{{ .label }}</span>{{ end }}</div>{{ end }}{{ end }}
+{{ with .Inner }}<figcaption>{{ . | $.Page.RenderString }}</figcaption>{{ end }}
+{{ range $p := $d.panels }}{{ if isset (index $p.bars 0) "label" }}<details><summary>Zahlen als Tabelle</summary><div class="table-wrap"><table><thead><tr><th>Monat</th>{{ range $p.keys }}<th>{{ . }}</th>{{ end }}<th>zusammen</th></tr></thead><tbody>
+{{ range $p.bars }}<tr><td>{{ .name | default .label }}</td>{{ range .values }}<td>{{ . }}</td>{{ end }}<td>{{ .total }}</td></tr>{{ end }}
+</tbody></table></div></details>{{ end }}{{ end }}
+</figure>

@@ -1,0 +1,77 @@
+{
+ "panels": [
+  {
+   "title": "Millionen Token im Monat",
+   "alt": "Verbrauch je Monat: 56 Millionen Token im Juni, 507 im Oktober, 453 im Dezember. Ab Oktober entfällt fast alles auf die Zeitung.",
+   "keys": [
+    "Zeitung",
+    "alles andere in Hermes"
+   ],
+   "bars": [
+    {
+     "label": "Juni",
+     "name": "Juni, ab dem 14.",
+     "values": [
+      7,
+      49
+     ],
+     "total": 56
+    },
+    {
+     "label": "Juli",
+     "name": "Juli",
+     "values": [
+      73,
+      46
+     ],
+     "total": 119
+    },
+    {
+     "label": "Aug.",
+     "name": "August",
+     "values": [
+      157,
+      38
+     ],
+     "total": 195
+    },
+    {
+     "label": "Sept.",
+     "name": "September",
+     "values": [
+      194,
+      240
+     ],
+     "total": 435
+    },
+    {
+     "label": "Okt.",
+     "name": "Oktober",
+     "values": [
+      445,
+      62
+     ],
+     "total": 507
+    },
+    {
+     "label": "Nov.",
+     "name": "November",
+     "values": [
+      349,
+      75
+     ],
+     "total": 424
+    },
+    {
+     "label": "Dez.",
+     "name": "Dezember, bis zum 29.",
+     "values": [
+      412,
+      40
+     ],
+     "total": 453
+    }
+   ]
+  }
+ ]
+}

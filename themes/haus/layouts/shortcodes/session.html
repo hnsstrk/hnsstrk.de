@@ -1,0 +1,5 @@
+{{- /* Excerpt from a Claude Code session, one line each: "* " tool call, "- " rejected, "+ " accepted, anything else is content */ -}}
+<figure class="session"><div>
+{{- range split (trim .Inner "\n") "\n" }}{{ $l := strings.TrimSpace . }}{{ $k := substr $l 0 2 }}{{ $r := strings.TrimSpace (substr $l 2) }}
+{{ if eq $k "* " }}<p class="s-call">● {{ $r }}</p>{{ else if eq $k "- " }}<p class="s-no">⎿ {{ $r }}</p>{{ else if eq $k "+ " }}<p class="s-ok">⎿ {{ $r }}</p>{{ else if $l }}<p class="s-text">{{ $l }}</p>{{ end }}{{ end }}
+</div>{{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
