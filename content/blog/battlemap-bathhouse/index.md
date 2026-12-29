@@ -1,12 +1,13 @@
 ---
-title: "Das Badhaus"
-kurz: "Battlemap für HeXXen 1733"
+title: "Ein Badhaus als Battlemap"
+kurz: "Für HeXXen 1733"
 date: 2026-12-28T10:49:28+01:00
 draft: false
 description: "Battlemap für HeXXen 1733: ein Badhaus in Dieburg mit Gassen und Hof, 27 × 20 Felder. Mit Spoilern für meine Spielrunde."
 tags: ["battlemap", "rollenspiel", "hexxen-1733", "foundry-vtt"]
 featured_image: "badestube.webp"
 categories: ["Rollenspiel und Bilder"]
+series: ["Battlemaps"]
 ---
 
 {{< callout type="warning" title="Spoiler für meine Spielrunde" >}}
@@ -39,9 +40,11 @@ Wer dort arbeitet und woran, verrate ich hier noch nicht.
 
 Lage, ungefähre Größe und Aussehen des Hauses folgen dem Vorbild. Die Aufteilung der Räume, das Labor, die Baderin und alles, was dort geschieht, sind ausgedacht. Mit dem heutigen Haus hat das nichts zu tun.
 
-Rohre unter der Decke, Laternen und trocknende Badetücher liegen in einem zweiten, durchsichtigen Bild. Es soll in Foundry über den Figuren liegen, ausprobiert habe ich das noch nicht.
+Rohre unter der Decke, Laternen und trocknende Badetücher liegen in einem zweiten, durchsichtigen Bild. In Foundry liegt es über den Figuren und wird rund um sie durchsichtig.
 
-Wie solche Karten entstehen, steht in [Karten aus Einzelteilen](/blog/battlemaps-claude-code/). Ebenfalls in Dieburg steht [das Stadthaus](/blog/battlemap-town-house/).
+Die Karte kannst du [herunterladen und in deiner Runde benutzen](/battlemaps/#badhaus), mit und ohne Raster.
+
+Wie solche Karten entstehen, steht in [Battlemaps bauen mit Claude Code](/blog/battlemaps-claude-code/). Ebenfalls in Dieburg steht [das Stadthaus](/blog/battlemap-town-house/).
 
 ## Zu den Rechten
 

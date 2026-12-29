@@ -20,7 +20,7 @@ Private Aufgaben zähle ich nicht mit. Kleine Wartungsarbeiten fehlen in den Lis
 
 ## Die Zeitung
 
-318 Aufgaben, das lässt sich nur zusammenfassen. Die ausführliche Fassung steht in [Die Zeitung zieht aus](/blog/self-writing-newspaper-part-3/).
+318 Aufgaben, das lässt sich nur zusammenfassen. Die ausführliche Fassung steht in [Die KI-Zeitung zieht ins Rechenzentrum](/blog/self-writing-newspaper-part-3/).
 
 - **Umzug auf einen eigenen Server.** Seit dem 5. September entsteht die Ausgabe im Rechenzentrum, seit dem 12. unter einem eigenen Benutzerkonto.
 - **Arbeit auf mehrere Läufe verteilt.** Statt eines langen Laufs schreiben mehrere kurze zu, einer setzt alles zusammen.
@@ -34,13 +34,13 @@ Private Aufgaben zähle ich nicht mit. Kleine Wartungsarbeiten fehlen in den Lis
 ## Server und Agenten
 
 - **Zweiten Server eingerichtet.** Am 5. September von der Bestandsaufnahme bis zum laufenden Betrieb.
-- **Agenten arbeiten zusammen.** Ein Profil recherchiert, das nächste legt die Ergebnisse in einem Wiki ab. Wer da mit wem redet, steht in [Hauspersonal](/blog/hermes-profiles-team/).
+- **Agenten arbeiten zusammen.** Ein Profil recherchiert, das nächste legt die Ergebnisse in einem Wiki ab. Wer da mit wem redet, steht in [Sechs KI-Agenten als Hauspersonal](/blog/hermes-profiles-team/).
 - **Wiki pflegt sich mit.** Ein Skript prüft es jeden Sonntag.
-- **Externes Gedächtnis abgeschaltet.** Es half nie nachweislich. Die Begründung steht in [Gedächtnisverlust](/blog/agent-memory-removed/).
+- **Externes Gedächtnis abgeschaltet.** Es half nie nachweislich. Die Begründung steht in [KI-Agenten ohne externes Gedächtnis](/blog/agent-memory-removed/).
 
 ## Notizen und Rollenspiel
 
-- **Umlaute verteidigt.** Der Hook gegen „ae“ und „ue“ wurde viermal nachgebessert, weil er auch Dateipfade für falsch geschriebene Wörter hielt. Am Ende bestand er 158 Prüffälle: [Kein Handgriff](/blog/umlaut-hook-german/).
+- **Umlaute verteidigt.** Der Hook gegen „ae“ und „ue“ wurde viermal nachgebessert, weil er auch Dateipfade für falsch geschriebene Wörter hielt. Am Ende bestand er 158 Prüffälle: [Claude Code lernt Umlaute](/blog/umlaut-hook-german/).
 - **Hexxen-Vault geprüft.** Meine Notizen zum Rollenspiel Hexxen 1733 enthalten viel echte Geschichte. 24 Recherche-Notizen habe ich mit ihren Quellen vergleichen lassen. Elf Widersprüche kamen heraus, darunter ein strittiges Geburtsjahr.
 - **Vault vom Werkzeug gelöst.** Die Regeln darin gelten jetzt für jeden Agenten und nicht mehr nur für Claude Code.
 

@@ -19,7 +19,22 @@ capitalizeListTitles = false  # Tags und Kategorien so anzeigen, wie sie im Beit
   # Begrüßung auf der Startseite
   claim = "Hier bastle ich mit KI"
   claimText = "Was dabei herauskommt, steht in den Zimmern."
+  claimLink = "Die besten Beiträge"
   tagline = "Hier bastle ich in meiner Freizeit mit KI und schreibe auf, was dabei herauskommt."
+
+  # „Die besten Beiträge“ unter dem Haus auf der Startseite: Ordnernamen, in dieser Reihenfolge.
+  # Maßstab: gibt es so nur hier und ist auch ohne Vorwissen verständlich.
+  featuredText = "Diese Beiträge würde ich zuerst lesen. Vorwissen brauchst du dafür keins, und jeder hat ein anderes Thema."
+  featured = [
+    "self-writing-newspaper",
+    "battlemaps-claude-code",
+    "umlaut-hook-german",
+    "learning-site-hermes-dragons",
+    "ai-questlog-test-evening",
+    "denkzettel-prozess-rueckbau",
+    "fritzbox-6860-heat-fault",
+    "website-redesign-with-ai",
+  ]
 
   # Vorschaubild beim Teilen, wenn eine Seite kein eigenes hat (Pfad unter themes/haus/assets/)
   ogImage = "house/winter-nacht.webp"
@@ -72,6 +87,10 @@ capitalizeListTitles = false  # Tags und Kategorien so anzeigen, wie sie im Beit
     name = "Blog"
     url = "/blog/"
     weight = 20
+  [[menus.main]]
+    name = "Battlemaps"
+    url = "/battlemaps/"
+    weight = 25
   [[menus.main]]
     name = "Links"
     url = "/links/"

@@ -1,0 +1,9 @@
+{{- /* Vorschaubild eines Beitrags: eigenes Bild, sonst ein Ausschnitt aus dem Zimmer */ -}}
+{{- $room := partial "room.html" . -}}{{- $img := partial "thumb.html" . -}}
+  {{ with $img }}{{ $t := .Process "fill 640x440 webp q80" }}<a class="entry-img" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ $t.RelPermalink }}" width="640" height="440" alt="" loading="lazy"></a>
+  {{ else }}{{ with $room }}{{- /* Kein eigenes Bild: Ausschnitt aus dem Zimmer, je Beitrag ein anderer */ -}}
+  {{ $n := hash.FNV32a $.RelPermalink }}{{ $z := 1.0 }}{{ with .zoom }}{{ $z = mul . 1.4 }}{{ end }}{{ $r := (resources.Get (printf "house/%s.webp" .id)).Resize "1360x webp q82" }}{{- $s := mul (add 1.05 (mul (mod (div $n 31) 4) 0.16)) $z }}{{ $x := add (mul .focus 100) (sub (mul (mod $n 5) 4) 8) }}{{ $y := add 35 (mul (mod (div $n 7) 4) 12) }}
+  {{- /* Der Ausschnitt ist 0,82/s breit und 1/s hoch (16:11 aus 16:9). Er wird so gelegt, dass der Kopf der Figur darin bleibt. */ -}}
+  {{ with .head }}{{ $w := div 0.818 $s }}{{ $h := div 1.0 $s }}
+  {{- $x = mul 100 (div (sub (index . 0) (mul $w (add 0.3 (mul (mod $n 5) 0.05)))) (sub 1 $w)) }}{{ $y = mul 100 (div (sub (index . 1) (mul $h (add 0.24 (mul (mod (div $n 7) 4) 0.07)))) (sub 1 $h)) }}{{ end -}}
+  <a class="entry-img entry-room" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true" style="{{ printf "--x:%.1f%%;--y:%.1f%%;--s:%.2f" (math.Max 0 (math.Min 100 $x)) (math.Max 0 (math.Min 100 $y)) $s | safeCSS }}"><img src="{{ $r.RelPermalink }}" width="640" height="440" alt="" loading="lazy"></a>{{ end }}{{ end }}

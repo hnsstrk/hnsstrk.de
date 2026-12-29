@@ -1,6 +1,5 @@
 ---
-title: "Foundry hört mit"
-kurz: "Ton, Bild und Transkript"
+title: "Foundry VTT schreibt den Spielabend mit"
 date: 2026-12-22
 draft: false
 description: "Ein Modul für Foundry VTT mit eigenem Ton und Bild, Aufnahme je Person und Transkript. Ein Zwischenstand, bevor die erste Runde damit gespielt hat."
@@ -8,6 +7,7 @@ tags: ["foundry-vtt", "livekit", "rollenspiel", "speech-to-text", "self-hosting"
 featured_image: ""
 toc: true
 categories: ["Rollenspiel und Bilder"]
+series: ["KI am Spieltisch"]
 ---
 
 Nach einem Rollenspielabend weiß am nächsten Tag niemand mehr, wie der Wirt hieß. Ich baue deshalb an einem Modul für Foundry VTT, das den Abend aufnimmt und mitschreibt.
@@ -15,10 +15,8 @@ Nach einem Rollenspielabend weiß am nächsten Tag niemand mehr, wie der Wirt hi
 <!--more-->
 
 {{< callout type="info" title="Zwischenstand vom 22. Dezember 2026" >}}
-Ton, Bild und Aufnahme laufen in meiner Testinstanz. Zwei kurze Probeaufnahmen sind auf dem eigenen Rechner zu Transkripten geworden. Mit den Anbietern im Netz steht der erste echte Lauf noch aus, und eine Runde hat noch nicht damit gespielt.
+Ton, Bild und Aufnahme laufen in meiner Testinstanz. Zwei kurze Probeaufnahmen sind auf dem eigenen Rechner zu Transkripten geworden. Auch das Mitschreiben während des Spiels ist gebaut. Mit den Anbietern im Netz steht der erste echte Lauf noch aus, und eine Runde hat noch nicht damit gespielt.
 {{< /callout >}}
-
-Die Idee ist vom 27. November. Am 4. Dezember war der erste Ton zu hören, am 6. Dezember kam das Bild dazu, danach die Aufnahme und am 11. und 12. Dezember das Transkript. Das Mitschreiben während des Spiels ist seit dem 22. Dezember gebaut.
 
 ## Warum nicht einfach das Mikrofon in der Mitte
 
@@ -50,7 +48,7 @@ In den Tests spielte ein nachgebauter Browser mit, und der erfüllte jeden Wunsc
 
 Ab sechs Testsprechern kam die Aufnahme nicht mehr hinterher. Sie fügte Stille ein, wo keine war, und verlor am Ende bis zu 17 Sekunden.
 
-Es nahm den Ton in Häppchen von 10 Millisekunden entgegen. Bei sechs Leuten sind das 600 Übergaben in der Sekunde. Mit Häppchen von 100 Millisekunden lief es auch mit acht Sprechern.
+Das Aufnahmeprogramm nahm den Ton in Häppchen von 10 Millisekunden entgegen, und bei sechs Leuten sind das 600 Übergaben in der Sekunde. Mit Häppchen von 100 Millisekunden lief es auch mit acht Sprechern.
 
 Danach nahm ein einstündiger Testlauf sechs gleich lange Dateien auf. Kleine Stocker gab es trotzdem noch, und die kamen vom gemieteten Server selbst: Er setzte auch im Leerlauf immer wieder kurz aus.
 
@@ -89,7 +87,9 @@ Gesendet wird beim Mitschreiben nur, wenn jemand spricht. Damit das Guthaben nic
 
 Eine Zusammenfassung gab es bisher einmal zur Probe, aus dem älteren Mitschnitt eines ganzen Abends und mit einem Modell auf der eigenen Grafikkarte. Das dauerte knapp vier Minuten und ergab 602 Wörter.
 
-*Nachtrag vom 27. Dezember 2026: Aus der Zusammenfassung ist ein Questlog geworden, also eine Erzählung des Abends. Ausprobiert ist es mit zwei erfundenen Spielabenden, ein echter fehlt noch. Mehr dazu, mit Spoilern für meine Spieler, in [Hier hat keiner geklopft](/blog/ai-questlog-test-evening/).*
+Ob wir am nächsten Tag damit wirklich noch wissen, wie der Wirt hieß, zeigt erst der erste echte Abend.
+
+*Nachtrag vom 27. Dezember 2026: Aus der Zusammenfassung ist ein Questlog geworden, also eine Erzählung des Abends. Ausprobiert ist es mit zwei erfundenen Spielabenden, ein echter fehlt noch. Mehr dazu, mit Spoilern für meine Spieler, in [Eine KI schreibt das Questlog](/blog/ai-questlog-test-evening/).*
 
 ## Mit einer KI nachbauen
 

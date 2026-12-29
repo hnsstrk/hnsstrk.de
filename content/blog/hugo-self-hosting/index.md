@@ -2,155 +2,51 @@
 title: "Hugo auf dem eigenen Server"
 date: 2026-03-28
 draft: false
-description: "Warum ein Static Site Generator wie Hugo gegenüber WordPress und Co. überlegen sein kann — und wie ein Self-Hosting-Setup mit Nginx und GitHub Actions aussieht"
+description: "Ein Push zu GitHub, und mein Server baut die Webseite mit Hugo neu. Der Aufbau mit Nginx und einem kurzen Skript, und warum ein Zwischenordner dazugehört."
 tags: ["hugo", "self-hosting", "nginx", "ci/cd", "static-site-generator"]
 categories: ["Server und Netz"]
+series: ["Diese Webseite"]
 ---
 
-Wer heute eine Website aufsetzen möchte, steht schnell vor einer Grundsatzfrage: ein dynamisches CMS wie WordPress oder ein Static Site Generator wie Hugo? Beide Ansätze haben ihre Berechtigung. Dieser Artikel beleuchtet die technischen Unterschiede, erklärt die Vorteile statischer Seiten und beschreibt ein konkretes Self-Hosting-Setup mit Hugo, Nginx und einer CI/CD-Pipeline über GitHub Actions.
+Bis Dezember 2026 stand in diesem Beitrag ein Irrtum: Hugo schreibe seine Dateien erst ins Ziel, wenn der Build geklappt hat. In einem Test mit Hugo 0.172 hat ein Build mit einem Fehler in einer Vorlage trotzdem 299 von 300 Seiten überschrieben.
+
+Hugo baute bei mir direkt in das Verzeichnis, das der Webserver ausliefert. Ein Fehler in einer Vorlage hätte also gereicht, um fast die ganze Seite zu überschreiben. Inzwischen liegt ein Ordner dazwischen, und das Skript dafür passt auf eine Bildschirmseite.
 
 <!--more-->
 
-## Statische Seiten vs. dynamische Systeme
+## Fertige Dateien statt Datenbank
 
-WordPress betreibt rund 40 Prozent aller Websites im Internet. Es ist flexibel, gut dokumentiert und hat ein riesiges Plugin-Ökosystem. Gleichzeitig bringt es eine erhebliche Komplexität mit sich: eine Datenbank, eine PHP-Laufzeitumgebung, regelmäßige Updates für Core, Themes und Plugins — und eine Angriffsfläche, die mit jeder zusätzlichen Komponente wächst.
+WordPress setzt eine Seite bei jedem Aufruf neu zusammen, aus PHP, einer Datenbank und dem Theme. [Hugo](https://gohugo.io/) macht das ein einziges Mal, bevor jemand vorbeikommt. Aus Markdown-Dateien werden fertige HTML-Seiten, und der Webserver muss sie nur noch von der Platte lesen.
 
-Ein Static Site Generator wie Hugo verfolgt einen anderen Ansatz. Der gesamte Content wird als Markdown-Dateien im Repository verwaltet. Beim Build-Prozess erzeugt Hugo daraus fertige HTML-, CSS- und JavaScript-Dateien. Der Webserver liefert diese Dateien direkt aus — ohne Datenbank, ohne serverseitige Logik, ohne Laufzeitabhängigkeiten.
+Datenbank, PHP und Anmeldeseite fallen damit weg, samt den Updates dafür. Die ganze Seite liegt als Quelltext in Git, und die Fassung von gestern bekomme ich mit einem `git revert` und einem Push zurück. Hugo kannte ich außerdem schon aus einem anderen Projekt. Es baut schnell und braucht kein Node.js.
 
-### Der Unterschied im Request-Handling
+Für eine Seite, die mehrere Leute ohne Technikkenntnisse im Browser pflegen sollen, würde man trotzdem etwas anderes nehmen.
 
-Der zentrale Unterschied wird beim Betrachten eines einzelnen Seitenaufrufs deutlich:
+## Warum nicht Netlify?
 
-```mermaid
-graph LR
-    subgraph "Dynamisch (WordPress)"
-        A1[Browser] --> B1[Webserver]
-        B1 --> C1[PHP Runtime]
-        C1 --> D1[Datenbank]
-        D1 --> C1
-        C1 --> E1[Theme Engine]
-        E1 --> F1[HTML generieren]
-        F1 --> B1
-        B1 --> A1
-    end
-```
+Netlify, Vercel oder Cloudflare Pages veröffentlichen so eine Seite kostenlos, und wer nur schnell online gehen möchte, ist dort besser aufgehoben. Allerdings begrenzen die kostenlosen Tarife Bandbreite und Bauzeit, und man hängt an den Entscheidungen des Anbieters.
 
-```mermaid
-graph LR
-    subgraph "Statisch (Hugo)"
-        A2[Browser] --> B2[Webserver]
-        B2 --> C2[HTML-Datei lesen]
-        C2 --> B2
-        B2 --> A2
-    end
-```
+Ein kleiner gemieteter Server kostet ab etwa 4 Euro im Monat, mit Domain sind es rund 60 bis 80 Euro im Jahr. Für eine persönliche Seite reicht er, denn das Ausliefern fertiger Dateien ist kaum Arbeit. Innerhalb Deutschlands kann das erste Byte in weniger als 100 Millisekunden beim Leser sein. In Messwerkzeugen heißt dieser Wert TTFB, „time to first byte“.
 
-Bei einem dynamischen CMS durchläuft jeder Request eine Kette aus PHP-Verarbeitung, Datenbankabfragen und Template-Rendering. Bei einer statischen Seite liest der Webserver eine fertige Datei von der Festplatte und liefert sie aus. Kein Interpretieren, kein Zusammenbauen, kein Warten auf die Datenbank.
+## Ein Push, und der Server baut
 
-### Vorteile eines Static Site Generators
-
-**Sicherheit:** Ohne Datenbank, PHP und Login-Bereich gibt es keine SQL-Injection, keine Plugin-Schwachstellen und keinen Admin-Zugang, den man absichern muss. Die Angriffsfläche reduziert sich auf den Webserver selbst.
-
-**Performance:** Nginx liefert statische Dateien mit minimaler Latenz aus. Unter 100 ms TTFB ist problemlos erreichbar. Es gibt keine Caching-Schichten, die man konfigurieren und invalidieren muss — die Dateien *sind* der Cache.
-
-**Wartung:** Kein Datenbank-Backup, keine PHP-Version, die mit Plugins kollidiert, keine Sicherheitsupdates für dutzende Abhängigkeiten. Die gesamte Seite liegt als Quellcode im Git-Repository.
-
-**Kosten:** Ein Static Site Generator benötigt keine leistungsstarke Serverinfrastruktur. Ein günstiger VPS reicht aus — die CPU-Last beim Ausliefern statischer Dateien ist vernachlässigbar.
-
-**Versionierung:** Jede Änderung an Content, Templates und Konfiguration wird über Git nachvollziehbar dokumentiert. Rollbacks sind trivial.
-
-### Wann ein CMS die bessere Wahl ist
-
-Statische Seiten sind kein Allheilmittel. Wer Redakteure ohne technische Kenntnisse einbinden muss, häufig strukturierte Inhalte über ein Web-Interface pflegt oder komplexe serverseitige Logik benötigt, ist mit einem CMS oder einem Headless-CMS besser bedient. Für persönliche Seiten, Blogs und Dokumentation sind Static Site Generators hingegen eine technisch saubere Lösung.
-
-## Managed Hosting vs. eigener Server
-
-Wer sich für Hugo entschieden hat, steht vor der nächsten Frage: Wohin mit der fertigen Seite? Plattformen wie Netlify, Vercel oder Cloudflare Pages bieten kostenloses Hosting, automatische Deploys und eine einfache Einrichtung. Die kostenlosen Tarife haben allerdings Grenzen: Bandbreitenlimits, Build-Minuten-Budgets und eine Abhängigkeit von der Infrastruktur und den Produktentscheidungen des jeweiligen Anbieters.
-
-Ein eigener Server bietet mehr Kontrolle — über Konfiguration, Abhängigkeiten und Laufzeit. Dieser Kontrollgewinn kommt mit entsprechendem Verwaltungsaufwand. Wer ohnehin schon andere Dienste auf einem VPS betreibt, kann die Website dort mithosten; der Zusatzaufwand bleibt dann überschaubar.
-
-## Ein mögliches Setup: VPS + Hugo + Nginx
-
-Ein verbreitetes Setup für das Self-Hosting statischer Seiten besteht aus:
-
-- **Ein VPS** (etwa von Hetzner, Contabo oder einem anderen Anbieter) als Hosting-Plattform — ab etwa 4–8 Euro pro Monat
-- **Hugo extended** für den Build — schnell, zuverlässig, keine Laufzeitabhängigkeiten
-- **Nginx** für die Auslieferung der statischen Dateien
-
-Nginx ist für statische Dateien sehr schnell. Gzip und HTTP/2 müssen dafür in der Konfiguration eingeschaltet sein. Damit lassen sich gute Ladezeiten erzielen — unter 100 ms TTFB aus Deutschland ist problemlos erreichbar. Für eine persönliche Seite, die hauptsächlich von Menschen in der DACH-Region besucht wird, ist ein globales Edge-Netzwerk in der Regel nicht notwendig.
-
-### Hugo Pipes: Asset-Verarbeitung ohne externe Tools
-
-Hugo bringt mit Hugo Pipes eine eigene Asset-Pipeline mit. CSS- und JavaScript-Dateien werden nicht einfach kopiert, sondern können beim Build verarbeitet werden:
-
-- **Fingerprinting:** Hugo berechnet einen Hash über den Dateiinhalt und hängt ihn an den Dateinamen an (`style.abc123.css`). Ändert sich der Inhalt, ändert sich der Dateiname — Browser laden automatisch die neue Version.
-- **Minification:** CSS und JS werden komprimiert, um die Dateigröße zu reduzieren.
-- **Bundling:** Mehrere CSS- oder JS-Dateien können zu einer einzigen zusammengefasst werden.
-
-Durch das Fingerprinting können Nginx-Cache-Header für Assets aggressiv gesetzt werden — ein Jahr Caching für CSS und JS, während HTML-Seiten immer frisch geladen werden. Lang cachen darf man allerdings nur Dateien mit Hash im Namen. Das gilt auch für Bilder: Wird ein Bild unter demselben Namen ausgetauscht, sehen Besucher sonst weiter das alte. Die Kombination aus Hugo Pipes und Nginx macht externe Build-Tools wie Webpack oder PostCSS für viele Anwendungsfälle überflüssig.
-
-## Der Gesamtworkflow: Vom Editor bis zur Live-Seite
-
-Bevor es um die technischen Details der CI/CD-Pipeline geht, lohnt ein Blick auf den Gesamtworkflow. Vom Schreiben eines Artikels bis zur Veröffentlichung durchläuft eine Änderung mehrere Stationen:
+Zum Veröffentlichen schiebe ich eine Änderung auf den Branch `main`. Alles Weitere läuft von selbst:
 
 ```mermaid
 graph TD
-    A[Lokale Entwicklung] -->|git commit + push| B[GitHub Repository]
-    B -->|Push auf main löst Workflow aus| C[GitHub Actions Runner]
-    C -->|SSH-Verbindung| D[Server: git pull]
-    D --> E["Server: hugo baut in einen Zwischenordner"]
-    E --> F["rsync ins Webverzeichnis"]
-    F --> G[Nginx liefert neue Seite aus]
-
+    A[Push auf main] --> B[GitHub Actions startet]
+    B --> C{SSH-Verbindung klappt?}
+    C -->|Ja| D[Skript auf dem Server: git pull]
+    C -->|Nein| E[Workflow meldet Fehler]
+    D --> F[Hugo baut in einen Zwischenordner]
+    F --> G{Build erfolgreich?}
+    G -->|Ja| H[rsync ins Webverzeichnis, neue Seite ist live]
+    G -->|Nein| I[Alte Seite bleibt, Workflow meldet Fehler]
 ```
 
-**Lokale Entwicklung:** Content wird als Markdown geschrieben, Templates und CSS lokal angepasst. Mit `hugo server` lässt sich die Seite lokal in Echtzeit begutachten — Hugo baut bei jeder Dateiänderung in Millisekunden neu.
+Üblich ist es, die Seite bei GitHub zu bauen und das Ergebnis auf den Server zu kopieren. Hugo ist auf meinem Server aber ohnehin installiert, und so muss kein fertiges Verzeichnis mit allen Bildern durchs Netz. GitHub löst nur noch aus.
 
-**Git Push:** Ein `git push` auf den `main`-Branch löst den gesamten Deploy-Prozess aus. Es gibt keinen manuellen Deploy-Schritt, kein FTP, kein Hochladen einzelner Dateien.
-
-**GitHub Actions:** Der CI/CD-Runner stellt eine SSH-Verbindung zum Server her und führt dort ein Deploy-Script aus.
-
-**Server-Build:** Hugo baut die Seite auf dem Server in einen Zwischenordner. Hat das geklappt, kommen die Dateien ins Webverzeichnis, und Nginx liefert sie sofort aus.
-
-**Rollback:** Da die gesamte Seite im Git-Repository liegt, ist ein Rollback ein `git revert` gefolgt von einem Push. Der gleiche Pipeline-Prozess baut die vorherige Version und stellt sie bereit. Kein Datenbank-Restore, kein Snapshot-Management — nur Git.
-
-## CI/CD mit GitHub Actions
-
-### Warum der Build auf dem Server stattfindet
-
-Eine gängige Praxis bei CI/CD-Pipelines ist es, den Build auf dem Runner durchzuführen und das fertige Ergebnis per `rsync` oder `scp` auf den Server zu übertragen. Für eine Hugo-Seite gibt es einen einfacheren Ansatz: den Build direkt auf dem Server.
-
-Die Gründe dafür:
-
-- **Kein Artefakt-Transfer:** Ein fertiges `public/`-Verzeichnis muss nicht über das Netz übertragen werden. Bei einer Seite mit vielen Bildern spart das Zeit und Bandbreite.
-- **Hugo ist bereits installiert:** Wenn der Server ohnehin Hugo vorhält, ist ein `hugo --minify` in unter einer Sekunde abgeschlossen.
-- **Weniger Angriffsfläche auf dem Runner:** Der Runner führt keine Build-Tools aus, installiert keine Abhängigkeiten und checkt kein Repository aus. Er ist nur ein Trigger.
-
-### Warum keine Third-Party Actions
-
-Der GitHub Actions Marketplace bietet zahlreiche vorgefertigte Actions für SSH-Deploys, Hugo-Builds und vieles mehr. Der Einsatz solcher Actions birgt ein Supply-Chain-Risiko: Eine kompromittierte oder veränderte Third-Party-Action kann beliebigen Code auf dem Runner ausführen — mit Zugriff auf alle Secrets des Workflows.
-
-Wer auf Third-Party-Actions verzichtet und ausschließlich eigene SSH-Befehle nutzt, reduziert diese Angriffsfläche erheblich. Der YAML-Workflow enthält dann nur eine SSH-Verbindung und einen Script-Aufruf — kein fremder Code, keine externen Abhängigkeiten.
-
-### Der Workflow im Detail
-
-```mermaid
-graph TD
-    A[Push auf main] --> B[GitHub Actions Workflow startet]
-    B --> C{SSH-Verbindung erfolgreich?}
-    C -->|Ja| D[Deploy-Script ausführen]
-    C -->|Nein| E[Workflow schlägt fehl / Benachrichtigung]
-    D --> F[git pull im Repository]
-    F --> G["hugo --minify in den Zwischenordner"]
-    G --> H{Build erfolgreich?}
-    H -->|Ja| I[rsync, neue Seite ist live]
-    H -->|Nein| J[Alte Seite bleibt, Workflow meldet Fehler]
-
-```
-
-Die Credentials für den SSH-Zugang — Host, Benutzername und privater Schlüssel — werden als GitHub Secrets hinterlegt. Der Deploy-User auf dem Server erhält minimale Rechte und kann per SSH ausschließlich das Deploy-Script ausführen.
-
-### Ein vereinfachtes YAML-Beispiel
+Dafür gäbe es auch fertige Bausteine, die Actions anderer Leute. Eine fremde Action kann allerdings beliebigen Code ausführen und kommt dabei an die Zugangsdaten des Workflows. Der Aufruf per SSH ist kurz genug, um ihn selbst zu schreiben:
 
 ```yaml
 name: Deploy
@@ -179,9 +75,13 @@ jobs:
               "/opt/deploy/build-site.sh"
 ```
 
-In `SSH_KNOWN_HOSTS` steht die Zeile mit dem Host-Schlüssel des Servers, wie sie auch in der eigenen `known_hosts` steht. Der Runner startet jedes Mal leer und kennt den Server sonst nicht.
+Die Zugangsdaten liegen als Secrets bei GitHub. Das Konto auf dem Server darf mit diesem Schlüssel nur das eine Skript starten.
 
-Den Rest übernimmt das Skript auf dem Server:
+An `SSH_KNOWN_HOSTS` ist der Deploy einmal hängen geblieben. Der Rechner bei GitHub startet jedes Mal leer und kennt den Server nicht, deshalb holte der Workflow dessen Host-Schlüssel zuerst bei jedem Lauf frisch mit `ssh-keyscan`. Dieses Werkzeug bricht seine Verbindungen ab, und das Programm `fail2ban` auf dem Server hielt die Abbrüche für Fehlversuche und sperrte den Absender aus. Es kam kein Deploy mehr durch. Seitdem ist der Schlüssel fest hinterlegt.
+
+## Der Umweg über den Zwischenordner
+
+Den Rest erledigt das Skript auf dem Server. Wichtig ist, wohin Hugo baut:
 
 ```bash
 #!/bin/bash
@@ -202,7 +102,13 @@ hugo --minify --gc --destination "$BUILD_DIR"
 rsync -rl --checksum --delay-updates --delete-after "$BUILD_DIR/" "$DEPLOY_DIR/"
 ```
 
-Der Umweg über den Zwischenordner ist nötig. Hier stand bis Dezember 2026, Hugo schreibe erst ins Ziel, wenn der Build erfolgreich war. Das stimmt nicht: In einem Test mit Hugo 0.172 hat ein Build mit einem Fehler in einer Vorlage trotzdem 299 von 300 Seiten überschrieben.
+`set -e` bricht beim ersten Fehler ab. Scheitert Hugo, kommt `rsync` also gar nicht erst an die Reihe, und die alte Seite bleibt stehen. Danach wird noch geprüft, ob es überhaupt eine Startseite gibt.
+
+## Lange speichern, aber nur mit Prüfsumme
+
+Damit eine Seite beim zweiten Besuch sofort da ist, darf der Browser CSS und JavaScript ein Jahr lang behalten. Hugo hängt dafür eine Prüfsumme des Inhalts an den Dateinamen, aus `style.css` wird etwa `style.abc123.css`. Ändert sich die Datei, ändert sich auch der Name, und der Browser holt die neue. Die HTML-Seiten werden immer frisch geladen.
+
+Den Bildern fehlte diese Prüfsumme zuerst. Ein ausgetauschtes Bild hieß weiter wie vorher, und im Browser blieb das alte.
 
 ## Mit einer KI nachbauen
 
@@ -274,11 +180,3 @@ Wer mit dem Workflow anfängt, sucht Fehler an vier Stellen gleichzeitig.
 ### Was es nicht kann
 
 Der Aufbau taugt für Seiten, die sich beim Bauen fertigstellen lassen. Kommentare, Formulare und Anmeldungen brauchen etwas anderes. Und der Server will gepflegt werden, das nimmt einem kein Skript ab.
-
-## Abwägung: Kontrolle und Aufwand
-
-Self-Hosting bedeutet: mehr Kontrolle, mehr Verständnis der eigenen Infrastruktur, aber auch mehr Eigenverantwortung. Die gesamte Konfiguration liegt als Code im Repository. Updates müssen selbst eingespielt, der Server muss gewartet werden.
-
-Die laufenden Kosten — rund 60–80 Euro im Jahr für Server und Domain — sind überschaubar. Dem steht ein Setup gegenüber, das vollständig nachvollziehbar, versioniert und unabhängig von Plattformentscheidungen Dritter ist.
-
-Für Menschen, die ohnehin Interesse an Infrastruktur und vollständiger Kontrolle über ihren Stack haben, ist Self-Hosting mit Hugo und Nginx ein solides Setup. Wer einfach nur schnell online gehen möchte, ist mit einer Plattformlösung wahrscheinlich besser bedient.

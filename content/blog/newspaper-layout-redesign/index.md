@@ -15,7 +15,7 @@ Eine Zeile mit 120 Zeichen liest sich schlecht, eine mit 19 ebenfalls. Eine Zeit
 
 <!--more-->
 
-Es geht um die [Lage am Morgen](https://news.hnsstrk.de/) und ihr [Wochenblatt](https://wochenblatt.hnsstrk.de/). Wie die Ausgaben entstehen, steht in drei früheren Beiträgen: [Eine Zeitung, die sich selbst schreibt](/blog/self-writing-newspaper/), [Eine Zeitung, die sich selbst prüft](/blog/self-checking-newspaper/) und [Die Zeitung zieht aus](/blog/self-writing-newspaper-part-3/). Hier geht es um das, was im Browser ankommt.
+Es geht um die [Lage am Morgen](https://news.hnsstrk.de/) und ihr [Wochenblatt](https://wochenblatt.hnsstrk.de/). Wie die Ausgaben entstehen, steht in drei früheren Beiträgen: [Eine Zeitung, die sich selbst schreibt](/blog/self-writing-newspaper/), [Eine Zeitung, die sich selbst prüft](/blog/self-checking-newspaper/) und [Die KI-Zeitung zieht ins Rechenzentrum](/blog/self-writing-newspaper-part-3/). Hier geht es um das, was im Browser ankommt, und zwar auf dem Stand vom 26. Dezember. Einen Tag später begann schon der nächste Umbau: [Neuer Aufbau für meine KI-Zeitung](/blog/newspaper-redesign-in-steps/).
 
 ## Vor allem Inhalt
 
@@ -28,7 +28,7 @@ Fast alles Weitere folgt aus diesem Ziel:
 - JavaScript, Werbung und Zählpixel gibt es nicht.
 - Von fremden Servern wird nichts geladen.
 
-Zum Lesen braucht der Browser damit zwei Dateien, das HTML der Seite und ein Stylesheet für alle Seiten. Dazu kommt das kleine Symbol im Tab. Die Ausgabe vom 26. Dezember hat rund 3.300 Wörter und dazu 69 Erklärungen zum Aufklappen. Übertragen werden dafür 29 KB HTML.
+Zum Lesen brauchte der Browser damit zwei Dateien, das HTML der Seite und ein Stylesheet für alle Seiten. Seit dem 27. Dezember steht auch das Stylesheet in der Seite. Dazu kommt das kleine Symbol im Tab. Die Ausgabe vom 26. Dezember hat rund 3.300 Wörter und dazu 69 Erklärungen zum Aufklappen. Übertragen werden dafür 29 KB HTML.
 
 Der Umbau hat vor allem die schweren Seiten kleiner gemacht. Gemessen ist das komprimierte HTML bei gleichen Daten:
 
@@ -53,7 +53,7 @@ Für den zweiten Versuch haben drei KI-Agenten die Seiten begutachtet, einer als
 
 Vorher mischten sich auf einer Seite mehrere Breiten. Auf der Seite über die Recherche waren die Kästen 1.082 Pixel breit, der Text darunter 578 und die nächste Übersicht wieder 1.082. Bei jedem Wechsel begann der Text an einer anderen linken Kante.
 
-Jetzt ist jede Seite 65rem breit, das sind bei üblicher Einstellung 1.040 Pixel. Der Wert kommt vom Text. Zwei Drittel davon sind eine Spalte von 680 Pixeln, und in die passen bei 18 Pixeln Schriftgröße rund 79 Zeichen. Die [Richtlinien für barrierefreie Webinhalte](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation) nennen in ihrer strengsten Stufe 80 als Obergrenze. Das übrige Drittel reicht für eine Randspalte.
+Jetzt ist jede Seite 65rem breit, das sind bei üblicher Einstellung 1.040 Pixel. Der Wert kommt vom Text: Zwei Drittel davon sind eine Spalte, in die rund 79 Zeichen passen. Die [Richtlinien für barrierefreie Webinhalte](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation) nennen in ihrer strengsten Stufe 80 als Obergrenze. Das übrige Drittel reicht für eine Randspalte.
 
 | Aufteilung | Spalten in Pixeln | Verwendung |
 |---|---|---|
@@ -61,6 +61,10 @@ Jetzt ist jede Seite 65rem breit, das sind bei üblicher Einstellung 1.040 Pixel
 | zwei Spalten | 500 + 500 | Erklärtexte, Wochenblatt, Diagrammpaare |
 | drei Spalten | 3 × 320 | Titelseite, Register, Glossar |
 | Zeilen | 320 + 680 | Errata und Chronologien: links die Kennung, rechts der Text |
+
+In der Tagesausgabe sieht das so aus: links zwei Drittel für die Meldungen, rechts ein Drittel für Hinweise und Erklärungen.
+
+![Tagesausgabe der Lage am Morgen: links die breite Spalte mit dem Leittext, rechts die Randspalte mit Hinweisen und dem Appendix](tagesausgabe.webp "Haupt- und Randspalte, aufgenommen am 29. Dezember 2026")
 
 Im Stylesheet stehen dafür drei Variablen. Die Aufteilungen rechnen nur mit ihnen, hier gekürzt die der Tagesausgabe:
 
@@ -131,7 +135,7 @@ Der Kontrast zum Papierton sinkt damit von 15,4:1 auf 11,5:1. Die strengste Stuf
 
 ## Diagramme ohne Bibliothek
 
-Die Kursverläufe auf der [Märkte-Seite](https://news.hnsstrk.de/maerkte/) zeichnet Hugo beim Bauen der Seite. Die Vorlage rechnet die Werte in Koordinaten um und schreibt sie als SVG direkt ins HTML. Der Browser muss dafür nichts nachladen und nichts berechnen.
+Die Kursverläufe auf der [Märkte-Seite](https://news.hnsstrk.de/maerkte/) zeichnet Hugo beim Bauen der Seite direkt ins HTML, und zwar als SVG, also als Zeichnung in Textform. Der Browser muss dafür nichts nachladen und nichts berechnen.
 
 Ein Diagramm trägt höchstens vier Linien. Sie unterscheiden sich durch Farbe und Strichart, und der Name steht am Ende der Linie. Eine Legende braucht es so nicht. Für Vorleseprogramme nennt jedes Diagramm Gegenstand, Linien und Endstände als Text.
 
@@ -242,10 +246,8 @@ Ohne eigene Schrift sieht die Seite auf Linux und manchen Telefonen etwas anders
 
 ## Was noch fehlt
 
-Als Ziel gelten jetzt höchstens 40 KB komprimiertes HTML je Seite. Die Märkte-Seite hält das knapp ein. Die Übersicht des Registers liegt mit 81 KB noch darüber. Die Chronologie zu Deutschland hat 131 KB und wächst mit den Ausgaben weiter. Dort bietet sich eine Aufteilung an.
+Als Ziel gelten jetzt höchstens 40 KB komprimiertes HTML je Seite. Die Märkte-Seite hält das knapp ein, die Übersicht des Registers und die Chronologie zu Deutschland liegen noch weit darüber. Das zu große Stylesheet stand auch auf dieser Liste und ist seit dem 27. Dezember erledigt.
 
-Auch das Stylesheet ist noch zu groß. Es geht unkomprimiert hinaus und hat 64 KB, komprimiert wären es 22. Das ist mehr als der Text einer ganzen Ausgabe und steht deshalb als Nächstes an.
+Geprüft ist alles bisher nur auf einem Mac, obwohl Windows der Maßstab ist. Ein echter Windows-Rechner, Android und das iPhone stehen noch aus.
 
-In der Tagesausgabe bleibt die Randspalte neben langen Texten streckenweise leer. Geprüft wurde alles bisher nur auf einem Mac, obwohl Windows der Maßstab ist. Ein echter Windows-Rechner, Android und das iPhone stehen noch aus.
-
-Weitere Änderungen kommen einzeln und übers Jahr verteilt, damit die Leser ihre Zeitung wiedererkennen. Was sich jeweils ändert, steht im [Änderungsblog](https://news.hnsstrk.de/technik/).
+Weitere Änderungen kommen einzeln und verteilt bis in den März, damit die Leser ihre Zeitung wiedererkennen. Was sich jeweils ändert, steht im [Änderungsblog](https://news.hnsstrk.de/technik/).

@@ -1,0 +1,5 @@
+{{- /* Übersicht aller Reihen. Einzelne Beiträge sind noch keine Reihe und fehlen hier. */ -}}
+{{ define "main" }}<header class="post-head"><div class="post-room">{{ partial "loop.html" "dachboden" }}</div><div class="wrap"><div class="post-title"><h1>{{ .Title }}</h1><p class="lead">{{ .Description }}</p></div></div></header>
+<section class="wrap latest">{{ range .Pages.ByDate.Reverse }}{{ if gt (len .Pages) 1 }}{{ $s := partial "series.html" . }}
+<article class="entry"><div class="entry-text"><h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2><p class="meta">{{ with partial "series-room.html" . }}<span class="roof c{{ .color }}"></span>{{ end }}{{ len $s.all }} Beiträge, zuletzt {{ (index .Pages.ByDate.Reverse 0).Date | time.Format ":date_long" }}</p><p>{{ .Description }}</p></div>
+{{ partial "entry-image.html" (index .Pages.ByDate.Reverse 0) }}</article>{{ end }}{{ end }}</section>{{ end }}

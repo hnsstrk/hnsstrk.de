@@ -1,11 +1,11 @@
 ---
-title: "Hier hat keiner geklopft"
-kurz: "Eine KI schreibt das Questlog"
+title: "Eine KI schreibt das Questlog"
 date: 2026-12-27
 draft: false
 description: "Zwei erfundene Spielabende zeigen, ob eine KI aus einem Transkript eine lesbare Erzählung macht. Mit Foundry VTT ausprobiert, brauchbar auch ohne."
 tags: ["foundry-vtt", "rollenspiel", "questlog", "llm", "prompting", "erfahrungsbericht"]
 categories: ["Rollenspiel und Bilder"]
+series: ["KI am Spieltisch"]
 featured_image: "pizzabote-1733.webp"
 ---
 

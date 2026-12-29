@@ -51,9 +51,10 @@ Die Pfade gelten ab dem Ordner dieses Skills.
 Frage den User nach:
 
 1. **Thema:** Worum geht es?
-2. **Format:** Vorschlag basierend auf dem Thema (User bestätigt/ändert): Erfahrungsbericht, Bauprojekt, Problemlösung, Anleitung, Vergleich, Longread oder Steckbrief — siehe `references/formate.md`
+2. **Format:** Vorschlag basierend auf dem Thema (User bestätigt/ändert): Fund, Erfahrungsbericht, Bauprojekt, Problemlösung, Anleitung, Vergleich, Longread oder Steckbrief — siehe `references/formate.md`
 3. **Besonderer Fokus?** — Gibt es Aspekte, die besonders wichtig sind?
-4. **Vault-Recherche?** — Soll der Obsidian Vault nach Material durchsucht werden?
+4. **Haltung:** Was hat dich geärgert oder dazu gebracht? Was hat dich überrascht? Würdest du es wieder so machen? (`references/schreibstil.md`)
+5. **Vault-Recherche?** — Soll der Obsidian Vault nach Material durchsucht werden?
 
 **STOPP** — auf User-Antwort warten, bevor fortgefahren wird.
 

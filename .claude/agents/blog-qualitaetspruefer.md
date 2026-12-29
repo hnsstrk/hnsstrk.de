@@ -132,7 +132,7 @@ Glob for `content/blog/*/index.md` and check:
 - [x] / [ ] Cover steht auch im Text
 - [x] / [ ] Alle Bilder mit Alt-Text
 - [x] / [ ] Keine Uhrzeiten, keine Sicherheitsfehler, nichts Privates
-- [x] / [ ] Offener Schluss
+- [x] / [ ] Schluss mit eigenem Gedanken, ohne Fazit
 - [x] / [ ] Korrekte Umlaute
 - [x] / [ ] Hook-Einstieg
 - [x] / [ ] Alternativen respektvoll erwähnt

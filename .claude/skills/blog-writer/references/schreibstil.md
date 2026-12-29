@@ -23,7 +23,7 @@ Der Blog ist eine private Hobby-Seite. Kein berufliches Portfolio, kein Freelanc
 Vorgabe des Autors vom 20.12.2026: Auch ein locker geschriebener Beitrag behält eine seriöse Note, und Gags werden nie erzwungen. Für technische Beiträge heißt das:
 
 - **Die Sache trägt den Text.** Kein Witz, kein Wortspiel, kein schiefes Bild, nur damit der Absatz ein Ende hat. Ein Beitrag ohne Pointe ist in Ordnung.
-- **Titel und Überschriften** sagen ohne Erklärung, worum es geht. Schlicht schlägt originell.
+- **Titel und Überschriften** sagen ohne Erklärung, worum es geht. Schlicht schlägt originell. Der Titel steht in Feeds, Suchtreffern und geteilten Links ganz allein. Er nennt die Sache mit dem Namen, nach dem man suchen würde: „Passwörter vor Claude Code schwärzen“, nicht „Geschwärzt“. Drei bis acht Wörter, höchstens etwa 60 Zeichen, zuletzt geschrieben. Ein Fremder muss daran erkennen, ob ihn der Beitrag angeht.
 - **Technik wird nicht vermenschlicht** (das Deck „quittiert“, der Dienst „hält sich für gesund“). Beschreiben, was passiert ist.
 - **Keine Gefühle und Absichten erfinden.** Was der Autor empfunden oder gewollt hat, steht nur im Text, wenn er es gesagt hat.
 - **Ein roter Faden.** Bei mehreren Themen zuerst die Reihenfolge klären: Anlass, Änderung, Grund, Ergebnis, Offenes.
@@ -49,15 +49,35 @@ Vorgabe des Autors vom 20.12.2026: Auch ein locker geschriebener Beitrag behält
 
 ## Konkretheit
 
-- **Zahlen statt Gefühle:** „3,2 Sekunden Build-Time" statt „deutlich schneller"
+- **Zahlen statt Gefühle, aber dosiert:** Je Absatz höchstens eine Zahl, die man sich merken soll, und dazu ein Maßstab: „Ein selbst geschriebener Satz dauert zehnmal so lang wie eine Inhaltsfrage.“ Messreihen kommen in eine Tabelle oder entfallen
 - **Versionen angeben:** „Hugo 0.159.1", „Ollama 0.6.2"
 - **Konfigurationswerte:** Exakte Config-Zeilen, nicht „ein paar Einstellungen anpassen"
 - **Stand-Datum:** „Stand April 2026" bei versionsspezifischen Aussagen
 - **Dateipfade:** Vollständige Pfade wo relevant, aber ohne eigene Benutzer- und Rechnernamen
 - **Zeitangaben:** Datum, Tageszeit oder Dauer, nie Uhrzeiten. Zeitstempel aus dem Protokoll sind keine Ereigniszeiten
 
+## Haltung, Verweise und Schluss
+
+- **Haltung erfragen:** Vor dem Entwurf drei Fragen an den Autor, soweit Notizen und Protokolle sie nicht beantworten. Was hat dich geärgert oder dazu gebracht? Was hat dich überrascht? Würdest du es wieder so machen? Die Antworten kommen möglichst wörtlich in den Text, erfunden wird keine
+- **Früh sagen, was man davon hat:** Spätestens im dritten Absatz steht das Ergebnis oder der Nutzen, ohne Ankündigung
+- **Nach außen verweisen:** Jedes genannte Werkzeug und jede Quelle bekommt einen Link, dazu ein Beitrag von jemand anderem, wenn es einen guten gibt
+- **Schluss mit eigenem Gedanken:** Urteil, Rat, nächster Schritt oder eine echte Frage. Kein Fazit, aber auch kein Abbruch bei einer technischen Einzelheit
+
+## Erzählen statt Protokoll
+
+Ist `schreibwerkstatt` verfügbar, gilt deren Datei `references/handwerk.md` mit Beispielen. Die Kurzfassung für alle Fälle:
+
+- **Die Frage führt, nicht der Kalender.** Nach Vermutungen und Versuchen ordnen. Ein Datum bleibt nur, wenn es etwas erklärt
+- **Eine Geschichte je Beitrag,** die beste Stelle weit vorn. Nebenfunde bekommen einen Satz oder einen eigenen Beitrag
+- **Die naheliegende Lösung zuerst scheitern lassen,** und mit ihrem Mangel den nächsten Abschnitt öffnen
+- **Erst die Sache, dann ihr Name.** Kommt das Fachwort zuerst, folgt die Erklärung im selben Satz
+- **Code und Bildschirmfotos einrahmen:** vorher, worauf man achten soll, nachher, was es bedeutet
+- **Der Handelnde bleibt sichtbar:** „Ich ließ Claude Code die Skills berichtigen“, nicht „Die Skills wurden korrigiert“
+- **Keine Merksätze am Absatzende.** Der Absatz endet mit der letzten Tatsache
+
 ## Textrhythmus und Pacing
 
+- Der mittlere Satz hat 12 bis 15 Wörter, einige haben mehr als 25. Zusammengehörige Sätze verbinden, `lesbarkeit.py` meldet Stakkato, gleich lange Sätze, Datumsketten und Passiv
 - Kurze Sätze für technische Kernaussagen, längere für Kontext
 - Absätze maximal 4–6 Sätze; keine Textwüsten — auflockern durch Code-Blöcke, Listen, Zwischenüberschriften
 - Zwischenüberschriften tragen den roten Faden für Überflieger
@@ -67,7 +87,7 @@ Vorgabe des Autors vom 20.12.2026: Auch ein locker geschriebener Beitrag behält
 Niemals verwenden:
 - „Zusammenfassend lässt sich sagen" (als Fazit-Einleitung)
 - „In diesem Artikel zeige ich" (Floskel-Einstieg)
-- „Wie bereits erwähnt" · „Selbstverständlich" · „Natürlich"
+- „Wie bereits erwähnt" · „Selbstverständlich" · „Natürlich" als Füllwort (ironisch erlaubt, siehe Register Prosa)
 - „Einfach" (wenn etwas komplex ist)
 - „Game-Changer", „Paradigmenwechsel", „Killer-Feature", „Best Practice" (ohne Kontext)
 - Englische Buzzwords ohne Erklärung

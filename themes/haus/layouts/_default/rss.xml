@@ -1,8 +1,8 @@
-{{- /* Vorlage für alle Feeds. Startseite und Blog zeigen alle Beiträge, die übrigen Seiten ihre eigenen. */ -}}
+{{- /* Vorlage für alle Feeds: die neuesten 20 Beiträge mit ganzem Text. Startseite und Blog nehmen alle Beiträge, die übrigen Seiten ihre eigenen. */ -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>
 <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title><link>{{ .Permalink }}</link><description>{{ partial "description.html" . }}</description><language>{{ site.Language.Locale }}</language>
 {{ $pages := .Pages.ByDate.Reverse }}{{ if or .IsHome (eq .Kind "section") }}{{ $pages = partial "posts.html" . }}{{ end }}{{ with index $pages 0 }}<lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
 {{ with .OutputFormats.Get "RSS" }}{{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}{{ end }}
-{{ range $pages }}<item><title>{{ .Title }}</title><link>{{ .Permalink }}</link><pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate><guid>{{ .Permalink }}</guid><description>{{ partial "description.html" . }}</description></item>
+{{ range first 20 $pages }}<item><title>{{ .Title }}{{ with .Params.kurz }}: {{ . }}{{ end }}</title><link>{{ .Permalink }}</link><pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate><guid>{{ .Permalink }}</guid><description>{{ partial "description.html" . }}</description>{{ printf "<content:encoded><![CDATA[%s]]></content:encoded>" (partial "feed-content.html" .) | safeHTML }}</item>
 {{ end }}</channel></rss>

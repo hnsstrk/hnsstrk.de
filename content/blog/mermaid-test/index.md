@@ -1,19 +1,64 @@
 ---
-title: "Mermaid-Diagramme: Praxisleitfaden für den Blog"
+title: "Mermaid-Diagramme in Hugo"
 date: 2026-04-09
 draft: false
-description: "Technischer Leitfaden für Mermaid im Blog: Diagrammtypen, Farben passend zur Seite, Wechsel zwischen hell und dunkel, Gantt-Konfiguration."
+description: "Diagramme als Text schreiben und in Hugo anzeigen: Einbau, Farben für hell und dunkel und neun Beispiele vom Flussdiagramm bis zum Zeitplan."
 tags: ["mermaid", "diagramme", "hugo", "dokumentation"]
 categories: ["Schreiben und Aufgaben"]
 ---
 
-Mermaid ist eine textbasierte Diagrammsprache, mit der sich technische Zusammenhänge direkt in Markdown dokumentieren lassen. Für den Blog ist das besonders nützlich, weil Diagramme versionierbar bleiben, sich in Pull Requests prüfen lassen und im gleichen redaktionellen Workflow entstehen wie der restliche Inhalt.
+Die meisten Diagramme in diesem Blog hat niemand gezeichnet. Sie stehen als kurzer Text im Beitrag, und erst der Browser macht daraus ein Bild. Aus diesen Zeilen zum Beispiel:
+
+```text
+flowchart TD
+    A[Anfrage eingegangen] --> B{Validierung erfolgreich?}
+    B -->|Ja| C[Daten verarbeiten]
+    B -->|Nein| D[Fehler zurückgeben]
+    C --> E[Antwort erzeugen]
+    D --> E
+    E --> F[Prozess beendet]
+```
+
+wird dieses Diagramm:
+
+```mermaid
+flowchart TD
+    A[Anfrage eingegangen] --> B{Validierung erfolgreich?}
+    B -->|Ja| C[Daten verarbeiten]
+    B -->|Nein| D[Fehler zurückgeben]
+    C --> E[Antwort erzeugen]
+    D --> E
+    E --> F[Prozess beendet]
+```
 
 <!--more-->
 
+Das Programm dahinter heißt [Mermaid](https://mermaid.js.org/). Ändert sich der Ablauf, ändere ich ein Wort und muss kein Bild neu exportieren. Weil es Text ist, zeigt Git auch bei einem Diagramm, was sich geändert hat.
+
 *Nachtrag vom 26. Dezember 2026: Der Abschnitt über die Farben ist neu geschrieben. Vorher ging es dort um das frühere Theme dieser Seite.*
 
-## Farben passend zur Seite
+## Einbau in Hugo
+
+Im Beitrag steht ein gewöhnlicher Codeblock mit der Sprache `mermaid`. Hugo braucht dafür eine eigene kleine Vorlage, sonst zeigt es nur den Quelltext. Sie liegt im Theme unter `layouts/_default/_markup/render-codeblock-mermaid.html`:
+
+```go-html-template
+<pre class="mermaid">{{ .Inner }}</pre>
+{{ .Page.Store.Set "hasMermaid" true }}
+```
+
+Die zweite Zeile merkt sich, dass auf dieser Seite ein Diagramm vorkommt. Nur dann lädt die Grundvorlage `baseof.html` das Programm, alle anderen Seiten bleiben davon verschont:
+
+```go-html-template
+{{ if .Store.Get "hasMermaid" }}
+  {{ with resources.Get "js/mermaid.min.js" | fingerprint }}
+    <script defer src="{{ .RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+```
+
+Das steht ganz unten in der Datei, denn Hugo muss den Beitrag schon verarbeitet haben, bevor der Merker stimmt. `mermaid.min.js` liegt im Theme und kommt nicht von einem fremden Server.
+
+## Farben für hell und dunkel
 
 Mermaid bringt mehrere fertige Themes mit, aber nur `base` lässt sich über Variablen umfärben. Die Werte stehen auf dieser Seite nicht im Skript, sondern kommen aus den CSS-Variablen, die auch Text und Hintergrund bestimmen:
 
@@ -35,27 +80,13 @@ mermaid.initialize({
 });
 ```
 
-Beim Wechsel zwischen hell und dunkel muss das Diagramm neu gezeichnet werden. Mermaid ersetzt den Quelltext im Dokument aber durch das fertige Bild. Man merkt sich also vorher den Text und setzt ihn vor dem zweiten Durchgang wieder ein. Das Attribut `data-processed` muss dabei weg, sonst überspringt Mermaid das Diagramm.
+Wechselt der Leser zwischen hell und dunkel, muss das Diagramm neu gezeichnet werden. Ein zweiter Aufruf allein genügt nicht, weil Mermaid den Quelltext auf der Seite durch das fertige Bild ersetzt hat und nichts mehr zu lesen findet. Man merkt sich den Text also vorher und setzt ihn vor dem nächsten Durchgang wieder ein. Auch das Attribut `data-processed` muss weg, sonst überspringt Mermaid das Diagramm.
 
 `securityLevel: 'strict'` bleibt eingeschaltet. HTML in den Beschriftungen wird damit nicht ausgeführt.
 
-## Flowchart (einfach)
+## Abläufe
 
-Dieses Beispiel zeigt die Grundelemente eines Flowcharts: Start, Entscheidung, verzweigte Pfade und Zusammenführung.
-
-```mermaid
-flowchart TD
-    A[Anfrage eingegangen] --> B{Validierung erfolgreich?}
-    B -->|Ja| C[Daten verarbeiten]
-    B -->|Nein| D[Fehler zurückgeben]
-    C --> E[Antwort erzeugen]
-    D --> E
-    E --> F[Prozess beendet]
-```
-
-## Flowchart (komplex)
-
-Der komplexere Ablauf demonstriert Subgraphs, mehrere Services und parallele Datenpfade innerhalb einer typischen Webarchitektur.
+Das Flussdiagramm vom Anfang ist die einfachste Form. Mit `subgraph` lassen sich Teile zusammenfassen, und `LR` statt `TD` zeichnet von links nach rechts:
 
 ```mermaid
 flowchart LR
@@ -77,9 +108,7 @@ flowchart LR
     Auth --> Token[(Token Store)]
 ```
 
-## Sequence Diagram
-
-Das Sequenzdiagramm zeigt die zeitliche Reihenfolge zwischen Browser, API und Datenbank inklusive Aktivierungsphasen und Antwortfluss.
+Geht es darum, wer wem in welcher Reihenfolge etwas schickt, passt ein Sequenzdiagramm besser. Die Balken zeigen, wer gerade arbeitet:
 
 ```mermaid
 sequenceDiagram
@@ -97,9 +126,9 @@ sequenceDiagram
     deactivate API
 ```
 
-## Class Diagram
+## Aufbau und Zustände
 
-Hier werden Klassen, Eigenschaften, Methoden und Beziehungen modelliert. Das Beispiel bildet eine kleine Struktur für Theme-Verwaltung ab.
+Ein Klassendiagramm zeigt, was zusammengehört und was voneinander abstammt. Das Beispiel ist noch vom früheren Theme dieser Seite, das drei Farbschemata hatte:
 
 ```mermaid
 classDiagram
@@ -126,9 +155,7 @@ classDiagram
     ThemeConfig <|-- AyuDark
 ```
 
-## State Diagram
-
-Das Zustandsdiagramm veranschaulicht die Wechsel zwischen den drei Theme-Zuständen und den Rücksprung in den Ausgangspunkt.
+Dieselben drei gibt es auch als Zustandsdiagramm. Hier geht es darum, was worauf folgt:
 
 ```mermaid
 stateDiagram-v2
@@ -139,43 +166,7 @@ stateDiagram-v2
     Light --> [*]
 ```
 
-## Pie Chart
-
-Das Tortendiagramm eignet sich für einfache Verteilungen. Gezeigt wird die Aufteilung typischer Bloginhalte.
-
-```mermaid
-pie showData
-    title Inhaltsanteile im Technikblog
-    "Tutorials" : 40
-    "Architektur" : 25
-    "Release Notes" : 15
-    "Betrieb" : 20
-```
-
-## Mindmap
-
-Die Mindmap demonstriert hierarchische Strukturierung, etwa zur Planung einer Beitragserie rund um Dokumentation und Betrieb.
-
-```mermaid
-mindmap
-  root((Mermaid im Blog))
-    Inhalt
-      Diagrammtypen
-      Redaktionsrichtlinien
-      Beispiele
-    Technik
-      Theme-Integration
-      Build-Validierung
-      Performance
-    Qualität
-      Syntaxprüfung
-      Lesbarkeit
-      Konsistenz
-```
-
-## ER-Diagramm
-
-Das ER-Diagramm zeigt Entitäten, Attribute und Kardinalitäten für ein vereinfachtes Blog-Datenmodell.
+Für Datenbanken gibt es das ER-Diagramm. Die Zeichen an den Linien sagen, wie viele es jeweils sein dürfen: Ein Autor schreibt beliebig viele Beiträge, und ein Beitrag hat beliebig viele Schlagwörter.
 
 ```mermaid
 erDiagram
@@ -207,9 +198,39 @@ erDiagram
     }
 ```
 
-## Gantt Chart
+## Anteile, Ideen und Termine
 
-Das Gantt-Diagramm bildet einen realistischen Projektplan mit Abschnitten, abhängigen Aufgaben und Statusmarkierungen ab. Durch `axisFormat`, `tickInterval` und feste Breite bleibt die Darstellung über Themes und Viewports hinweg berechenbar.
+Ein Tortendiagramm braucht nur Namen und Zahlen. Die Werte hier sind ausgedacht:
+
+```mermaid
+pie showData
+    title Inhaltsanteile im Technikblog
+    "Tutorials" : 40
+    "Architektur" : 25
+    "Release Notes" : 15
+    "Betrieb" : 20
+```
+
+Bei einer Mindmap entscheidet allein die Einrückung, was wozu gehört:
+
+```mermaid
+mindmap
+  root((Mermaid im Blog))
+    Inhalt
+      Diagrammtypen
+      Redaktionsrichtlinien
+      Beispiele
+    Technik
+      Theme-Integration
+      Build-Validierung
+      Performance
+    Qualität
+      Syntaxprüfung
+      Lesbarkeit
+      Konsistenz
+```
+
+Am empfindlichsten ist der Zeitplan, das Gantt-Diagramm. Ohne feste Breite, `axisFormat` und `tickInterval` lässt sich schlecht vorhersagen, wie die Zeitachse auf verschiedenen Bildschirmen aussieht. Mit `after a1` beginnt eine Aufgabe, sobald die andere fertig ist:
 
 ```mermaid
 gantt
@@ -231,10 +252,6 @@ gantt
     Rollout               :a6, after a5, 5d
 ```
 
-## Regeln für neue Diagramme
+## Welche ich wirklich benutze
 
-1. Keine hardcodierten `style`-Direktiven in Mermaid-Blöcken verwenden.
-2. Farben kommen nur aus den Farben der Seite, nie aus dem einzelnen Diagramm.
-3. Bei Gantt-Diagrammen `axisFormat` und `tickInterval` angeben.
-4. Mermaid-Syntax pro Diagrammtyp strikt einhalten und vor dem Merge rendern.
-5. Jedes Diagramm mit kurzem Kontexttext versehen: Zweck, Aussage und gezeigte Features.
+Von all diesen Arten kommt in den übrigen Beiträgen fast nur eine vor, das Flussdiagramm. Farben schreibe ich in neue Diagramme nicht hinein. Sie kommen von der Seite, und deshalb passt ein Diagramm auch dann noch, wenn das Theme wechselt.

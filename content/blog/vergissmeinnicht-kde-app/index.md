@@ -3,7 +3,7 @@ title: "Vergissmeinnicht (KDE)"
 kurz: "KDE-Client mit Rust-Kern"
 date: 2026-08-06
 draft: false
-description: "Nativer KDE-Plasma-Client für Taskwarrior 3.x — Kirigami-UI auf Rust-Core, TaskChampion-Replica mit Sync"
+description: "Nativer KDE-Plasma-Client für Taskwarrior 3.x – Kirigami-UI auf Rust-Core, TaskChampion-Replica mit Sync"
 tags: ["kirigami", "rust", "cxx-qt", "taskwarrior", "taskchampion", "kde-plasma"]
 technologies: ["Kirigami 6", "QML", "Rust", "cxx-qt 0.9", "TaskChampion 3.x"]
 github: "https://github.com/hnsstrk/vergissmeinnicht-kde"
@@ -21,36 +21,30 @@ Ein nativer KDE-Plasma-Client für Taskwarrior 3.x.
 Die Fassung auf GitHub (v0.4.0, August 2026) hat Fehler, die Daten kosten können. Behoben sind sie seit dem 22. Dezember 2026, aber bisher nur in meiner eigenen Fassung. Was ich heute zum Nachbauen empfehle, steht in [diesem Beitrag]({{< ref "blog/vergissmeinnicht-artefakt" >}}).
 {{< /callout >}}
 
-![Vergissmeinnicht KDE — Hauptfenster mit Sidebar-Perspektiven, Task-Liste und Toolbar](main.png "Hauptfenster mit Sidebar, Task-Liste und Toolbar")
+![Vergissmeinnicht KDE – Hauptfenster mit Sidebar-Perspektiven, Task-Liste und Toolbar](main.png "Hauptfenster mit Sidebar, Task-Liste und Toolbar")
 
 ## Worum es geht
 
-Der Linux-Port der inzwischen eingestellten [macOS-App gleichen Namens]({{< ref "blog/vergissmeinnicht" >}}) — derselbe Rust-Kern, dieselbe Replica-plus-Sync-Architektur, aber eine eigene, native Oberfläche für Plasma statt SwiftUI. Statt die `task`-CLI per Subprocess aufzurufen, bindet die App TaskChampion über cxx-qt direkt in den eigenen Prozess ein. Der Sync läuft optional gegen einen self-hostbaren TaskChampion-Server — App und CLI gleichen sich über denselben Server ab, ohne sich die Datenhaltung zu teilen.
+Taskwarrior ist eine Aufgabenverwaltung für die Kommandozeile. Vergissmeinnicht gibt ihr ein Fenster: links Ansichten wie „Heute“ und „Überfällig“ und der Baum der Projekte, rechts die Aufgaben. Wer möchte, gleicht die App über einen eigenen Server mit der `task`-CLI ab.
+
+Sie ist der Linux-Port der inzwischen eingestellten [macOS-App gleichen Namens]({{< ref "blog/vergissmeinnicht" >}}), mit demselben Rust-Kern und einer eigenen Oberfläche für Plasma. Die `task`-CLI ruft sie nicht auf, sie bindet deren Bibliothek TaskChampion direkt ein.
 
 ## Was die App kann
 
-**Perspektiven mit Sidebar.** Eingang, Heute, Zu erledigen, Überfällig, Bald fällig, Geplant, Wartend, Alle — dazu ein einklappbarer Projektbaum mit gepunkteter Hierarchie (`Arbeit.Unterprojekt`) und Live-Zählern je Zeile.
+**Schnelleingabe, auf Wunsch mit KI.** Kürzel wie `+tag project:foo due:tomorrow priority:H` versteht sie direkt im Titel und zeigt live, was angekommen ist. Wahlweise füllt ein Sprachmodell die Felder aus freiem Text, lokal über Ollama, über OpenRouter oder einen OpenAI-kompatiblen Endpunkt. Diktieren geht auch, die Spracherkennung läuft lokal. Angelegt wird erst nach der Bestätigung.
 
-**Volltextsuche mit Operatoren.** `projekt:`, `tag:`, `status:`, UND-Verknüpfung, Phrasensuche und Tippfehler-Toleranz für deutsche Rechtschreibvarianten (`pruefen` findet `prüfen`, `strasse` findet `Straße`).
+**Suche mit Operatoren.** `projekt:`, `tag:` und `status:` lassen sich kombinieren, und Schreibvarianten stören nicht: `pruefen` findet `prüfen`, `strasse` findet `Straße`.
 
-**QuickCapture mit optionaler KI.** Terminal-artige Token-Syntax (`+tag project:foo due:tomorrow priority:H`) mit Live-Vorschau; wahlweise interpretiert ein Sprachmodell den Freitext und füllt die Felder — lokal über Ollama, über OpenRouter oder einen OpenAI-kompatiblen Endpunkt. Felder, zu denen es nichts findet, bleiben, wie sie sind. Angelegt wird erst nach der regulären Bestätigung. Wie viel das Modell von den vorhandenen Tasks sieht, ist einstellbar; voreingestellt sind nur Projekt- und Tag-Namen.
+**Viele Aufgaben auf einmal.** Mehrfachauswahl mit Kontextmenü für Erledigt, Löschen, Projekt, Tag, Priorität und Fälligkeit, dazu Drag & Drop.
 
-**Diktieren.** Ein Mikrofon-Knopf nimmt auf und schreibt den erkannten Text ins Titelfeld. Die Spracherkennung läuft lokal über `openai-whisper` oder `whisper.cpp` und funktioniert auch ohne eingerichtetes Sprachmodell.
-
-**Abhängigkeiten und Wiederholung.** Report-Ansichten für blockierte, blockierende und freie Tasks, ein Abhängigkeits-Editor im Detaildialog, wiederkehrende Aufgaben.
-
-**Bulk-Operationen und Drag & Drop.** Mehrfachauswahl mit Kontextmenü für Erledigt, Löschen, Projekt, Tag, Priorität, Fälligkeit, Snooze.
-
-**Automatische Backups und Aufräumen.** SQLite-Snapshot per `VACUUM INTO` vor jedem Sync, Rotation auf zehn Stände. Eine Wartungsfunktion löscht erledigte Tasks ab wählbarem Alter — mit vorherigem Backup und einem einzigen Undo-Schritt.
-
-**Lokalisierung DE/EN.** Über ki18n und gettext, mit manuellem Sprach-Override in den Einstellungen.
+Dazu kommen Abhängigkeiten, wiederkehrende Aufgaben, eine Sicherung vor jedem Abgleich und eine englische Oberfläche.
 
 ## Technik
 
-Kirigami 6 und QML für die Oberfläche, Rust für den Kern — verbunden über cxx-qt 0.9. Datenmodell und CRDT-Sync übernimmt TaskChampion 3.x; die Replica liegt unter `~/.local/share/vergissmeinnicht/replica/` und bleibt von der Datenhaltung der `task`-CLI vollständig getrennt. Sync-Credentials liegen im Secret Service (KWallet). 200 Rust-Tests, dazu ein Flow-Test mit Ende-zu-Ende-Prüfungen, Clippy mit `-D warnings`.
+Kirigami 6 und QML für die Oberfläche, Rust für den Kern – verbunden über cxx-qt 0.9. Datenmodell und CRDT-Sync übernimmt TaskChampion 3.x; die Replica liegt unter `~/.local/share/vergissmeinnicht/replica/` und bleibt von der Datenhaltung der `task`-CLI vollständig getrennt. Sync-Credentials liegen im Secret Service (KWallet). 200 Rust-Tests, dazu ein Flow-Test mit Ende-zu-Ende-Prüfungen, Clippy mit `-D warnings`.
 
 ## Quelltext
 
 Der Quelltext liegt auf [GitHub](https://github.com/hnsstrk/vergissmeinnicht-kde), dort noch mit den Fehlern von oben. Zum Lesen taugt er, für die eigenen Aufgaben nicht.
 
-Ein eigener TaskChampion-Sync-Server ist optional. Taskwarrior-Hooks sind bewusst außen vor — sie sind ein Feature der `task`-CLI, nicht der TaskChampion-Bibliothek. Äquivalente wie Erinnerungen und Validierung sind nativ umgesetzt, wie schon in der macOS-App.
+Ein eigener TaskChampion-Sync-Server ist optional. Taskwarrior-Hooks sind bewusst außen vor – sie sind ein Feature der `task`-CLI, nicht der TaskChampion-Bibliothek. Äquivalente wie Erinnerungen und Validierung sind nativ umgesetzt, wie schon in der macOS-App.

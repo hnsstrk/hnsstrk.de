@@ -1,0 +1,6 @@
+{{- /* Hinweis am Ende eines Beitrags, wer ihn geschrieben hat. Steht auf der Seite und im Feed. */ -}}
+{{- if eq .Params.ai_notice "auto" -}}
+<aside class="note"><p><strong>Automatisch mit KI erstellt.</strong> Dieser Beitrag wurde automatisch von einer KI aus meiner Aufgabenliste erstellt und vorher nicht redaktionell geprüft.</p></aside>
+{{- else if .Params.ai_notice -}}
+<aside class="note"><p><strong>Wer schreibt hier eigentlich?</strong> Durchdacht, gemacht und benutzt habe ich die Sachen auf dieser Seite selbst. Das Aufschreiben überlasse ich einer KI. Sie macht aus meinen Notizen und Arbeitsprotokollen einen Text, und ich lese ihn, lasse ändern, was nicht stimmt, und gebe ihn frei. <a href="{{ "/about/#wer-hier-schreibt" | relURL }}">Mehr dazu</a></p></aside>
+{{- end -}}

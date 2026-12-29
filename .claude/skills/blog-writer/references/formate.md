@@ -4,7 +4,22 @@ Diese Datei beschreibt die Blog-Formate mit Aufbau, Anwendungshinweisen und Eins
 
 **Länge:** so lang, wie die Sache trägt. Die Beiträge seit November 2026 liegen meist zwischen 600 und 2.500 Wörtern ohne Code. Es gibt keine Mindestlänge, und kein Abschnitt wird nur für die Gliederung gefüllt.
 
+**Kurz ist erlaubt.** Ein Fund mit 150 bis 300 Wörtern ist ein vollwertiger Beitrag.
+
 **Gliederungen sind Vorschläge.** Abschnitte ohne Inhalt entfallen, die Reihenfolge folgt der Geschichte. Gleich bleibt nur der Nachbau-Teil am Ende.
+
+---
+
+## Fund
+
+**Wann passt es?** Ein Problem, eine Lösung, an einem Abend gefunden. Für alles, was sonst liegen bliebe, weil es keinen langen Beitrag trägt.
+
+**Länge:** 150 bis 300 Wörter, ohne Zwischenüberschriften und ohne Nachbau-Teil.
+
+**Struktur:**
+1. **Was war los?** — ein bis zwei Sätze, bei Fehlern mit der Meldung als Code-Block
+2. **Was hat geholfen?** — der Befehl, die Einstellung oder der Handgriff
+3. **Warum?** — in zwei, drei Sätzen, mit Link zur Quelle. Unbekanntes als unbekannt benennen
 
 ---
 
@@ -204,7 +219,7 @@ Jeder Artikel beginnt mit einem Einstieg, der zur Sache kommt. Nie mit „In die
 
 ## Schluss-Varianten (offener Schluss nach Register Prosa)
 
-Der Schluss ist offen — keine Zusammenfassung, kein förmliches Fazit. Leser, die bis hierhin gelesen haben, brauchen keine Wiederholung.
+Der Schluss ist offen, bringt aber einen eigenen Gedanken — keine Zusammenfassung, kein förmliches Fazit, kein Abbruch bei einer Einzelheit. Leser, die bis hierhin gelesen haben, brauchen keine Wiederholung.
 
 | Schluss-Typ | Beschreibung | Passt zu |
 |-----------|-------------|----------|

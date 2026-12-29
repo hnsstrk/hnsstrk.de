@@ -1,0 +1,4 @@
+{{- /* Zimmer einer Reihe: das Zimmer, in dem die meisten ihrer Beiträge stehen */ -}}
+{{- $room := false }}{{ $most := 0 }}{{ $pages := .Pages -}}
+{{- range hugo.Data.rooms.rooms }}{{ if .category }}{{ $n := len (where $pages "Params.categories" "intersect" (slice .category)) }}{{ if gt $n $most }}{{ $room = . }}{{ $most = $n }}{{ end }}{{ end }}{{ end -}}
+{{- return $room -}}

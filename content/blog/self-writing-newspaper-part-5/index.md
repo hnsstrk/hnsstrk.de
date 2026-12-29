@@ -1,9 +1,8 @@
 ---
-title: "Zwei Fähnchen auf der Karte"
-kurz: "Vorzeichen eines Krieges"
+title: "Wie meine KI-Zeitung Kriegsgefahr erkennen soll"
 date: 2026-12-27
 draft: false
-description: "Teil fünf über die Lage am Morgen: Regeln, die militärische Drohungen erkennen sollen, nachgerechnet an 47.662 Meldungen aus fast sechs Monaten."
+description: "Regeln, die militärische Drohungen erkennen sollen, nachgerechnet an 47.662 Meldungen aus fast sechs Monaten."
 tags: ["ki", "llm-agent", "messung", "datenvisualisierung", "automation", "erfahrungsbericht"]
 categories: ["Nachrichten"]
 series: ["Zeitung"]
@@ -41,11 +40,11 @@ Bevor die Regeln eingeschaltet wurden, liefen sie über alles, was seit dem 12. 
 
 Die meisten Meldungen fallen schon durch eine einfache Wortsuche heraus. Von den 246 erkannten Drohungen sind viele alt, oder sie betreffen Staaten, die längst Krieg führen. Fünf Fälle haben am Ende zwei Quellen.
 
-Dreimal ist es der Iran, und den haben die USA und Israel längst angegriffen. Das stand in diesen Meldungen nur nicht dabei. Übrig bleiben zwei. Dem Oman hat der US-Präsident im August gedroht, danach wurde in den 49 Tagen der Frist kein Angriff gemeldet. Bei Kuba weiß es noch niemand.
+Dreimal ist es der Iran, und den haben die USA und Israel längst angegriffen, was in diesen Meldungen nur nicht dabeistand. Übrig bleiben zwei. Dem Oman hat der US-Präsident im August gedroht, danach wurde in den 49 Tagen der Frist kein Angriff gemeldet. Bei Kuba weiß es noch niemand.
 
-## Manöver
+## Übung oder Angriff?
 
-Von mir kam die Frage nach den Übungen. Vor dem russischen Überfall auf die Ukraine gab es ein großes Manöver in Belarus, und im Nachhinein war das ein ziemlich deutliches Zeichen. Nur konnte es damals kaum jemand deuten.
+Von mir kam die Frage nach den Übungen. Vor dem russischen Überfall auf die Ukraine gab es ein großes Manöver in Belarus, und im Nachhinein war das ein ziemlich deutliches Zeichen, auch wenn es damals kaum jemand deuten konnte.
 
 Also wurde auch das nachgerechnet, an 920 Meldungen. Gezählt haben nur ungewöhnliche Übungen, zum Beispiel kaum angekündigte oder solche, bei denen eine Landung geprobt wird.
 
@@ -55,9 +54,9 @@ Reicht eine Quelle, löst die Regel achtmal aus. Die Estland-Übung im Juli war 
 
 Beides hilft nicht weiter, und deshalb zählt eine Übung jetzt nur zusammen mit einer Drohung.
 
-Taiwan war dabei ein eigener Fall. Es ist kein Mitglied der Vereinten Nationen und fehlte deshalb in der Staatenliste. Dort herrscht aber fast schon ein schwebender Kriegszustand, und das lässt man in so einer Auswertung besser nicht weg. Jetzt zählt Taiwan mit.
+Taiwan war dabei ein eigener Fall. Es ist kein Mitglied der Vereinten Nationen und fehlte deshalb in der Staatenliste. Jetzt zählt Taiwan mit, denn dort herrscht fast schon ein schwebender Kriegszustand, und das lässt man in so einer Auswertung besser nicht weg.
 
-## Wo die KI schwimmt
+## Wo das Modell unsicher ist
 
 Eine Zahl zwischen 0 und 1 klingt genau. Ob man sich darauf verlassen kann, hängt an der Frage.
 
@@ -159,8 +158,10 @@ Nachsehen werde ich bei Kuba trotzdem. Vom 26. Dezember an gerechnet laufen die 
 
 So lange musste ich gar nicht warten. Am Tag darauf haben die USA Ziele in Kuba angegriffen, so sagt es jedenfalls Präsident Trump. Kuba hatte das am Vormittag noch nicht bestätigt.
 
-Auf der Testseite steht Kuba jetzt als „eingetreten“, mitgezählt wird es aber trotzdem nicht. Die Zeitung selbst hat den Angriff verpasst: Redaktionsschluss ist um sechs, und gemeldet wurde er erst, als die Ausgabe schon fertig war. Aufgefallen ist mir das selbst, ein Programm dafür gab es noch nicht.
+Auf der Testseite steht Kuba jetzt als „eingetreten“, mitgezählt wird es aber trotzdem nicht. Die Zeitung selbst hat den Angriff verpasst: Redaktionsschluss ist früh am Morgen, und gemeldet wurde er erst, als die Ausgabe schon fertig war. Aufgefallen ist mir das selbst, ein Programm dafür gab es noch nicht.
 
 Jetzt sieht tagsüber jede Stunde ein Lauf nach, ob ein Staat einen anderen neu angreift. Zwei Häuser müssen es melden, und laufende Kriege zählen nicht. Nachgerechnet an 3.004 Meldungen seit Juli hätte er fünfmal Bescheid gesagt, einmal davon zu Unrecht: In Libyen wurde ein russisches Schiff getroffen, und das Programm machte daraus einen Angriff auf Libyen.
 
 Ich bekomme dann eine Nachricht mit einem fertigen Hinweis für die Titelseite, und freigeben muss ich ihn dann noch selbst.
+
+Ob ein Programm merkt, dass sich zwischen zwei Staaten etwas zusammenbraut, ist damit nicht beantwortet. Kuba kannte ich schon, als die Regeln entstanden sind. Ob sie auch etwas erkennen, nach dem ich vorher nicht gefragt habe, muss sich erst zeigen.

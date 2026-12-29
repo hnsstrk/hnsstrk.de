@@ -1,6 +1,5 @@
 ---
-title: "Zwei Fehlersuchen"
-kurz: "Ollama stürzt, Tastatur stockt"
+title: "Ollama lädt kein Modell mehr, die Tastatur setzt aus"
 date: 2026-12-23
 draft: false
 description: "Ollama lädt nach einem Update kein Modell mehr, und eine Tastatur verliert unter macOS die Verbindung. Zweimal lag es nicht an mir, und zweimal war Warten ein Teil der Lösung."

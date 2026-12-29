@@ -1,6 +1,6 @@
 ---
 title: "Blog"
-description: "Notizen aus der Bastelstube — über KI-Tools, Self-Hosting, lokale LLMs und andere technische Themen"
+description: "Was ich mit KI baue, auf eigenen Servern betreibe und am Spieltisch brauche, dazu alles, was dabei schiefging"
 # KI-Redaktions-Hinweis standardmäßig auf allen Blog-Artikeln.
 # Einzelner Artikel kann mit `ai_notice: false` im Frontmatter abweichen,
 # automatisch veröffentlichte Rückblicke mit `ai_notice: "auto"`.

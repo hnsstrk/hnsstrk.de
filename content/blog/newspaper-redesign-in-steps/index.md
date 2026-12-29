@@ -1,6 +1,5 @@
 ---
-title: "Umbau in kleinen Schritten"
-kurz: "Neuer Aufbau für die Zeitung"
+title: "Neuer Aufbau für meine KI-Zeitung"
 date: 2026-12-27
 draft: false
 description: "Meine KI-Zeitung bekommt einen neuen Aufbau. Dazu gehören 15 Farbentwürfe, neue Schreibregeln und ein Plan mit 13 Schritten bis März."

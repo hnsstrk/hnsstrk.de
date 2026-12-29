@@ -1,0 +1,10 @@
+{{- /* Ganzer Beitrag für den Feed: Pfade mit Domain, ohne Sprungmarken. Was nur mit CSS oder JavaScript lesbar ist, wird ein Verweis auf den Beitrag. */ -}}
+{{- $url := .Permalink -}}{{- $base := strings.TrimSuffix "/" site.BaseURL -}}
+{{- $html := printf "%s%s" .Content (partial "ai-notice.html" .) -}}
+{{- $there := printf "<p><em>Hier steht ein Diagramm, zu sehen <a href=\"%s\">im Beitrag</a>.</em></p>" $url -}}
+{{- $html = $html | replaceRE `(?s)<pre class="mermaid">.*?</pre>` $there | replaceRE `(?s)<figure class="burndown">.*?</figure>` $there -}}
+{{- $html = $html | replaceRE `(?s)<a class="heading-anchor".*?</a>` "" -}}
+{{- $html = $html | replaceRE ` (style|loading|tabindex|data-full)="[^"]*"` "" -}}
+{{- $html = $html | replaceRE ` (src|href)="/` (printf " $1=\"%s/" $base) | replaceRE ` href="#` (printf " href=\"%s#" $url) -}}
+{{- $html = $html | replaceRE ` (src|href)="([^":/#][^":]*)"` (printf " $1=\"%s$2\"" $url) -}}
+{{- return (replace $html "]]>" "]]]]><![CDATA[>") -}}

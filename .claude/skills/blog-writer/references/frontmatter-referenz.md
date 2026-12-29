@@ -25,18 +25,18 @@ featured_image: "bild.webp"
 
 | Feld | Pflicht | Beschreibung | Regeln |
 |------|---------|-------------|--------|
-| `title` | Ja | Artikeltitel | Deutsch, prägnant, kein Clickbait, in Anführungszeichen |
+| `title` | Ja | Artikeltitel | Deutsch, in Anführungszeichen. Nennt die Sache und ist allein verständlich, Regeln in `schreibstil.md` |
 | `date` | Ja | Datum des Beitrags | Der Tag, an dem die beschriebene Arbeit fertig war. Nie in der Zukunft, sonst baut Hugo den Beitrag nicht |
 | `draft` | Ja | Entwurfsstatus | `true`, bis der Nutzer die Veröffentlichung freigibt |
 | `description` | Ja | Beschreibung im Kopf des Beitrags, in Listen, Suche und RSS | Höchstens 160 Zeichen, sagt schlicht, worum es geht |
 | `tags` | Ja | Taxonomie-Tags | Array, lowercase, Bindestriche für Mehrwort-Tags, 3–8 Stück |
 | `categories` | Ja | Zimmer des Hauses | Genau eine, gewählt nach `kategorien.md`. Ohne Kategorie erscheint der Beitrag nicht im Blog |
-| `kurz` | Nein | Erklärung zu rätselhaften Titeln | Höchstens fünf Wörter, etwa `Notizzettel für KDE Plasma` zu „Zettelwirtschaft“ |
-| `series` | Nein | Projektname | Verbindet Beiträge zum selben Projekt, exakt gleich schreiben |
+| `kurz` | Nein | Zusatz, wenn der Titel nur ein Projektname ist | Höchstens fünf Wörter, etwa `Notizzettel für KDE Plasma` zu „Denkzettel“. Kein Ersatz für einen verständlichen Titel |
+| `series` | Nein | Name der Reihe | Vorhandene Namen in `content/series/*/_index.md`, exakt gleich schreiben. Eine neue Reihe bekommt dort einen Ordner mit `title` und `description`. Beiträge über Claude Code gehören zu „Claude Code“ |
 | `status` | Nein | Stand des Projekts | `"abgelegt"` für beendete Projekte, der Beitrag bleibt in seinem Zimmer |
 | `profile`, `technologies`, `github` | Nein | Steckbrief eines Projekts | Nur für Steckbriefe, siehe `formate.md` |
 | `featured_image` | Nein | Vorschaubild für Listen und geteilte Links | Datei im Ordner des Beitrags. **Muss zusätzlich im Text stehen**, weil der Kopf nur das Zimmer zeigt. Regeln in `bilder.md` |
-| `ai_notice` | Nein | Hinweis am Beitragsende | Vorgabe für alle Beiträge: „persönlich geprüft“. `"auto"` setzt nur der automatische Monatsrückblick, er sagt, dass niemand vorher geprüft hat |
+| `ai_notice` | Nein | Hinweis am Beitragsende | Vorgabe für alle Beiträge: „Wer schreibt hier eigentlich?“, Text in `partials/ai-notice.html`. `"auto"` setzt nur der automatische Monatsrückblick, er sagt, dass niemand vorher geprüft hat |
 
 Ohne Wirkung im Theme „Haus“ und in neuen Beiträgen nicht nötig: `toc`, `featured_alt` und der Marker `<!--more-->`. In alten Beiträgen dürfen sie stehen bleiben.
 

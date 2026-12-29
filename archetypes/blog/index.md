@@ -1,6 +1,6 @@
 ---
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"
-# kurz: ""  # höchstens fünf Wörter, wenn der Titel allein rätselhaft ist
+# kurz: ""  # höchstens fünf Wörter, wenn der Titel nur ein Projektname ist
 date: {{ .Date }}
 draft: true
 description: ""  # ein bis zwei Sätze, steht in Listen, Suche und Vorschau

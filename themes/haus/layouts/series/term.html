@@ -1,0 +1,9 @@
+{{- /* Seite einer Reihe. Titel, Beschreibung und Einleitung stehen in content/series/<reihe>/_index.md. */ -}}
+{{ define "main" }}{{ $s := partial "series.html" . }}{{ $room := partial "series-room.html" . }}{{ $count := len $s.all }}
+{{ $first := index $s.all 0 }}{{ $last := index $s.all (sub $count 1) }}{{ $from := $first.Date | time.Format "January 2006" }}{{ $to := $last.Date | time.Format "January 2006" }}
+<header class="post-head{{ if not $room }} bare{{ end }}">{{ with $room }}<div class="post-room">{{ partial "loop.html" .id }}</div>{{ end }}<div class="wrap"><div class="post-title"><h1>{{ .Title }}</h1><p class="lead">{{ .Description }}</p>
+<p class="meta"><a href="{{ "/series/" | relURL }}">Reihe</a>, {{ $count }} {{ if eq $count 1 }}Beitrag{{ else }}Beiträge{{ end }}, {{ if eq $from $to }}{{ $to }}{{ else }}{{ $from }} bis {{ $to }}{{ end }}{{ with .Params.github }}, <a href="{{ . }}">Quelltext auf GitHub</a>{{ end }}</p></div></div></header>
+{{ with .Content }}<div class="wrap series-intro prose">{{ . }}</div>{{ end }}
+<section class="wrap latest">{{ with $s.profile }}{{ partial "entry.html" (dict "page" . "mark" "Steckbrief") }}{{ end }}
+{{- range $i, $p := $s.parts }}{{ partial "entry.html" (dict "page" $p "mark" (cond (or $.Params.collection (eq (len $s.parts) 1)) "" (printf "Teil %d" (add $i 1)))) }}{{ end }}<p class="more"><a href="{{ "/series/" | relURL }}">Alle Reihen</a>{{ with .OutputFormats.Get "rss" }} <a href="{{ .RelPermalink }}">Diese Reihe per RSS abonnieren</a>{{ end }}</p></section>
+{{ end }}

@@ -34,14 +34,14 @@ Neun der 18 erledigten Aufgaben gehören zur [Zeitung, die sich selbst schreibt]
 - **Dashboard neu gestaltet.** Frontpage zeigt den Zustand meines Linux-Rechners im Browser. Der erste Entwurf sah nach Raumfahrt aus und gefiel mir nicht. Der zweite nimmt sich eine Tageszeitung von 1981 zum Vorbild, mit Frakturkopf und Spalten. Seit dem 9. Juli läuft er.
 - **App für Rollenspiel-Mitschnitte gebaut.** RPG Audio Studio macht aus der Aufnahme eines Abends erst ein Transkript und dann eine Erzählung. Die Sitzung vom 9. Juli ist komplett durchgelaufen. Im Dezember habe ich das Thema mit [Foundry VTT](/blog/foundry-voice-video-transcript/) noch einmal anders angefangen.
 - **Aufnahme eingerichtet.** Reaper und Ultraschall nehmen jede Tonquelle auf eine eigene Spur auf.
-- **Plugins von Claude Code abgeglichen.** Beide Rechner haben wieder denselben Stand. Mehr dazu steht in [Die Pipeline weiter härten](/blog/pipeline-haerten-tooling/).
+- **Plugins von Claude Code abgeglichen.** Beide Rechner haben wieder denselben Stand.
 - **Skill für ElevenLabs getestet.** Er vertont Beiträge auf meiner Rollenspielseite.
 - **Protokolldatei geklärt.** Es ging darum, ob Claude mein Protokoll der Notizen überhaupt lesen soll.
 
 ## Ohne eigene Aufgabe
 
 - **Backup repariert.** Die stündliche Sicherung meines Linux-Rechners lief 33 Tage lang nicht, und niemand hat es gemerkt. Dem Dienst fehlte eine Umgebungsvariable. Jetzt meldet sich der Desktop, und auf dem Dashboard steht das Datum der letzten Sicherung.
-- **Bilder und Stimmen lokal erzeugt.** ComfyUI mit FLUX.2 Klein läuft auf der eigenen Grafikkarte, ebenso mehrere deutsche Sprachmodelle zum Vorlesen. Warum ich Dienste nach Hause hole, steht in [Heimarbeit](/blog/ai-services-local-first/).
-- **Stream Deck geordnet.** Die Tasten richten sich danach, was gerade läuft: [Kontext-Layout statt Knopf-Sammlung](/blog/streamdeck-kontext-layout/).
+- **Bilder und Stimmen lokal erzeugt.** ComfyUI mit FLUX.2 Klein läuft auf der eigenen Grafikkarte, ebenso mehrere deutsche Sprachmodelle zum Vorlesen. Warum ich Dienste nach Hause hole, steht in [Bilder und Stimmen lokal erzeugen](/blog/ai-services-local-first/).
+- **Stream Deck geordnet.** Die Tasten liegen jetzt danach beisammen, woran ich gerade arbeite: [Ein Stream Deck für Claude Code](/blog/streamdeck-kontext-layout/).
 
 Am Monatsende standen 82 Aufgaben auf der Liste, 14 mehr als am Anfang.

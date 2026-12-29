@@ -1,6 +1,5 @@
 ---
-title: "Der Fernseher hört auf den Rechner"
-kurz: "Fernseher per Skript"
+title: "LG-Fernseher per Python-Skript steuern"
 date: 2026-11-12
 draft: false
 description: "Zwei kleine Python-Skripte steuern einen LG-Fernseher und den Google TV Streamer im Heimnetz, ohne Cloud und ohne Smart-Home-Zentrale."
@@ -10,11 +9,11 @@ toc: true
 categories: ["KI und Technik"]
 ---
 
-Ein Fernseher von LG lässt sich aus dem eigenen Netz fernsteuern, und der Google TV Streamer daneben auch. Eine Smart-Home-Zentrale braucht es dafür nicht, zwei kleine Python-Skripte genügen.
+Auf meinem Fernseher erschien eine Nachricht, und geschickt hatte ich sie vom Rechner. Dabei wollte ich an diesem Abend eigentlich nur wissen, was mit einem Gerät von LG im eigenen Netz überhaupt geht.
+
+Es geht einiges. Der Rechner kann jetzt auch den Eingang umschalten und den Google TV Streamer daneben aufwecken. Eine Smart-Home-Zentrale braucht es dafür nicht, zwei kleine Python-Skripte genügen.
 
 <!--more-->
-
-Eigentlich wollte ich am 12. November nur wissen, was da geht. Am Ende des Abends erschien auf dem Bildschirm eine Nachricht, die ich vom Rechner geschickt hatte. Den Eingang umschalten und den Streamer aufwecken kann der Rechner jetzt auch.
 
 ## Zwei Geräte, zwei Sprachen
 
@@ -38,13 +37,13 @@ ssap://audio/getVolume                                           Lautstärke
 
 ## Woran es hakte
 
-**Der Fernseher verweigerte die Hälfte.** Die Kopplung klappte, bei manchen Befehlen kam trotzdem `401 insufficient permissions`. Der Fernseher gibt volle Rechte nur heraus, wenn die Anfrage eine bestimmte signierte Liste enthält. Die steht im Quelltext von [aiowebostv](https://github.com/home-assistant-libs/aiowebostv), der Bibliothek hinter Home Assistant.
+Die Kopplung mit dem Fernseher klappte, bei manchen Befehlen kam trotzdem `401 insufficient permissions`. Volle Rechte gibt er nämlich nur heraus, wenn die Anfrage eine bestimmte signierte Liste enthält. Die steht im Quelltext von [aiowebostv](https://github.com/home-assistant-libs/aiowebostv), der Bibliothek hinter Home Assistant.
 
-**Die Musik war gar nicht aus.** Ich ließ den Streamer abfragen und bekam „Spotify“ zurück. Claude beendete das und meldete, die Musik sei jetzt aus. Es lief aber keine, denn der Streamer war im Standby und Spotify nur der eingebaute Empfänger, der auf Arbeit wartete.
+Beim Streamer war es ein Missverständnis. Ich ließ ihn abfragen und bekam „Spotify“ zurück. Claude beendete das und meldete, die Musik sei jetzt aus. Es lief aber keine, denn der Streamer war im Standby und Spotify nur der eingebaute Empfänger, der auf Arbeit wartete.
 
-**Ein ausgeschalteter Fernseher ist weg.** Er antwortet nicht und taucht im Netz nicht auf. Wer das nicht weiß, sucht den Fehler im Skript.
+Zum Aufwecken lag es nahe, statt eines leeren Empfängers den Bildschirmschoner zu starten. Zwei Versuche gab es, und beide Male schlief das Gerät weiter.
 
-**Der Bildschirmschoner weckt niemanden.** Naheliegend war, statt eines leeren Empfängers den Bildschirmschoner zu starten. Zwei Versuche, beide Male schlief das Gerät weiter.
+Ganz anders ist es, wenn der Fernseher ausgeschaltet ist. Dann antwortet er nicht und taucht im Netz gar nicht erst auf, und wer das nicht weiß, sucht den Fehler im Skript.
 
 ## Mit einer KI nachbauen
 

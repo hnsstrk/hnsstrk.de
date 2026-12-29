@@ -20,12 +20,12 @@ Private Aufgaben zähle ich nicht mit. Kleine Wartungsarbeiten fehlen in den Lis
 
 ## Stream Deck
 
-Den Anfang machte am 1. August das Stream Deck. Daraus ist der Beitrag [Deckausbau](/blog/streamdeck-follow-up/) geworden.
+Den Anfang machte am 1. August das Stream Deck. Daraus ist der Beitrag [Stream Deck nach vier Wochen](/blog/streamdeck-follow-up/) geworden.
 
 - **Seiten neu sortiert.** Die Tasten sind nach Themen gruppiert, Licht und Tonstudio liegen weiter hinten.
 - **Eigene Symbole gezeichnet.** Tasten, die zu einer anderen Seite führen, erkennt man jetzt am Aussehen.
 - **OpenDeck geprüft.** Ich bin bei meinem bisherigen Programm geblieben. Aus der Frage nach einer eigenen Fassung wurde [später doch noch etwas](/blog/streamdeck-fork/).
-- **Beleuchtung auf Tasten gelegt.** Arbeitsspeicher und Kühler lassen sich umschalten. Warum das zunächst nur angeblich klappte, steht in [Erfolg ohne Wirkung](/blog/rgb-beleuchtung/).
+- **Beleuchtung auf Tasten gelegt.** Arbeitsspeicher und Kühler lassen sich umschalten. Warum das zunächst nur angeblich klappte, steht in [RGB-Beleuchtung per Stream Deck steuern](/blog/rgb-beleuchtung/).
 - **Virenscanner auf Knopfdruck.** Er lief vorher ständig und belegte Arbeitsspeicher.
 
 ## Rollenspiel

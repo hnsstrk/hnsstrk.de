@@ -1,12 +1,13 @@
 ---
-title: "Das Stadthaus"
-kurz: "Battlemap für HeXXen 1733"
+title: "Ein Stadthaus als Battlemap"
+kurz: "Für HeXXen 1733"
 date: 2026-12-28T10:49:28+01:00
 draft: false
 description: "Battlemap für HeXXen 1733: ein Stadthaus mit Garten an einer gepflasterten Straße, 18 × 16 Felder. Mit Spoilern für meine Spielrunde."
 tags: ["battlemap", "rollenspiel", "hexxen-1733", "foundry-vtt"]
 featured_image: "garten.webp"
 categories: ["Rollenspiel und Bilder"]
+series: ["Battlemaps"]
 ---
 
 {{< callout type="warning" title="Spoiler für meine Spielrunde" >}}
@@ -41,7 +42,9 @@ Für das Spiel gibt es mehrere Wege: durch die Haustür, über den Durchgang lin
 
 Hexenprozesse gab es in Dieburg wirklich, die großen Verfolgungen endeten dort aber um 1630, also rund hundert Jahre früher. Haus, Grundriss und Bewohner sind ausgedacht.
 
-Wie die Karte entstanden ist, steht in [Karten aus Einzelteilen](/blog/battlemaps-claude-code/). Das zweite Haus aus derselben Stadt ist [das Badhaus](/blog/battlemap-bathhouse/).
+Die Karte kannst du [herunterladen und in deiner Runde benutzen](/battlemaps/#stadthaus), mit und ohne Raster.
+
+Wie die Karte entstanden ist, steht in [Battlemaps bauen mit Claude Code](/blog/battlemaps-claude-code/). Das zweite Haus aus derselben Stadt ist [das Badhaus](/blog/battlemap-bathhouse/).
 
 ## Zu den Rechten
 

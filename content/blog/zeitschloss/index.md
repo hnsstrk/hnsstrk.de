@@ -11,7 +11,7 @@ featured_alt: "Fünf Türen nebeneinander. Eine steht weit offen und wirft Licht
 categories: ["Server und Netz"]
 ---
 
-Claude Code arbeitet bei mir auch auf den Servern. Sobald dort `sudo` nach dem Passwort fragt, bleibt es stehen, denn eintippen kann und soll es das nicht. Die übliche Lösung heißt `NOPASSWD` und gilt, bis jemand sie wieder entfernt. Ich wollte eine, die von selbst aufhört.
+Claude Code arbeitet bei mir auch auf den Servern. Viele Befehle brauchen dort Administratorrechte, und die vergibt `sudo` erst nach Eingabe des Passworts. Dann bleibt Claude Code stehen, denn eintippen kann und soll es das nicht. Die übliche Lösung heißt `NOPASSWD`. Sie schaltet die Frage nach dem Passwort ab, und zwar so lange, bis jemand sie wieder entfernt. Ich wollte eine, die von selbst aufhört.
 
 <!--more-->
 
@@ -23,9 +23,9 @@ Im ersten Teil steht, wie das funktioniert. Im zweiten steht, wie man es sich mi
 
 Die App ist nur die Bedienung. Alles, was mit Rechten zu tun hat, passiert auf dem Server:
 
-1. Die App meldet sich per SSH bei einem eigenen Konto namens `wartung` an und schickt einen kurzen Befehl, zum Beispiel `offen 60 hans`.
-2. Der SSH-Dienst startet statt einer Shell immer dasselbe Programm, das Tor. Es vergleicht den Befehl mit einem festen Muster und lehnt alles andere ab.
-3. Das Tor ruft über `sudo` den Helfer auf. Er ist das einzige Programm, das `wartung` mit root-Rechten starten darf.
+1. Die App meldet sich per SSH, dem üblichen Fernzugang für Server, bei einem eigenen Konto namens `wartung` an und schickt einen kurzen Befehl, zum Beispiel `offen 60 admin`.
+2. Der SSH-Dienst startet statt einer Shell, also statt einer Eingabezeile für beliebige Befehle, immer dasselbe Programm, das Tor. Es vergleicht den Befehl mit einem festen Muster und lehnt alles andere ab.
+3. Das Tor ruft über `sudo` den Helfer auf. Er ist das einzige Programm, das `wartung` als root starten darf, also mit allen Rechten.
 4. Der Helfer prüft Konto und Dauer noch einmal, schreibt die Regel für `sudo` und antwortet mit einer Zeile JSON.
 
 Tor und Helfer sind zwei kurze Python-Skripte ohne zusätzliche Pakete. Einen Dienst, der dauernd läuft, oder einen weiteren offenen Port gibt es nicht.
@@ -47,10 +47,10 @@ Beide Dateien und der Ordner darüber gehören root. Das Konto `wartung` kann si
 
 ## Drei Riegel
 
-Beim Öffnen schreibt der Helfer eine einzelne Datei nach `/etc/sudoers.d`. Für „offen bis halb drei“ sieht sie so aus, die Uhrzeit steht dort in Weltzeit:
+Beim Öffnen schreibt der Helfer eine einzelne Datei nach `/etc/sudoers.d`. Darin steht das Konto und in Weltzeit das Ende der Erlaubnis:
 
 ```text
-hans ALL=(ALL:ALL) NOTAFTER=20261225133000Z NOPASSWD: ALL
+admin ALL=(ALL:ALL) NOTAFTER=20270101000000Z NOPASSWD: ALL
 ```
 
 Geschlossen wird auf drei Wegen, die nicht voneinander abhängen:
@@ -173,6 +173,4 @@ Eine root-Sitzung, die beim Ablauf noch läuft, läuft weiter. Und die Neufassun
 
 ## Stand
 
-Zeitschloss läuft auf meinen beiden Servern. Öffnen, Verlängern und Sperren funktionieren, und nach Ablauf der Zeit hat der Server im Test von selbst gesperrt. Auch ein Neustart ist auf einem der beiden getestet: Danach war gesperrt, obwohl noch fast eine Stunde übrig war.
-
-Als Nächstes folgt eine Fassung für Linux.
+Zeitschloss läuft auf meinen beiden Servern, eine Fassung für Linux soll als Nächstes folgen. Öffnen, Verlängern und Sperren funktionieren, und nach Ablauf der Zeit hat der Server im Test von selbst gesperrt. Auch ein Neustart ist auf einem der beiden getestet: Danach war gesperrt, obwohl noch fast eine Stunde übrig war.

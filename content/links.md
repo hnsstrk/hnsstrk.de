@@ -1,6 +1,6 @@
 ---
 title: "Links"
-description: "Alle Orte im Netz, an denen ich zu finden bin. In jedem Laden steht etwas anderes."
+description: "Hier bin ich sonst noch unterwegs. Jeder Laden gehört zu einem anderen Thema."
 date: 2026-04-05
 layout: "links"
 ---

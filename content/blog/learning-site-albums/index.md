@@ -1,6 +1,5 @@
 ---
-title: "Jede Lektion ein Album"
-kurz: "Neues Layout der Lernseite"
+title: "Eine Lernseite wie eine Plattensammlung"
 date: 2026-12-26
 draft: false
 description: "Die Lernseite für meine Töchter hat ein neues Layout: Jede Lektion bekommt ein Cover wie ein Musikalbum. Dazu ein Wörterbuch und Bilder im Gespräch."
@@ -12,7 +11,7 @@ featured_image: "lektion.webp"
 
 „Das sieht aber noch echt langweilig aus.“ So lautete mein Urteil über ein Design, das erst am selben Tag live gegangen war. Die Lernseite war da gerade zum Schulheft geworden, mit Umschlag, Textmarker und Lerntipps auf Zetteln.
 
-Genau dieses Schulheft zeigt der vorige Beitrag, [Drachen mit Gedächtnis](/blog/learning-site-hermes-dragons/). Die Bildschirmfotos der Seiten dort sind also schon überholt. Wie die Seite überhaupt entstanden ist, steht in [Drachenzucht](/blog/learning-site-five-days/).
+Genau dieses Schulheft zeigt der vorige Beitrag, [Ein Lerndrache, der sich erinnert](/blog/learning-site-hermes-dragons/). Die Bildschirmfotos der Seiten dort sind also schon überholt. Wie die Seite überhaupt entstanden ist, steht in [Eine Französisch-Lernseite in fünf Tagen](/blog/learning-site-five-days/).
 
 ## Was sich geändert hat
 

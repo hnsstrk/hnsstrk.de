@@ -1,0 +1,5 @@
+{{- /* Bild einer Battlemap: aus dem Beitrag, wenn einer genannt ist, sonst aus content/battlemaps/ */ -}}
+{{- $home := .page }}{{ with .map.post }}{{ $home = site.GetPage (printf "/blog/%s" .) }}{{ end -}}
+{{- $img := "" }}{{ with $home }}{{ $img = .Resources.GetMatch $.map.image }}{{ end -}}
+{{- if not $img }}{{ errorf "content/battlemaps: Bild oder Beitrag fehlt bei %q" .map.name }}{{ end -}}
+{{- return $img -}}

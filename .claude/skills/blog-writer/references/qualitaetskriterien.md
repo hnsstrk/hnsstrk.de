@@ -21,7 +21,9 @@ Diese Datei definiert die Prüfkriterien für Blog-Entwürfe. Der blog-qualitaet
 - [ ] **Keine Uhrzeiten** — Datum, Tageszeit oder Dauer stattdessen
 - [ ] **Keine Sicherheitsfehler der eigenen Systeme** — auch keine behobenen
 - [ ] **Bau ohne Warnungen** (vom aufrufenden Skill geprüft)
-- [ ] **Offener Schluss** — keine Zusammenfassung, kein förmliches Fazit; der Text endet nach dem Register Prosa (offene Frage, Ausblick oder Einladung)
+- [ ] **Schluss mit eigenem Gedanken** — Urteil, Rat, Ausblick oder echte Frage; keine Zusammenfassung, kein förmliches Fazit, kein Abbruch bei einer technischen Einzelheit
+- [ ] **Nutzen früh genannt** — spätestens im dritten Absatz steht, was herausgekommen ist oder was Leser davon haben
+- [ ] **Satzrhythmus** — `lesbarkeit.py <Datei> prosa` meldet kein Stakkato
 - [ ] **Korrekte deutsche Umlaute** — ä, ö, ü, ß (niemals ae, oe, ue, ss)
 - [ ] **Einstieg ohne "In diesem Artikel"** — Hook verwenden
 - [ ] **Alternativen respektvoll erwähnt** — keine Abwertung anderer Tools/Ansätze
@@ -46,13 +48,14 @@ Diese Datei definiert die Prüfkriterien für Blog-Entwürfe. Der blog-qualitaet
 - [ ] **Absätze maximal 4–6 Sätze**
 - [ ] **Zwischenüberschriften** als Orientierungshilfe
 - [ ] **Keine Sperrlisten-Wörter** (siehe schreibstil.md) und keine Verbots-Phrasen des schreibwerkstatt-Profils
+- [ ] **Verweise nach außen** — genannte Werkzeuge und Quellen sind verlinkt
 - [ ] **Interne Verlinkung** zu verwandten Blog-Posts geprüft, gleiche `series` gesetzt
 
 ### Angaben zum Beitrag
 
 - [ ] **Description** max. 160 Zeichen, aussagekräftig
 - [ ] **Tags** relevant und nicht inflationär (3–8 Tags)
-- [ ] **Titel** prägnant (kein Clickbait); ist er allein rätselhaft, erklärt ihn `kurz` in höchstens fünf Wörtern
+- [ ] **Titel** nennt die Sache und ist für Fremde allein verständlich, auch ohne `kurz`; kein Clickbait, höchstens etwa 60 Zeichen
 - [ ] **Slug** (Dateiname) englisch, lowercase, mit Bindestrichen
 
 ---

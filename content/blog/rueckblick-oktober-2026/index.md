@@ -20,7 +20,7 @@ Private Aufgaben zähle ich nicht mit. Kleine Wartungsarbeiten fehlen in den Lis
 
 ## Die Zeitung
 
-263 der 309 Aufgaben gehören wieder zur Zeitung. Allein am 6. Oktober waren es 81. Den Stand von diesem Tag beschreibt [Die Zeitung zieht aus](/blog/self-writing-newspaper-part-3/).
+263 der 309 Aufgaben gehören wieder zur Zeitung. Allein am 6. Oktober waren es 81. Den Stand von diesem Tag beschreibt [Die KI-Zeitung zieht ins Rechenzentrum](/blog/self-writing-newspaper-part-3/).
 
 - **Eigener Lauf fürs Parlament.** Er liest die Anfragen und Antworten aus dem Bundestag, die für die anderen Läufe zu lang sind. Seit dem 5. Oktober ist er dabei.
 - **Vorsortierung ersetzt.** Die Wortlisten sind weg. Ein kleines Modell beantwortet jetzt zu jeder Meldung ein paar feste Fragen. Vorher liefen beide Verfahren einige Tage nebeneinander.
@@ -39,12 +39,12 @@ Private Aufgaben zähle ich nicht mit. Kleine Wartungsarbeiten fehlen in den Lis
 
 ## Bilder
 
-- **FLUX 3 Klein läuft lokal.** Entwürfe entstehen auf der eigenen Grafikkarte und kosten nur Strom. Für die fertigen Titelbilder nehme ich das große Modell: [Aus einer Hand](/blog/cover-house-style-flux3/).
+- **FLUX 3 Klein läuft lokal.** Entwürfe entstehen auf der eigenen Grafikkarte und kosten nur Strom. Für die fertigen Titelbilder nehme ich das große Modell: [15 Titelbilder in einem Zeichenstil](/blog/cover-house-style-flux3/).
 - **Bildvorlagen für Hexxen erneuert.** Die alten Anweisungen verwiesen auf ein Werkzeug, das es nicht mehr gab.
 
 ## Rechner und Netz
 
-- **Weg nach Hause ausgesucht.** Zur Wahl standen Headscale und NetBird. Was daraus wurde, steht in [Von unterwegs nach Hause](/blog/home-network-netbird-https/).
+- **Weg nach Hause ausgesucht.** Zur Wahl standen Headscale und NetBird. Was daraus wurde, steht in [Von unterwegs auf den Heimserver, ohne offenen Port](/blog/home-network-netbird-https/).
 - **Sicherungen in einer Übersicht.** Eine Notiz sagt für jeden Rechner, was wohin gesichert wird und was noch fehlt.
 - **Beide Rechner abgeglichen.** Statusleiste, Farben und kleine Erweiterungen von Claude Code sind auf Mac und Linux gleich.
 - **Herdr ausprobiert.** Damit sprechen Sitzungen von Claude Code auf zwei Rechnern miteinander. Im Dezember ist die Terminalfassung wieder verschwunden.

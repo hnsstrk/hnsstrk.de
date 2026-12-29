@@ -1,6 +1,5 @@
 ---
-title: "Umgezogen ins Haus"
-kurz: "Neue Webseite mit KI gebaut"
+title: "Meine Webseite ist jetzt ein Haus"
 date: 2026-12-25
 draft: false
 description: "Meine Webseite ist jetzt ein Haus mit Zimmern, gebaut an einem Nachmittag mit Claude Code und Nano Banana 3. Technik, Kosten und Anleitung zum Nachbauen."
@@ -9,6 +8,7 @@ toc: true
 featured_image: "haus.webp"
 featured_alt: "Startseite im Winter bei Nacht: ein aufgeschnittenes Miniaturhaus in einer verschneiten Berliner Straße, in jedem Zimmer brennt Licht."
 categories: ["Schreiben und Aufgaben"]
+series: ["Diese Webseite"]
 ---
 
 An der alten Seite, [der mit der Klapptafel](/blog/split-flap-landing-page/), haben mich vor allem die Schriftgrößen gestört, bei den Projekten und im Blog. Ihr fehlte das Feingefühl. Jetzt ist die Seite ein Haus. Man scrollt durch die Zimmer, und jedes Zimmer ist eine Kategorie des Blogs.
@@ -17,9 +17,7 @@ An der alten Seite, [der mit der Klapptafel](/blog/split-flap-landing-page/), ha
 
 Gebaut hat es Claude Code, die Bilder und Filme stammen von zwei Google-Modellen. Von der ersten Nachricht bis zu dem Stand, der hier beschrieben ist, hat es knapp drei Stunden gedauert.
 
-Im ersten Teil steht, wie das ablief und was technisch dahintersteckt. Im zweiten steht, wie man sich so etwas mit einer KI selbst baut.
-
-*Ergänzt am Abend des 26. Dezember 2026: Der zweite Teil hat jetzt einen Auftrag für den Bau, eine Liste der Fehler und eine Prüfliste.*
+*Ergänzt am Abend des 26. Dezember 2026: Zum [Nachbauen mit einer KI](#mit-einer-ki-nachbauen) gibt es jetzt einen Auftrag für den Bau, eine Liste der Fehler und eine Prüfliste. Seit dem 28. Dezember folgt die Startseite außerdem dem Wetter in Bad Münstereifel.*
 
 ## Knapp drei Stunden
 
@@ -36,13 +34,13 @@ Die Zeit hat sich ungefähr so verteilt:
 
 Gut ein Drittel ging also für Fragen drauf, bevor überhaupt etwas gebaut wurde. Meine erste Idee war eine Seite, die sich beim Scrollen bewegt wie die Produktseiten von Apple. Claude hat dazu mehrere Entwürfe gezeichnet, darunter ein aufgeschnittenes Haus, in dem jedes Projekt ein Zimmer hat.
 
-Das Haus gefiel mir, die Zuordnung nicht. Projekte kommen und gehen, und ein Haus baut man nicht jedes Mal um. Kategorien bleiben. Deshalb gehören die Zimmer jetzt zu Kategorien: In der Eingangshalle geht es um Agenten, in der Druckerei um Nachrichten, im Keller um Server. Die sieben Projektseiten sind Blogbeiträge geworden. Zwei Zimmer stehen noch leer, falls ein Thema dazukommt.
+Das Haus gefiel mir, die Zuordnung nicht. Projekte kommen und gehen, und ein Haus baut man nicht jedes Mal um. Kategorien bleiben. Deshalb gehören die Zimmer jetzt zu Kategorien: In der Eingangshalle ging es anfangs um Agenten, in der Druckerei geht es um Nachrichten, im Keller um Server. Die sieben Projektseiten sind Blogbeiträge geworden. Zwei Zimmer stehen noch leer, falls ein Thema dazukommt.
 
 *Nachtrag vom 27. Dezember 2026: Die Zimmer sind neu verteilt. Agenten wohnen jetzt im Schaltraum, und in der Eingangshalle liegt das Neueste.*
 
 ## Was man sieht
 
-Die Startseite zeigt das Haus in einer Berliner Straße. Jahreszeit und Tageslicht richten sich nach Berlin: Ist dort die Sonne untergegangen, brennen die Laternen. Im Winter liegt Schnee, im Frühling fallen Blütenblätter von den Bäumen, und die Schornsteine rauchen nur in der Heizperiode.
+Die Startseite zeigt das Haus in einer Berliner Straße. Jahreszeit, Tageslicht und Wetter richten sich aber nach Bad Münstereifel: Ist dort die Sonne untergegangen, brennen die Laternen. Schnee liegt nur, wenn dort welcher liegt, und die Schornsteine rauchen, wenn es kalt ist. Im Frühling fallen Blütenblätter von den Bäumen.
 
 ![Startseite im Winter bei Nacht: ein aufgeschnittenes Miniaturhaus in einer verschneiten Berliner Straße, in jedem Zimmer brennt Licht.](haus.webp "Die Startseite in einer Winternacht")
 

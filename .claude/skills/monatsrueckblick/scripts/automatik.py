@@ -172,7 +172,11 @@ def read_journal(vault, start, end, blocked, clean):
 
 
 def existing_posts():
-    posts = {}
+    posts, collections = {}, set()
+    for path in (BLOG.parent / "series").glob("*/_index.md"):
+        text = path.read_text(encoding="utf-8")
+        if re.search(r"^collection: *true", text, re.M):
+            collections.add(re.search(r'^title: *"(.*)"', text, re.M)[1])
     for path in sorted(BLOG.glob("*/index.md")):
         head, _, body = path.read_text(encoding="utf-8").partition("\n---")
         if path.parent.name.startswith("rueckblick-") or not re.search(r"^draft: *false", head, re.M):
@@ -188,6 +192,9 @@ def existing_posts():
             "title": field("title"), "description": field("description"), "date": field("date")[:10],
             "series": (items("series") or [""])[0], "room": (items("categories") or ["Dies und das"])[0],
             "tags": [t.lower() for t in items("tags")], "body": body}
+        # Sammlungen wie „Claude Code“ bündeln nur ein Thema, darin bleibt jeder Beitrag für sich
+        if posts[path.parent.name]["series"] in collections:
+            posts[path.parent.name]["series"] = ""
     return posts
 
 
@@ -483,7 +490,7 @@ def test_build(slug, end):
             raise Abort(f"Der Probebau der Seite meldet einen Fehler: {(problems or [output])[-1].strip()[:300]}")
         page = Path(target) / "blog" / slug / "index.html"
         html = page.read_text(encoding="utf-8") if page.is_file() else ""
-    if "<svg" not in html or "Automatisch mit KI erstellt" not in html or "persönlich geprüft" in html:
+    if "<svg" not in html or "Automatisch mit KI erstellt" not in html or "Wer schreibt hier eigentlich?" in html:
         raise Abort("Im Probebau fehlt die Seite, das Diagramm oder der richtige Hinweis.")
 
 

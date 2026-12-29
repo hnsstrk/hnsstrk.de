@@ -29,16 +29,16 @@ Private Aufgaben zähle ich nicht mit. Kleine Wartungsarbeiten fehlen in den Lis
 
 ## Alles andere
 
-- **Eigenes Diktierprogramm fertig.** Mundwerk hat am 28. November das fremde Programm abgelöst. Taste drücken, sprechen, der Text steht im Fenster. Wie es entstand, steht im Beitrag [Mundwerk](/blog/mundwerk-dictation-linux/).
+- **Eigenes Diktierprogramm fertig.** Mundwerk hat am 28. November das fremde Programm abgelöst. Taste drücken, sprechen, der Text steht im Fenster. Wie es entstand, steht im Beitrag [Diktieren unter Linux mit Mundwerk](/blog/mundwerk-dictation-linux/).
 - **Einstellungsfenster für Mundwerk gebaut.** Vorher ging das nur über eine Textdatei.
 - **YouTube-Transkripte unabhängig gemacht.** Sie benutzten das Sprachmodell des alten Programms mit. Danach konnte es weg, samt 22 GB Zwischenspeicher.
-- **Tastatur untersucht.** Die NuPhy Air75 V3 verlor unter macOS die Verbindung. Die Geschichte steht in [Zwei Fehlersuchen](/blog/two-bug-hunts-rocm-bluetooth/).
+- **Tastatur untersucht.** Die NuPhy Air75 V3 verlor unter macOS die Verbindung. Die Geschichte steht in [Ollama lädt kein Modell mehr, die Tastatur setzt aus](/blog/two-bug-hunts-rocm-bluetooth/).
 - **Sprachserver für Python abgeschaltet.** Er brachte in der Zeitung keinen erkennbaren Nutzen.
 
 ## Ohne eigene Aufgabe
 
 - **Vierte Foundry-Instanz eingerichtet.** Seit dem 29. November hat eine zweite Runde ihre eigene Welt, und alle Instanzen laufen auf Version 14.
-- **Erste Karte ohne Kartenprogramm.** Claude Code hat eine Wachstube im Format von Dungeondraft geschrieben. Daraus wurden später die [Karten aus Einzelteilen](/blog/battlemaps-claude-code/).
-- **Fernseher ferngesteuert.** Zwei Skripte schalten LG-Fernseher und Google TV Streamer: [Der Fernseher hört auf den Rechner](/blog/lg-tv-google-streamer-scripts/).
+- **Erste Karte ohne Kartenprogramm.** Claude Code hat eine Wachstube im Format von Dungeondraft geschrieben. Daraus wurden später die [Battlemaps mit Claude Code](/blog/battlemaps-claude-code/).
+- **Fernseher ferngesteuert.** Zwei Skripte schalten LG-Fernseher und Google TV Streamer: [LG-Fernseher per Python-Skript steuern](/blog/lg-tv-google-streamer-scripts/).
 
 223 Aufgaben blieben übrig. Das ist immer noch viel, aber zum ersten Mal seit August weniger als am Monatsanfang.

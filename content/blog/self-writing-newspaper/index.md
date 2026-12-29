@@ -10,74 +10,70 @@ categories: ["Nachrichten"]
 series: ["Zeitung"]
 ---
 
-Jeden Morgen entsteht auf news.hnsstrk.de eine vollständige sicherheitspolitische Tageszeitung: recherchiert, geschrieben, gesetzt und ausgeliefert, ohne dass ein Mensch eingreift. Interessant ist daran weniger das Modell als die Mechanik drumherum — die Frage, wie man den Output eines Agenten verlässlich in eine dauerhafte, schnelle Website verwandelt.
+Jeden Morgen erscheint auf [news.hnsstrk.de](https://news.hnsstrk.de/) eine sicherheitspolitische Tageszeitung, die „Lage am Morgen“. Recherchiert, geschrieben und veröffentlicht wird sie von einer KI. Kein Mensch greift dabei ein, und keiner liest sie, bevor sie erscheint.
+
+Interessanter als das Sprachmodell ist dabei die Mechanik drumherum. Wie wird aus dem, was es jeden Morgen abliefert, zuverlässig eine Webseite, die schnell ist und auf Dauer bestehen bleibt?
 
 <!--more-->
 
+{{< callout type="info" title="Stand Dezember 2026" >}}
+Der Beitrag beschreibt den Juli. Seit September entsteht die Zeitung nicht mehr auf meinem Heimserver, und statt eines einzigen Laufs teilen sich mehrere die Arbeit am Morgen. Das steht in [Die KI-Zeitung zieht ins Rechenzentrum](/blog/self-writing-newspaper-part-3/). Schreiben und Ausliefern sind weiterhin getrennt.
+{{< /callout >}}
+
 {{< tldr >}}
-Ein LLM-Agent recherchiert per Web-Suche und Firecrawl, legt Fakten in einer SQLite-Wissensbasis ab und schreibt eine Markdown-Datei. Kleine Glue-Skripte formen daraus einen Hugo-Beitrag samt Register und Statistik; ein Push-to-Build erzeugt die statische Seite, nginx liefert sie aus. Die tragende Entscheidung: Erzeugung und Auslieferung strikt trennen.
+Ein KI-Agent recherchiert im Netz, merkt sich die Fakten in einer Datenbank und schreibt eine Textdatei. Kleine Skripte machen daraus einen fertigen Beitrag, und ein `git push` stößt den Bau der Seite an. Auf dem öffentlichen Server liegt am Ende nur fertiges HTML.
 {{< /tldr >}}
 
-## Ausgangslage
+So sieht eine Meldung heute aus. Unter dem Text stehen eine Einordnung, ein Vermerk, wie sicher die Sache ist, und die Quellen:
 
-Die tägliche Lage entstand zunächst als Text, der über einen Messenger-Kanal verteilt wurde. Für einen flüchtigen Blick genügt das, aber es fehlt alles, was eine Publikation ausmacht: eine dauerhafte URL je Ausgabe, ein durchsuchbares Archiv, Verweise zwischen den Ausgaben, eine lesbare Typografie. Der Umbau zu einer echten, wenn auch vollautomatischen Zeitung sollte diese Lücken schließen — und dabei so wenig bewegliche Teile wie möglich dem öffentlichen Netz aussetzen.
+![Eine Meldung aus der Lage am Morgen: Überschrift, Text, ein grauer Kasten „Warum es wichtig ist“ und darunter Stand, Belege und Einordnung mit Links zu den Quellen](meldung.webp "Eine Meldung aus der Ausgabe vom 29. Dezember 2026")
 
-## Architektur: Erzeugung und Auslieferung trennen
+## Angefangen hat es mit einer Nachricht
 
-*Nachtrag vom 26. Dezember 2026: Seit September entsteht die Zeitung nicht mehr auf dem Heimserver, sondern im Rechenzentrum. Mehr dazu in [Die Zeitung zieht aus]({{< ref "blog/self-writing-newspaper-part-3" >}}).*
+Am Anfang war die Lage nur ein Text, der jeden Tag über einen Messenger kam. Für einen kurzen Blick reicht das. Es fehlte aber alles, was eine Zeitung ausmacht: eine feste Adresse für jede Ausgabe, ein Archiv zum Durchsuchen, Verweise von einer Ausgabe auf die andere und eine Schrift, die sich gut liest.
 
-Das System läuft auf zwei getrennten Maschinen. Eine Redaktionsmaschine — ein Heimserver — beherbergt den Agenten, die Wissensbasis und das Bau-Werkzeug und leistet einmal täglich die schwere, zustandsbehaftete Arbeit. Eine zweite, kleine Auslieferungsmaschine serviert nichts als fertiges HTML. Verbunden sind beide durch einen einzigen `git push`.
+Daraus sollte eine richtige Zeitung werden, auch wenn sie vollautomatisch entsteht. Offen im Netz stehen sollte davon so wenig wie möglich.
+
+## Zwei Rechner, ein Push
+
+Naheliegend wäre ein einziger Server, der alles erledigt. Zum Schreiben braucht es allerdings ein Sprachmodell, einen Scraper – also ein Programm, das Webseiten ausliest –, eine Datenbank und Zugriff auf die Kommandozeile. Zum Ausliefern reicht ein Webserver. Trennt man beides, bleiben Datenbank und API-Schlüssel von der öffentlichen Seite weg.
+
+Deshalb arbeiten zwei Rechner zusammen. Die Redaktion war im Juli mein Heimserver, denn der war da und hatte Leistung übrig. Einmal am Tag liefen dort der Agent, die Datenbank und das Programm, das die Seite vorbereitet. Der zweite Rechner lieferte nur aus, und verbunden waren beide durch einen einzigen `git push`.
 
 ```mermaid
 graph LR
-    A[LLM-Agent<br/>Recherche + Text] --> B[(SQLite<br/>Wissensbasis)]
-    B --> C[Glue-Skripte<br/>Satz + Statistik]
-    C --> D[Hugo<br/>statischer Build]
-    D --> E[nginx<br/>Auslieferung]
+    A[Agent recherchiert und schreibt] --> B[(Wissensbasis in SQLite)]
+    B --> C[Skripte setzen die Ausgabe]
+    C --> D[Hugo baut die Seite]
+    D --> E[nginx liefert aus]
 ```
 
-Der Grund für die Teilung ist eine Frage der Angriffsfläche und der Robustheit. Erzeugung braucht ein Sprachmodell, einen Scraper, eine Datenbank und Shell-Zugriff. Auslieferung braucht nur einen Webserver. Wer beides trennt, hält die öffentliche Seite frei von Datenbank, Applikationsserver und API-Schlüsseln — und macht sie damit schnell und schwer kaputtbar. Im Abruf-Pfad liegt am Ende nur statisches HTML.
+## Der Auftrag ist das Programm
 
-## Der Agent: ein Prompt als Programm
+Geschrieben wird die Zeitung von einem Agenten. Das ist ein Sprachmodell, dem ein Programm drumherum Werkzeuge gibt, hier Websuche, Scraper und Kommandozeile. Ein Zeitplan stieß im Juli jeden Morgen genau einen Lauf an.
 
-Der Redakteur ist ein autonomer LLM-Agent auf Basis eines großen Sprachmodells innerhalb eines Agenten-Frameworks, das dem Modell eine dauerhafte Identität, einen Werkzeuggürtel (Web-Suche, Scraper, Shell) und einen Scheduler gibt. Ein Zeitplan stößt jeden Morgen genau einen Lauf an. (Seit September sind es sechs, jeder mit einer eigenen Aufgabe.)
+Was in der Zeitung steht und wie sie aussieht, regelt zum großen Teil kein Code. Es steht in ganz normaler Sprache im Auftrag an das Modell, dem Prompt. Eine Regel darin lautete zum Beispiel: höchstens acht bis zehn Quellen je Ausgabe. Das hält die Kosten niedrig, und der Agent muss auswählen, statt alles nachzuerzählen, was er findet. Soll er mehr lesen oder seine Schlagzeilen anders bilden, wird ein Satz in diesem Auftrag geändert und keine Zeile Code.
 
-Das eigentliche Programm ist dabei nicht Code, sondern der Prompt. Er legt die Recherche-Regeln fest, ein hartes Quellen-Budget, die Ausgabestruktur und den exakten Veröffentlichungsbefehl. Um das Verhalten der Zeitung zu ändern — etwa die Art, wie Schlagzeilen gebildet werden, oder das Format des Registers —, wird keine Zeile Code angefasst, sondern der Prompt angepasst. Das ist der zentrale Perspektivwechsel gegenüber klassischer Software: Ein großer Teil der Logik steht in natürlicher Sprache.
+Lesen soll er am liebsten die ursprüngliche Quelle oder ein verlässliches Medium. Viele Seiten geben bei einem einfachen Abruf aber keinen brauchbaren Text her, weil sie sich erst mit JavaScript aufbauen, voller Werbung stecken oder zuerst nach den Cookies fragen. Dafür gibt es [Firecrawl](https://www.firecrawl.dev/), einen Dienst, der die Seite aufbaut und sauberen Text zurückgibt. Heute ist er nur noch der Ausweg, wenn der gewöhnliche Abruf scheitert.
 
-## Recherche mit Budget
+## Ein Gedächtnis aus Tabellen
 
-Der Agent durchsucht das offene Netz und bevorzugt Primär- und Qualitätsquellen. Viele Seiten liefern einem schlichten Abruf jedoch keinen brauchbaren Text — JavaScript-Aufbau, Werbe-Ballast, Consent-Wände. Für diese Fälle kommt [Firecrawl](https://www.firecrawl.dev/) zum Einsatz, ein Dienst, der eine URL rendert und sauberes Markdown zurückgibt. Ein Testabruf gegen die API zeigt das Prinzip:
+Ein Sprachmodell weiß am nächsten Morgen nichts mehr von gestern. Deshalb schreibt der Agent alles, was er erfährt, in eine kleine SQLite-Datenbank:
 
-```json
-{ "success": true, "data": { "markdown": "# Example Domain\n\n..." } }
-```
+- Personen, Organisationen, Orte und Ereignisse, mit anderen Schreibweisen, einer kurzen Erklärung und dem Zeitraum, für den die Angabe gilt
+- jede Meldung mit Tag, Titel, Zusammenfassung, Einordnung und Stand
+- jede zitierte Quelle mit Adresse, Titel und Herausgeber
+- welche Quelle an welchem Tag welche Meldung belegt hat
 
-Betrieben wird das auf einem Tarif mit 5.000 Credits pro Monat; ein Scrape kostet ein Credit. Heute ist Firecrawl nur noch der Ausweg, wenn der gewöhnliche Abruf scheitert. Entscheidend ist weniger die Technik als die Selbstbeschränkung: höchstens acht bis zehn Quellen je Ausgabe. Das hält Kosten und Rauschen niedrig und erzwingt redaktionelle Auswahl statt einer bloßen Presseschau.
+Aus diesen Tabellen entstehen das Register am Fuß jeder Ausgabe und die laufende Statistik. Einen Haken hatte das im Juli noch: Beim Schreiben sah der Agent seine früheren Ausgaben gar nicht. Was dabei herauskam, steht in [Eine Zeitung, die sich selbst prüft](/blog/self-checking-newspaper/).
 
-## Gedächtnis in SQLite
+## Vom Text zur fertigen Seite
 
-Alles, was der Agent erfährt, schreibt er in eine kleine SQLite-Datenbank. Sie ist es, die aus einem täglichen Einmal-Lauf etwas mit Gedächtnis macht. Die tragenden Tabellen:
+Am Ende schreibt der Agent eine einzige Markdown-Datei mit Schlagzeile, Datum, Einordnung und den Meldungen samt Links. Drei Skripte machen daraus die Ausgabe. Das erste hängt das Register an, das zweite bringt Schlagzeile und Zusammenfassung in die Form, die der Seitengenerator [Hugo](https://gohugo.io/) erwartet, und das dritte rechnet die Statistik neu. Inhalt erfindet keines davon.
 
-- `entities` — Personen, Organisationen, Orte, Ereignisse; je mit Art, Aliassen, Kurzerklärung und einem Gültigkeitsfenster
-- `topics` — eine Zeile je Einzelpunkt und Tag: Titel, Zusammenfassung, Einordnung, Domäne, Status
-- `sources` — jede zitierte URL mit Publikation und Titel
-- Verknüpfungstabellen — welche Quelle an welchem Tag welchen Punkt belegt hat
+Dann wird veröffentlicht. Auf dem öffentlichen Server liegt ein Git-Repository, in das die Redaktion die fertige Ausgabe schiebt. Kommt dort etwas an, startet ein kleines Skript, der `post-receive`-Hook, und lässt Hugo die Seite bauen.
 
-Aus diesen Daten baut der Agent das Register am Fuß jeder Ausgabe, und dieselben Daten speisen die laufende Statistik der Redaktions-Seite. Die Kontinuität wohnt damit in der Datenbank, nicht im Prompt: Jede Ausgabe steht auf dem Wissen aller früheren, ohne dass man ihr die gesamte Vorgeschichte in den Kontext laden müsste.
-
-## Vom Rohtext zur Zeitung
-
-Der Agent schreibt eine einzige Markdown-Datei mit fester Gestalt — Schlagzeile, Datum, Einordnung, dann die Einzelpunkte mit eingebetteten Quell-Links. Drei schlanke Skripte machen daraus einen fertigen Beitrag:
-
-1. Das erste hängt das **Register** aus der Datenbank an, mit den Art-Bezeichnungen in Klammern und auf Deutsch.
-2. Das zweite **rendert den Beitrag**: Es hebt Schlagzeile und Zusammenfassung ins Frontmatter, entfernt die dadurch überflüssige Zwischenüberschrift und übergibt den Rumpf an den Generator.
-3. Das dritte **rechnet die Statistik neu** — Ausgaben, Lesezeit, Wortzahl, meistzitierte Domains, Schlagwort-Häufigkeiten.
-
-Keines dieser Skripte erfindet Inhalt. Sie extrahieren, ordnen und zählen — mehr nicht. Diese Trennung ist Absicht: Der Agent erzeugt, die Skripte formen.
-
-## Auslieferung: Push-to-Build
-
-Die Veröffentlichung ist ein Git-Kniff. Die Auslieferungsmaschine hält ein bares Git-Repository; die Redaktionsmaschine pusht den fertigen Inhalt dorthin. Ein `post-receive`-Hook auf dem baren Repo startet den Generator. Gebaut wird am besten in einen Zwischenordner, der erst nach einem fehlerfreien Lauf ins Web-Verzeichnis kommt. Hugo überschreibt sein Ziel nämlich auch dann, wenn der Build scheitert:
+Dabei gibt es eine Falle: Hugo überschreibt sein Ziel auch dann, wenn der Bau scheitert. Am besten baut man deshalb zuerst in einen Zwischenordner:
 
 ```bash
 BUILD_DIR="$(mktemp -d)"
@@ -86,11 +82,9 @@ hugo --minify --destination "$BUILD_DIR" &&
   rsync -rl --checksum --delay-updates --delete-after "$BUILD_DIR/" /var/www/zeitung/
 ```
 
-Anschließend serviert nginx das Ergebnis. Es gibt keine Datenbank, keinen Applikationsserver und keinen Build-Schritt im Request-Pfad — nur statische Dateien. Eine neue Ausgabe ist Sekunden nach dem Push live, und während Leser auf der Seite sind, kann kaum etwas kaputtgehen.
+Übertragen wird nur, wenn der Bau ohne Fehler durchgelaufen ist und eine Startseite dabei herauskam. Sonst bleibt die alte Seite stehen.
 
-{{< callout type="tip" title="Statisch ausliefern" >}}
-Die stärkste Entscheidung im ganzen Aufbau ist die einfachste: hinter der Live-Seite läuft keine Anwendung. Das eliminiert eine ganze Klasse von Ausfällen, Sicherheitslücken und Wartungsaufwand — der Preis ist ein Build-Schritt beim Veröffentlichen.
-{{< /callout >}}
+Danach liegen auf dem Server nur noch Dateien, und nginx muss beim Aufruf weder etwas berechnen noch etwas nachschlagen. Eine neue Ausgabe ist Sekunden nach dem Push zu lesen. Der Preis dafür ist der eine Bauschritt bei jeder Veröffentlichung.
 
 ## Mit einer KI nachbauen
 
@@ -176,8 +170,8 @@ Beginne mit Sammeln und einer Ausgabe auf meinem Rechner. Veröffentlicht wird e
 
 Ein zweites Modell findet viele Fehler, aber nicht alle. Wer etwas Heikles veröffentlicht, sollte vor dem Erscheinen selbst lesen. Und die Texte der Quellen gehören deren Verlagen: verlinken und zusammenfassen, nicht übernehmen.
 
-## Grenzen
+## Kein Mensch liest vorher mit
 
-Die Ehrlichkeit gebietet, die Schwächen ebenso klar zu benennen wie die Mechanik. Kein Mensch prüft die Seiten, ehe sie erscheinen. Jede Ausgabe wird von der KI recherchiert, geschrieben und zusammengesetzt und automatisch veröffentlicht; einzelne Angaben können unvollständig oder fehlerhaft sein. Das Quellen-Budget begrenzt die Tiefe bewusst — eine dünne Nachrichtenlage bleibt eine dünne Ausgabe. Und die gesamte Persona des Blattes hängt an einem Prompt: Ändert sich das Modell dahinter, ändert sich potenziell der Ton.
+Einzelne Angaben in der Zeitung können unvollständig oder falsch sein, denn vor dem Erscheinen prüft sie kein Mensch. Wegen der wenigen Quellen geht sie nicht sehr tief, und passiert wenig, bleibt auch die Ausgabe dünn. Dazu hängt der Ton des Blattes an einem einzigen Auftrag: Steckt eines Tages ein anderes Modell dahinter, klingt dieselbe Zeitung vielleicht ganz anders.
 
-Für ein automatisches Nachrichten-Experiment sind das vertretbare Kompromisse — solange sie offen ausgewiesen sind. Auf der Seite selbst steht das als lateinisches Motto im Titelkopf: *Non manu hominis*, nicht von Menschenhand.
+Für einen Versuch mit automatischen Nachrichten halte ich das für vertretbar, solange es offen dabeisteht. Auf der Seite steht es auf Latein: *Non manu hominis*, nicht von Menschenhand.

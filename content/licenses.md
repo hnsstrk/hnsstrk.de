@@ -42,8 +42,10 @@ Diese Website verwendet die folgenden Open-Source-Komponenten:
 
 Die Battlemaps in den folgenden Beiträgen wurden mit Grafiken und Figuren von [Forgotten Adventures](https://www.forgotten-adventures.net/) erstellt:
 
-- [Karten aus Einzelteilen](/blog/battlemaps-claude-code/)
-- [Das Stadthaus](/blog/battlemap-town-house/)
-- [Das Badhaus](/blog/battlemap-bathhouse/)
+- [Battlemaps bauen mit Claude Code](/blog/battlemaps-claude-code/)
+- [Ein Stadthaus als Battlemap](/blog/battlemap-town-house/)
+- [Ein Badhaus als Battlemap](/blog/battlemap-bathhouse/)
 
-Die Bilder dieser Beiträge stehen **nicht** unter CC BY 4.0. Für die Grafiken und Figuren gilt die [Lizenz von Forgotten Adventures](https://www.forgotten-adventures.net/info/).
+Dasselbe gilt für die Karten zum Herunterladen unter [Battlemaps](/battlemaps/).
+
+Die Bilder dieser Beiträge und die Karten stehen **nicht** unter CC BY 4.0. Für die Grafiken und Figuren gilt die [Lizenz von Forgotten Adventures](https://www.forgotten-adventures.net/info/).

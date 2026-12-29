@@ -1,6 +1,5 @@
 ---
-title: "Von unterwegs nach Hause"
-kurz: "Heimnetz per NetBird und HTTPS"
+title: "Von unterwegs auf den Heimserver, ohne offenen Port"
 date: 2026-12-25
 draft: false
 description: "Mein Heimserver hat echte Zertifikate und ist von unterwegs erreichbar, ohne dass am Router ein Port offen steht. Mit Auftrag zum Nachbauen."
@@ -14,7 +13,7 @@ Zu Hause steht ein kleiner Server mit meinen Dokumenten, meinen Repositories und
 
 <!--more-->
 
-Beides ist erledigt. Am Router ist dafür kein Port offen.
+Beides ist erledigt, und am Router ist dafür kein Port offen.
 
 ## Zwei getrennte Fragen
 
@@ -23,13 +22,13 @@ Man wirft das leicht zusammen, dabei hat es wenig miteinander zu tun.
 - **Zertifikate** sorgen dafür, dass der Browser dem Server glaubt. Das nützt auch, wenn man nie das Haus verlässt.
 - **Das private Netz** sorgt dafür, dass man den Server von außen überhaupt findet.
 
-Die Zertifikate kamen am 20. Dezember, das Netz vier Tage später. Am 25. Dezember kam ich zum ersten Mal aus einem fremden Netz an den Server. Die Reihenfolge war gut, weil jeder Schritt für sich fertig war.
+Die Zertifikate kamen am 20. Dezember, das Netz vier Tage später, und am 25. Dezember kam ich zum ersten Mal aus einem fremden Netz an den Server. Die Reihenfolge war gut, weil jeder Schritt für sich fertig war.
 
 ## Echte Zertifikate ohne offenen Port
 
-Let’s Encrypt will wissen, ob einem ein Name gehört. Üblich ist die Prüfung über eine Webseite, und dafür müsste der Server aus dem Internet erreichbar sein. Das geht bei mir gar nicht, weil mein Anbieter mir keine eigene öffentliche Adresse gibt. Es klappt aber auch über DNS: Man legt kurz einen Eintrag an, den nur der Besitzer anlegen kann.
+Let’s Encrypt will wissen, ob einem ein Name gehört, und prüft das üblicherweise über eine Webseite. Dafür müsste der Server aus dem Internet erreichbar sein, was bei mir gar nicht geht, weil mein Anbieter mir keine eigene öffentliche Adresse gibt. Es klappt aber auch über DNS: Man legt kurz einen Eintrag an, den nur der Besitzer anlegen kann.
 
-Mein Domain-Anbieter hat dafür keine passende Schnittstelle. Der Umweg führt über einen kostenlosen Namen bei [DuckDNS](https://www.duckdns.org/), auf den ich mit einem dauerhaften Verweis zeige. [Caddy](https://caddyserver.com/) holt die Zertifikate, erneuert sie und verteilt die Anfragen an die einzelnen Dienste.
+Weil mein Domain-Anbieter dafür keine passende Schnittstelle hat, führt der Umweg über einen kostenlosen Namen bei [DuckDNS](https://www.duckdns.org/), auf den ich mit einem dauerhaften Verweis zeige. [Caddy](https://caddyserver.com/) holt die Zertifikate, erneuert sie und verteilt die Anfragen an die einzelnen Dienste.
 
 ```mermaid
 flowchart TD
@@ -42,13 +41,13 @@ flowchart TD
     C -. holt Zertifikate über DNS .-> L[Let’s Encrypt]
 ```
 
-Eine Hürde ist die FRITZ!Box. Sie verwirft DNS-Antworten, die auf Adressen im eigenen Netz zeigen. Das ist ein sinnvoller Schutz, und man kann einzelne Namen davon ausnehmen.
+Eine Hürde ist die FRITZ!Box, denn sie verwirft DNS-Antworten, die auf Adressen im eigenen Netz zeigen. Das ist ein sinnvoller Schutz, und man kann einzelne Namen davon ausnehmen.
 
 ## Ein Netz über dem Netz
 
 [NetBird](https://netbird.io/) verbindet Geräte über WireGuard, als stünden sie im selben Raum. Die Geräte finden sich über einen Verwaltungsdienst, den man selbst betreiben kann. Meiner läuft auf einem gemieteten Server.
 
-Klappt die direkte Verbindung nicht, läuft der Verkehr über eine Zwischenstation. So war es auch bei meinem ersten Test aus einem fremden Netz. Der Inhalt bleibt dabei verschlüsselt.
+Wenn die direkte Verbindung nicht klappt, läuft der Verkehr über eine Zwischenstation, wobei der Inhalt verschlüsselt bleibt. So war es auch bei meinem ersten Test aus einem fremden Netz.
 
 Drei Entscheidungen würde ich wieder so treffen:
 
@@ -58,11 +57,11 @@ Drei Entscheidungen würde ich wieder so treffen:
 
 ## Ein Name zu viel
 
-Der Test unterwegs scheiterte zuerst. NetBird war verbunden, die Namen ließen sich trotzdem nicht auflösen.
+Der Test unterwegs scheiterte zuerst. Die Namen ließen sich nicht auflösen, obwohl NetBird verbunden war.
 
-Mein Heimname ist ja nur ein Verweis auf den Namen bei DuckDNS. Für den ersten fragte der Laptop über NetBird, für den zweiten den Router vor Ort. Das war auch eine FRITZ!Box, und die verwarf die Antwort. Seit auch der zweite Name über NetBird aufgelöst wird, geht es.
+Mein Heimname ist ja nur ein Verweis auf den Namen bei DuckDNS. Für den ersten fragte der Laptop über NetBird, für den zweiten den Router vor Ort, und weil auch das eine FRITZ!Box war, verwarf sie die Antwort. Es geht, seit auch der zweite Name über NetBird aufgelöst wird.
 
-Darauf wäre ich zu Hause nie gekommen. Dort lief alles.
+Darauf wäre ich zu Hause nie gekommen, denn dort lief alles.
 
 ## Mit einer KI nachbauen
 

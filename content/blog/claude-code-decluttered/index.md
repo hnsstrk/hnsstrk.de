@@ -8,6 +8,7 @@ tags: ["claude-code", "claude-md", "agents-md", "skills", "prompt-engineering", 
 featured_image: ""
 toc: true
 categories: ["KI und Technik"]
+series: ["Claude Code"]
 ---
 
 Jedes Mal, wenn mein Assistent etwas falsch machte, habe ich eine Regel aufgeschrieben. Das hilft auch, nur hatte ich irgendwann so viele davon, dass sie sich gegenseitig widersprachen.

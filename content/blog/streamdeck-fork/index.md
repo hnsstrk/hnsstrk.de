@@ -1,6 +1,5 @@
 ---
-title: "Umgeräumt"
-kurz: "Tastenstatistik und eigener Fork"
+title: "Stream Deck nach Tastenstatistik umgebaut"
 date: 2026-12-20
 draft: false
 description: "Was die Tastenstatistik über mein Stream Deck verraten hat, was ich daraufhin umgebaut habe und warum es dafür einen eigenen Fork gibt."
@@ -97,6 +96,6 @@ Wer den Fork ausprobieren möchte, kann das gern tun. Support gibt es dafür nic
 
 Auf der Liste steht weiter die Anbindung über MCP, eine Schnittstelle zwischen KI und Programmen. Im August hatte ich geschrieben, dass Elgato dafür einen Server liefert. Das stimmt, er läuft aber nur unter Windows und macOS. Für Linux müsste ich einen eigenen bauen lassen.
 
-*Nachtrag vom 26. Dezember 2026: Den gibt es inzwischen. Wie er entstanden ist und wie man so etwas selbst baut, steht in [Nachgerüstet](/blog/streamdeck-mcp/).*
+*Nachtrag vom 26. Dezember 2026: Den gibt es inzwischen. Wie er entstanden ist und wie man so etwas selbst baut, steht in [Stream Deck über MCP steuern](/blog/streamdeck-mcp/).*
 
 Der Umbau selbst ist erst ein paar Stunden alt. Einen echten Scan und eine Rollenspielsitzung hat er noch vor sich. Ob ich jetzt wirklich weniger blättere, sehe ich dann in einem Vierteljahr. Gezählt wird weiter …

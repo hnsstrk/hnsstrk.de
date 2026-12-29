@@ -44,3 +44,12 @@ Das Gerät hat 20 Tasten, und fast alle leuchten in einer eigenen Farbe.
 - **Ein Klick vergrößert** jedes Bild und Diagramm. Kleine Schrift im Bild ist deshalb erlaubt, der Text muss aber ohne sie verständlich sein.
 - **Vor dem Einbau ansehen:** keine fremden Namen oder Gesichter, keine Serveradressen, Kennungen, Schlüssel oder privaten Nachrichten.
 - **Nicht benutzte Bilder löschen.** Hugo liefert sie sonst trotzdem aus.
+
+## Bildschirmfotos
+
+Zeigt ein Beitrag ein Programm, eine Seite oder ein Gerät, gehört mindestens ein Bild davon hinein, möglichst weit vorn.
+
+1. **Zeigen, was der Text behauptet:** vorher und nachher, eine Fehlermeldung, ein Ergebnis. Kein Bild nur zur Zierde.
+2. **Ausschnitt statt ganzer Bildschirm.** Aufnahme in doppelter Auflösung, als WebP speichern.
+3. **Nichts Privates im Bild:** keine Uhrzeiten, Rechner- und Benutzernamen, Adressen, Namen oder Gesichter anderer. Lieber mit erfundenen Beispieldaten aufnehmen als etwas übermalen.
+4. **Einrahmen:** Der Satz davor sagt, worauf man achten soll.

@@ -14,7 +14,7 @@
     {{ range $rooms }}<div class="room" data-rect="{{ delimit .rect "," }}" data-fit="{{ delimit .fit "," }}">{{ partial "loop.html" (dict "id" .id "later" true) }}</div>{{ end }}
     <div class="veil"></div>
     <nav class="spots" aria-label="Zimmer">{{ range $rooms }}<a href="#{{ .id }}"><span>{{ .name }}</span></a>{{ end }}</nav>
-    <div class="copy copy-home"><h1>{{ site.Params.claim }}</h1>{{ with site.Params.claimText }}<p>{{ . }}</p>{{ end }}<p class="meta"><span class="hint">Scroll durchs Haus oder klick ein Zimmer an. </span><a href="#latest">Direkt zum Neuesten</a></p></div>
+    <div class="copy copy-home"><h1>{{ site.Params.claim }}</h1>{{ with site.Params.claimText }}<p>{{ . }}{{ with site.Params.claimLink }} <a href="#auswahl">{{ . }}</a>{{ end }}</p>{{ end }}<p class="meta hint">Scroll durchs Haus oder klick ein Zimmer an.</p></div>
     {{ range $rooms }}{{ $r := . }}{{ $list := slice }}{{ $link := "" }}
       {{ with .category }}{{ $list = where $posts "Params.categories" "intersect" (slice .) }}{{ $link = printf "/categories/%s/" (urlize .) }}{{ end }}
       {{ if eq .source "recent" }}{{ $list = $posts }}{{ $link = "/blog/" }}{{ end }}
@@ -24,5 +24,6 @@
     <nav class="dots" aria-label="Rundgang"><a href="#start"><i></i><span>Das ganze Haus</span></a>{{ range $rooms }}<a href="#{{ .id }}"><i></i><span>{{ .name }}</span></a>{{ end }}</nav>
   </div>
 </section>
-<section class="wrap latest" id="latest"><h2 class="section-title">Neu im Blog</h2>{{ range first 5 $posts }}{{ partial "entry.html" . }}{{ end }}<p class="more"><a href="{{ "/blog/" | relURL }}">Alle {{ len $posts }} Beiträge ansehen</a> <a href="{{ "/index.xml" | relURL }}">Per RSS abonnieren</a></p></section>
+{{- /* Von Hand gewählt, Liste in hugo.toml. Das Neueste steht in der Eingangshalle. */}}
+<section class="wrap latest" id="auswahl"><h2 class="section-title">Die besten Beiträge</h2>{{ with site.Params.featuredText }}<p class="lead">{{ . }}</p>{{ end }}{{ range site.Params.featured }}{{ with site.GetPage (printf "/blog/%s" .) }}{{ partial "entry.html" . }}{{ else }}{{ warnf "hugo.toml: Beitrag %q aus featured gibt es nicht" . }}{{ end }}{{ end }}<p class="more"><a href="{{ "/blog/" | relURL }}">Alle {{ len $posts }} Beiträge ansehen</a> <a href="{{ "/index.xml" | relURL }}">Per RSS abonnieren</a></p></section>
 {{ end }}

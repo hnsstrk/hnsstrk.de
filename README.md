@@ -84,8 +84,18 @@ Der Archetype in `archetypes/blog/` liefert das Frontmatter. Projekte haben kein
 Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht in seinem Zimmer, in der Eingangshalle, in der Suche, im Archiv und im RSS-Feed. Drei Dinge sind zu beachten:
 
 1. **Eine Kategorie setzen.** Ohne Kategorie erscheint der Beitrag nicht im Blog. Welche passt, steht in [kategorien.md](.claude/skills/blog-writer/references/kategorien.md).
-2. **Rätselhafter Titel?** Dann `kurz` ausfüllen, etwa `Notizzettel für KDE Plasma` zu „Zettelwirtschaft“.
+2. **Verständlicher Titel.** Er steht im Feed und beim Teilen allein. Ist er nur ein Projektname, hilft `kurz`, etwa `Notizzettel für KDE Plasma` zu „Denkzettel“.
 3. **Auf Warnungen achten.** `hugo` nennt beim Bauen jeden Beitrag, dem Kategorie, Beschreibung oder Bilddatei fehlt, der mehrere Kategorien hat oder dessen Cover nicht im Text steht.
+
+**Die besten Beiträge:** Unter dem Haus auf der Startseite stehen von Hand gewählte Beiträge. In `hugo.toml` nennt `featured` ihre Ordnernamen, `featuredText` den Satz darüber und `claimLink` den Hinweis im Kopf.
+
+**Reihen:** Beiträge mit gleichem `series` bilden eine Reihe mit eigener Seite unter `/series/<name>/`. Titel, Beschreibung und GitHub-Adresse stehen in `content/series/<name>/_index.md`. `collection: true` kennzeichnet lose Sammlungen, dort entfällt die Zählung „Teil 2 von 5“.
+
+**Battlemaps:** Die Karten zum Herunterladen stehen in `content/battlemaps/index.md`, die Dateien liegen daneben: `<name>-ohne-raster.webp`, `<name>-mit-raster.jpg` und `<name>-paket.zip` mit `LIZENZ.txt`. Fehlt eine Datei, bricht der Build ab. Die Seite beginnt mit einer Übersicht aus kleinen Vorschaubildern, sie entsteht aus derselben Liste. `post` ist freiwillig: Mit Beitrag kommt das Bild aus dessen Ordner, ohne Beitrag aus `content/battlemaps/`. Karten zum Herunterladen enthalten keine Figuren von Menschen oder Tieren, und ein Deckenbild gibt es nur zusammen mit seiner Karte. So verlangt es die Lizenz von Forgotten Adventures.
+
+**Aufbau der Menüseiten:** „Über mich“, Blog, Battlemaps und Links beginnen gleich: der Name aus dem Menü als Überschrift auf derselben Höhe, darunter ein bis zwei Sätze. „Über mich“ und Battlemaps haben rechts daneben ein Zimmer, wählbar über `room` im Frontmatter. Vorgabe sind `werkstatt` und `karten`, auf der Battlemaps-Seite steht `kartenschrank`. Dessen Bild hat keinen Film. An der Wand hängen echte Karten, `QUELLE=<Ordner> python3 themes/haus/tools/kartenschrank.py` setzt sie ein (braucht numpy und Pillow). Darunter wechseln sich auf beiden Seiten Bild und Text ab, ohne Trennlinien. Am Handy steht das Bild über dem Text.
+
+**Feed:** Die Feeds enthalten die neuesten 20 Beiträge mit ganzem Text. Diagramme werden darin durch einen Link ersetzt (`partials/feed-content.html`).
 
 **Auftrag zum Kopieren:** Ein Codeblock vom Typ `prompt` bekommt einen Kopierknopf. Die Überschrift ist „Auftrag“, mit `` ```prompt {title="Regelblock"} `` eine andere. Andere Codeblöcke bleiben ohne Knopf.
 
@@ -104,12 +114,12 @@ Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht
 | Feld | Pflicht | Beschreibung |
 | ---- | :-----: | ------------ |
 | `title` | ja | Beitragstitel |
-| `kurz` | nein | Erklärung zu rätselhaften Titeln, höchstens fünf Wörter |
+| `kurz` | nein | Zusatz, wenn der Titel nur ein Projektname ist, höchstens fünf Wörter |
 | `description` | ja | Kurzbeschreibung |
 | `tags` | ja | drei bis acht Schlagwörter, klein geschrieben, mit Bindestrich (z.B. `"ki"`, `"hugo"`, `"claude-code"`) |
 | `featured_image` | nein | Dateiname des Vorschaubilds im Page Bundle. Es erscheint nur in den Listen, im Text muss es zusätzlich stehen |
 | `categories` | ja | Genau ein Zimmer des Hauses. Namen in `themes/haus/data/rooms.toml`, Regeln in [kategorien.md](.claude/skills/blog-writer/references/kategorien.md) |
-| `series` | nein | Projektname, verbindet Beiträge zum selben Projekt |
+| `series` | nein | Name der Reihe, verbindet Beiträge zum selben Thema |
 | `status` | nein | `"abgelegt"` für beendete Projekte, sie bleiben in ihrem Zimmer und stehen im Blog zusätzlich unter „Abgelegt“ |
 | `profile` | nein | `true` für den Steckbrief eines Projekts |
 | `technologies` | nein | Verwendete Technologien (Steckbrief) |

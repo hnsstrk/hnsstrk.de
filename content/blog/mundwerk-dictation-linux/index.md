@@ -1,6 +1,5 @@
 ---
-title: "Mundwerk"
-kurz: "Diktieren unter Linux"
+title: "Diktieren unter Linux mit Mundwerk"
 date: 2026-12-12
 draft: false
 description: "Ein eigenes Diktierprogramm für KDE Plasma: Taste drücken, sprechen, Text steht im Fenster. Mit Messwerten, Umwegen und einem Auftrag zum Nachbauen."
@@ -65,7 +64,7 @@ Auch sonst kamen die lehrreichen Fehler aus dem Alltag:
 - Nach einer Pause dauerte ein Diktat 20 Sekunden länger, weil das Sprachmodell erst wieder geladen werden musste. Das passiert jetzt schon während der Aufnahme.
 - Der bezahlte Dienst lehnte ab, und Mundwerk wich auf die Grafikkarte aus. Das war richtig, nur stand nirgends, warum die Mitschrift fehlte.
 
-*Nachtrag vom 22. Dezember 2026: Eine Fassung für den Mac war geplant und ist wieder gestrichen. Dafür teilt sich Mundwerk die Einstellungen jetzt mit Denkzettel, mehr dazu in [Denkzettel zieht um](/blog/denkzettel-rust-werkzeugkasten/).*
+*Nachtrag vom 22. Dezember 2026: Eine Fassung für den Mac war geplant und ist wieder gestrichen. Dafür teilt sich Mundwerk die Einstellungen jetzt mit Denkzettel, mehr dazu in [Meine Notiz-App zieht von C++ nach Rust um](/blog/denkzettel-rust-werkzeugkasten/).*
 
 ## Mit einer KI nachbauen
 

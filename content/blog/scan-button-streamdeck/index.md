@@ -1,6 +1,5 @@
 ---
-title: "Kante zeigen"
-kurz: "Scannen per Stream Deck"
+title: "ScanSnap iX500 per Stream Deck bedienen"
 date: 2026-08-22
 draft: false
 description: "Ein ScanSnap iX500 bekommt Tasten auf dem Stream Deck. Das Scannen war das kleinere Problem. Der Zuschnitt auf Blattgröße brauchte sechs Anläufe."
@@ -11,11 +10,11 @@ categories: ["KI und Technik"]
 series: ["Stream Deck"]
 ---
 
-Eigentlich wollte ich nur ein Blatt im Format A6 scannen. Das Scanprogramm bot dafür keinen Scanbereich an, und statt nach dem Grund zu fragen und es dabei zu belassen, habe ich dem Scanner eine eigene Seite auf dem Stream Deck gebaut. Angefangen habe ich am Abend, fertig war ich in der Nacht.
+Eigentlich wollte ich nur ein Blatt im Format A6 scannen. Das Scanprogramm bot dafür keinen Scanbereich an, und statt nach dem Grund zu fragen und es dabei zu belassen, habe ich dem Scanner eine eigene Seite auf dem Stream Deck gebaut. Jetzt drücke ich eine Taste, und aus dem Papier im Einzug wird ein PDF, auf Blattgröße zugeschnitten und durchsuchbar. Angefangen habe ich am Abend, fertig war ich in der Nacht.
 
 <!--more-->
 
-Das Deck war hier schon dreimal Thema — erst kam das [Kontext-Layout](/blog/streamdeck-kontext-layout/), dann der [Deckausbau](/blog/streamdeck-follow-up/), zuletzt die [Beleuchtung](/blog/rgb-beleuchtung/). Jetzt also der Scanner. Gebaut habe ich das wie die anderen Seiten zusammen mit Claude Code, und mit „wir“ sind Claude Code und ich gemeint, auch bei den Fehlschlüssen.
+Das Deck war hier schon dreimal Thema – erst kam das [Kontext-Layout](/blog/streamdeck-kontext-layout/), dann der [Ausbau nach vier Wochen](/blog/streamdeck-follow-up/), zuletzt die [Beleuchtung](/blog/rgb-beleuchtung/). Jetzt also der Scanner. Gebaut habe ich das wie die anderen Seiten zusammen mit Claude Code, und mit „wir“ sind Claude Code und ich gemeint, auch bei den Fehlschlüssen.
 
 ## Ein Scanner ohne Vorschau
 
@@ -23,15 +22,15 @@ Der Scanner ist ein alter Fujitsu ScanSnap iX500 in der Evernote Edition. Diese 
 
 Es ist ein reiner Einzugsscanner. Kein Flachbett, kein Deckel, oben Papier rein, unten Papier raus, beide Seiten in einem Durchlauf.
 
-Damit war die Ausgangsfrage schnell geklärt. Skanpage, das Scanprogramm von KDE, lässt den Scanbereich als Rechteck in einem Vorschaubild aufziehen. Ein Einzugsscanner liefert kein Vorschaubild — das Blatt ist ja schon durch, wenn man es sehen könnte. Kein Bild, kein Rechteck, kein A6.
+Damit war die Ausgangsfrage schnell geklärt. Skanpage, das Scanprogramm von KDE, lässt den Scanbereich als Rechteck in einem Vorschaubild aufziehen. Ein Einzugsscanner liefert kein Vorschaubild – das Blatt ist ja schon durch, wenn man es sehen könnte. Kein Bild, kein Rechteck, kein A6.
 
-Auf der Kommandozeile geht es dagegen, und was auf der Kommandozeile geht, passt auf eine Taste. Der Wrapper bekommt Format, Seitenmodus und Tastennummer und zieht alles ein, was im Einzug liegt — hier A6, beidseitig, Taste 10, ein PDF für den ganzen Stapel:
+Auf der Kommandozeile geht es dagegen, und was auf der Kommandozeile geht, passt auf eine Taste. Der Wrapper bekommt Format, Seitenmodus und Tastennummer und zieht alles ein, was im Einzug liegt – hier A6, beidseitig, Taste 10, ein PDF für den ganzen Stapel:
 
 ```bash
 sd-scan.sh a6 duplex 10 sammel
 ```
 
-Vier Formate — A4, A5, A6 und Auto —, jeweils einseitig und beidseitig, später noch einmal dasselbe mit einem PDF je Blatt statt einem für den ganzen Stapel. Sechzehn Scan-Tasten, als Raster sortiert: die Spalte ist das Format, die Reihe der Modus. A4 ist blau, A5 grün, A6 orange, Auto violett.
+Vier Formate – A4, A5, A6 und Auto –, jeweils einseitig und beidseitig, später noch einmal dasselbe mit einem PDF je Blatt statt einem für den ganzen Stapel. Sechzehn Scan-Tasten, als Raster sortiert: die Spalte ist das Format, die Reihe der Modus. A4 ist blau, A5 grün, A6 orange, Auto violett.
 
 Der erste Testlauf erkannte ein quer eingelegtes A6-Blatt, drehte es und legte ein PDF mit 88 Wörtern Text ab. Ein leerer Einzug meldete sauber „Kein Papier im Einzug“.
 
@@ -39,11 +38,11 @@ Der erste Testlauf erkannte ein quer eingelegtes A6-Blatt, drehte es und legte e
 
 Die Scans verloren oben Rand. An sechs A4-Seiten gemessen stimmte die Geometrie exakt, 210 mal 297 Millimeter, aber am unteren Rand stand ein schwarzer Balken: 20,3 Millimeter, dann 7,9, dann 16,3. Was oben fehlte, hing unten als Schwarz dran.
 
-Ein Betrag, der von Blatt zu Blatt schwankt, kann keine falsch eingestellte Seitenlänge sein. Es ist der Startversatz des Einzugs — je nachdem, wie weit das Blatt beim Einlegen vorsteht, beginnt die Erfassung früher oder später im Papier.
+Ein Betrag, der von Blatt zu Blatt schwankt, kann keine falsch eingestellte Seitenlänge sein. Es ist der Startversatz des Einzugs – je nachdem, wie weit das Blatt beim Einlegen vorsteht, beginnt die Erfassung früher oder später im Papier.
 
 Dazu kam die Rückseite eines beidseitig gescannten Blattes mit 1,59 Grad Kantenneigung. Die Vorderseite sah tadellos aus. Das Blatt hatte aber bei beiden Sensoren gleich schief gelegen, man sah es nur dort, wo Hintergrund im Bild war.
 
-Der SANE-Treiber `fujitsu` hat für beides Optionen, `swcrop` für den Zuschnitt und `swdeskew` fürs Geraderücken. Die Manpage beschreibt sie als Erkennung des Blattes „within the larger image“ — und ich hatte exakt auf Blattmaß gescannt. Wo kein Rand um das Blatt im Bild liegt, gibt es keine Kante zu finden, und dann wird eben nichts geschnitten und nichts gedreht.
+Der SANE-Treiber `fujitsu` hat für beides Optionen, `swcrop` für den Zuschnitt und `swdeskew` fürs Geraderücken. Die Manpage beschreibt sie als Erkennung des Blattes „within the larger image“ – und ich hatte exakt auf Blattmaß gescannt. Wo kein Rand um das Blatt im Bild liegt, gibt es keine Kante zu finden, und dann wird eben nichts geschnitten und nichts gedreht.
 
 Ohne Fehlermeldung, versteht sich. Einen Befehl, der ohne Fehlermeldung nichts bewirkt, kannte ich schon vom [Kühler](/blog/rgb-beleuchtung/).
 
@@ -51,13 +50,11 @@ Ohne Fehlermeldung, versteht sich. Einen Befehl, der ohne Fehlermeldung nichts b
 
 Also das Gegenteil: volle Sensorbreite, 20 Millimeter Längenreserve, `--overscan=On`, damit die Erfassung vor dem Papier beginnt. Die Formattaste begrenzt nur noch die Länge. Der Testlauf lieferte zwei randlos zugeschnittene A6-Seiten, 106,2 mal 148,3 und 106,9 mal 148,3 Millimeter, der Aufdruck waagerecht.
 
-Blieb eine dunkle Linie am Blattrand, 0,4 bis 0,5 Millimeter breit — im Folgenden die Randlinie. Dafür gab es ein kleines Skript, und das Skript lieferte zwei Befunde.
+Blieb eine dunkle Linie am Blattrand, 0,4 bis 0,5 Millimeter breit – im Folgenden die Randlinie. Ein kleines Skript sollte sie entfernen und hätte beinahe einen grau hinterlegten Briefkopf mit abgeschnitten, weil der am Rand genauso dunkel ist. Unterscheiden kann man die beiden an der Tiefe: Die Randlinie endet nach wenigen Pixeln, ein Briefkopf läuft weiter.
 
-Erstens: Der Mittelwert der äußersten Bildzeile ist ein schlechtes Kriterium. Ein grau hinterlegter Briefkopf kam auf denselben Wert wie die Randlinie und wäre um zwei Millimeter gekürzt worden. Jetzt entscheidet die Tiefe — die Randlinie endet nach fünf bis sechs Pixeln, ein Briefkopf läuft weiter.
+Dafür verlor das beschnittene Bild beim Speichern seine dpi-Angabe, und dann wird sie geschätzt. Die Texterkennung Tesseract schätzte 478 und legte die Seite mit 458 mal 634 Millimetern ins PDF. Aus einem A6-Blatt war ein Plakat geworden.
 
-Zweitens: Ein beschnittenes Bild, das beim Speichern seine dpi-Angabe verliert, bekommt eine neue geschätzt. Die Texterkennung Tesseract schätzte 478 und legte die Seite mit 458 mal 634 Millimetern ins PDF. Aus einem A6-Blatt war ein Plakat geworden.
-
-Dann kam die Messreihe über acht Seiten, und die hat den Treiber-Zuschnitt erledigt. Fünf Seiten korrekt auf A6. Zwei zu groß stehen geblieben. Und eine fast leere Rückseite, zusammengeschnitten auf 100 mal 45 Millimeter — der Treiber hatte keine Blattkante gefunden und stattdessen den Rand des Aufdrucks genommen.
+Dann kam die Messreihe über acht Seiten, und die hat den Treiber-Zuschnitt erledigt. Fünf Seiten korrekt auf A6. Zwei zu groß stehen geblieben. Und eine fast leere Rückseite, zusammengeschnitten auf 100 mal 45 Millimeter – der Treiber hatte keine Blattkante gefunden und stattdessen den Rand des Aufdrucks genommen.
 
 Das ist Datenverlust, und er fällt erst auf, wenn das Papier schon im Altpapier liegt.
 
@@ -69,7 +66,7 @@ Die Entscheidung war danach kurz: kein `swcrop` mehr. Lieber ein Rand zu viel al
 
 Der Einzug zentriert das Papier, also wird mittig auf die Sollbreite zugeschnitten, plus acht Millimeter Rand je Seite. Das ist grob, aber auf die Mitte ist bei diesem Gerät Verlass. Im ersten Versuch steckte trotzdem ein Rechenfehler: Die Umrechnung von Millimetern in Pixel braucht bei 300 dpi den Faktor 11,81, und im Skript stand 1,18.
 
-Bei der Gelegenheit kam `ocrmypdf` in die Pipeline, Version 17.10.0, Stand August 2026. Es dreht die Seiten, legt die Textebene an — unsichtbaren, durchsuchbaren Text unter dem Scanbild — und schreibt das Archivformat PDF/A:
+Bei der Gelegenheit kam `ocrmypdf` in die Pipeline, Version 17.10.0, Stand August 2026. Es dreht die Seiten, legt die Textebene an – unsichtbaren, durchsuchbaren Text unter dem Scanbild – und schreibt das Archivformat PDF/A:
 
 ```bash
 ocrmypdf --rotate-pages --output-type pdfa --language deu eingang.pdf ausgang.pdf
@@ -83,7 +80,7 @@ Den Testlauf der neuen Pipeline habe ich dann mit der A4-Taste gestartet, währe
 
 Wir hatten die Blattkante zu diesem Zeitpunkt für nicht auffindbar erklärt. Weiß auf Hellgrau, einzelne Pixel trennen das nicht.
 
-Für einzelne Pixel stimmt das auch. Für den Mittelwert einer ganzen Bildzeile stimmt es nicht: Der Hintergrund liegt bei einem Grauwert von 238 bis 243 — 0 ist Schwarz, 255 Weiß —, das Papier bei 248 bis 250, und dazwischen sitzt an der Blattkante eine dunkle Linie, die Schattenlinie, die bis auf 214 fällt. Zehn Grauwerte Unterschied, in denen das Rauschen der einzelnen Pixel untergeht.
+Für einzelne Pixel stimmt das auch. Mittelt man aber eine ganze Bildzeile, verschwindet das Rauschen, und das Papier ist messbar heller als der Hintergrund. Dazwischen sitzt an der Blattkante eine dunkle Linie, die Schattenlinie.
 
 Aus 215,9 mal 302,0 Millimetern wurden 209,2 mal 297,3. A4, auf gut einen Millimeter genau. Die Längenreserve habe ich dabei von 20 auf 5 Millimeter gesenkt, weil 20 Millimeter sichtbaren Rand erzeugten.
 
@@ -93,9 +90,9 @@ Der Abend hätte hier enden können.
 
 Das nächste A6-Blatt kam mit 215,9 mal 152,9 Millimetern aus der Pipeline. Unbeschnitten.
 
-Es war getöntes, dünnes Formularpapier, und das liegt bei 240 — der Hintergrund bei 243. Wer nach „wird heller“ sucht, findet da nichts. Was auch auf diesem Papier steht, ist die Schattenlinie: ein Minimum bei 202, also 33 bis 38 Grauwerte unter dem Hintergrund. Die Suche prüft seither beide Merkmale, und die äußere Fundstelle gewinnt. Sonst nimmt die Schattensuche die erste gedruckte Kastenlinie des Formulars für die Blattkante, 11,6 statt 5 Millimeter.
+Es war getöntes, dünnes Formularpapier, und das ist sogar eine Spur dunkler als der Hintergrund. Wer nach „wird heller“ sucht, findet da nichts. Die Schattenlinie gibt es aber auch bei diesem Papier, und sie ist deutlich dunkler als alles daneben. Die Suche prüft seither beide Merkmale, und die äußere Fundstelle gewinnt. Sonst nimmt die Schattensuche die erste gedruckte Kastenlinie des Formulars für die Blattkante, 11,6 statt 5 Millimeter.
 
-Im alten Code steckten bei der Gelegenheit drei Fehler. Einer davon: Eine Prüfung verlangte mehr Messwerte, als das Helligkeitsprofil — der Mittelwert je Bildzeile — enthielt, und jeder Aufruf kam deshalb sofort ohne Fund zurück. Ein anderer hielt die Beleuchtung für eine Kante — der Hintergrund wird nach innen gleichmäßig heller, von 232 auf 238 über 44 Millimeter, und ein Vergleich gegen den Bildrand schnitt deshalb 36,4 Millimeter sauberen Hintergrund weg. Der dritte: Das Vergleichsfenster war mit zwei Millimetern zu breit, ein dunkler Briefkopf einen Millimeter hinter der Blattkante ließ den Helligkeitssprung untergehen, und geschnitten worden wäre bei 14,2 statt 5,2 Millimetern.
+Im alten Code steckten bei der Gelegenheit drei Fehler. Einer davon: Eine Prüfung verlangte mehr Messwerte, als das Helligkeitsprofil – der Mittelwert je Bildzeile – enthielt, und jeder Aufruf kam deshalb sofort ohne Fund zurück. Ein anderer hielt die Beleuchtung für eine Kante, weil der Hintergrund nach innen gleichmäßig heller wird, und schnitt deshalb 36,4 Millimeter sauberen Hintergrund weg. Der dritte: Das Vergleichsfenster war mit zwei Millimetern zu breit, ein dunkler Briefkopf einen Millimeter hinter der Blattkante ließ den Helligkeitssprung untergehen, und geschnitten worden wäre bei 14,2 statt 5,2 Millimetern.
 
 Geprüft habe ich die neue Fassung gegen zwanzig gespeicherte Testbilder. Dann am Gerät, und dort fehlte links ein Stück Blatt.
 
@@ -112,15 +109,13 @@ Der zweite gemeldete Mangel war keiner. Rechts sah man einen hellen Streifen, de
 
 Drei Blätter, sechs Seiten, 149,9 mal 105,2 Millimeter. „Das sitzt“, meldete Claude. Angesehen worden war Seite eins von drei.
 
-Auf einem Blatt mit dunklem Briefkopf saß es nicht. Die rechte Kante wurde gar nicht gefunden, 53 Millimeter Hintergrund blieben stehen. Das Minimum der Schattenlinie war da, aber die Regel verlangte, dass der Wert dahinter wieder auf Hintergrundniveau steigt — und dieses Papier ist dunkler als der Hintergrund. Die Rückkehr kam nie. Gesucht wird jetzt der Anstieg gegenüber dem Minimum.
-
-Die obere Kante lag bei 14,2 statt 5 Millimetern, mitten im Briefkopf. Die Zeilen wurden über die mittleren 70 Prozent der Bildbreite gemittelt, und bei einem 105 Millimeter breiten Blatt in einem 216 Millimeter breiten Fenster ist das zur Hälfte Hintergrund. Jetzt kommen erst die Seitenkanten, dann wird nur noch über die Blattbreite gemittelt.
+Auf einem Blatt mit dunklem Briefkopf saß es nicht. Rechts blieben 53 Millimeter Hintergrund stehen, weil die Regel hinter der Schattenlinie wieder die Helligkeit des Hintergrunds erwartete, und dieses Papier ist dunkler. Oben schnitt sie mitten durch den Briefkopf, denn bei einem so schmalen Blatt war die Hälfte jeder gemittelten Zeile Hintergrund. Jetzt zählt der Anstieg gegenüber dem dunkelsten Punkt, und die Seitenkanten kommen zuerst, damit danach nur noch über die Blattbreite gemittelt wird.
 
 Blieb A4. Der erste Lauf blieb 10,6 Millimeter länger als A4, und schuld war eine Plausibilitätsprüfung, die wir selbst eingebaut hatten: Sie prüft, ob der Bildrand glatt genug ist, um Hintergrund zu sein, und schneidet sonst gar nicht. Sie wertete drei Millimeter am Bildrand aus. Unten bleiben bei langen Vorlagen aber nur rund zwei Millimeter Hintergrund, dahinter beginnt schon die Schattenlinie, und die Prüfung sperrte die Unterkante zu Unrecht. Mit zwei Millimetern schlug sie immer noch an, mit anderthalb trennt sie sauber.
 
-Und die Vorlage war gar kein A4. Es war ein Ausdruck auf 12-Zoll-Endlospapier, 304,8 Millimeter lang — rund sieben Millimeter der Überlänge waren also echtes Papier. Nach der Korrektur gemessen: 210,9 mal 304,0.
+Und die Vorlage war gar kein A4. Es war ein Ausdruck auf 12-Zoll-Endlospapier, 304,8 Millimeter lang – rund sieben Millimeter der Überlänge waren also echtes Papier. Nach der Korrektur gemessen: 210,9 mal 304,0.
 
-Dabei fiel noch etwas heraus. Dass A4 im vierten Anlauf so gut ausgesehen hatte, war Zufall — bei der damaligen Scanlänge endete das Blatt fast an der Bildkante, unten gab es nichts zu finden. Die Unterkante war bis zu diesem Moment nie erkannt worden.
+Dabei fiel noch etwas heraus. Dass A4 im vierten Anlauf so gut ausgesehen hatte, war Zufall – bei der damaligen Scanlänge endete das Blatt fast an der Bildkante, unten gab es nichts zu finden. Die Unterkante war bis zu diesem Moment nie erkannt worden.
 
 ## Was jetzt durchläuft
 
@@ -139,7 +134,7 @@ Denselben Stapel habe ich sechzehn Minuten später noch einmal durch die Taste g
 
 Zum Schluss der Leerseiten-Filter. Er zählte dunkle Pixel und warf alles unter 0,3 Prozent weg. Eine Seite mit einer einzigen Textzeile kommt auf 0,15 Prozent.
 
-Über die Menge lässt sich das nicht trennen, denn leere Rückseiten mit durchscheinender Vorderseite erreichen laut Log bis zu 0,18 Prozent; die in der Tabelle unten gemessene lag bei 0,02. Was trennt, ist die Dunkelheit. Durchscheinen liegt knapp unter einem Grauwert von 200, gedruckter Text weit darunter:
+Über die Menge lässt sich das nicht trennen, denn leere Rückseiten mit durchscheinender Vorderseite erreichen laut Log bis zu 0,18 Prozent; die in der Tabelle unten gemessene lag bei 0,02. Was trennt, ist die Dunkelheit. Auf einer Skala von 0 für Schwarz bis 255 für Weiß liegt Durchscheinen knapp unter 200, gedruckter Text weit darunter:
 
 | Seiteninhalt | Anteil Pixel unter Grauwert 200 | Anteil Pixel unter Grauwert 160 |
 |---|---|---|
@@ -228,9 +223,9 @@ Fertig ist es, wenn du jede Seite jedes Probeblatts angesehen hast und mir eine 
 
 Schiefe Seiten bleiben schief. Und mit einem anderen Scanner fängt das Messen von vorn an.
 
-## Was offen ist
+## Was im August offen war
 
-A5 ist mit der neuen Scanlänge noch nicht am Gerät gelaufen. Die Leerseiten-Schwelle ist bisher nur über den direkten Aufruf geprüft und nicht über die Taste. Und eine Taste, die geprüfte Scans ans Dokumentenarchiv übergibt, gibt es zwar, sie hat aber noch kein echtes Dokument gesehen.
+A5 war mit der neuen Scanlänge noch nicht am Gerät gelaufen. Das kam im September dazu und klappt. Die Leerseiten-Schwelle war nur über den direkten Aufruf geprüft und nicht über die Taste. Und eine Taste, die geprüfte Scans ans Dokumentenarchiv übergibt, gab es zwar, sie hatte aber noch kein echtes Dokument gesehen.
 
 Eine Sache bleibt mit Absicht, wie sie ist: Leere Rückseiten fallen bei beidseitigen Scans um 1,3 Millimeter zu kurz aus. Die Korrektur hätte jede andere Vorlage ein bis drei Millimeter Hintergrundrand gekostet.
 

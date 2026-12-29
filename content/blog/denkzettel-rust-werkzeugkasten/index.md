@@ -1,6 +1,5 @@
 ---
-title: "Denkzettel zieht um"
-kurz: "Von C++ nach Rust"
+title: "Meine Notiz-App zieht von C++ nach Rust um"
 date: 2026-12-22
 draft: false
 description: "Mein Notizprogramm Denkzettel ist neu in Rust geschrieben und teilt sich die Einstellungen mit Mundwerk. Was beim Neubau half und was schiefging."
@@ -17,13 +16,11 @@ series: ["Denkzettel"]
 
 ## Warum neu, wenn es lief
 
-Inzwischen gab es drei eigene Programme auf meinem Rechner. Denkzettel sammelt Notizen, [Mundwerk](/blog/mundwerk-dictation-linux/) schreibt mit, was ich sage, und Vergissmeinnicht verwaltet Aufgaben. Jedes hatte seine eigenen Einstellungen, und Sprache erkennen konnten sogar alle drei.
+Inzwischen gab es drei eigene Programme auf meinem Rechner. Denkzettel sammelt Notizen, [Mundwerk](/blog/mundwerk-dictation-linux/) schreibt mit, was ich sage, und Vergissmeinnicht verwaltet Aufgaben. Jedes hatte seine eigenen Einstellungen, und Sprache erkennen konnten sogar alle drei. Zusammenlegen wollte ich sie nicht, sie sollten sich nur das teilen, was bei allen gleich ist.
 
-Zusammenlegen wollte ich sie nicht, sie sollten sich nur das teilen, was bei allen gleich ist.
+Weil Mundwerk schon in Rust geschrieben war und Denkzettel nicht, musste für einen gemeinsamen Unterbau eines von beiden umziehen. Entschieden habe ich das am 18. Dezember, und einen Tag später war die neue Fassung installiert.
 
-Mundwerk war schon in Rust geschrieben, Denkzettel nicht. Für einen gemeinsamen Unterbau musste eines von beiden umziehen. Entschieden habe ich das am 18. Dezember, und einen Tag später war die neue Fassung installiert.
-
-## Der Werkzeugkasten
+## Ein Fenster für alle Einstellungen
 
 ```mermaid
 flowchart TD
@@ -36,33 +33,33 @@ flowchart TD
     D --> J[Tagebuch]
 ```
 
-Der Werkzeugkasten ist ein Fenster für alle Einstellungen. Jedes Programm legt eine Datei ab, in der steht, was man bei ihm einstellen kann. Das Fenster liest sie und baut daraus die Seiten.
+Der gemeinsame Unterbau heißt Werkzeugkasten, und zu sehen ist davon ein Fenster. Jedes Programm legt eine Datei ab, in der steht, was man bei ihm einstellen kann. Das Fenster liest sie und baut daraus die Seiten.
 
-Die Programme benutzen auch dasselbe Sprachmodell. Es belegt knapp 10 GB auf der Grafikkarte, die Spracherkennung weitere 4 GB. Hätte jedes Programm sein eigenes, wäre der Speicher schnell voll.
+Die Programme benutzen auch dasselbe Sprachmodell. Es belegt knapp 10 GB auf der Grafikkarte, die Spracherkennung weitere 4 GB, und mit einem eigenen Modell für jedes Programm wäre der Speicher schnell voll.
 
-Seine eigene Spracheingabe hat Denkzettel dabei verloren. Dafür ist jetzt Mundwerk da.
+Seine eigene Spracheingabe hat Denkzettel dabei verloren, weil dafür jetzt Mundwerk da ist.
 
 ## Beweisen, dass es dasselbe ist
 
 Eine Neufassung hat ein eigenes Problem: Alles, was vorher ging, kann hinterher kaputt sein, und man merkt es erst nach Wochen. Zwei Dinge haben geholfen.
 
-**Beide Fassungen bekamen dieselben Fragen.** 489 Suchanfragen liefen durch das alte und das neue Programm. Die Ergebnisse waren alle gleich.
+**Beide Fassungen bekamen dieselben Fragen.** 489 Suchanfragen liefen durch das alte und das neue Programm, und die Ergebnisse waren alle gleich.
 
 **Geprobt wurde an einer Kopie meiner echten Notizen.** Erfundene Testdaten sind immer ordentlich, echte nie. Das Original blieb unberührt, und die Kopie wurde danach gelöscht.
 
 ## Was trotzdem schiefging
 
-**Eine gelöschte Notiz kam wieder.** Nach dem Löschen hat man fünf Sekunden für „Rückgängig“. Wer in dieser Zeit das Programm beendete, fand die Notiz beim nächsten Start wieder vor. Endgültig gelöscht wurde nämlich beim Schließen des Fensters, und das passiert beim Beenden gar nicht.
+Eine gelöschte Notiz kam wieder. Nach dem Löschen hat man fünf Sekunden für „Rückgängig“, und wer in dieser Zeit das Programm beendete, fand die Notiz beim nächsten Start wieder vor. Endgültig gelöscht wurde sie nämlich erst beim Schließen des Fensters, und das passiert beim Beenden gar nicht.
 
-**Nach einem schnellen Neustart lief nichts mehr.** Das alte Programm war noch beim Aufräumen und nahm den neuen Start entgegen. Dann beendeten sich beide. Das passierte in 44 von 64 Versuchen, nach der Korrektur in keinem von 128.
+Den zweiten Fehler habe ich beim Einrichten selbst gefunden. Im Werkzeugkasten konnte man „Auswählen“ und „Prüfen“ drücken, und nichts geschah, weil hinter beiden Knöpfen noch keine Funktion steckte. Zu dem Zeitpunkt hatte das Programm 769 bestandene Tests.
 
-**Zwei Knöpfe waren Attrappen.** Im Werkzeugkasten konnte man „Auswählen“ und „Prüfen“ drücken, und nichts geschah. Aufgefallen ist mir das beim Einrichten. Zu dem Zeitpunkt hatte das Programm 769 bestandene Tests.
+Weitere Fehler stehen unten in der Tabelle.
 
-**Denkzettel fehlte im Werkzeugkasten.** Die Datei mit den Einstellungen wurde nirgends geschrieben. Beide Seiten waren getestet, der Weg dazwischen nicht.
+## Der Eingang im zweiten Anlauf
 
-**Ein leeres Feld sah aus wie ein verlorener Schlüssel.** Der Schlüssel war gespeichert, im Feld stand aber „Schlüssel einfügen“. Jetzt stehen dort Punkte.
+Am 22. Dezember habe ich das Fenster von Denkzettel umbauen lassen. Neue Notizen landen seitdem in einem Eingang. Ein Klick schickt sie nach Obsidian, in die Aufgabenliste oder ins Tagebuch, das Sprachmodell schlägt nur vor.
 
-Am 22. Dezember habe ich das Fenster umbauen lassen. Neue Notizen landen in einem Eingang. Ein Klick schickt sie nach Obsidian, in die Aufgabenliste oder ins Tagebuch, das Sprachmodell schlägt nur vor. Beim ersten Anlauf war nach dem Klick nicht zu erkennen, ob es weitergeht. Der zweite entstand nach einem Entwurf zum Anklicken, und bei dem ist es geblieben.
+Beim ersten Anlauf war nach dem Klick nicht zu erkennen, ob es weitergeht. Der zweite entstand nach einem Entwurf zum Anklicken, und bei dem ist es geblieben.
 
 ## Mit einer KI nachbauen
 

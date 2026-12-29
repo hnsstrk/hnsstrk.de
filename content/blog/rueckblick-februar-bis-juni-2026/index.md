@@ -30,7 +30,7 @@ Am 25. Februar standen abends 42 offene Aufgaben in meinem Taskwarrior. Anfang A
 - **Claude Code ausgemistet.** Sechs Plugins entfernt und die globale `CLAUDE.md` von 61 auf 17 Zeilen gekürzt. Was hineingehört, steht in [CLAUDE.md richtig schreiben](/blog/claude-code-configuration/).
 - **Aufgaben auf allen Rechnern gleich.** Seit März gleicht ein eigener Server den Taskwarrior zwischen ihnen ab.
 - **GitHub-Profil aufgeräumt.** Beschreibungen ergänzt, zwei überflüssige Repositories gelöscht, alte archiviert und den [Wallpapern](/blog/wallpapers/) eine Lizenz gegeben.
-- **Diese Webseite angefangen.** Am 29. März entstand das Hugo-Projekt, mit einer [Anzeigetafel als Startseite](/blog/split-flap-landing-page/). Wie der Betrieb funktioniert, steht in [Hugo selbst hosten](/blog/hugo-self-hosting/).
+- **Diese Webseite angefangen.** Am 29. März entstand das Hugo-Projekt, mit einer [Anzeigetafel als Startseite](/blog/split-flap-landing-page/). Wie der Betrieb funktioniert, steht in [Hugo auf dem eigenen Server](/blog/hugo-self-hosting/).
 
 ## April
 
@@ -43,7 +43,7 @@ Am 25. Februar standen abends 42 offene Aufgaben in meinem Taskwarrior. Anfang A
 
 - **Vergissmeinnicht geschrieben.** Meine [macOS-App für Taskwarrior](/blog/vergissmeinnicht/) war am 10. Mai benutzbar, am 14. Mai kam die erste Version heraus. Ende des Monats stand sie bei 0.2.3.
 - **Arbeitsrechner neu aufgesetzt.** Neue SSD, neues System. Damit war auch der Umbau vom April abgeschlossen.
-- **Recherche strenger gemacht.** Drei Ideen aus einem fremden Skill sind in meinen gelandet: [Research-Pipeline härten](/blog/research-pipeline-hardening/).
+- **Recherche strenger gemacht.** Drei Ideen aus einem fremden Skill sind in meinen gelandet: [Wie ich erfundene Zitate der KI abfange](/blog/research-pipeline-hardening/).
 - **Fehler in Phase 10 behoben.** Der Knopf „Phase auslegen“ tat manchmal nichts und sagte nicht, warum.
 
 ## Juni

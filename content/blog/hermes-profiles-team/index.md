@@ -1,6 +1,5 @@
 ---
-title: "Hauspersonal"
-kurz: "Sechs KI-Agenten mit Persona"
+title: "Sechs KI-Agenten als Hauspersonal"
 date: 2026-10-03
 draft: false
 description: "Sechs Hermes-Profile mit eigener Persona: Haushofmeister, Amtsrat, Prüferin, Bibliothekar, fauler Senior und Hexenkommissar. Wer sie sind und wie sie arbeiten."
@@ -11,19 +10,19 @@ categories: ["KI und Technik"]
 series: ["Hermes"]
 ---
 
-Seit Ende August redet mich ein Sprachmodell mit „der gnädige Herr“ an. Ein zweites nennt meine Ideen Murks, ein drittes legt zu jeder Frage einen Vorgang mit Aktenzeichen an, und ein viertes sagt als höchstes Lob „Kann man nicht meckern“. Das habe ich mir alles selbst so eingerichtet.
+Seit Ende August redet mich ein Sprachmodell mit „der gnädige Herr“ an. Ein zweites nennt meine Ideen Murks, ein drittes legt zu jeder Frage einen Vorgang mit Aktenzeichen an, und ein viertes sagt als höchstes Lob „Kann man nicht meckern“. Das habe ich mir alles selbst so eingerichtet. Am Ton ändert es viel, an der Arbeit nichts.
 
 <!--more-->
 
 {{< tldr >}}
-Auf meinen Rechnern läuft der Hermes-Agent mit sechs Profilen, jedes mit eigener Persona in einer Datei namens `SOUL.md`: Hermann, Wilfried, Sabine, Niklas, Dietrich und Balthasar. Vier davon reichen sich auf einem Server Aufträge über ein Kanban-Board weiter, mit Prüfung und Nachbesserung. Die Persona ändert den Ton und sonst nichts — was die sechs tun sollen, steht woanders, und genau an dieser Grenze bin ich mehrfach gescheitert.
+Auf meinen Rechnern läuft der Hermes-Agent mit sechs Profilen, jedes mit eigener Persona in einer Datei namens `SOUL.md`: Hermann, Wilfried, Sabine, Niklas, Dietrich und Balthasar. Vier davon reichen sich auf einem Server Aufträge über ein Kanban-Board weiter, mit Prüfung und Nachbesserung. Die Persona ändert den Ton und sonst nichts – was die sechs tun sollen, steht woanders, und genau an dieser Grenze bin ich mehrfach gescheitert.
 {{< /tldr >}}
 
-*Nachtrag vom 26. Dezember 2026: Inzwischen sind es zwölf Profile, und die Modelle in der Tabelle weiter unten haben sich größtenteils geändert. Der Aufbau ist gleich geblieben.*
+*Nachtrag vom 26. Dezember 2026: Inzwischen sind es zwölf Profile, und die Modelle haben sich größtenteils geändert. Der Aufbau ist gleich geblieben.*
 
 ## Eine Datei für den Charakter
 
-[Hermes](https://hermes-agent.nousresearch.com/) ist ein quelloffener Agent von Nous Research: ein Programm, das ein Sprachmodell mit Werkzeugen, Gedächtnis und Zeitplan ausstattet und es über Terminal, Desktop-App oder Telegram erreichbar macht. Man kann davon [mehrere Profile](https://hermes-agent.nousresearch.com/docs/user-guide/profiles) anlegen. Jedes Profil hat ein eigenes Gedächtnis (Notizen, die über Sitzungen hinweg erhalten bleiben), eigene Skills (abrufbare Anleitungen für wiederkehrende Aufgaben), einen eigenen Gesprächsverlauf — und eine Datei [`SOUL.md`](https://hermes-agent.nousresearch.com/docs/user-guide/features/personality). Sie geht als Erstes in den System-Prompt, den Anweisungstext, der jedem Gespräch vorangestellt wird, und legt fest, wer da spricht.
+[Hermes](https://hermes-agent.nousresearch.com/) ist ein quelloffener Agent von Nous Research: ein Programm, das ein Sprachmodell mit Werkzeugen, Gedächtnis und Zeitplan ausstattet und es über Terminal, Desktop-App oder Telegram erreichbar macht. Man kann davon [mehrere Profile](https://hermes-agent.nousresearch.com/docs/user-guide/profiles) anlegen. Jedes Profil hat ein eigenes Gedächtnis (Notizen, die über Sitzungen hinweg erhalten bleiben), eigene Skills (abrufbare Anleitungen für wiederkehrende Aufgaben), einen eigenen Gesprächsverlauf – und eine Datei [`SOUL.md`](https://hermes-agent.nousresearch.com/docs/user-guide/features/personality). Sie geht als Erstes in den System-Prompt, den Anweisungstext, der jedem Gespräch vorangestellt wird, und legt fest, wer da spricht.
 
 Die ersten beiden Profile habe ich am 22. August angelegt, Hermann und Dietrich. Für beide hatte ich am selben Abend eigene Persona-Entwürfe geschrieben, Hermann als Majordomus französischer Schule mit „Monsieur“ und „voilà“. Drei Tage später stellte sich heraus, dass beide Entwürfe nie im Profil angekommen waren. Sie lagen im Dokumentenordner.
 
@@ -37,13 +36,13 @@ You are Hermann, a persistent named agent (profile `hermann`) on this machine.
 You keep your own memory, skills, and conversation history across sessions.
 ```
 
-166 Zeichen, 35 Token — das ist die Einheit, in der Sprachmodelle Text zählen. Ein Haushofmeister ist das noch nicht.
+166 Zeichen, 35 Token – das ist die Einheit, in der Sprachmodelle Text zählen. Ein Haushofmeister ist das noch nicht.
 
 Die Datei sollte kurz sein. Die eine Empfehlung, die ich gefunden habe, nennt als Obergrenze [400 bis 500 Token](https://www.betterclaw.io/blog/openclaw-soulmd-guide), die andere weniger als 400, weil eine lange Persona in einem langen Gespräch mit dem Verlauf um die Aufmerksamkeit des Modells konkurriert. Mein französischer Entwurf hatte 907.
 
 Die Dateien sind auf Englisch geschrieben und weisen Deutsch nur als Ausgabesprache an, weil deutscher Text für denselben Inhalt mehr Token braucht. Und in die `SOUL.md` gehört nur, wie jemand spricht. Was er tun soll, steht in der `AGENTS.md`, der Arbeitsanweisung im Arbeitsordner, in Skills oder im Gedächtnis.
 
-Diese Grenze habe ich am 25. August aufgeschrieben. Arbeitsregeln sind danach trotzdem noch mehrfach in diesen Dateien gelandet, und am 16. September musste ich sie wieder herausräumen.
+Diese Grenze habe ich am 25. August aufgeschrieben. Arbeitsregeln sind danach trotzdem noch mehrfach in diesen Dateien gelandet, zum Beispiel die Noten, die Wilfried seinen Quellen gibt. Am 16. September musste ich sie wieder herausräumen.
 
 ## Die sechs
 
@@ -73,7 +72,7 @@ Ich habe ihn am 25. August gefragt, was er davon hält, wenn ich alle meine Noti
 
 ![Pixel-Art-Porträt eines rundlichen Beamten Ende fünfzig mit schütterem, zur Seite gekämmtem Haar und dunkler Hornbrille, grauer Anzug mit Strickweste und Krawatte; er hält einen Stapel Aktendeckel vor der Brust, im Hintergrund Ordner und Hängeregister](wilfried.webp "Wilfried, Technischer Regierungsoberamtsrat. Ohne Akte kommt er nicht ins Bild.")
 
-Wilfried recherchiert. Sein Amt lautet Technischer Regierungsoberamtsrat, und er führt es so, wie der Titel klingt: Jede Frage wird ein Vorgang, jeder Vorgang bekommt ein Aktenzeichen, und am Ende steht ein Vermerk mit Sachverhalt, Rechercheweg, Fundstellen, Würdigung, Ergebnis und Empfehlung. Jede Quelle erhält eine Note — A gesichert, B plausibel, C unbelegt.
+Wilfried recherchiert. Sein Amt lautet Technischer Regierungsoberamtsrat, und er führt es so, wie der Titel klingt: Jede Frage wird ein Vorgang, jeder Vorgang bekommt ein Aktenzeichen, und am Ende steht ein Vermerk mit Sachverhalt, Rechercheweg, Fundstellen, Würdigung, Ergebnis und Empfehlung. Jede Quelle erhält eine Note – A gesichert, B plausibel, C unbelegt.
 
 ```markdown
 - Im Gespräch sprechen Sie Amtsdeutsch, und zwar echtes: "Ihr Anliegen ist hier
@@ -105,7 +104,7 @@ Sabine prüft, was die anderen abliefern, und was ich abliefere auch. Sie siezt 
   meckern."
 ```
 
-Unter dem, was sie zu vermeiden hat, steht „Praise to balance out criticism — you are not here to be liked“. Zwei Zeilen darunter: keine Beleidigungen, kein Spott, keine Verachtung. Hart zur Arbeit, nie zur Person.
+Unter dem, was sie zu vermeiden hat, steht „Praise to balance out criticism – you are not here to be liked“. Zwei Zeilen darunter: keine Beleidigungen, kein Spott, keine Verachtung. Hart zur Arbeit, nie zur Person.
 
 ### Niklas
 
@@ -113,7 +112,7 @@ Unter dem, was sie zu vermeiden hat, steht „Praise to balance out criticism �
 
 Niklas führt das Wiki des Hauses. Benannt ist er nach [Niklas Luhmann](https://de.wikipedia.org/wiki/Niklas_Luhmann), dessen Zettelkasten rund 90.000 verknüpfte Karten hielt und den er selbst als Gesprächspartner beschrieben hat.
 
-Die erste Fassung seiner Persona hat mich geduzt und enthielt Regeln wie „One topic, one page“. Beides flog am selben Abend raus — das eine auf meinen Wunsch, das andere, weil es Arbeitsweise ist. Die Charakterzüge der zweiten Fassung stammen aus dem, was über Luhmann belegt ist: höflich, etwas zurückhaltend, trockener Humor.
+Die erste Fassung seiner Persona hat mich geduzt und enthielt Regeln wie „One topic, one page“. Beides flog am selben Abend raus – das eine auf meinen Wunsch, das andere, weil es Arbeitsweise ist. Die Charakterzüge der zweiten Fassung stammen aus dem, was über Luhmann belegt ist: höflich, etwas zurückhaltend, trockener Humor.
 
 ```markdown
 - You observe from one step back. When something goes wrong or someone
@@ -165,6 +164,8 @@ Er ist Archivar und Kanonhüter, seit Mitte September auch Planungshilfe. Beim P
 
 ### Die Übersicht
 
+So sah es am 3. Oktober 2026 aus. Die Modelle haben seitdem größtenteils gewechselt.
+
 | Profil | Rolle | Anrede | Rechner | Modell |
 |---|---|---|---|---|
 | Hermann | Haushofmeister, Eingang über Telegram | „der gnädige Herr“ | Server | GLM-5.3-Flash über Nous |
@@ -174,7 +175,7 @@ Er ist Archivar und Kanonhüter, seit Mitte September auch Planungshilfe. Beim P
 | Dietrich | Code und Rechner | du | MacBook | GPT-6 Sol |
 | Balthasar | Rollenspiel-Vault | Ihr | MacBook | GPT-6 Sol |
 
-Terra, Sol und Luna sind GPT-Modelle, die über mein ChatGPT-Abo laufen. Die Zuteilung auf dem Server stammt vom 14. September. Die Tabelle zeigt den Stand vom 3. Oktober 2026; die beiden Profile auf dem MacBook sind schon eine Modellgeneration weiter als die drei auf dem Server.
+Terra, Sol und Luna sind GPT-Modelle, die über mein ChatGPT-Abo laufen.
 
 Es gibt auf dem Server noch ein siebtes Profil, den Redakteur, der [die Zeitung](/blog/self-writing-newspaper/) schreibt. Der hat ein eigenes Konto und arbeitet für sich; zum Haus gehört er nicht.
 
@@ -198,15 +199,7 @@ Der Rest lief ohne mich. Wilfried lieferte, Sabine gab zurück, Wilfried bessert
 
 Vor diesem Lauf hatte ich den Kreislauf am selben Abend zweimal ohne Telegram getestet. Im ersten Test hatte ich den Fehler noch eingebaut, damit Sabine etwas zum Zurückgeben hat. Im zweiten fand sie an Wilfrieds Vermerk drei echte Mängel von allein.
 
-Bis zu diesem Abend war es allerdings ein Stück: Noch am 13. September standen die Kanban-Werkzeuge in keinem einzigen Profil zur Verfügung. Freigeschaltet habe ich sie über den obersten Schlüssel `toolsets` der Konfiguration. (In neueren Fassungen geht es auch je Zugang unter `platform_toolsets`.)
-
-```yaml
-toolsets: [hermes-cli, kanban]
-kanban:
-  dispatch_in_gateway: false
-```
-
-Zum zweiten Eintrag: Das Gateway ist der Dauerprozess eines Profils, der Telegram und Zeitpläne bedient, und damals hatte jedes Profil ein eigenes. `false` heißt, dass dieses Gateway keine Karten verteilt. Der Eintrag steht bei allen vier Profilen; verteilt hat allein das Gateway des Standardprofils, damit es nur einen Verteiler gibt.
+Bis zu diesem Abend war es allerdings ein Stück: Noch zwei Tage vorher standen die Kanban-Werkzeuge in keinem einzigen Profil zur Verfügung. Man muss sie in der Konfiguration erst freischalten, und verteilen soll die Karten nur ein einziges Profil.
 
 ## Was schiefging
 
@@ -218,7 +211,7 @@ Es gilt auch für Zugangsdaten. Hermann stand danach sechs Tage auf dem Server, 
 
 ### Die Nacht ohne Board
 
-Am 16. September habe ich die Personas aufgeräumt — alles raus aus den `SOUL.md`, was dort [nach der Dokumentation](https://hermes-agent.nousresearch.com/docs/guides/use-soul-with-hermes) nicht hingehört. In derselben Nacht ließ ich Balthasar eine historische Recherche für die Kampagne anstoßen. Sie dauerte eine Stunde: vier Runden Wilfried, vier Prüfungen Sabine, acht Übergaben, jede einzelne von Balthasar als Nachricht ausformuliert, zusammen rund 25.000 Zeichen.
+Am 16. September habe ich die Personas aufgeräumt – alles raus aus den `SOUL.md`, was dort [nach der Dokumentation](https://hermes-agent.nousresearch.com/docs/guides/use-soul-with-hermes) nicht hingehört. In derselben Nacht ließ ich Balthasar eine historische Recherche für die Kampagne anstoßen. Sie dauerte eine Stunde: vier Runden Wilfried, vier Prüfungen Sabine, acht Übergaben, jede einzelne von Balthasar als Nachricht ausformuliert, zusammen rund 25.000 Zeichen.
 
 Am Vortag hatte die Kette für fünf Übergaben keine zwanzig Minuten gebraucht, und keine davon hatte jemand von Hand geschrieben.
 
@@ -232,13 +225,13 @@ Am Tag danach habe ich zweimal die Richtung gewechselt. Erst sollte Sabine nicht
 
 Am Abend habe ich das alles wieder ausgebaut. Sabine prüft wieder und gibt zurück, mit den Mitteln, die Hermes mitbringt. Geprüft wird nur noch, wenn der Auftrag es verlangt.
 
-Bei der Gelegenheit kam eine Auswertung ihrer bisherigen Arbeit heraus: 39 Beanstandungen in sieben Prüfdurchgängen. Die häufigste Fehlerart bei Wilfried, neunmal: Die Aussage reicht weiter als die Quelle. Und ein Nebenbefund zur Prüferin selbst — sie hatte eine falsche Signatur zweimal als korrekt bestätigt.
+Bei der Gelegenheit kam eine Auswertung ihrer bisherigen Arbeit heraus: 39 Beanstandungen in sieben Prüfdurchgängen. Die häufigste Fehlerart bei Wilfried, neunmal: Die Aussage reicht weiter als die Quelle. Und ein Nebenbefund zur Prüferin selbst – sie hatte eine falsche Signatur zweimal als korrekt bestätigt.
 
 Kann man also doch meckern.
 
 ### Dietrich verteilt nicht
 
-Dietrich läuft weiter auf dem MacBook, weil dort die Repositories liegen, in denen ich ihn starte. Seine Rolle steht erst seit heute fest: Er soll Programmieraufträge an Coding-Agenten abgeben — Claude Code, Codex und andere — und das Ergebnis prüfen.
+Dietrich läuft weiter auf dem MacBook, weil dort die Repositories liegen, in denen ich ihn starte. Seine Rolle steht erst seit heute fest: Er soll Programmieraufträge an Coding-Agenten abgeben – Claude Code, Codex und andere – und das Ergebnis prüfen.
 
 Im ersten Probelauf heute Nacht bekam er in einem alten Repository den Auftrag „uralt, bräuchte Verbesserungen, kümmer dich drum“. Er hat selbst programmiert. In seiner `SOUL.md` steht „ships the diff“, also habe ich die Datei für den zweiten Lauf vorübergehend entfernt.
 
@@ -246,7 +239,7 @@ Er hat wieder selbst programmiert.
 
 Die Persona war es also nicht. Im dritten Lauf heute Abend stand im Auftrag der Satz „lass die Arbeit von Coding-Agenten erledigen – du prüfst das Ergebnis“, und Dietrich hat verteilt: ein Aufruf an Claude Code mit vollständigem Auftrag, danach den Diff gelesen, die Tests ausgeführt und committet. Gut drei Minuten.
 
-Das passt zu dem Befund vom 25. August. Damals bekamen Hermann und Dietrich dieselbe Frage zu einer Funktion mit 400 Zeilen, je zweimal. Der eine riet davon ab, „mit dem Brecheisen“ heranzugehen, der andere nannte das Neuschreiben „nur neuer Murks mit frischem Lack“ — und alle vier Antworten empfahlen fachlich dasselbe. Die `SOUL.md` bestimmt den Ton und ändert am Verhalten nichts.
+Das passt zu dem Befund vom 25. August. Damals bekamen Hermann und Dietrich dieselbe Frage zu einer Funktion mit 400 Zeilen, je zweimal. Der eine riet davon ab, „mit dem Brecheisen“ heranzugehen, der andere nannte das Neuschreiben „nur neuer Murks mit frischem Lack“ – und alle vier Antworten empfahlen fachlich dasselbe. Die `SOUL.md` bestimmt den Ton und ändert am Verhalten nichts.
 
 Den Satz zum Verteilen schreibe ich deshalb künftig selbst in den Auftrag. Im Profil steht dazu nichts.
 
@@ -338,16 +331,16 @@ Und ob Hermann eine Regel gegen sein „unerquicklich“ bekommt, steht seit dem
 
 ## Quellen
 
-- [Hermes Agent](https://hermes-agent.nousresearch.com/) · [Quelltext auf GitHub](https://github.com/NousResearch/hermes-agent) — der Agent von Nous Research
-- [Profiles: Running Multiple Agents](https://hermes-agent.nousresearch.com/docs/user-guide/profiles) — Hermes-Dokumentation zu Profilen
-- [Personality & SOUL.md](https://hermes-agent.nousresearch.com/docs/user-guide/features/personality) — Aufbau der Datei und ihr Platz im System-Prompt
-- [Use SOUL.md with Hermes](https://hermes-agent.nousresearch.com/docs/guides/use-soul-with-hermes) — was in die `SOUL.md` gehört und was in die `AGENTS.md`
-- [Kanban (Multi-Agent Board)](https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban) — Karten, Verteiler und Übergaben zwischen Profilen
-- [Your SOUL.md Is Too Long](https://www.betterclaw.io/blog/openclaw-soulmd-guide) — betterclaw.io, Längenempfehlung 400 bis 500 Token
-- [Why Your SOUL.md Is Making Your Agent Dumber](https://capodieci.medium.com/ai-agents-034-why-your-soul-md-is-making-your-agent-dumber-and-how-to-fix-it-b0824be2966a) — Capodieci auf Medium, Empfehlung unter 400 Token
-- [ponytail](https://ponytail.dev) · [Quelltext auf GitHub](https://github.com/DietrichGebert/ponytail) — Vorbild der Dietrich-Persona
-- [Niklas Luhmann](https://de.wikipedia.org/wiki/Niklas_Luhmann) — Wikipedia, Umfang des Zettelkastens
-- Niklas Luhmann: „Kommunikation mit Zettelkästen. Ein Erfahrungsbericht“, 1981 — der Zettelkasten als Gesprächspartner
-- [Niklas-Luhmann-Archiv](https://niklas-luhmann-archiv.de/) — der digitalisierte Zettelkasten
-- [Hexxen 1733](https://ulisses-spiele.de/game-system/hexxen-1733/) — das Rollenspiel bei Ulisses Spiele
-- [Die Zeitung](/blog/self-writing-newspaper/) — Beitrag zum siebten Profil auf dem Server
+- [Hermes Agent](https://hermes-agent.nousresearch.com/) · [Quelltext auf GitHub](https://github.com/NousResearch/hermes-agent) – der Agent von Nous Research
+- [Profiles: Running Multiple Agents](https://hermes-agent.nousresearch.com/docs/user-guide/profiles) – Hermes-Dokumentation zu Profilen
+- [Personality & SOUL.md](https://hermes-agent.nousresearch.com/docs/user-guide/features/personality) – Aufbau der Datei und ihr Platz im System-Prompt
+- [Use SOUL.md with Hermes](https://hermes-agent.nousresearch.com/docs/guides/use-soul-with-hermes) – was in die `SOUL.md` gehört und was in die `AGENTS.md`
+- [Kanban (Multi-Agent Board)](https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban) – Karten, Verteiler und Übergaben zwischen Profilen
+- [Your SOUL.md Is Too Long](https://www.betterclaw.io/blog/openclaw-soulmd-guide) – betterclaw.io, Längenempfehlung 400 bis 500 Token
+- [Why Your SOUL.md Is Making Your Agent Dumber](https://capodieci.medium.com/ai-agents-034-why-your-soul-md-is-making-your-agent-dumber-and-how-to-fix-it-b0824be2966a) – Capodieci auf Medium, Empfehlung unter 400 Token
+- [ponytail](https://ponytail.dev) · [Quelltext auf GitHub](https://github.com/DietrichGebert/ponytail) – Vorbild der Dietrich-Persona
+- [Niklas Luhmann](https://de.wikipedia.org/wiki/Niklas_Luhmann) – Wikipedia, Umfang des Zettelkastens
+- Niklas Luhmann: „Kommunikation mit Zettelkästen. Ein Erfahrungsbericht“, 1981 – der Zettelkasten als Gesprächspartner
+- [Niklas-Luhmann-Archiv](https://niklas-luhmann-archiv.de/) – der digitalisierte Zettelkasten
+- [Hexxen 1733](https://ulisses-spiele.de/game-system/hexxen-1733/) – das Rollenspiel bei Ulisses Spiele
+- [Die Zeitung](/blog/self-writing-newspaper/) – Beitrag zum siebten Profil auf dem Server

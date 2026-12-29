@@ -36,8 +36,8 @@ Der Archetype liegt in `archetypes/blog/index.md`. Projekte haben keinen eigenen
 |------|:-------:|-------|
 | `title`, `date`, `draft`, `description`, `tags` | ja | Grunddaten |
 | `categories` | ja | genau ein Zimmer des Hauses, siehe „Beiträge einsortieren“ |
-| `kurz` | nein | höchstens fünf Wörter, nur wenn der Titel allein rätselhaft ist |
-| `series` | nein | Projektname, verbindet Beiträge zum selben Projekt |
+| `kurz` | nein | höchstens fünf Wörter, nur wenn der Titel ein bloßer Projektname ist |
+| `series` | nein | Name der Reihe, verbindet Beiträge. Vorhandene stehen in `content/series/`, eine neue braucht dort einen Ordner mit `_index.md` |
 | `status` | nein | `"abgelegt"` für beendete Projekte, der Beitrag bleibt in seinem Zimmer |
 | `profile`, `technologies`, `github` | nein | nur für Steckbriefe |
 | `featured_image` | nein | Vorschaubild für die Listen, muss zusätzlich im Text stehen: Der Kopf zeigt immer das Zimmer |

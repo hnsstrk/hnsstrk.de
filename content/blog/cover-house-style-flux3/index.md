@@ -1,17 +1,17 @@
 ---
-title: "Aus einer Hand"
-kurz: "Titelbilder in einem Zeichenstil"
+title: "15 Titelbilder in einem Zeichenstil"
 date: 2026-10-04
 draft: false
-description: "15 Titelbilder meiner Rollenspiel-Seite bekommen einen gemeinsamen Zeichenstil — erzeugt mit FLUX 3 direkt bei Black Forest Labs statt über OpenRouter."
+description: "15 Titelbilder meiner Rollenspiel-Seite bekommen einen gemeinsamen Zeichenstil – erzeugt mit FLUX 3 direkt bei Black Forest Labs statt über OpenRouter."
 tags: ["flux", "bildgenerierung", "black-forest-labs", "openrouter", "comfyui", "rollenspiel", "claude-code"]
 featured_image: "gurps-mirror.webp"
 featured_alt: "Ein Zwerg mit Fackel und ein Mann im dunklen Mantel stehen in einem Minenstollen vor einem hohen Spiegel mit Runenrahmen, rechts grüne Kristalle"
 toc: true
 categories: ["Rollenspiel und Bilder"]
+series: ["Bilder mit KI"]
 ---
 
-Die Titelbilder meiner Rollenspiel-Seite [online-resources.de](https://online-resources.de) stammten bis heute Morgen aus zwei Bildmodellen und mehreren Fassungen derselben Stilbeschreibung. So sahen sie auch aus. Seit heute Nachmittag sind es fünfzehn Bilder von einem einzigen Zeichner — den es nicht gibt und der trotzdem einen sehr festen Strich hat.
+Die Titelbilder meiner Rollenspiel-Seite [online-resources.de](https://online-resources.de) stammten bis heute Morgen aus zwei Bildmodellen und mehreren Fassungen derselben Stilbeschreibung. So sahen sie auch aus. Seit heute Nachmittag sind es fünfzehn Bilder von einem einzigen Zeichner – den es nicht gibt und der trotzdem einen sehr festen Strich hat.
 
 <!--more-->
 
@@ -21,21 +21,21 @@ Seit dem 6. Dezember benutze ich den Nachfolger FLUX 3.1 Image. Der Ablauf ist g
 
 ## Siebzehn Läufe für eine Tür
 
-Im August habe ich hier [unter dem Titel „Heimarbeit“ über die lokale Bilderzeugung geschrieben](/blog/ai-services-local-first/): Die Cover entstehen lokal, mit [ComfyUI](https://github.com/Comfy-Org/ComfyUI) und Flux.2 Klein auf Ganymed, und für den Rest standen [OpenRouter](https://openrouter.ai/) und die Schnittstelle von [Black Forest Labs](https://bfl.ai/) auf der Liste. Die Liste ist inzwischen abgearbeitet, nur anders als gedacht.
+Im August habe ich hier [über die lokale Bilderzeugung geschrieben](/blog/ai-services-local-first/): Die Cover entstehen lokal, mit [ComfyUI](https://github.com/Comfy-Org/ComfyUI) und Flux.2 Klein auf dem eigenen Rechner, und für den Rest standen [OpenRouter](https://openrouter.ai/) und die Schnittstelle von [Black Forest Labs](https://bfl.ai/) auf der Liste. Die Liste ist inzwischen abgearbeitet, nur anders als gedacht.
 
 Ende August kam der Weg über OpenRouter dazu, mit FLUX.2 pro. Am 3. Oktober habe ich OpenRouter zum Regelfall erklärt und das lokale Modell zur Ausnahme. Das hielt gut eine Stunde.
 
-Vorausgegangen waren an diesem Abend zwei Cover. Das erste zeigt meinen Schmied Edric, der nachts einen Toten auf einem Handwagen durch die Gasse zieht. Black Forest Labs prüft jeden Auftrag auf Gewalt, und „a dead man wrapped in a canvas shroud“ kam mit dem Vermerk „flagged for graphic violence“ zurück. Diese Beanstandungen sind ein großes Problem, wenn man Grafiken für Rollenspielrunden erstellen möchte. Die Fassung mit „a long load under a canvas tarpaulin“ lief dreimal ohne Beanstandung durch. Man lernt also, Leichen zu umschreiben.
+Vorausgegangen waren an diesem Abend zwei Cover. Das erste zeigt Edric, meinen Schmied aus unserer D&D-Runde. Er zieht nachts einen Toten auf einem Handwagen durch die Gasse. Black Forest Labs prüft jeden Auftrag auf Gewalt, und „a dead man wrapped in a canvas shroud“ kam mit dem Vermerk „flagged for graphic violence“ zurück. Diese Beanstandungen sind ein großes Problem, wenn man Grafiken für Rollenspielrunden erstellen möchte. Die Fassung mit „a long load under a canvas tarpaulin“ lief dreimal ohne Beanstandung durch. Man lernt also, Leichen zu umschreiben.
 
 Danach folgten ein Wagen, der erst auf eine Achse gebracht werden musste, eine gemalte Signatur unten rechts, die immer wiederkam, ein Edric mit zu kurzen Beinen und Boote an Land. Zwölf bezahlte Läufe und 0,915 US-Dollar später war das Bild fertig, zusammengesetzt aus Cloud-Läufen, lokalen Ausschnitten und einer Gammakorrektur, also einer nachträglichen Angleichung der Helligkeit an ein Vorbild.
 
-Das zweite Cover zeigt Edric, der ein Verhörzimmer verlässt. Fünfzehn bezahlte Läufe ohne brauchbares Ergebnis, weil ich fünfmal an demselben Bildaufbau geflickt habe — Wand frontal, Figur links, Öffnung rechts, keine Raumtiefe. In einer Fassung führte in der Zelle eine Treppe zu einem Fenster. Erst ein Neuanfang mit anderem Aufbau brachte das Bild, nach siebzehn Läufen und 1,26 US-Dollar.
+Das zweite Cover zeigt Edric, der ein Verhörzimmer verlässt. Fünfzehn bezahlte Läufe ohne brauchbares Ergebnis, weil ich fünfmal an demselben Bildaufbau geflickt habe – Wand frontal, Figur links, Öffnung rechts, keine Raumtiefe. In einer Fassung führte in der Zelle eine Treppe zu einem Fenster. Erst ein Neuanfang mit anderem Aufbau brachte das Bild, nach siebzehn Läufen und 1,26 US-Dollar.
 
 Das Geld ist dabei das kleinere Problem. Ein ganzer Abend für zwei Bilder ist das größere.
 
 ## Direkt bei Black Forest Labs
 
-In derselben Nacht ging es um [FLUX 3 Image](https://bfl.ai/models/flux-3-image), das Black Forest Labs seit dem 1. Oktober anbietet. [Claude Code](https://code.claude.com/docs/en/overview) hat den Skill `flux-cover` — das ist die Anleitung samt Skript, nach der bei mir die Cover entstehen — erst auf FLUX 3 über OpenRouter umgebaut. Kurz darauf habe ich entschieden, das Modell direkt bei Black Forest Labs anzusprechen. Der Grund: Die direkte Schnittstelle kostet je Bild dasselbe und gibt zwei Dinge her, die über OpenRouter fehlen.
+In derselben Nacht ging es um [FLUX 3 Image](https://bfl.ai/models/flux-3-image), das Black Forest Labs seit dem 1. Oktober anbietet. [Claude Code](https://code.claude.com/docs/en/overview) hat den Skill `flux-cover` – das ist die Anleitung samt Skript, nach der bei mir die Cover entstehen – erst auf FLUX 3 über OpenRouter umgebaut. Kurz darauf habe ich entschieden, das Modell direkt bei Black Forest Labs anzusprechen. Der Grund: Die direkte Schnittstelle kostet je Bild dasselbe und gibt zwei Dinge her, die über OpenRouter fehlen.
 
 | Frage | OpenRouter | direkt bei Black Forest Labs |
 |---|---|---|
@@ -58,7 +58,7 @@ python3 $S/cover.py --prompt-datei motiv.txt --layout motiv.layout.json \
   --ziel entwurf-1.webp
 ```
 
-Neu an FLUX 3 ist das Layout: eine Liste von Bildelementen mit Rahmen in einem Raster von 0 bis 1000. Der erste bezahlte Lauf hat alle sechs Rahmen getroffen — schmale einflügelige Tür, die Figur passt hindurch. Und er sah aus wie ein digitales Rendering. Der Stil der Reihe war komplett verfehlt.
+Neu an FLUX 3 ist das Layout: eine Liste von Bildelementen mit Rahmen in einem Raster von 0 bis 1000. Der erste bezahlte Lauf hat alle sechs Rahmen getroffen – schmale einflügelige Tür, die Figur passt hindurch. Und er sah aus wie ein digitales Rendering. Der Stil der Reihe war komplett verfehlt.
 
 ## Computergrafik aus den Neunzigern
 
@@ -66,7 +66,7 @@ Der Vormittag gehörte dem Stil. Die ersten drei Versuche habe ich neben vier vo
 
 Mein Urteil dazu lautete: Computergrafik aus den Neunzigern.
 
-Gemessen richtig, angeschaut falsch. Danach haben wir drei Wege probiert. Den Entwurf von FLUX.2 pro neu malen lassen — das Modell stellte die Figur aus dem Stilbild in den Vordergrund. Den Entwurf vom lokalen Klein-Modell neu malen lassen — Farbe und Hell-Dunkel stimmten, das Bild war bei dieser Aufgabe aber eher zu dunkel und im falschen Format. Sieben Entwürfe in gezeichneten Stilen, Graphic Novel, europäischer Comic, Manga. Die gelingen FLUX 3 ohne Vorlage, ich habe sie trotzdem verworfen.
+Gemessen richtig, angeschaut falsch. Danach haben wir drei Wege probiert. FLUX.2 pro stellte beim Neumalen die Figur aus dem Stilbild in den Vordergrund. Das lokale Klein-Modell traf die Farben, sein Bild war aber zu dunkel und im falschen Format. Sieben gezeichnete Entwürfe, vom europäischen Comic bis zum Manga, habe ich verworfen.
 
 Weitergebracht hat ein Satz. Man gibt dem Modell ein fertiges Bild als erste Vorlage, also als mitgeschicktes Referenzbild, und beauftragt es, dieses Bild als andere Szene neu zu malen: Technik behalten, Inhalt komplett ersetzen. Kerkergang und Hafen trugen danach beide die Malweise des Vorbilds.
 
@@ -91,7 +91,7 @@ none of its people, clothes, furniture or walls. Replace the content of the
 picture completely:
 ```
 
-Nach dem Doppelpunkt folgt die Szene. Der Baustein wird nicht umformuliert, und ein fertiges Cover dient nie als Stilbild — sonst verändert sich der Stil von Bild zu Bild.
+Nach dem Doppelpunkt folgt die Szene. Der Baustein wird nicht umformuliert, und ein fertiges Cover dient nie als Stilbild – sonst verändert sich der Stil von Bild zu Bild.
 
 Der vorletzte Satz steht da aus Erfahrung. Ohne ihn erscheint die Kleidung der Figur aus dem Stilbild auch in der neuen Szene.
 
@@ -112,21 +112,15 @@ flowchart TD
 
 Ein Stil reicht nicht, wenn Edric in jedem Bild anders aussieht. Für wiederkehrende Figuren braucht das Modell einen Figurenbogen als Vorlage: dieselbe Figur von vorn, von der Seite, von hinten und als Brustbild. Die fertige Fassung eines solchen Bogens heißt bei mir Setkarte.
 
-Für die fünf Figuren der D&D-Runde gab es Porträts, allerdings aus fünf verschiedenen Stilen. Die Bogen daraus sahen entsprechend aus. Drei Verfahren später wusste ich, was alles nicht geht:
-
-1. Stilbild plus vorhandener Bogen als Vorlagen: Die Bogen kamen fast unverändert zurück. Eine Vorlage der Figur bringt ihren Stil mit.
-2. Nur die Beschreibung, dazu der Bogen des Zwergs Himgi aus einer anderen Reihe als Stilvorlage: einheitlicher Stil, aber Himgi ging in die Figuren über. Die Bardin Thyra wurde ein männlicher Zwerg.
-3. Drei Figuren aus der Beschreibung, mit den Bogen der beiden anderen als Stilvorlage: fünf Bogen in einem Stil, nur wirkten drei Figuren älter als auf ihren Porträts, und Lysa trug die Gesichtszeichnung von Celestina.
-
-Dreizehn Läufe, 0,312 US-Dollar, und die einheitliche Fassung habe ich verworfen, weil die Figuren ihre Merkmale verloren hatten.
-
-Was dann geholfen hat, kostete einen einzigen Lauf: alle fünf in ein gemeinsames Bild, nebeneinander vor leerem Hintergrund, mit dem Zusatz „all five drawn by the same hand“. In einem gemeinsamen Bild gleicht das Modell die Machart an. In Einzelbogen übernimmt es den Stil der jeweiligen Vorlage.
+Für die fünf Figuren der D&D-Runde gab es Porträts, allerdings aus fünf verschiedenen Stilen. Die Bogen daraus sahen entsprechend aus. Geholfen hat am Ende ein einziger Lauf: alle fünf in ein gemeinsames Bild, nebeneinander vor leerem Hintergrund, mit dem Zusatz „all five drawn by the same hand“. In einem gemeinsamen Bild gleicht das Modell die Machart an. In Einzelbogen übernimmt es den Stil der jeweiligen Vorlage.
 
 ![Fünf Rollenspielfiguren nebeneinander vor braunem Hintergrund, alle in derselben Tuschezeichnung mit deckenden Farben: ein grauhaariger Schmied im Ledermantel, eine lachende Zwergin mit rotem Bart, ein Kleriker in Plattenrüstung mit Hammer und Schild, eine Waldläuferin im grünen Umhang und eine Wahrsagerin in Violett mit Rabe auf der Schulter](group-sheet.webp "Das Gruppenbild: Edric, Thyra, Gregor, Lysa und Celestina, zum ersten Mal vom selben Zeichner")
 
-Zwei Figuren brauchten Nacharbeit. Gregor sah noch nach Rendering aus und ließ sich mit einer Bearbeiten-Anweisung angleichen, ohne dass die anderen sich änderten. Lysa blieb über zwei Bearbeitungen hinweg eine Comicfigur, weil ihr Ausgangsbild eine Pixelgrafik im Anime-Stil war. Sie bekam ein neues Ausgangsbild aus der Beschreibung und wurde dann im Gruppenbild ersetzt.
+Darauf sind wir erst nach dreizehn anderen Läufen gekommen. Mit ihrem alten Bogen als Vorlage kamen die Figuren fast unverändert zurück. Mit dem Bogen eines Zwergs aus einer anderen Reihe als Stilvorlage wurde die Bardin Thyra selbst ein männlicher Zwerg. Und als der Stil endlich einheitlich war, wirkten drei Figuren älter als auf ihren Porträts, und Lysa trug die Gesichtszeichnung von Celestina.
 
-Aus dem Gruppenbild entstand je Figur ein Ausschnitt und daraus die Setkarte. Zwei Ausschnitte waren schmaler als 256 Pixel und wurden von der Schnittstelle abgewiesen — kostenlos, immerhin. In der ersten Runde war das Brustbild rechts mal angeschnitten und mal frei, also bekamen alle fünf dieselben Rahmen (Auszug):
+Im Gruppenbild brauchten nur noch zwei Figuren Nacharbeit. Gregor sah noch nach Rendering aus und ließ sich mit einer Bearbeiten-Anweisung angleichen, ohne dass die anderen sich änderten. Lysa blieb über zwei Bearbeitungen hinweg eine Comicfigur, weil ihr Ausgangsbild eine Pixelgrafik im Anime-Stil war. Sie bekam ein neues Ausgangsbild aus der Beschreibung und wurde dann im Gruppenbild ersetzt.
+
+Aus dem Gruppenbild entstand je Figur ein Ausschnitt und daraus die Setkarte. Zwei Ausschnitte waren schmaler als 256 Pixel und wurden von der Schnittstelle abgewiesen – kostenlos, immerhin. In der ersten Runde war das Brustbild rechts mal angeschnitten und mal frei, also bekamen alle fünf dieselben Rahmen (Auszug):
 
 ```json
 [
@@ -139,7 +133,7 @@ Aus dem Gruppenbild entstand je Figur ein Ausschnitt und daraus die Setkarte. Zw
 ]
 ```
 
-![Setkarte einer Figur: derselbe stämmige Mann mit weißgrauem Haar und grauem Bart in einem langen Ledermantel, dreimal stehend von vorn, von der Seite und von hinten, rechts daneben als Brustbild](edric-set-card.webp "Edrics Setkarte — vier Ansichten, die bei jedem Cover als Vorlage mitgehen")
+![Setkarte einer Figur: derselbe stämmige Mann mit weißgrauem Haar und grauem Bart in einem langen Ledermantel, dreimal stehend von vorn, von der Seite und von hinten, rechts daneben als Brustbild](edric-set-card.webp "Edrics Setkarte – vier Ansichten, die bei jedem Cover als Vorlage mitgehen")
 
 Bis zu den ersten Setkarten haben die D&D-Figuren rund 0,75 US-Dollar gekostet, die Neufassung mit einheitlichen Rahmen weitere 0,12.
 
@@ -250,4 +244,4 @@ Alle fünfzehn Cover sind in 2K online, elf zu D&D, vier zu GURPS. Für meine DS
 
 Ein Hinweis zum Preis: Er gilt nur befristet. Abgerechnet wurden in der Stufe 1K 0,024 US-Dollar je Bild und in 2K 0,05. Das ist ein Einführungsrabatt von 50 Prozent, der bis zum 8. Oktober gilt; die Listenpreise sind 0,048 und 0,100 US-Dollar. Die sind mir auch recht (Stand Oktober 2026).
 
-Offen ist, ob der Stil hält, wenn das nächste Motiv nicht umgezeichnet wird, sondern neu entsteht. Die GURPS-Bilder sprechen dafür. Das nächste Cover für Edrics Notizen wird es zeigen — und ich bin gespannt, wie viele Läufe die nächste Tür braucht …
+Offen ist, ob der Stil hält, wenn das nächste Motiv nicht umgezeichnet wird, sondern neu entsteht. Die GURPS-Bilder sprechen dafür. Das nächste Cover für Edrics Notizen wird es zeigen – und ich bin gespannt, wie viele Läufe die nächste Tür braucht …

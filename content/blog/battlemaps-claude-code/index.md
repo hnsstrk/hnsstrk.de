@@ -1,6 +1,5 @@
 ---
-title: "Karten aus Einzelteilen"
-kurz: "Battlemaps mit Claude Code"
+title: "Battlemaps bauen mit Claude Code"
 date: 2026-12-23T16:11:25+01:00
 draft: false
 description: "Claude Code baut mir Battlemaps aus den Grafiken von Forgotten Adventures. Der Weg bis zum ganzen Stadthaus und wie aus Kritik Regeln mit Tests werden."
@@ -9,6 +8,7 @@ toc: true
 featured_image: "12-stadthaus-aufgelockert.webp"
 featured_alt: "Battlemap eines Stadthauses von oben: vorn die gepflasterte Straße, in der Mitte das Haus mit acht Räumen, dahinter ein ummauerter Garten mit Beeten, Brunnen und Hühnern"
 categories: ["Rollenspiel und Bilder"]
+series: ["Battlemaps"]
 ---
 
 Im ersten brauchbaren Entwurf meiner Gaststube hing eine Folterkette quer durch den Raum. Eigentlich sollte dort ein Vorhang sein. Gebaut hat die Karte Claude Code, und an dieser Kette lässt sich ganz gut erklären, wie das Projekt seitdem funktioniert.
@@ -33,7 +33,7 @@ Beide benutzen nur die Grafiken, die Dungeondraft mitbringt. Mit denen von FA so
 
 Dann ist da noch die Frage, was überhaupt zusammenpasst. Claude Code legte mir dieselbe Einrichtung zweimal hin, einmal in einem einzigen Holz- und Steinton, einmal gemischt. Ich sollte zwischen A und B wählen. Meine Antwort: „Sowohl A als auch B sind wirklich nicht gut. Wir müssen uns da einfach langsam nähern.“
 
-Beide Fassungen waren lose Teile auf grauem Karo, ohne Wände, Boden und Schatten. Dafür fehlt hier das Bild, denn es zeigt fast nur einzelne Grafiken von FA, und die darf ich nicht weitergeben.
+Beide Fassungen waren lose Teile auf grauem Karo, ohne Wände, Boden und Schatten. Zeigen kann ich sie nicht, weil ich einzelne Grafiken von FA nicht weitergeben darf.
 
 ## Ohne Dungeondraft
 

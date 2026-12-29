@@ -1,0 +1,7 @@
+{{- /* Reihe eines Beitrags oder einer Reihenseite: dict mit page, all (nach Datum), parts (ohne Steckbrief), profile, n (Nummer des Beitrags, 0 beim Steckbrief). Sonst false. */ -}}
+{{- $out := false }}{{ $term := false -}}
+{{- if eq .Kind "term" }}{{ $term = . }}{{ else }}{{ with .GetTerms "series" }}{{ $term = index . 0 }}{{ end }}{{ end -}}
+{{- with $term }}{{ $all := .Pages.ByDate }}{{ $parts := slice }}{{ $profile := false }}{{ $n := 0 -}}
+{{- range $all }}{{ if .Params.profile }}{{ $profile = . }}{{ else }}{{ $parts = $parts | append . }}{{ if eq . $ }}{{ $n = len $parts }}{{ end }}{{ end }}{{ end -}}
+{{- $out = dict "page" . "all" $all "parts" $parts "profile" $profile "n" $n }}{{ end -}}
+{{- return $out -}}

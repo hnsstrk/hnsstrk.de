@@ -1,6 +1,5 @@
 ---
-title: "Wiederbelebt"
-kurz: "Razer Tartarus für KI-Programme"
+title: "Ein altes Razer Tartarus steuert meine KI-Programme"
 date: 2026-12-22T22:31:00+01:00
 draft: false
 description: "Das Codex Micro von Work Louder ist ausverkauft und teuer. Deshalb steuert jetzt ein altes Razer Tartarus V2 meine KI-Programme und hilft beim Schreiben."
@@ -27,21 +26,21 @@ Inzwischen versteht er auch den Orbweaver Chroma, ein älteres Tastenfeld von Ra
 
 ## Wer ist gerade vorn?
 
-Der Dienst schaut nach, welches Programm gerade im Vordergrund ist, und wechselt danach das Profil. Bei KI-Programmen leuchtet am Tartarus ein kleines Lämpchen orange, bei Schreibprogrammen wie Obsidian grün und bei allem anderen blau. Starte ich ein Spiel, hält er sich heraus, und der Tartarus ist wieder ein ganz normaler Tartarus.
+Der Dienst schaut nach, welches Programm gerade im Vordergrund ist, und wechselt danach das Profil. Bei KI-Programmen leuchtet am Tartarus ein kleines Lämpchen orange, bei Schreibprogrammen wie Obsidian grün und bei allem anderen blau. Sobald ich ein Spiel starte, hält er sich heraus, und der Tartarus ist wieder ein ganz normaler Tartarus.
 
-Ein Skript in KWin, der Fensterverwaltung von KDE, meldet dem Dienst jeden Wechsel. Umschalten muss ich also nichts von Hand. In den KI- und Schreibprogrammen zeigt die Taste 1 außerdem die Farbe des Programms, bei Claude zum Beispiel Orange.
+Ein Skript in KWin, der Fensterverwaltung von KDE, meldet dem Dienst jeden Wechsel, sodass ich nichts von Hand umschalten muss. In den KI- und Schreibprogrammen zeigt die Taste 1 außerdem die Farbe des Programms, bei Claude zum Beispiel Orange.
 
 ## Gleiche Taste, gleiche Wirkung
 
-Angefangen hat es mit den KI-Programmen, also mit Hermes, ChatGPT, Antigravity und Claude. Natürlich hat jedes der vier seine eigenen Tastenkürzel. Auf dem Tartarus ist das egal: Taste 15 öffnet überall einen neuen Chat, mit dem Mausrad blättere ich durch die Chats.
+Angefangen hat es mit den KI-Programmen, also mit Hermes, ChatGPT, Antigravity und Claude. Natürlich hat jedes der vier seine eigenen Tastenkürzel, aber auf dem Tartarus ist das egal: Taste 15 öffnet überall einen neuen Chat, mit dem Mausrad blättere ich durch die Chats.
 
-Die meiste Zeit arbeite ich allerdings in der Kommandozeile, und zwar in [herdr](https://herdr.dev). Dort laufen mehrere Agenten nebeneinander in einem einzigen Fenster. Der Dienst fragt deshalb nach, welcher davon gerade zu sehen ist, und stellt die Tasten auf Claude Code, Codex, Antigravity oder Hermes ein.
+Die meiste Zeit arbeite ich allerdings in der Kommandozeile, und zwar in [herdr](https://herdr.dev). Weil dort mehrere Agenten nebeneinander in einem einzigen Fenster laufen, fragt der Dienst nach, welcher davon gerade zu sehen ist, und stellt die Tasten auf Claude Code, Codex, Antigravity oder Hermes ein.
 
-Die wichtigste Taste ist die 13. Sie liegt unter dem Mittelfinger und hat eine kleine Erhebung, man findet sie also blind. Ich halte sie gedrückt, spreche meinen Auftrag ein und lasse wieder los. Mit dem Daumen schicke ich ihn dann ab.
+Die wichtigste Taste ist die 13. Sie liegt unter dem Mittelfinger und hat eine kleine Erhebung, man findet sie also blind. Ich halte sie gedrückt, spreche meinen Auftrag ein, lasse wieder los und schicke ihn dann mit dem Daumen ab.
 
 In der unteren Reihe liegen vier fertige Texte. Einer davon schickt einen Agenten los, der nächste gleich ein ganzes Team, ein dritter fragt nach dem aktuellen Stand. Die Taste 14 übernimmt inzwischen den Vorschlag, den die KI schon ins Eingabefeld geschrieben hat. Im Bild unten steht dort noch „Einfügen“.
 
-Und weil sich das niemand auf Anhieb merkt, gibt es einen Spickzettel. Solange ich das Steuerkreuz nach unten drücke, steht die Belegung auf dem Bildschirm. Zuerst war das eine schlichte Tabelle. Jetzt ist es ein 3D-Modell des Tartarus, und jede Taste steht dort, wo sie auch unter den Fingern liegt. Das Modell leuchtet in denselben Farben wie das Gerät daneben.
+Und weil sich das niemand auf Anhieb merkt, gibt es einen Spickzettel. Solange ich das Steuerkreuz nach unten drücke, steht die Belegung auf dem Bildschirm. Zuerst war das eine schlichte Tabelle, jetzt ist es ein 3D-Modell des Tartarus, in dem jede Taste dort steht, wo sie auch unter den Fingern liegt. Das Modell leuchtet in denselben Farben wie das Gerät daneben.
 
 ![3D-Modell des Tartarus V2 von oben, die Tasten sind beschriftet und leuchten farbig: die 1 orange für das Programm, Abbrechen auf der 6 rot, Aufzeichnen auf der 13 grün, Einfügen auf der 14 blau, die Textbausteine 16 bis 19 orange und Absenden auf der schrägen Daumentaste 20 gelb](belegung.webp "Der Spickzettel, hier für Claude. Die orange Schrift gilt nur, wenn die KI eine Frage stellt.")
 
@@ -55,67 +54,67 @@ Welches Kürzel dahintersteckt, steht dann beim jeweiligen Programm.
 
 ## Wer ist fertig?
 
-Beim Codex Micro sieht man den Tasten an, was die Agenten gerade machen. Das kann der Tartarus jetzt auch. Ist ein Agent fertig, blinkt das Mausrad langsam grün. Wartet einer auf eine Antwort, blinkt es schnell rot.
+Beim Codex Micro sieht man den Tasten an, was die Agenten gerade machen. Das kann der Tartarus jetzt auch. Das Mausrad blinkt langsam grün, sobald ein Agent fertig ist, und schnell rot, wenn einer auf eine Antwort wartet.
 
 Ein Klick auf das Mausrad bringt mich dann direkt zu ihm, egal in welchem Programm er steckt. Bei herdr, Claude und ChatGPT lande ich genau im richtigen Terminal oder Chat. Bei Hermes und Antigravity holt der Dienst eben das Programm nach vorn.
 
 ## Antworten mit einem Finger
 
-Manchmal stellt die KI eine Rückfrage und gibt ein paar Antworten zur Auswahl. Dann leuchten auf dem Tartarus genau so viele Tasten, wie es Antworten gibt. Ich drücke eine davon, fertig. Passt keine, führt eine violette Taste zur eigenen Antwort.
+Manchmal stellt die KI eine Rückfrage und gibt ein paar Antworten zur Auswahl. Dann leuchten auf dem Tartarus genau so viele Tasten, wie es Antworten gibt. Ich drücke eine davon, fertig. Eine violette Taste führt zur eigenen Antwort, falls keine passt.
 
-Das klang einfacher, als es war, denn jedes Programm meldet seine Fragen anders. Hermes nimmt die Antwort sogar direkt entgegen, ganz ohne simulierten Tastendruck. Bei den anderen drückt der Dienst für mich die passende Ziffer. In der Kommandozeile liest er die Antworten vom Bildschirm ab. Nur ChatGPT schließt seine Fragen manchmal, bevor ich geantwortet habe, dagegen hilft auch die schönste Taste nichts.
+Das klang einfacher, als es war, denn jedes Programm meldet seine Fragen anders. Hermes nimmt die Antwort sogar direkt entgegen, ganz ohne simulierten Tastendruck. Bei den anderen drückt der Dienst für mich die passende Ziffer, und in der Kommandozeile liest er die Antworten vom Bildschirm ab. Nur ChatGPT schließt seine Fragen manchmal, bevor ich geantwortet habe, dagegen hilft auch die schönste Taste nichts.
 
 ## Beim Schreiben
 
 Das grüne Profil war zuerst fast leer. Ich konnte eine Taste gedrückt halten und diktieren, mehr nicht. Inzwischen haben Obsidian, Typora, Zettlr, LibreOffice Writer, KWrite und Kate eigene Belegungen. Kopieren, Einfügen, Suchen und Rückgängig liegen überall auf denselben Tasten.
 
-Am meisten kann Obsidian. Dort prüft LanguageTool meine Texte, und der Daumen springt von einem Fehler zum nächsten. Der Mittelfinger übernimmt den ersten Vorschlag. Die Maus braucht es dafür nicht.
+Am meisten kann Obsidian. Dort prüft LanguageTool meine Texte, der Daumen springt von einem Fehler zum nächsten, und der Mittelfinger übernimmt den ersten Vorschlag. Die Maus braucht es dafür nicht.
 
 Auch der Weg zurück zum vorigen Fehler hat einen guten Platz bekommen. Nach einem Diktat steht der Cursor nämlich am Ende des Textes, und alle Fehler liegen davor.
 
 In LibreOffice Writer geht das nicht, weil es für den Sprung von Fehler zu Fehler kein Tastenkürzel hat. Dort öffnet ein kurzer Druck am Steuerkreuz nur den Dialog für die Rechtschreibung.
 
-Rückgängig liegt absichtlich nicht auf der 13. Die halte ich bei der KI zum Sprechen gedrückt, und aus Gewohnheit würde ich beim Schreiben sonst meine letzte Änderung löschen.
+Rückgängig liegt absichtlich nicht auf der 13, denn die halte ich bei der KI zum Sprechen gedrückt, und aus Gewohnheit würde ich beim Schreiben sonst meine letzte Änderung löschen.
 
 ## Zwischendurch
 
-Ist weder eine KI noch ein Schreibprogramm vorn, gelten die Alltagstasten. Drei davon schalten meine eigenen Programme ein und aus: [Vergissmeinnicht](/blog/vergissmeinnicht-kde/) für Aufgaben, [Denkzettel](/blog/denkzettel-kde-scratchpad/) für Notizen und Mundwerk zum Diktieren. Darunter liegen die Tasten, mit denen ich eine Aufgabe oder Notiz tippe oder einspreche. Zwei weitere machen Bildschirmfotos.
+Die Alltagstasten gelten, wenn weder eine KI noch ein Schreibprogramm vorn ist. Drei davon schalten meine eigenen Programme ein und aus: [Vergissmeinnicht](/blog/vergissmeinnicht-kde/) für Aufgaben, [Denkzettel](/blog/denkzettel-kde-scratchpad/) für Notizen und Mundwerk zum Diktieren. Darunter liegen die Tasten, mit denen ich eine Aufgabe oder Notiz tippe oder einspreche. Zwei weitere machen Bildschirmfotos.
 
-Ein Druck startet ein Programm, beendet wird es nur durch Halten. Ist es aus, leuchten seine Tasten in derselben Farbe, nur viel dunkler.
+Ein Druck startet ein Programm, beendet wird es nur durch Halten. Solange es aus ist, leuchten seine Tasten in derselben Farbe, nur viel dunkler.
 
-Für eine schnelle Notiz soll ich aber nicht erst das Fenster wechseln müssen. Deshalb gibt es die Alltagstasten auch in jedem KI- und Schreibprogramm, solange ich das Steuerkreuz nach oben halte. Zuerst erschien dabei jedes Mal der Spickzettel und verdeckte den Bildschirm. Das habe ich wieder abgeschafft.
+Für eine schnelle Notiz soll ich aber nicht erst das Fenster wechseln müssen, deshalb gibt es die Alltagstasten auch in jedem KI- und Schreibprogramm, solange ich das Steuerkreuz nach oben halte. Zuerst erschien dabei jedes Mal der Spickzettel und verdeckte den Bildschirm, was ich wieder abgeschafft habe.
 
 ## Zu nah am Daumen
 
-Die Technik war aber nur die eine Hälfte. Der Chatwechsel sollte zuerst auf das Steuerkreuz. Von dort rutscht der Daumen allerdings schnell auf die Taste zum Absenden, und das möchte man bei einem halben Satz eher nicht. Deshalb liegt er jetzt auf dem Mausrad, und selbst dort haben wir die Richtung zweimal umgedreht. Halte ich das Steuerkreuz nach oben, ist die Taste zum Absenden so lange gesperrt.
+Die Technik war aber nur die eine Hälfte. Der Chatwechsel sollte zuerst auf das Steuerkreuz. Von dort rutscht der Daumen allerdings schnell auf die Taste zum Absenden, und das möchte man bei einem halben Satz eher nicht. Deshalb liegt er jetzt auf dem Mausrad, und selbst dort haben wir die Richtung zweimal umgedreht. Die Taste zum Absenden ist außerdem gesperrt, solange ich das Steuerkreuz nach oben halte.
 
-Dann habe ich die Hand aufgelegt und geschaut, was ich überhaupt noch sehe. Das sind die oberen beiden Reihen und das Mausrad, der Rest verschwindet unter den Fingern. Was etwas anzeigt, gehört also nach oben. Was ich oft drücke, liegt weiter unten.
+Dann habe ich die Hand aufgelegt und geschaut, was ich überhaupt noch sehe. Das sind die oberen beiden Reihen und das Mausrad, der Rest verschwindet unter den Fingern. Was etwas anzeigt, gehört also nach oben, und was ich oft drücke, liegt weiter unten.
 
 ## Kräftig statt blass
 
 Mit den Farben ging es ähnlich. Die ersten waren zu blass, die nächsten zu bunt. Reines Weiß leuchtet auf dem Tartarus außerdem rosa. Auf dem Foto oben ist die 13 noch weiß, inzwischen leuchtet sie grün.
 
-Das Licht sitzt nämlich unter milchigem Kunststoff und läuft ineinander. Blasse Farben gehen neben kräftigen einfach unter. Jetzt gibt es nur noch satte Farben, und die Tasten rund um die 13 sind dunkler, damit sie heraussticht.
+Das Licht sitzt nämlich unter milchigem Kunststoff und läuft ineinander, weshalb blasse Farben neben kräftigen einfach untergehen. Jetzt gibt es nur noch satte Farben, und die Tasten rund um die 13 sind dunkler, damit sie heraussticht.
 
-Bei so vielen Programmen und Tasten übersieht man allerdings schnell etwas. Deshalb gibt es ein Regelwerk, und was sich messen lässt, prüft ein Test für jedes Programm. Tasten mit verschiedenen Aufgaben dürfen nebeneinander nicht gleich leuchten. Jede Taste, die etwas tut, muss leuchten, und keine Farbe darf zu blass sein. Schlägt der Test fehl, wird die Belegung geändert und nicht der Test.
+Bei so vielen Programmen und Tasten übersieht man allerdings schnell etwas. Deshalb gibt es ein Regelwerk, und was sich messen lässt, prüft ein Test für jedes Programm. Tasten mit verschiedenen Aufgaben dürfen nebeneinander nicht gleich leuchten. Jede Taste, die etwas tut, muss leuchten, und keine Farbe darf zu blass sein. Wenn der Test fehlschlägt, wird die Belegung geändert und nicht der Test.
 
-Ob eine Farbe gut aussieht, weiß der Test natürlich nicht. Das sehe ich nur am Gerät.
+Ob eine Farbe gut aussieht, weiß der Test natürlich nicht, das sehe ich nur am Gerät.
 
 ## Alles auf einen Blick
 
 Eigentlich fing alles mit einer ganz anderen Idee an. Die Tasten sollten leuchten, wenn im System etwas passiert: wenn ein Backup scheitert, ein Dienst ausfällt oder in zehn Minuten ein Termin beginnt.
 
-Dafür ist der Tartarus aber zu klein, und neben ihm gibt es ja noch das [Stream Deck](/blog/streamdeck-fork/) mit 32 Tasten und Text darauf. Im Alltag öffnet ein Druck auf die 12 dort jetzt eine Ansicht namens „Lage“. Oben stehen alle Agenten: Rot wartet, Grün ist fertig, Dunkelblau arbeitet noch. Drücke ich auf einen, kommt er nach vorn.
+Dafür ist der Tartarus aber zu klein, und neben ihm gibt es ja noch das [Stream Deck](/blog/streamdeck-fork/) mit 32 Tasten und Text darauf. Im Alltag öffnet ein Druck auf die 12 dort jetzt eine Ansicht namens „Lage“. Oben stehen alle Agenten: Rot wartet, Grün ist fertig, Dunkelblau arbeitet noch. Ein Druck auf einen davon holt ihn nach vorn.
 
 Darunter sehe ich, wie viel Kontingent mir Claude, ChatGPT und Antigravity noch lassen und wie viele Aufgaben heute fällig sind. Abends kommt die Zeit bis zum Feierabend dazu. In der dritten Reihe steht, was den Rechner gerade bremst, zum Beispiel wie voll der Grafikspeicher ist.
 
-Die letzte Reihe bleibt fast leer, solange alles läuft. Dann steht dort nur „alles gut“. Ist ein Backup gescheitert oder ein Dienst ausgefallen, erscheint eine gelbe Taste, und ein Druck darauf nennt den Grund. Rot und Grün gehören auch hier nur den Agenten.
+Die letzte Reihe bleibt fast leer, solange alles läuft. Dann steht dort nur „alles gut“. Eine gelbe Taste erscheint, wenn ein Backup gescheitert oder ein Dienst ausgefallen ist, und ein Druck darauf nennt den Grund. Rot und Grün gehören auch hier nur den Agenten.
 
 ![Stream Deck mit der Ansicht „Lage“: oben fünf Agenten in Rot, Grün und Dunkelblau, darunter in Grau das freie Kontingent, vier fällige Aufgaben und 1:10 Stunden bis zum Feierabend, dann Grafik, Speicher, Prozessor und Netz, unten in Gelb ein gescheitertes Backup und ein Server, der nicht antwortet](lage.webp "Die Ansicht „Lage“, hier nachgezeichnet. Alle Namen und Werte sind erfunden.")
 
-Einiges haben wir wieder gestrichen, die Temperatur der Grafikkarte zum Beispiel. Aus der Zahl folgt nämlich nichts, was ich tun müsste.
+Einiges haben wir wieder gestrichen, die Temperatur der Grafikkarte zum Beispiel, weil aus der Zahl nichts folgt, was ich tun müsste.
 
-Das Stream Deck brauchte dafür zwei neue Befehle. Sie stecken in [meinem Fork](https://github.com/hnsstrk/streamdeck-linux-gui-fork) des Deck-Programms.
+Das Stream Deck brauchte dafür zwei neue Befehle, die in [meinem Fork](https://github.com/hnsstrk/streamdeck-linux-gui-fork) des Deck-Programms stecken.
 
 ## Womit das gebaut ist
 
@@ -213,10 +212,10 @@ Antworten über die Kommandozeile liest der Dienst vom Bildschirm ab. Ändert ei
 
 ## Gezählt wird auch hier
 
-Für so viele Tasten reicht ein Spickzettel nicht mehr. Deshalb gibt es ein Handbuch in einem eigenen Fenster. Es liest die Belegung direkt aus der Textdatei und erklärt jede Taste, wenn ich sie anklicke. Fällt mir dabei etwas ein, schreibe ich es als Wunsch daneben. Claude Code liest die Liste, bevor es das nächste Mal etwas ändert.
+Für so viele Tasten reicht ein Spickzettel nicht mehr. Deshalb gibt es ein Handbuch in einem eigenen Fenster. Es liest die Belegung direkt aus der Textdatei und erklärt jede Taste, wenn ich sie anklicke. Wenn mir dabei etwas einfällt, schreibe ich es als Wunsch daneben, und Claude Code liest die Liste, bevor es das nächste Mal etwas ändert.
 
 Das Handbuch zeigt auch, wie oft ich welche Taste drücke. Gezählt wird nur die Anzahl je Tag und Programm, ohne Uhrzeit und ohne Inhalt. Beim Stream Deck hat mir so eine Statistik schon einmal gezeigt, dass jeder dritte Druck fürs Blättern draufging.
 
-Hier ist es dafür noch zu früh. Vieles davon ist erst einen Tag alt, und einige Tasten habe ich noch gar nicht ausprobiert. In zwei Wochen schaue ich nach, welche ich wirklich benutze.
+Hier ist es dafür noch zu früh, denn vieles davon ist erst einen Tag alt, und einige Tasten habe ich noch gar nicht ausprobiert. In zwei Wochen schaue ich nach, welche ich wirklich benutze.
 
 Und der Termin in zehn Minuten? Den zeigt bisher keines der Geräte, dafür fehlt noch der Zugang zum Kalender …

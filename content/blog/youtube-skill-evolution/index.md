@@ -1,134 +1,71 @@
 ---
-title: "Vom Prototyp zur Pipeline — Evolution eines YouTube-Analyse-Skills"
+title: "YouTube-Videos mit KI in Notizen verwandeln"
 date: 2026-04-30
 draft: false
-description: "Ein YouTube-Analyse-Skill, der aus 19.701 Wörtern 7.092 macht: Architektur, Best Practices aus claude-video, transcript-auditor-Agent und ein Fokus-Modus für lange Videos."
+description: "Aus einem langen Video wird eine kurze Notiz mit Zitaten zum Nachschlagen. Erst mit zwölf Stufen und mehreren Agenten, heute mit drei Skripten und einem Modell."
 tags: ["claude-code", "youtube", "obsidian", "skill", "agent", "vtt", "yt-dlp"]
 toc: true
 categories: ["Nachrichten"]
 series: ["YouTube-Analyse"]
 ---
 
-Ein 37-Minuten-Video, ein VTT-Transkript mit 19.701 Wörtern, am Ende eine Recherche-Notiz mit 7.092 Wörtern — bei identischer Inhaltsabdeckung. Der Hebel war kein neues LLM, sondern ein gehärtetes Skill-Setup, das aus dem Auto-Sub-Müll ein analysefähiges Transkript macht und parallel Quellbewertung sowie Vault-Pflege orchestriert. Dieser Artikel beschreibt, wie aus einem rudimentären YouTube-Skill eine zwölfstufige Pipeline wurde — und welche Architektur-Entscheidungen dabei aus dem Open-Source-Projekt [claude-video](https://github.com/bradautomates/claude-video) übernommen wurden.
+Aus einem langen YouTube-Video soll eine kurze Notiz werden, mit den wichtigsten Aussagen und Zitaten, die man nachschlagen kann. Im April habe ich dafür einen Ablauf mit zwölf Stufen und mehreren KI-Agenten gebaut.
+
+Am 25. Dezember habe ich ihn durch drei Skripte und ein einziges Modell ersetzt. An sieben Testvideos bestand die alte Fassung vier und die neue sechs. Gekostet hat der Durchlauf rund 7 statt 17 US-Dollar.
 
 <!--more-->
 
 {{< callout type="info" title="Stand Dezember 2026" >}}
-Die Pipeline aus diesem Beitrag gibt es so nicht mehr. Am 25. Dezember habe ich sie durch eine kleinere ersetzt: drei Skripte und ein Modell statt zwölf Stufen und mehrerer Agenten. An sieben Testvideos bestand die neue Fassung sechs, die alte vier. Der Durchlauf kostete rund 7 statt 17 US-Dollar.
-
-Der Fokus-Modus hat in der beschriebenen Form nie funktioniert. Wer nachbauen will, springt am besten gleich [ans Ende](#mit-einer-ki-nachbauen).
+Dieser Beitrag beschrieb ursprünglich die zwölf Stufen vom April. Die gibt es so nicht mehr, deshalb steht hier jetzt, was davon geblieben ist und was nicht. Wer nachbauen will, springt am besten gleich [ans Ende](#mit-einer-ki-nachbauen).
 {{< /callout >}}
 
-## Vorgeschichte
+## Zwölf Stufen für ein Video
 
-Die Grundidee einer LLM-gepflegten Wissensdatenbank wurde im Beitrag [Obsidian als KI-gestützte Wissensdatenbank](/blog/obsidian-llm-wiki/) ausführlich beschrieben — angelehnt an Andrej Karpathys Vorschlag, statt RAG-Pipelines lieber strukturierte Markdown-Wikis zu nutzen, die ein Sprachmodell selbst pflegt. Der dort vorgestellte YouTube-Analyse-Skill war ein erster funktionierender Prototyp: yt-dlp lädt Auto-Subs, ein simpler Parser entfernt Duplikate, ein Recherche-Agent erstellt Key Takeaways.
+Der erste Versuch stammt aus meiner [Notizsammlung](/blog/obsidian-llm-wiki/) und war schlicht: Untertitel laden, Wiederholungen löschen, zusammenfassen lassen. Er suchte aber nur nach englischen Untertiteln, erkannte Wiederholungen nur bei ganz gleichen Zeilen und merkte nicht, wenn der Text unbrauchbar war.
 
-Das funktionierte — aber nicht gut. Drei Probleme tauchten in der Praxis auf:
-
-1. **Token-Verschwendung durch redundante Cues.** YouTube-Auto-Subs zeigen jeden Satz mehrfach, weil das Format Rolling-Updates verwendet. Der naive Dedup-Filter erkannte nur exakte Duplikate.
-2. **Englisch-zentriertes Setup.** Der Skill fragte nur englische Subs ab. Bei deutschen Videos griff er auf Auto-Subs zurück oder fand gar nichts.
-3. **Keine Qualitätsbewertung.** Auch ein technisch valides VTT mit kaputten Fachbegriffen wurde verarbeitet — die Recherche-Notiz war dann inhaltlich Müll.
-
-Im April 2026 erschien das Projekt [bradautomates/claude-video](https://github.com/bradautomates/claude-video) auf GitHub: ein Claude-Code-Skill mit dem `/watch`-Command, der Videos herunterlädt, Frames extrahiert, ein Transkript per yt-dlp oder Whisper-API erzeugt und alles an Claude übergibt. Eine Architektur, die viele der genannten Probleme bereits adressiert hatte. Der Quellcode wurde geclont und systematisch ausgewertet.
-
-## Was bei claude-video übernommen wurde
-
-Der Code-Audit von claude-video offenbarte 13 Best-Practice-Patterns. Die fünf wichtigsten:
-
-| Pattern | Effekt |
-|---------|--------|
-| yt-dlp-Flag-Härtung (`-N 8`, mehrere Sub-Sprachen, `--ignore-errors`) | Schnellerer Download, deutsche Subs zuerst, robust gegen 429-Errors auf Sub-Varianten |
-| VTT-Parser mit Prefix-Merge-Dedup | Erkennt Rolling-Duplikate, ~50 % Token-Ersparnis |
-| Audio-Extraktion mp3 16 kHz mono 64 kbps | Passt in alle Whisper-API-Limits, ~480 kB/Min |
-| ffprobe `has_audio`-Check | Verhindert sinnlose Whisper-Aufrufe bei stummen Screencasts |
-| `parse_time()` Helper für SS, MM:SS, HH:MM:SS | Robuste Zeit-Parsing für Fokus-Modus |
-
-Was bewusst **nicht** übernommen wurde: das komplette Python-Refactoring (das eigene Bash-Skill bleibt lesbar), die Plugin-Architektur (das Vault-Skill ist tief in den Recherche-Workflow integriert) und die Whisper-API-Standardabhängigkeit (siehe Abschnitt zur Cloud-Strategie).
-
-Die wichtigste eigene Erweiterung: ein **Sliding-Window-Merge** im VTT-Parser. claude-video erkennt nur den Spezialfall, dass Cue B mit „A + Space" beginnt. YouTube-Auto-Subs zeigen aber häufig ein Sliding-Pattern, das anders strukturiert ist (siehe Code-Abschnitt weiter unten).
-
-## Pipeline-Überblick
-
-Aus den ursprünglich sieben Schritten wurden zwölf, plus ein Fokus-Modus mit Range-Filterung. Der Workflow:
+Im April erschien [claude-video](https://github.com/bradautomates/claude-video), mit dem Claude Code Videos auswerten kann. Daraus habe ich einiges übernommen und den eigenen Ablauf ausgebaut. Vereinfacht sah er danach so aus:
 
 ```mermaid
 graph TD
-    A[YouTube-URL + optional --start/--end] --> B[Voraussetzungen prüfen<br/>yt-dlp, ffmpeg, ffprobe]
-    B --> C[Metadaten holen]
-    C --> D[VTT mit Best-Practice-Flags laden]
-    D --> E[Prefix-Merge + Sliding-Window-Merge]
-    E --> F{Fokus-Modus?}
-    F -->|ja| G[Range-Filter auf Transkript]
-    F -->|nein| H[has_audio Check]
-    G --> H
-    H --> I{Transkript vorhanden?}
-    I -->|nein| K[AskUserQuestion: ElevenLabs?]
-    I -->|ja| J[transcript-auditor Agent]
-    J --> L{Verdict}
-    L -->|ok / grenzfall| M[Transkript archivieren]
-    L -->|unbrauchbar| K
-    K -->|ja + User-OK| N[Audio + ElevenLabs MCP]
-    K -->|nein| O[Metadata-Notiz oder Skill-Stop]
-    N --> M
-    M --> P[recherche-analyst Agent]
-    P --> Q[Notiz erstellen<br/>mit transcript_source und whisper_minutes]
-    Q --> R[Quellenprofil + Schlagworte + INDEX + Log + Journal]
+    A[Adresse des Videos] --> B[Untertitel laden und bereinigen]
+    B --> C[Agent 1 beurteilt das Transkript]
+    C -->|brauchbar| E[Agent 2 schreibt die Notiz]
+    C -->|unbrauchbar| D[Ton in der Cloud umschreiben lassen]
+    D --> E
+    E --> F[Quellenprofil, Schlagworte, Verzeichnis, Protokoll]
 ```
 
-Zwei Stellen sind besonders interessant: die Transcript-Auditor-Entscheidung im Schritt J und die User-OK-Schleife für ElevenLabs in K. Beide werden im Folgenden detailliert beschrieben.
+Jeder Kasten hatte einen vernünftigen Grund. Automatische Untertitel verstehen Fachbegriffe gern falsch, also bekam das Transkript einen eigenen Prüfer. Der durfte es ablehnen, also brauchte es einen Ersatz, und das war ein Dienst mit begrenztem Monatskontingent. Also musste der Ablauf vorher fragen und den Verbrauch schätzen.
 
-## Phase 1a: yt-dlp robust machen
+## Was daran zu viel war
 
-Die alte Version rief yt-dlp mit minimalen Flags auf:
+| | April | Dezember |
+|---|---|---|
+| Aufbau | zwölf Stufen, mehrere Agenten | drei Skripte, ein Modell |
+| Bestandene Testvideos | 4 von 7 | 6 von 7 |
+| Kosten für den Durchlauf | rund 17 US-Dollar | rund 7 US-Dollar |
 
-```bash
-yt-dlp --write-auto-sub --sub-lang en --skip-download \
-  --sub-format vtt -o "/tmp/yt_%(id)s" "$VIDEO_URL"
+Die Agenten reichten sich Zwischenstände weiter, und für ein einziges Video kamen so 52 bis 81 Aufrufe des Modells zusammen. Heute liest ein Modell das ganze Transkript und schreibt die Notiz.
+
+Eine Funktion lief überhaupt nie. Mit Start- und Endzeit sollte sich nur ein Ausschnitt auswerten lassen, und in der ersten Fassung dieses Beitrags stand dazu ein ganzer Abschnitt. Der beschrieb den Plan. Ausprobiert hatte es niemand.
+
+Auch den Dienst für den Ton gibt es im neuen Ablauf nicht mehr. Hat ein Video keine Untertitel, fragt das Skript, ob `whisper-cli` auf dem eigenen Rechner den Ton umschreiben soll.
+
+Dafür kam eine Prüfung dazu, die im April fehlte: Ein Skript sucht jedes Zitat im Transkript. Warum eine [Anweisung an das Modell](/blog/research-pipeline-hardening/) dafür nicht reicht, steht in einem eigenen Beitrag.
+
+## Untertitel ohne Wiederholungen
+
+Geblieben ist der Teil, der ganz ohne KI auskommt. YouTube schiebt automatische Untertitel zeilenweise weiter, und jede neue Zeile wiederholt das Ende der vorigen. In der Datei sieht das so aus, hier an einem erfundenen Beispiel:
+
+```text
+[00:02] Willkommen zu einer neuen Folge. Heute geht es um die
+[00:04] neuen Folge. Heute geht es um die Frage, warum Untertitel
+[00:06] es um die Frage, warum Untertitel alles dreimal sagen
 ```
 
-Drei Probleme: kein paralleler Download, nur englische Subs, fixer Pfad in `/tmp` (Kollisionsrisiko bei parallelen Aufrufen).
+Gleiche Zeilen zu löschen bringt hier nichts, denn keine gleicht der anderen. Auch claude-video half nicht weiter, weil es nur den Fall kennt, dass eine Zeile die vorige vollständig enthält.
 
-Die gehärtete Variante:
-
-```bash
-WORK_DIR=$(mktemp -d -t yt-analyze-XXXXXX)
-
-yt-dlp \
-  -N 8 \
-  --write-subs \
-  --write-auto-subs \
-  --sub-langs "de,de-DE,en,en-US,en-orig" \
-  --sub-format vtt \
-  --convert-subs vtt \
-  --skip-download \
-  --no-playlist \
-  --ignore-errors \
-  -o "$WORK_DIR/yt_%(id)s.%(ext)s" \
-  "$VIDEO_URL"
-```
-
-Was sich ändert:
-- `-N 8` lädt Teile eines Videos parallel. Für Untertitel allein bringt das nichts, es stört aber auch nicht
-- `--sub-langs` nennt alle gewünschten Sprachen. `yt-dlp` lädt jede davon, die Auswahl trifft danach das eigene Skript
-- `--write-subs` lädt zusätzlich die von Hand erstellten Untertitel, wenn es welche gibt
-- `--ignore-errors` verhindert, dass eine 429 auf einer Sub-Variante den ganzen Lauf killt
-- `mktemp -d` erzeugt ein kollisionssicheres Working-Directory
-
-Beim Test mit einem deutschen Sicherheitspolitik-Podcast lieferte yt-dlp mit der gehärteten Konfiguration eine 353-KB-VTT-Datei manueller deutscher Subs. Die alte Version hätte die deutsche Variante komplett verpasst.
-
-## Phase 1c: Der Sliding-Window-Merge
-
-Bei der ersten produktiven Analyse zeigte sich, dass selbst der Prefix-Merge von claude-video nicht ausreicht. Ein typischer Auszug aus dem Roh-Transkript:
-
-```
-[00:02] Herzlich willkommen zu einer weiteren Sitzung des Sicherheitsrats. Ich freue
-[00:04] Sitzung des Sicherheitsrats. Ich freue mich, dass Timon Radike wieder dabei
-[00:06] mich, dass Timon Radike wieder dabei ist. Hallo Timon, ein wunderschön un
-```
-
-Der Prefix-Merge erkennt nur den Fall, dass B mit `A + " "` beginnt. Hier liegt aber ein Suffix-Overlap vor: das Ende von A (`Sitzung des Sicherheitsrats. Ich freue`) ist ein Präfix von B. Die naive Prefix-Logik mergt diese Cues nicht.
-
-Die Lösung ist ein zusätzlicher Algorithmus, der den längsten Suffix von A findet, der gleichzeitig Präfix von B ist:
+Man muss das Ende der einen Zeile mit dem Anfang der nächsten vergleichen. Die Funktion sucht die längste Überschneidung und gibt zurück, wie viele Wörter doppelt sind:
 
 ```python
 def find_overlap(a_text, b_text, min_words=5):
@@ -140,267 +77,42 @@ def find_overlap(a_text, b_text, min_words=5):
         if a_words[-k:] == b_words[:k]:
             return k
     return 0
-
-
-# Kombinierter Merge: Identisch + Prefix + Sliding-Window
-merged = []
-for seg in segments:
-    if not merged:
-        merged.append(seg); continue
-    last = merged[-1]
-
-    # 1. Identisch
-    if seg['text'] == last['text']:
-        last['end'] = seg['end']
-        continue
-
-    # 2. Prefix-Merge (B startswith A + ' ')
-    if seg['text'].startswith(last['text'] + ' '):
-        last['text'] = seg['text']
-        last['end'] = seg['end']
-        continue
-
-    # 3. Sliding-Window-Merge (Suffix von A == Präfix von B)
-    overlap_words = find_overlap(last['text'], seg['text'], min_words=5)
-    if overlap_words > 0:
-        new_part = ' '.join(seg['text'].split()[overlap_words:])
-        if new_part:
-            last['text'] = last['text'] + ' ' + new_part
-        last['end'] = seg['end']
-        continue
-
-    # 4. Keine Überlappung — neuer Cue
-    merged.append(seg)
 ```
 
-Die Schwelle `min_words=5` schützt vor False-Positives bei wiederkehrenden kurzen Phrasen wie „und dann" oder „ja genau". Bei längeren Refrains kann der Algorithmus fälschlich mergen — diesen Edge-Case erkennt der spätere transcript-auditor-Agent über seinen Wiederholungs-Anteil-Check.
+Unter fünf gleichen Wörtern gilt es als Zufall, sonst klebt das Skript auch Sätze zusammen, die nur beide ein „und dann“ enthalten. Bei einem Video von 37 Minuten macht das viel aus:
 
-### Validierungs-Zahlen
+| Stufe | Abschnitte | Wörter |
+|---|---|---|
+| Untertitel, wie YouTube sie liefert | 2.236 | 19.701 |
+| nur vollständig enthaltene Zeilen entfernt | 1.118 | 13.129 |
+| Überschneidungen entfernt | 177 | 7.092 |
 
-Auf das genannte Sicherheitsrat-Video angewendet:
+Knapp zwei Drittel des Textes waren also Wiederholung. Stichproben am Anfang, in der Mitte und am Ende zeigten keine Lücken.
 
-| Stufe | Segmente | Wörter | Reduktion |
-|-------|----------|--------|-----------|
-| Roh | 2.236 | 19.701 | — |
-| Nur Prefix-Merge | 1.118 | 13.129 | 50 % |
-| **Prefix + Sliding-Window** | **177** | **7.092** | **73 %** |
+## Untertitel laden
 
-Stichproben an drei Stellen (Anfang, Mitte, Ende) zeigen saubere Sprecher-Wechsel-Erkennung und keine inhaltlichen Lücken. Die zusätzliche Reduktion durch den Sliding-Window-Merge allein liegt bei 46 % — auf das bereits prefix-gemergte Transkript.
-
-## Phase 1b: Qualitätsbewertung mit dem transcript-auditor
-
-Selbst ein perfekt deduplizierter Transkript kann inhaltlich Müll sein, wenn die Auto-Subs Erkennungsfehler enthalten. Beispiel aus einem fiktiven Tech-Tutorial:
-
-```
-[00:00] So heute mein bist hier ich zeige Cuh-bah-net-tess
-[00:08] nicht ist Doktor Compose das wir gehen durch
-```
-
-Eine Recherche-Notiz auf solcher Basis wäre wertlos. Die Lösung ist ein zusätzlicher Workflow-Agent: der **transcript-auditor**.
-
-### Architektur des Agent-Teams
-
-```mermaid
-graph LR
-    A[VTT geparst] --> B[transcript-auditor]
-    B -->|verdict ok| D[recherche-analyst]
-    B -->|verdict grenzfall| D
-    B -->|verdict unbrauchbar| C[AskUserQuestion]
-    C -->|ja| E[ElevenLabs Scribe]
-    C -->|trotzdem auto-subs| D
-    C -->|metadata| F[Metadata-only-Notiz]
-    E --> D
-    D --> G[Recherche-Notiz]
-```
-
-Der transcript-auditor ist ein spezialisierter Sonnet-Agent mit einer einzigen Aufgabe: das Transkript nach einer Sechs-Punkt-Heuristik bewerten und ein strukturiertes Verdict liefern. Die sechs Checks:
-
-1. **Kohärenz** — sind die Sätze grammatikalisch sinnvoll?
-2. **Thematische Erkennbarkeit** — lässt sich ein Thema ableiten?
-3. **Fachbegriffe** — sind technische Begriffe korrekt geschrieben?
-4. **Phonetischer Müll** — gibt es nicht-existente Wörter?
-5. **Wiederholungs-Anteil** — auch nach Dedup noch viel Redundanz?
-6. **Lücken-Muster** — lange Stellen ohne Cues trotz Audio?
-
-Der Output ist strikt formatiert, damit das aufrufende Skill ihn parsen kann:
-
-```markdown
-## Transcript-Audit
-
-**Verdict:** ok | unbrauchbar | grenzfall
-
-**Begründung:** [1–3 Sätze, konkret]
-
-**Beobachtete Indikatoren:**
-- [Check N: Befund]
-
-**Auszug (erste 200 Zeichen):**
-"[wörtlicher Auszug aus dem Transcript-Anfang]"
-
-**Empfehlung an den User:**
-[1–2 Sätze]
-```
-
-Die Maxime im Zweifelsfall: **zugunsten der Captions entscheiden**. ElevenLabs kostet Quota, Auto-Subs sind kostenlos. Der Auditor-Agent sagt nur dann `unbrauchbar`, wenn das Transkript das Hauptthema aktiv verschleiert.
-
-### Praxisbeispiel — Verdict ok
-
-Beim Sicherheitsrat-Video lieferte der Auditor folgendes Verdict:
-
-> **Verdict:** ok
->
-> **Begründung:** Das Transcript ist trotz des Sliding-Window-Patterns nach dem Prefix-Merge-Dedup durchgehend grammatikalisch kohärent und thematisch glasklar (Bewertung der neuen deutschen Militärstrategie/Zeitenwende, Kritik an Umsetzungstempo, Pistorius-Wahrnehmung). Eigennamen (Carlo Masala, Timon Radike, Pistorius, Joshua Krebs, Cyber Innovation Hub) und Fachvokabular sind sauber erkannt — nur vereinzelte Mini-Glitches.
->
-> **Empfehlung an den User:** Auto-Subs sind brauchbar — direkt mit der Recherche-Analyse fortfahren. Quota-Schonung; ein paar Eigennamen-Glitches ggf. beim Schreiben der Notiz manuell verifizieren.
-
-Die Pipeline lief direkt zum recherche-analyst weiter — kein ElevenLabs-Aufruf nötig, Quota-Verbrauch null.
-
-## Cloud-Fallback mit Disziplin: ElevenLabs Scribe
-
-Wenn der Auditor `unbrauchbar` sagt oder gar kein VTT vorhanden ist, kommt ElevenLabs Scribe ins Spiel — aber nur mit expliziter User-Bestätigung. Der Hintergrund: Der Starter-Plan enthält **4 Stunden 30 Minuten** Speech-to-Text-Quota pro Monat, geteilt mit dem allgemeinen `speech-to-text`-Skill. Ein einziger 90-Minuten-Podcast verbraucht ein Drittel des Monats-Budgets.
-
-Daher die Regel: **Niemals automatischer ElevenLabs-Aufruf.** Der Skill stellt eine `AskUserQuestion` mit konkreter Quota-Schätzung:
-
-```
-Auto-Subs vorhanden, aber Qualität wirkt unbrauchbar.
-
-Beobachtungen vom transcript-auditor:
-- Check 3 (Fachbegriffe): "Cuh-bah-net-tess", "Doktor Compose" statt "Kubernetes", "Docker Compose"
-- Check 4 (Phonetischer Müll): ~15 % nicht-existierende Wörter
-
-Audio via ElevenLabs Scribe für besseres Transcript transkribieren?
-Geschätzter Quota-Verbrauch: ~24 Min von 4.5h/Monat (8.9 %).
-
-Optionen:
-- ja                    → ElevenLabs verwenden
-- trotzdem auto-subs    → Mit den schlechten Subs fortfahren
-- metadata              → Nur Metadaten-Notiz
-- abbrechen             → Skill stoppt
-```
-
-Bei `ja` extrahiert der Skill Audio mit den Best-Practice-Flags von claude-video — mp3 mono 16 kHz 64 kbps, ergibt ~480 kB pro Minute:
+Das Laden übernimmt [yt-dlp](https://github.com/yt-dlp/yt-dlp/blob/master/README.md). Wichtig sind hier die Sprachen und der Umgang mit Fehlern:
 
 ```bash
-ffmpeg -hide_banner -loglevel error -y \
-  -i "$AUDIO_RAW" \
-  -vn -acodec libmp3lame -ar 16000 -ac 1 -b:a 64k \
-  "$WORK_DIR/yt_audio_compact.mp3"
-```
+WORK_DIR=$(mktemp -d -t yt-analyze-XXXXXX)
 
-Die so erzeugte Datei geht an den ElevenLabs-MCP-Skill, der das Transkript mit Timestamps zurückliefert. Das Format wird identisch zu Auto-Subs aufbereitet (`[MM:SS] Text`), sodass die nachfolgenden Schritte denselben Code nutzen können. Im Frontmatter der Recherche-Notiz wird der Quellenwechsel dokumentiert:
-
-```yaml
-transcript_source: "elevenlabs-scribe"
-whisper_minutes: 24
-```
-
-Im `Recherche/log.md` taucht der Eintrag mit Backend und Verbrauch auf, sodass eine spätere Aggregation den realen Quota-Druck zeigt.
-
-### Re-Evaluierungs-Trigger
-
-Falls die ElevenLabs-Nutzung intensiver wird, sind alternative Lösungen vorbereitet — aber bewusst nicht installiert. Die Trigger für den Wechsel:
-
-- Quota-Verbrauch über 80 % in zwei aufeinanderfolgenden Monaten
-- Wiederholtes Overage in drei Monaten
-- Privacy-Bedenken bei einzelnen Videos
-- Längere Offline-Phasen
-
-Optionen für den Wechsel: Plan-Upgrade auf Creator (~22 €/Monat, 63 h Quota — 14× mehr) oder lokale Lösung mit MLX-Whisper auf Apple Silicon. Beide Pfade sind im Projekt dokumentiert; die Voraussetzungen für MLX-Whisper auf einem M4 Pro mit 48 GB RAM wurden vorab geprüft. Die Installation ist ein Einzeiler:
-
-```bash
-uv tool install mlx-whisper
-huggingface-cli download mlx-community/whisper-large-v3-mlx
-```
-
-Aber bei moderater Nutzung reicht das ElevenLabs-Quota — der Test mit dem Sicherheitsrat-Video brauchte null Minuten Cloud-Transkription.
-
-## Phase 2: Fokus-Modus für lange Videos
-
-*Nachtrag vom 26. Dezember 2026: Dieser Abschnitt beschreibt den Plan. Im Alltag hat der Modus nicht funktioniert, in der neuen Fassung gibt es ihn nicht mehr.*
-
-Ein 90-Minuten-Talk komplett zu analysieren, wenn nur 5 Minuten relevant sind, ist Token-Verschwendung. Der Fokus-Modus akzeptiert die optionalen Flags `--start TIME` und `--end TIME` mit flexiblen Formaten:
-
-| Eingabeformat | Bedeutung |
-|---------------|-----------|
-| `90` | 90 Sekunden |
-| `1:30` | 1 Minute 30 Sekunden |
-| `00:01:30` | 1 Minute 30 Sekunden mit Stunden-Präfix |
-
-Der `parse_time`-Helper konvertiert alle drei Varianten in Sekunden. Anschließend werden die Cues nach dem Range gefiltert und — falls ElevenLabs gebraucht wird — auch nur der relevante Audio-Bereich heruntergeladen:
-
-```bash
-yt-dlp -x --audio-format mp3 --audio-quality 5 \
-  --download-sections "*${RANGE_START}-${RANGE_END}" \
-  --force-keyframes-at-cuts \
+yt-dlp \
+  --write-subs --write-auto-subs \
+  --sub-langs "de,de-DE,en,en-US,en-orig" \
+  --sub-format vtt \
+  --skip-download --no-playlist \
+  --ignore-errors \
   -o "$WORK_DIR/yt_%(id)s.%(ext)s" \
-  --no-playlist \
   "$VIDEO_URL"
 ```
 
-Der Vorteil ist doppelt: weniger Tokens für die Analyse durch das LLM und proportional weniger ElevenLabs-Quota-Verbrauch. Aus einem 30-Minuten-Range eines 90-Minuten-Videos wird ein 33-%-Quota-Anteil statt 100 %.
+`--write-subs` holt die von Hand geschriebenen Untertitel, falls es welche gibt. Ohne `--ignore-errors` bricht der ganze Lauf ab, sobald YouTube eine einzige der fünf Sprachen verweigert. Heraus kommen Dateien im Format [WebVTT](https://www.w3.org/TR/webvtt1/).
 
-In der finalen Recherche-Notiz wird der Fokus dokumentiert:
+## Warum die Bilder fehlen
 
-```yaml
-transcript_source: "auto-subs"
-whisper_minutes: 0
-fokus_range: "12:30-18:00"
-```
+claude-video kann dem Modell auch Standbilder zeigen. Bei einer Programmieranleitung wäre das nützlich, aber Bilder kosten das Fünf- bis Vierzigfache eines Transkripts. Und bei Vorträgen und Gesprächen, also den meisten Videos, sieht man darauf nur jemanden reden.
 
-Wer die Notiz später liest, sieht sofort, dass nur ein Teil des Videos analysiert wurde.
-
-## Token-Ökonomie konkret
-
-Token-Optimierung bleibt abstrakt, solange keine Zahlen daneben stehen. Bei einem typischen 37-Minuten-Video in der Größenordnung des genannten Tests:
-
-| Version | Tokens Transkript | Kosten Opus 4.7 (Input) |
-|---------|-------------------|-------------------------|
-| Alte Pipeline (nur Prefix-Dedup) | ~30.000 | ~0,43 € |
-| Neue Pipeline (mit Sliding-Window) | ~10.000 | ~0,14 € |
-| **Differenz** | **−67 %** | **−0,29 € pro Video** |
-
-Bei einer wöchentlichen Nutzung sind das ~15 € Ersparnis pro Jahr — zugegeben kein Game-Changer, aber bei intensiverer Nutzung skaliert das. Der eigentliche Gewinn liegt nicht beim Geld, sondern beim Context-Window: 30.000 Transkript-Tokens belegen einen Großteil des Aufmerksamkeits-Budgets, das dann beim Recherche-Analysten fehlt. Saubere Transkripte ergeben präzisere Notizen.
-
-## Was bewusst nicht implementiert wurde
-
-Zwei Erweiterungen aus dem claude-video-Vorbild blieben außen vor:
-
-### Visueller Modus (Frame-Extraktion)
-
-claude-video extrahiert mit ffmpeg JPEGs aus dem Video, die Claude als Bilder im Kontext lesen kann. Das ist mächtig für Coding-Tutorials, GUI-Walkthroughs oder Diagramm-Erklärungen — aber teuer:
-
-- 80 Frames bei 512 Pixel Breite ≈ 50–80k Image-Tokens
-- 80 Frames bei 1024 Pixel Breite (lesbarer Code) ≈ 200–320k Image-Tokens
-- Bei einem 30-Minuten-Talk auf Opus 4.7 sind das **bis zu 4,56 €** für einen einzigen Run
-
-Frames sind 5–40× teurer als Audio-Transkription. Bei den meisten YouTube-Inhalten — Talking-Heads, Vorträge, Podcasts — bringen sie keinen Mehrwert. Der visuelle Modus bleibt deshalb ein dokumentiertes Konzept mit klaren Defaults (Frames opt-in, Auflösung 512 px Standard, Pre-Flight-Token-Warnung über 100k), wird aber erst aktiviert, wenn aus realer Nutzung ein konkreter Bedarf entsteht.
-
-### Lokale Vision-Modelle
-
-Ein interessanter Mittelweg wäre, Frames lokal über Ollama-Vision-Modelle (`qwen2.5vl:7b`, `llama3.2-vision:11b`) zu Text-Beschreibungen zu kondensieren und nur den Text an Claude zu schicken. Aus ~1.000 Image-Tokens pro Frame würden ~500 Text-Tokens — eine Halbierung ohne Frame-Anzahl-Reduktion.
-
-Die Trade-Offs sind klar: niedrigere Vision-Qualität, längere Latenz, Modell-Setup nötig. Das Konzept liegt als „Phase 5" in der Projektübersicht, mit Hardware-Bedarfsabschätzung und Modell-Empfehlung. Aktiviert wird es nur, falls Phase 3 jemals umgesetzt wird **und** die Frame-Token-Kosten dann tatsächlich ins Gewicht fallen.
-
-Diese Zurückhaltung ist eine bewusste Architekturentscheidung. Jeder zusätzliche Pipeline-Schritt erhöht die Wartungslast — und Wartungsaufwand für selten genutzte Features ist verlorene Zeit.
-
-## Architektur-Vergleich auf einen Blick
-
-| Aspekt | Alte Version | Neue Version |
-|--------|--------------|--------------|
-| Sub-Sprachen | Nur Englisch | DE first, fünf Varianten |
-| VTT-Dedup | `seen = set()` | Prefix-Merge + Sliding-Window |
-| Token-Reduktion | ~10 % | **73 %** |
-| Wort-Schwellwert | < 100 → Abbruch | Kein Schwellwert (Shorts ok) |
-| Audio-Spur-Check | — | ffprobe `has_audio` |
-| Whisper-Fallback | Keiner | ElevenLabs MCP, nur mit User-OK |
-| Quality-Bewertung | — | transcript-auditor Agent |
-| Working-Dir | Feste `/tmp/`-Pfade | `mktemp -d` (kollisionssicher) |
-| Error-Handling | Pipe-Failures | SystemExit mit Installations-Hilfe |
-| Frontmatter | Standard | Plus `transcript_source`, `whisper_minutes`, `fokus_range` |
-| Skill-Schritte | 7 | 12 + Argumente-Sektion |
-| Agents | 1 | 2 (Auditor + Analyst) |
-
-Der größte Hebel war nicht ein einzelner Schritt, sondern die Summe vieler kleiner Verbesserungen — vor allem an Stellen, die in der Erstversion gar nicht thematisiert wurden (Quality-Bewertung, Quota-Disziplin, Multi-Sprach-Support).
+Meine eigenen Skripte veröffentliche ich nicht, weil sie zu eng mit meiner Notizsammlung verbunden sind. Wer etwas Fertiges sucht oder die Bilder braucht, nimmt am besten [claude-video](https://github.com/bradautomates/claude-video).
 
 ## Mit einer KI nachbauen
 
@@ -475,23 +187,3 @@ Testen
 ### Was es nicht kann
 
 Gezeigtes kommt nicht vor, nur Gesprochenes. Ein Diagramm oder Code auf dem Bildschirm fehlt also. Und ob eine Aussage im Video stimmt, prüft das Werkzeug nicht. Es prüft nur, ob sie gefallen ist.
-
-## Fazit
-
-Aus einem rudimentären Skill wurde durch systematischen Code-Audit eines Open-Source-Projekts und gezielte eigene Erweiterungen eine zwölfstufige Pipeline. Drei Lehren bleiben:
-
-**Erstens — Open Source als Lernquelle.** Der Quellcode-Audit von [bradautomates/claude-video](https://github.com/bradautomates/claude-video) hat in zwei Stunden mehr Patterns geliefert als wochenlanges eigenes Experimentieren. 13 dokumentierte Best Practices, davon 6 direkt übernommen, 4 angepasst, 3 bewusst verworfen.
-
-**Zweitens — eigene Probleme erkennen.** Der Sliding-Window-Merge ist im claude-video-Code nicht enthalten, weil englische YouTube-Auto-Subs anders strukturiert sind. Erst die Praxis mit deutschen Videos hat das Problem aufgedeckt — und die zusätzliche 46-Prozent-Token-Ersparnis möglich gemacht.
-
-**Drittens — Disziplin bei Erweiterungen.** Frame-Analyse und lokale Vision-Modelle wären beeindruckend zu zeigen, aber sie würden eine spürbare Wartungslast erzeugen für ein Feature, das vermutlich nie regelmäßig gebraucht wird. Architektur-Entscheidungen bedeuten auch, Dinge bewusst nicht zu bauen.
-
-Den Skill selbst veröffentliche ich nicht: Die Pipeline ist tief in den Vault-Workflow integriert (Quellenprofile, Schlagwort-Verwaltung, Recherche-Log) und außerhalb dieses Kontexts wenig nützlich. Wer einen Plug-and-Play-Skill sucht, ist mit dem Original [claude-video](https://github.com/bradautomates/claude-video) besser bedient.
-
-## Quellen
-
-- [bradautomates/claude-video](https://github.com/bradautomates/claude-video) — Inspiration für Architektur und Best Practices
-- [Obsidian als KI-gestützte Wissensdatenbank](/blog/obsidian-llm-wiki/) — Vorgängerbeitrag mit der Erstversion des Skills
-- [yt-dlp Dokumentation](https://github.com/yt-dlp/yt-dlp/blob/master/README.md) — Subtitle-Optionen, Download-Sections
-- [WebVTT W3C-Spezifikation](https://www.w3.org/TR/webvtt1/) — Format-Definition
-- [ElevenLabs Scribe Pricing](https://elevenlabs.io/pricing/api) — Quota- und Overage-Daten

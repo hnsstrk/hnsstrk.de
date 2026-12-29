@@ -49,13 +49,13 @@ Der Wintergarten kommt erst dran, wenn wirklich kein anderes Zimmer passt.
 | Beitrag | Zimmer | Grund |
 |---|---|---|
 | „Zeitungssatz im Browser“ | Druckerei | gehört zur Zeitung |
-| „Umgezogen ins Haus“ | Schreibstube | Gestaltung der eigenen Webseite |
+| „Meine Webseite ist jetzt ein Haus“ | Schreibstube | Gestaltung der eigenen Webseite |
 | „Hugo auf dem eigenen Server“ | Keller | Hosting |
-| „Zettelwirtschaft“ | Dachboden | Denkzettel ist eine Notiz-App |
-| „Papierkrieg“ | Schaltraum | Thema ist das Agenten-Team, nicht Denkzettel |
-| „Kein Handgriff“ | Schaltraum | Thema ist ein Hook für Claude Code |
+| „Erst notieren, später sortieren lassen“ | Dachboden | Denkzettel ist eine Notiz-App |
+| „19.538 Zeilen Berichte für 1.986 Zeilen Code“ | Schaltraum | Thema ist das Agenten-Team, nicht Denkzettel |
+| „Claude Code lernt Umlaute“ | Schaltraum | Thema ist ein Hook für Claude Code |
 | „Vom Prototyp zur Pipeline“ | Druckerei | wertet Videos aus, der Skill ist nur das Mittel |
-| „Hier hat keiner geklopft“ | Kartenwerkstatt | Questlog für das Rollenspiel |
+| „Eine KI schreibt das Questlog“ | Kartenwerkstatt | Questlog für das Rollenspiel |
 | „Bandbreite“ | Wintergarten | eigenes Lernthema |
 
 ## Abgelegte Projekte

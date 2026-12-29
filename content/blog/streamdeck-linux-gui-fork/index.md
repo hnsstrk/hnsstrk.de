@@ -51,4 +51,4 @@ Wer das stabile Original sucht, nimmt besser [streamdeck-linux-gui](https://gith
 
 ## Hintergrund
 
-Wie es zum Fork kam, steht im Beitrag [Umgeräumt]({{< ref "blog/streamdeck-fork" >}}). Um den MCP-Server, das Ausschalten und die Anzeigen auf den Tasten geht es in [Nachgerüstet]({{< ref "blog/streamdeck-mcp" >}}).
+Wie es zum Fork kam, steht im Beitrag [Stream Deck nach Tastenstatistik umgebaut]({{< ref "blog/streamdeck-fork" >}}). Um den MCP-Server, das Ausschalten und die Anzeigen auf den Tasten geht es in [Stream Deck über MCP steuern]({{< ref "blog/streamdeck-mcp" >}}).

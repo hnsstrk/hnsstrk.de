@@ -1,6 +1,5 @@
 ---
-title: "Drachen mit Gedächtnis"
-kurz: "Lernseite mit Hermes umgebaut"
+title: "Ein Lerndrache, der sich erinnert"
 date: 2026-12-26
 draft: false
 description: "Die private Lernseite für meine Töchter hat jetzt Hermes als Kern, neue Drachen und ein neues Design. Mit Aufbau, Schutzregeln und einer Anleitung zum Nachbauen."
@@ -19,21 +18,15 @@ Der Drache auf der Lernseite meiner Töchter kannte nur die letzten zwanzig Nach
 Im Hintergrund der Lernseite läuft jetzt Hermes Agent, mit einem eigenen Profil je Drache. Aus Fotos von Arbeitsblättern werden Übungen, und der Drache erklärt Aufgaben, statt nur Lösungen zu nennen. Das alles ist seit dem 26. Dezember 2026 live, auch das Gespräch mit Gedächtnis. Erfahrungen der Kinder damit gibt es noch keine.
 {{< /tldr >}}
 
+{{< callout type="info" title="Schon wieder umgebaut" >}}
+Noch am selben Tag bekam die Seite ein anderes Layout, mit Alben statt Schulheft. Auch das Gespräch direkt an einer Übung läuft inzwischen über Hermes, und mit einem fotografierten Blatt können beide Kinder üben. Das steht in [Eine Lernseite wie eine Plattensammlung](/blog/learning-site-albums/).
+{{< /callout >}}
+
 ## Was jetzt läuft
 
-Die Seite gibt es seit September. Wie sie in fünf Tagen entstanden ist, steht in [Drachenzucht](/blog/learning-site-five-days/). Der Umbau ist am 26. Dezember 2026 so weit:
+Die Seite gibt es seit September. Wie sie in fünf Tagen entstanden ist, steht in [Eine Französisch-Lernseite in fünf Tagen](/blog/learning-site-five-days/). Neu sind seit dem 26. Dezember 2026 die Drachen, die Gestaltung, eine Startseite mit dem nächsten Lernschritt, Übungen aus eigenen Fotos und eine Elternseite mit Diagrammen. Dazu kommt der Hort, der eigene Raum für das Gespräch, der sich ab Stufe 3 öffnet.
 
-| Teil | Stand |
-|---|---|
-| Neue Drachen | live |
-| Gestaltung als Schulheft | live |
-| Startseite mit dem nächsten Lernschritt | live |
-| Übungen aus eigenen Fotos | live |
-| Elternseite mit Diagrammen | live |
-| Hort, der eigene Raum für das Gespräch | live, ab Stufe 3 |
-| Gespräch über Hermes, mit Gedächtnis und Fotos | live für beide Kinder |
-
-Im Hort sprechen beide Kinder über Hermes mit ihrem Drachen. Jeder hat sein eigenes Gedächtnis, und sie können ihm Fotos ihrer Aufgaben schicken. Fällt Hermes aus, antwortet der alte Weg: ein Sprachmodell ohne Gedächtnis und ohne Websuche. Ein zweites Modell prüft auch dort jede Antwort.
+Im Hort sprechen beide Kinder über Hermes mit ihrem Drachen. Jeder hat sein eigenes Gedächtnis, und sie können ihm Fotos ihrer Aufgaben schicken. Fällt Hermes aus, antwortet der alte Weg: ein Sprachmodell ohne Gedächtnis und ohne Websuche. Ein zweiter Modellaufruf prüft auch dort jede Antwort.
 
 Das meiste davon ist erst seit dem 26. Dezember live. Ob es sich im Alltag bewährt, weiß ich also noch nicht.
 
@@ -66,7 +59,7 @@ Die Persönlichkeit kommt aus einem Fragebogen, den jedes Kind nach dem Schlüpf
 
 ## Vom Foto zur Übung
 
-Bisher kam jeder Lernstoff über mich auf die Seite. Seit Version 1.19 können die Kinder ihr Arbeitsblatt selbst fotografieren. Daraus entstehen Übungen, die nur sie sehen.
+Bisher kam jeder Lernstoff über mich auf die Seite. Seit Version 1.19 können die Kinder ihr Arbeitsblatt selbst fotografieren. Daraus entstehen Übungen, die zuerst nur das Kind sah, das fotografiert hat. Inzwischen können beide damit üben.
 
 Das läuft ohne meine Freigabe. Umso strenger muss die Prüfung sein:
 
@@ -101,8 +94,7 @@ Kinder, Sprachmodell und Internet in einer Anwendung, das braucht Regeln, die ni
 
 Auf der ganzen Seite gilt:
 
-- Jede Antwort des Drachen im Gespräch liest ein zweites Modell, bevor sie erscheint, auch wenn Hermes ausfällt. Gibt dieser Prüfer sie nicht frei oder fällt er selbst aus, steht dort ein fester, freundlicher Satz.
-- Das Gespräch direkt an einer Übung läuft gar nicht über Hermes. Sonst stünde die Lösung im Gedächtnis, und der Drache könnte sie Tage später nebenbei verraten.
+- Jede Antwort des Drachen im Gespräch liest ein zweiter Modellaufruf, bevor sie erscheint, auch wenn Hermes ausfällt. Gibt dieser Prüfer sie nicht frei oder fällt er selbst aus, steht dort ein fester, freundlicher Satz.
 - Benutzername, E-Mail und Konto-ID gehen an kein Modell. Fotos schreibt der Browser vor dem Senden neu, danach fehlen Aufnahmeort, Zeit und Gerät.
 - Bei Kummer berät der Drache nicht selbst, sondern verweist an die Eltern oder eine andere Vertrauensperson. Auf Nachfrage sagt er, dass er eine KI ist.
 
@@ -138,7 +130,7 @@ Mit Version 1.18 wurde alles schlichter: Listen statt Kacheln, fünf Schriftgrö
 
 Mit Version 1.19 ist daraus ein aufgeschlagenes Schulheft geworden. Die Seite ist der Tisch, darauf liegt das Heft im Umschlag seines Fachs. Kurze Antworten schreibt man auf eine Linie statt in einen Kasten.
 
-Die Bilder zeigen diese Version mit Demo-Daten. Mia, die beiden Drachen, das Gespräch und alle Zahlen sind erfunden.
+Die Bilder zeigen diese Version, die inzwischen von den [Alben](/blog/learning-site-albums/) abgelöst ist, mit Demo-Daten. Mia, die beiden Drachen, das Gespräch und alle Zahlen sind erfunden.
 
 ![Startseite am Telefon in zwei Ausschnitten: links die Begrüßung, ein blauer Knopf „Loslegen“ und ein Zettel des lila Drachen, rechts die Hefte Chemie, Erdkunde, Französisch und Eigene Blätter, darunter „Blatt fotografieren“](startseite.webp "Die Startseite am Telefon, rechts der untere Teil. Oben steht der nächste Schritt.")
 
@@ -247,7 +239,7 @@ Das ist der aufwendigste Schritt, weil die Prüfung mehr Arbeit macht als das Er
 
 ### Fehler, die man sich sparen kann
 
-Die meisten stammen aus den ersten fünf Tagen. Wie es dazu kam, steht in [Drachenzucht](/blog/learning-site-five-days/).
+Die meisten stammen aus den ersten fünf Tagen. Wie es dazu kam, steht in [Eine Französisch-Lernseite in fünf Tagen](/blog/learning-site-five-days/).
 
 | Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
 |---|---|---|
