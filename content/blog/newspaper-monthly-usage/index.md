@@ -1,6 +1,6 @@
 ---
 title: "Was meine KI-Zeitung im Monat verbraucht"
-date: 2026-12-29
+date: 2026-12-29T14:07:57+01:00
 draft: false
 description: "Meine Zeitung verarbeitet im Monat über 400 Millionen Token. Die Zahlen seit Juni, wie weit ein ChatGPT-Abo für 20 oder 100 Euro damit reicht und warum das Bauen viel mehr verschlingt als das Schreiben."
 tags: ["ki-zeitung", "hermes", "chatgpt", "token", "kosten"]

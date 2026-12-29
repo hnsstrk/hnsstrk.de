@@ -1,6 +1,6 @@
 ---
 title: "Meine Notiz-App zieht von C++ nach Rust um"
-date: 2026-12-22
+date: 2026-12-22T12:02:00+01:00
 draft: false
 description: "Mein Notizprogramm Denkzettel ist neu in Rust geschrieben und teilt sich die Einstellungen mit Mundwerk. Was beim Neubau half und was schiefging."
 tags: ["denkzettel", "werkzeugkasten", "rust", "qt", "kde-plasma", "claude-code", "build-log"]

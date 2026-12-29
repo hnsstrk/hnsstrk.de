@@ -1,6 +1,6 @@
 ---
 title: "19.538 Zeilen Berichte für 1.986 Zeilen Code"
-date: 2026-08-11
+date: 2026-08-11T17:29:08+02:00
 draft: false
 description: "Mein Agenten-Team hat in einem Sprint 1.986 Zeilen Code geschrieben und 19.538 Zeilen Berichte darüber. Also habe ich den halben Prozess abgeschafft. Vier Regeln sind geblieben."
 tags: ["denkzettel", "claude-code", "agent-team", "scrum", "git", "prozess"]

@@ -1,6 +1,6 @@
 ---
 title: "RGB-Beleuchtung per Stream Deck steuern"
-date: 2026-08-11
+date: 2026-08-11T20:30:00+02:00
 draft: false
 description: "Zwölf neue Tasten steuern die Beleuchtung von RAM, Kühler und Mainboard. Dazwischen: ein Kühler, der sich totstellte, und ein Programm, das jeden Befehl mit Erfolg quittierte und nichts tat."
 tags: ["streamdeck", "linux", "openrgb", "hardware", "automation"]

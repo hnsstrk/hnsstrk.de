@@ -1,6 +1,6 @@
 ---
 title: "Stream Deck nach vier Wochen"
-date: 2026-08-06
+date: 2026-08-06T22:46:25+02:00
 draft: false
 description: "Vier Wochen nach dem Kontext-Layout: drei Hauptseiten mit Luft, ein Update-Knopf, eine Nutzungsstatistik – und rotes Licht in den Kinderzimmern."
 tags: ["streamdeck", "linux", "kde-plasma", "claude-code", "automation", "follow-up"]

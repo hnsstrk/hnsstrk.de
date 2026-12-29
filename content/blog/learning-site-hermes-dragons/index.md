@@ -1,6 +1,6 @@
 ---
 title: "Ein Lerndrache, der sich erinnert"
-date: 2026-12-26
+date: 2026-12-26T11:03:56+01:00
 draft: false
 description: "Die private Lernseite für meine Töchter hat jetzt Hermes als Kern, neue Drachen und ein neues Design. Mit Aufbau, Schutzregeln und einer Anleitung zum Nachbauen."
 tags: ["hermes-agent", "sveltekit", "sqlite", "ki-agent", "gamification", "llm", "projekt"]

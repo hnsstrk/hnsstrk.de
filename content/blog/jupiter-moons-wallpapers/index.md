@@ -1,6 +1,6 @@
 ---
 title: "Jupiter und seine Monde als Wallpaper in 4K"
-date: 2026-12-29
+date: 2026-12-29T22:00:46+01:00
 draft: false
 description: "Sieben Hintergrundbilder zum Herunterladen, drei Motive davon in Hell und Dunkel. Die Größen stammen aus Blender, gemalt hat die Bilder eine KI."
 tags: ["wallpaper", "bildgenerierung", "blender", "codex", "flux", "nano-banana", "claude-code", "kde-plasma"]

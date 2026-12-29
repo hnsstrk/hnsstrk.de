@@ -1,7 +1,7 @@
 ---
 title: "Der November im Rückblick"
 kurz: "Diktieren und Aufräumen"
-date: 2026-11-30
+date: 2026-11-30T23:59:00+01:00
 draft: false
 description: "Was im November 2026 fertig wurde: ein eigenes Diktierprogramm für Linux, eine vierte Foundry-Instanz und 82 Aufgaben, die an einem einzigen Tag verschwanden."
 tags: ["rückblick", "taskwarrior", "projekte", "mundwerk", "foundry-vtt"]

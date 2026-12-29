@@ -1,6 +1,6 @@
 ---
 title: "Neuer Aufbau für meine KI-Zeitung"
-date: 2026-12-27
+date: 2026-12-27T16:07:32+01:00
 draft: false
 description: "Meine KI-Zeitung bekommt einen neuen Aufbau. Dazu gehören 15 Farbentwürfe, neue Schreibregeln und ein Plan mit 13 Schritten bis März."
 tags: ["webdesign", "claude-code", "ki-agenten", "farbe", "hugo", "erfahrungsbericht"]

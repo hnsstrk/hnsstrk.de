@@ -23,7 +23,7 @@ import tempfile
 import time
 import urllib.request
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -460,7 +460,7 @@ def compose(start, end, facts, texts, tags, sections, posts):
     head = [f'title: "Der {month} im Rückblick"']
     if short and len(short.split()) <= 5:
         head.append(f"kurz: {json.dumps(short, ensure_ascii=False)}")
-    head += [f"date: {end}", "draft: false", 'ai_notice: "auto"',
+    head += [f"date: {datetime(end.year, end.month, end.day, 23, 59).astimezone().isoformat()}", "draft: false", 'ai_notice: "auto"',
              f"description: {json.dumps(description, ensure_ascii=False)}",
              f"tags: {json.dumps([*FIXED_TAGS, *tags], ensure_ascii=False)}",
              'featured_image: ""', 'categories: ["Dies und das"]', 'series: ["Monatsrückblick"]']

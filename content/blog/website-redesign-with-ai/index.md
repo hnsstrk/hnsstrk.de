@@ -1,6 +1,6 @@
 ---
 title: "Meine Webseite ist jetzt ein Haus"
-date: 2026-12-25
+date: 2026-12-25T19:25:42+01:00
 draft: false
 description: "Meine Webseite ist jetzt ein Haus mit Zimmern, gebaut an einem Nachmittag mit Claude Code und Nano Banana 3. Technik, Kosten und Anleitung zum Nachbauen."
 tags: ["hugo", "claude-code", "nano-banana", "webdesign", "animation", "bildgenerierung", "css"]

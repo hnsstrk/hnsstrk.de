@@ -1,6 +1,6 @@
 ---
 title: "Wie meine KI-Zeitung Kriegsgefahr erkennen soll"
-date: 2026-12-27
+date: 2026-12-27T20:48:57+01:00
 draft: false
 description: "Regeln, die militärische Drohungen erkennen sollen, nachgerechnet an 47.662 Meldungen aus fast sechs Monaten."
 tags: ["ki", "llm-agent", "messung", "datenvisualisierung", "automation", "erfahrungsbericht"]

@@ -1,6 +1,6 @@
 ---
 title: "Was lokale KI mit Ollama kann"
-date: 2026-04-02
+date: 2026-04-02T12:00:00+02:00
 draft: false
 description: "Sprachmodelle auf dem eigenen Rechner mit Ollama: wie viel Speicher sie brauchen, warum lange Texte abgeschnitten werden und wofür sie reichen."
 tags: ["ollama", "ki", "llm", "self-hosting", "hardware", "claude-code", "quantisierung"]

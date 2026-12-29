@@ -1,6 +1,6 @@
 ---
 title: "Wann ein KI-Agent aufhören muss"
-date: 2026-07-06
+date: 2026-07-06T21:26:37+02:00
 draft: false
 description: "Ein Agent, der nicht weiterkommt, macht einfach weiter. Vier Gründe zum Anhalten, dazu zwei kleinere Änderungen an meiner Recherche und was nach einem halben Jahr davon übrig ist."
 tags: ["claude-code", "agent", "subagent", "skill", "obsidian", "research-workflow", "loop-engineering", "karpathy-principles", "hardening"]

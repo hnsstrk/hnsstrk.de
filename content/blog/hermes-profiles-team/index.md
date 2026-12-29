@@ -1,6 +1,6 @@
 ---
 title: "Sechs KI-Agenten als Hauspersonal"
-date: 2026-10-03
+date: 2026-10-03T12:01:00+02:00
 draft: false
 description: "Sechs Hermes-Profile mit eigener Persona: Haushofmeister, Amtsrat, Prüferin, Bibliothekar, fauler Senior und Hexenkommissar. Wer sie sind und wie sie arbeiten."
 tags: ["hermes-agent", "ki-agent", "persona", "kanban", "agent-team", "erfahrungsbericht"]

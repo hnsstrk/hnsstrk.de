@@ -1,6 +1,6 @@
 ---
 title: "Stream Deck nach Tastenstatistik umgebaut"
-date: 2026-12-20
+date: 2026-12-20T14:23:56+01:00
 draft: false
 description: "Was die Tastenstatistik über mein Stream Deck verraten hat, was ich daraufhin umgebaut habe und warum es dafür einen eigenen Fork gibt."
 tags: ["streamdeck", "linux", "fork", "claude-code", "automation", "erfahrungsbericht"]

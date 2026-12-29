@@ -1,6 +1,6 @@
 ---
 title: "Bilder und Stimmen lokal erzeugen"
-date: 2026-08-06
+date: 2026-08-06T22:46:22+02:00
 draft: false
 description: "Midjourney und ElevenLabs fliegen raus, ComfyUI übernimmt auf der eigenen Grafikkarte – und für den Rest stehen BFL-API und OpenRouter auf der Liste."
 tags: ["comfyui", "flux", "midjourney", "elevenlabs", "openrouter", "local-ai", "ki-dienste"]

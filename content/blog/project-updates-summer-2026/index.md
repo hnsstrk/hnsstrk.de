@@ -1,6 +1,6 @@
 ---
 title: "Neues aus vier Projekten"
-date: 2026-08-06
+date: 2026-08-06T22:46:24+02:00
 draft: false
 description: "Was sich sonst noch getan hat: Vergissmeinnicht 0.3.0, achtundfünfzig neue Wallpaper, ein KI-Hinweis im Splitflap-Theme und Wartung am RSS-Leser."
 tags: ["vergissmeinnicht", "wallpaper", "splitflap", "fuckuprss", "projekte", "update"]

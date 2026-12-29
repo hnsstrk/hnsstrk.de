@@ -1,7 +1,7 @@
 ---
 title: "Februar bis Juni im Rückblick"
 kurz: "Spiel, Server, Grafikkarte"
-date: 2026-06-30
+date: 2026-06-30T23:59:00+02:00
 draft: false
 description: "Was von Ende Februar bis Juni 2026 fertig wurde: ein Kartenspiel mit KI-Gegnern, diese Webseite, eine neue Grafikkarte und zwei veröffentlichte Projekte."
 tags: ["rückblick", "taskwarrior", "projekte", "homelab", "claude-code"]

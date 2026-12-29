@@ -1,6 +1,6 @@
 ---
 title: "Taskwarrior mit Oberfläche für KDE Plasma"
-date: 2026-08-06
+date: 2026-08-06T22:46:26+02:00
 draft: false
 description: "Vergissmeinnicht gibt es jetzt auch für KDE Plasma: Taskwarrior mit nativer Oberfläche, KI-Schnelleingabe und friedlicher Koexistenz mit der CLI."
 tags: ["vergissmeinnicht", "kde-plasma", "taskwarrior", "rust", "kirigami", "claude-code"]

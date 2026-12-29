@@ -1,6 +1,6 @@
 ---
 title: "Eine Französisch-Lernseite in fünf Tagen"
-date: 2026-09-30
+date: 2026-09-30T12:00:00+02:00
 draft: false
 description: "Aus einer französischen Lektüre wird in fünf Tagen eine Lernseite mit Drache, Chat und 1.084 Tests. Die Belohnungsregel wurde dabei zweimal neu gefasst."
 tags: ["sveltekit", "sqlite", "claude-code", "agent-team", "gamification", "llm", "projekt"]

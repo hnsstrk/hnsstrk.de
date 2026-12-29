@@ -1,6 +1,6 @@
 ---
 title: "Die KI-Zeitung zieht ins Rechenzentrum"
-date: 2026-10-06
+date: 2026-10-06T18:54:04+02:00
 draft: false
 description: "Meine KI-Zeitung nach drei Monaten: Umzug ins Rechenzentrum, sechs Läufe statt einem, ein Register mit 2.042 Einträgen – und die Zahlen vom 6. Oktober."
 tags: ["ki", "llm-agent", "automation", "self-hosting", "hugo", "monitoring", "erfahrungsbericht"]

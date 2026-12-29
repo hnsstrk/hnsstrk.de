@@ -1,7 +1,7 @@
 ---
 title: "Zeitungssatz im Browser"
 kurz: "Neues Layout für die Zeitung"
-date: 2026-12-26
+date: 2026-12-26T10:26:41+01:00
 draft: false
 description: "Der Server soll vor allem Text schicken: wie die Webseiten meiner KI-Zeitung neu gesetzt wurden, mit einer Breite, Systemschrift und ohne JavaScript."
 tags: ["hugo", "css", "typografie", "webdesign", "datenschutz", "claude-code", "erfahrungsbericht"]

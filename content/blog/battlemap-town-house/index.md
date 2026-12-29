@@ -1,7 +1,7 @@
 ---
 title: "Ein Stadthaus als Battlemap"
 kurz: "Für HeXXen 1733"
-date: 2026-12-28T10:49:28+01:00
+date: 2026-12-28T10:49:29+01:00
 draft: false
 description: "Battlemap für HeXXen 1733: ein Stadthaus mit Garten an einer gepflasterten Straße, 18 × 16 Felder. Mit Spoilern für meine Spielrunde."
 tags: ["battlemap", "rollenspiel", "hexxen-1733", "foundry-vtt"]

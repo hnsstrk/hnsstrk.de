@@ -1,6 +1,6 @@
 ---
 title: "Eine Mac-Oberfläche für Taskwarrior"
-date: 2026-05-22
+date: 2026-05-22T20:50:27+02:00
 draft: false
 description: "Zwanzig Aufgaben auf einmal verschieben geht mit der Maus besser als im Terminal. Wie Taskwarrior dafür in eine Mac-App kam und was sie inzwischen abgelöst hat."
 tags: ["macos", "swiftui", "rust", "uniffi", "taskwarrior", "taskchampion", "projekt"]

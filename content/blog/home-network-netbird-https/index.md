@@ -1,6 +1,6 @@
 ---
 title: "Von unterwegs auf den Heimserver, ohne offenen Port"
-date: 2026-12-25
+date: 2026-12-25T12:01:00+01:00
 draft: false
 description: "Mein Heimserver hat echte Zertifikate und ist von unterwegs erreichbar, ohne dass am Router ein Port offen steht. Mit Auftrag zum Nachbauen."
 tags: ["netbird", "wireguard", "https", "caddy", "lets-encrypt", "self-hosting", "homelab"]

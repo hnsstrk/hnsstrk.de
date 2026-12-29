@@ -128,7 +128,7 @@ Optional: erneute Qualitätsprüfung bei umfangreichen Änderungen.
 
 **Der Push auf `main` ist die Veröffentlichung.** Er kommt erst nach ausdrücklicher Zusage des Nutzers.
 
-1. `draft: false` setzen, Datum prüfen
+1. `draft: false` setzen und in `date` die aktuelle Zeit eintragen (`date -Iseconds`), immer mit Uhrzeit. Nur wenn der Beitrag auf einen früheren Tag datiert ist, bleibt der stehen
 2. In älteren Beiträgen zum selben Thema einen Verweis oder datierten Nachtrag ergänzen, wo sie durch den neuen überholt sind
 3. Bauen, keine Warnung offen lassen
 4. Commit `content(blog): <Titel>`, Push auf `main`

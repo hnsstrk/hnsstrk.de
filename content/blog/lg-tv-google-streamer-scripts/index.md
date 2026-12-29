@@ -1,6 +1,6 @@
 ---
 title: "LG-Fernseher per Python-Skript steuern"
-date: 2026-11-12
+date: 2026-11-12T12:00:00+01:00
 draft: false
 description: "Zwei kleine Python-Skripte steuern einen LG-Fernseher und den Google TV Streamer im Heimnetz, ohne Cloud und ohne Smart-Home-Zentrale."
 tags: ["lg-webos", "google-tv", "google-cast", "python", "heimnetz", "claude-code"]

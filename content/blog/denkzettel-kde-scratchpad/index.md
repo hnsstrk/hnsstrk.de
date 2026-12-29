@@ -1,6 +1,6 @@
 ---
 title: "Erst notieren, später sortieren lassen"
-date: 2026-08-06
+date: 2026-08-06T22:46:23+02:00
 draft: false
 description: "Denkzettel ist ein flüchtiges Scratchpad für KDE Plasma: erfassen mit einem Tastendruck, sortieren soll später eine KI – der Kopf bleibt frei."
 tags: ["denkzettel", "kde-plasma", "qt6", "claude-code", "agent-team", "quick-capture"]

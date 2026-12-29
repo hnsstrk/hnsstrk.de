@@ -1,6 +1,6 @@
 ---
 title: "Wie ich erfundene Zitate der KI abfange"
-date: 2026-05-23
+date: 2026-05-23T15:43:13+02:00
 draft: false
 description: "Drei Regeln für die Recherche mit KI: Jede Aussage braucht ein Zitat, der Prüfer gibt nur bei Belegen nach, bekannte Fehler stehen im Skill. Mit Wortlaut zum Übernehmen."
 tags: ["claude-code", "agent", "subagent", "skill", "obsidian", "research-workflow", "karpathy-principles", "hardening"]

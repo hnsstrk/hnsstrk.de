@@ -1,6 +1,6 @@
 ---
 title: "Claude Code lernt Umlaute"
-date: 2026-10-01
+date: 2026-10-01T12:00:00+02:00
 draft: false
 description: "Claude Code ersetzt Umlaute durch ASCII und erfindet Wörter wie „Seitenmöbel“. Dagegen stehen ein Hook mit rund 960 Zeilen und eine Regel mit drei Punkten. Dazu ein Auftrag zum Nachbauen."
 tags: ["claude-code", "hook", "umlaut", "sprache", "hunspell", "erfahrungsbericht"]

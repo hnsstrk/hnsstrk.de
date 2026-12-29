@@ -1,6 +1,6 @@
 ---
 title: "Eine Zeitung, die sich selbst prüft"
-date: 2026-07-20
+date: 2026-07-20T22:10:25+02:00
 draft: false
 description: "Zwei Wochen nach dem Start berichtigt sich meine KI-Zeitung sichtbar, liest ihre letzten Ausgaben und wird von einem zweiten KI-System überwacht."
 tags: ["ki", "llm-agent", "automation", "monitoring", "self-hosting", "transparenz", "static-site-generator"]

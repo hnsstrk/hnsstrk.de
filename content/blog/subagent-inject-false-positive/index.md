@@ -1,6 +1,6 @@
 ---
 title: "Prompt Injection abwehren"
-date: 2026-05-08
+date: 2026-05-08T22:35:23+02:00
 draft: false
 description: "Fremde Texte können Anweisungen an eine KI enthalten. Wie man einen Agenten einrichtet, der solche Texte liest, ohne ihnen zu gehorchen – mit Auftrag und Regelblock zum Übernehmen."
 tags: ["claude-code", "agent", "subagent", "prompt-injection", "security", "hardening"]

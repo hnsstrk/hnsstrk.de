@@ -1,6 +1,6 @@
 ---
 title: "Ein RSS-Reader mit lokaler KI-Pipeline"
-date: 2026-03-20
+date: 2026-03-20T12:00:00+01:00
 draft: false
 description: "Eine App liest hunderte Meldungen am Tag und macht daraus eine Übersicht, auf Wunsch ganz auf dem eigenen Rechner. Was davon gut war und warum sie zu groß wurde."
 tags: ["rust", "svelte", "ollama", "ki", "rss", "projekt", "architektur"]

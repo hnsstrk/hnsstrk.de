@@ -1,7 +1,7 @@
 ---
 title: "Claude Code entrümpelt"
 kurz: "Regeln, die sich widersprechen"
-date: 2026-12-22
+date: 2026-12-22T12:00:00+01:00
 draft: false
 description: "Regeln, Skills und Protokolle sammeln sich an, und irgendwann widersprechen sie sich. Wie ich aufgeräumt habe und mit welchem Auftrag das auch bei anderen geht."
 tags: ["claude-code", "claude-md", "agents-md", "skills", "prompt-engineering", "aufräumen"]

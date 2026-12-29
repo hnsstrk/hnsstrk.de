@@ -1,6 +1,6 @@
 ---
 title: "15 Titelbilder in einem Zeichenstil"
-date: 2026-10-04
+date: 2026-10-04T12:00:00+02:00
 draft: false
 description: "15 Titelbilder meiner Rollenspiel-Seite bekommen einen gemeinsamen Zeichenstil – erzeugt mit FLUX 3 direkt bei Black Forest Labs statt über OpenRouter."
 tags: ["flux", "bildgenerierung", "black-forest-labs", "openrouter", "comfyui", "rollenspiel", "claude-code"]

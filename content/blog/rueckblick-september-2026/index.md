@@ -1,7 +1,7 @@
 ---
 title: "Der September im Rückblick"
 kurz: "Die Zeitung zieht um"
-date: 2026-09-30
+date: 2026-09-30T23:59:00+02:00
 draft: false
 description: "Was im September 2026 fertig wurde: ein zweiter Server, der Umzug der KI-Zeitung, ein Team aus Agenten und viel Kleinkram. 410 Aufgaben in 30 Tagen."
 tags: ["rückblick", "taskwarrior", "projekte", "ki-zeitung", "hermes"]

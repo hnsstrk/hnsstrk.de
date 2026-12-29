@@ -1,6 +1,6 @@
 ---
 title: "Warum ich das Open Knowledge Format verworfen habe"
-date: 2026-09-11
+date: 2026-09-11T12:00:00+02:00
 draft: false
 description: "Am 11.08. beschlossen, am 11.09. gestrichen: mein Obsidian-Vault sollte aufs Open Knowledge Format umziehen. Was OKF ist und was vom Plan übrig bleibt."
 tags: ["obsidian", "open-knowledge-format", "wissensmanagement", "claude-code", "hermes-agent", "erfahrungsbericht"]

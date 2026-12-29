@@ -1,7 +1,7 @@
 ---
 title: "Der August im Rückblick"
 kurz: "Stream Deck, Foundry, Großputz"
-date: 2026-08-31
+date: 2026-08-31T23:59:00+02:00
 draft: false
 description: "Was im August 2026 fertig wurde: ein neu geordnetes Stream Deck, tägliche Sicherungen für Foundry und eine Aufgabenliste, aus der viel Altes verschwand."
 tags: ["rückblick", "taskwarrior", "projekte", "stream-deck", "foundry-vtt"]

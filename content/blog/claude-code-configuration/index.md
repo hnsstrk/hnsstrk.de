@@ -1,6 +1,6 @@
 ---
 title: "CLAUDE.md richtig schreiben"
-date: 2026-03-26
+date: 2026-03-26T12:00:00+01:00
 draft: false
 description: "Was in die CLAUDE.md gehört und was besser in Regeldateien, Berechtigungen, Hooks oder das Memory von Claude Code wandert. Mit einem Auftrag, der die eigene Einrichtung aufräumt."
 tags: ["claude-code", "ki", "konfiguration", "best-practices"]

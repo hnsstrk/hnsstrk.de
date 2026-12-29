@@ -1,6 +1,6 @@
 ---
 title: "KI-Agenten ohne externes Gedächtnis"
-date: 2026-09-29
+date: 2026-09-29T12:00:00+02:00
 draft: false
 description: "Dreieinhalb Wochen hatten meine Hermes-Agenten ein externes Gedächtnis. Es behielt Falsches, fiel nachts aus und half nie nachweislich."
 tags: ["hermes-agent", "hindsight", "ki-agenten", "agenten-gedaechtnis", "erfahrungsbericht", "self-hosting"]

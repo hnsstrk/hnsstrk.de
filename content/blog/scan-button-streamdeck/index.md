@@ -1,6 +1,6 @@
 ---
 title: "ScanSnap iX500 per Stream Deck bedienen"
-date: 2026-08-22
+date: 2026-08-22T12:00:00+02:00
 draft: false
 description: "Ein ScanSnap iX500 bekommt Tasten auf dem Stream Deck. Das Scannen war das kleinere Problem. Der Zuschnitt auf Blattgröße brauchte sechs Anläufe."
 tags: ["streamdeck", "linux", "scanner", "sane", "ocr", "automation", "erfahrungsbericht"]

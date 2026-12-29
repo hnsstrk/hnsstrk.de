@@ -85,7 +85,7 @@ Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht
 
 1. **Eine Kategorie setzen.** Ohne Kategorie erscheint der Beitrag nicht im Blog. Welche passt, steht in [kategorien.md](.claude/skills/blog-writer/references/kategorien.md).
 2. **Verständlicher Titel.** Er steht im Feed und beim Teilen allein. Ist er nur ein Projektname, hilft `kurz`, etwa `Notizzettel für KDE Plasma` zu „Denkzettel“.
-3. **Auf Warnungen achten.** `hugo` nennt beim Bauen jeden Beitrag, dem Kategorie, Beschreibung oder Bilddatei fehlt, der mehrere Kategorien hat oder dessen Cover nicht im Text steht.
+3. **Auf Warnungen achten.** `hugo` nennt beim Bauen jeden Beitrag, dem Kategorie, Beschreibung, Bilddatei oder die Uhrzeit im Datum fehlt, der mehrere Kategorien hat oder dessen Cover nicht im Text steht.
 
 **Die besten Beiträge:** Unter dem Haus auf der Startseite stehen von Hand gewählte Beiträge. In `hugo.toml` nennt `featured` ihre Ordnernamen, `featuredText` den Satz darüber und `claimLink` den Hinweis im Kopf.
 

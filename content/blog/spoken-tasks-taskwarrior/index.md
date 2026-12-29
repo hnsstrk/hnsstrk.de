@@ -1,6 +1,6 @@
 ---
 title: "Aufgaben einsprechen, die KI füllt die Felder"
-date: 2026-12-29
+date: 2026-12-29T22:00:45+01:00
 draft: false
 description: "Ein gesprochener Satz wird zur Aufgabe mit Projekt, Schlagwort und Datum. Warum das Sprachmodell dafür einen Kalender braucht."
 tags: ["vergissmeinnicht", "mundwerk", "taskwarrior", "spracheingabe", "ollama", "kde-plasma", "claude-code"]

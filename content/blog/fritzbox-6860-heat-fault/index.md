@@ -1,6 +1,6 @@
 ---
 title: "FRITZ!Box 6860 findet keine SIM-Karte"
-date: 2026-10-02
+date: 2026-10-02T12:00:00+02:00
 draft: false
 description: "Eine FRITZ!Box 6860 5G, die nur mit Ventilator durchläuft, ein Austausch über die Herstellergarantie – und eine SIM-Karte, die ich gleich mit eingeschickt habe."
 tags: ["fritzbox", "5g", "mobilfunk", "heimnetz", "hardware", "garantie", "erfahrungsbericht"]

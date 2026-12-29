@@ -1,7 +1,7 @@
 ---
 title: "Der Oktober im Rückblick"
 kurz: "Feinarbeit an der Zeitung"
-date: 2026-10-31
+date: 2026-10-31T23:59:00+01:00
 draft: false
 description: "Was im Oktober 2026 fertig wurde: ein eigener Lauf fürs Parlament, schnellere Seiten für die KI-Zeitung und Titelbilder mit FLUX 3 auf der eigenen Grafikkarte."
 tags: ["rückblick", "taskwarrior", "projekte", "ki-zeitung", "flux"]

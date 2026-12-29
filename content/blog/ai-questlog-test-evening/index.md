@@ -1,6 +1,6 @@
 ---
 title: "Eine KI schreibt das Questlog"
-date: 2026-12-27
+date: 2026-12-27T12:50:12+01:00
 draft: false
 description: "Zwei erfundene Spielabende zeigen, ob eine KI aus einem Transkript eine lesbare Erzählung macht. Mit Foundry VTT ausprobiert, brauchbar auch ohne."
 tags: ["foundry-vtt", "rollenspiel", "questlog", "llm", "prompting", "erfahrungsbericht"]

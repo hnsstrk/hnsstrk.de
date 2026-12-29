@@ -10,7 +10,7 @@ Diese Datei definiert das Hugo-Frontmatter für Blog-Artikel auf hnsstrk.de.
 ---
 title: "Titel des Artikels"
 kurz: "Höchstens fünf Wörter"
-date: YYYY-MM-DD
+date: 2026-12-29T14:07:00+01:00
 draft: true
 description: "Ein bis zwei Sätze, höchstens 160 Zeichen"
 tags: ["tag1", "tag2", "tag3"]
@@ -26,7 +26,7 @@ featured_image: "bild.webp"
 | Feld | Pflicht | Beschreibung | Regeln |
 |------|---------|-------------|--------|
 | `title` | Ja | Artikeltitel | Deutsch, in Anführungszeichen. Nennt die Sache und ist allein verständlich, Regeln in `schreibstil.md` |
-| `date` | Ja | Datum des Beitrags | Der Tag, an dem die beschriebene Arbeit fertig war. Nie in der Zukunft, sonst baut Hugo den Beitrag nicht |
+| `date` | Ja | Datum des Beitrags | **Immer mit Uhrzeit und Zeitzone**, Ausgabe von `date -Iseconds`. Ohne Uhrzeit ordnet Hugo Beiträge desselben Tages nach dem Titel. Der Tag ist der, an dem die beschriebene Arbeit fertig war. Liegt er zurück, gilt `T12:00:00`. Auf der Seite steht nur das Datum. Nie in der Zukunft, sonst baut Hugo den Beitrag nicht |
 | `draft` | Ja | Entwurfsstatus | `true`, bis der Nutzer die Veröffentlichung freigibt |
 | `description` | Ja | Beschreibung im Kopf des Beitrags, in Listen, Suche und RSS | Höchstens 160 Zeichen, sagt schlicht, worum es geht |
 | `tags` | Ja | Taxonomie-Tags | Array, lowercase, Bindestriche für Mehrwort-Tags, 3–8 Stück |

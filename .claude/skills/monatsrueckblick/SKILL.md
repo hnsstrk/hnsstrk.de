@@ -66,7 +66,7 @@ python3 .claude/skills/monatsrueckblick/scripts/rueckblick.py chart 2026-12
 | Ordner | `rueckblick-<monat>-<jahr>`, deutsch und ohne Umlaute (`maerz`). Ausnahme von der Regel mit englischen Ordnernamen |
 | `title` | „Der Dezember im Rückblick“ |
 | `kurz` | höchstens fünf Wörter zum Inhalt, etwa „Diktieren und Aufräumen“ |
-| `date` | letzter Tag des Monats, sonst der 1. des Folgemonats |
+| `date` | letzter Tag des Monats um 23:59 Uhr mit Zeitzone, etwa `2026-12-31T23:59:00+01:00`, sonst der 1. des Folgemonats mit Uhrzeit |
 | `description` | was im Monat fertig wurde, höchstens 160 Zeichen |
 | `tags` | immer `rückblick`, `taskwarrior`, `projekte`, dazu zwei bis drei Themen |
 | `categories` | `["Dies und das"]` |

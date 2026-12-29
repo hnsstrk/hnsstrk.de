@@ -1,6 +1,6 @@
 ---
 title: "Drei KI-Modelle schreiben dieselbe Zeitung"
-date: 2026-12-25
+date: 2026-12-25T12:00:00+01:00
 draft: false
 description: "Drei Modelle schreiben dieselbe Ausgabe, Prüfer lesen verdeckt mit. Dazu ein Lagebild mit Live-Zahlen und eine Prüfung, die zu viel strich."
 tags: ["ki", "llm-agent", "modellvergleich", "automation", "monitoring", "erfahrungsbericht"]

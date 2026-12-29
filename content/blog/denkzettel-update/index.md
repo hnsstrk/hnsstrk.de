@@ -1,6 +1,6 @@
 ---
 title: "Meine Notiz-App nach fünf Wochen"
-date: 2026-09-18
+date: 2026-09-18T12:00:00+02:00
 draft: false
 description: "Fünf Wochen Denkzettel: vier Versionen, Sprachnotizen und eine KI, die sortiert – und ein Durchlauf zur Version 1.0.0, der bei 0.7.0 stehen geblieben ist."
 tags: ["denkzettel", "kde-plasma", "qt6", "claude-code", "agent-team", "whisper-cpp", "build-log"]

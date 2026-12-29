@@ -1,6 +1,6 @@
 ---
 title: "YouTube-Videos mit KI in Notizen verwandeln"
-date: 2026-04-30
+date: 2026-04-30T17:47:41+02:00
 draft: false
 description: "Aus einem langen Video wird eine kurze Notiz mit Zitaten zum Nachschlagen. Erst mit zwölf Stufen und mehreren Agenten, heute mit drei Skripten und einem Modell."
 tags: ["claude-code", "youtube", "obsidian", "skill", "agent", "vtt", "yt-dlp"]

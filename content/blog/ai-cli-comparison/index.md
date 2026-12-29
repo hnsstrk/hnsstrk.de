@@ -1,6 +1,6 @@
 ---
 title: "Was KI-Assistenten im Terminal können"
-date: 2026-04-01
+date: 2026-04-01T12:00:00+02:00
 draft: false
 description: "Eine Grafikkarte fällt vom Bus, und eine KI im Terminal hilft bei der Suche. Was solche Programme können, worin sich Claude Code und Codex unterscheiden und wie man anfängt."
 tags: ["claude-code", "gemini-cli", "codex-cli", "ki", "cli", "terminal", "einsteiger", "mcp", "taskwarrior", "gtd"]

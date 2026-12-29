@@ -1,6 +1,6 @@
 ---
 title: "Mermaid-Diagramme in Hugo"
-date: 2026-04-09
+date: 2026-04-09T20:57:46+02:00
 draft: false
 description: "Diagramme als Text schreiben und in Hugo anzeigen: Einbau, Farben für hell und dunkel und neun Beispiele vom Flussdiagramm bis zum Zeitplan."
 tags: ["mermaid", "diagramme", "hugo", "dokumentation"]

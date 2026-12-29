@@ -1,6 +1,6 @@
 ---
 title: "KI-Stimmen auf YouTube erkennen"
-date: 2026-06-14
+date: 2026-06-14T10:35:22+02:00
 draft: false
 description: "Spricht da ein Mensch oder eine Maschine? Füllwörter und die Stille in den Sprechpausen verraten viel. Mit Messwerten zweier Kanäle und den Grenzen der Methode."
 tags: ["claude-code", "youtube", "forensik", "tts", "audio", "skill", "agent"]

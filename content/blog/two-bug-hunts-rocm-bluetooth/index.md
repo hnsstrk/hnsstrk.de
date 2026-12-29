@@ -1,6 +1,6 @@
 ---
 title: "Ollama lädt kein Modell mehr, die Tastatur setzt aus"
-date: 2026-12-23
+date: 2026-12-23T12:00:00+01:00
 draft: false
 description: "Ollama lädt nach einem Update kein Modell mehr, und eine Tastatur verliert unter macOS die Verbindung. Zweimal lag es nicht an mir, und zweimal war Warten ein Teil der Lösung."
 tags: ["fehlersuche", "ollama", "rocm", "cachyos", "bluetooth", "macos", "nuphy", "claude-code"]

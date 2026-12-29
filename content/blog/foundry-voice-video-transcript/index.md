@@ -1,6 +1,6 @@
 ---
 title: "Foundry VTT schreibt den Spielabend mit"
-date: 2026-12-22
+date: 2026-12-22T12:01:00+01:00
 draft: false
 description: "Ein Modul für Foundry VTT mit eigenem Ton und Bild, Aufnahme je Person und Transkript. Ein Zwischenstand, bevor die erste Runde damit gespielt hat."
 tags: ["foundry-vtt", "livekit", "rollenspiel", "speech-to-text", "self-hosting", "claude-code"]

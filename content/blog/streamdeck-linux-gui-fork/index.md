@@ -1,7 +1,7 @@
 ---
 title: "streamdeck-linux-gui-fork"
 kurz: "Stream Deck unter Linux"
-date: 2026-12-20
+date: 2026-12-20T16:26:47+01:00
 draft: false
 description: "Persönlicher Fork von streamdeck-linux-gui für das Elgato Stream Deck — mit Stapelbefehlen, Antworten für Skripte, Blättertasten und MCP-Server"
 tags: ["python", "qt6", "stream-deck", "linux", "mcp", "claude-code"]

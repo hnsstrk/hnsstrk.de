@@ -34,7 +34,7 @@ Der Archetype liegt in `archetypes/blog/index.md`. Projekte haben keinen eigenen
 
 | Feld | Pflicht | Zweck |
 |------|:-------:|-------|
-| `title`, `date`, `draft`, `description`, `tags` | ja | Grunddaten |
+| `title`, `date`, `draft`, `description`, `tags` | ja | Grunddaten, `date` immer mit Uhrzeit (`date -Iseconds`) |
 | `categories` | ja | genau ein Zimmer des Hauses, siehe „Beiträge einsortieren“ |
 | `kurz` | nein | höchstens fünf Wörter, nur wenn der Titel ein bloßer Projektname ist |
 | `series` | nein | Name der Reihe, verbindet Beiträge. Vorhandene stehen in `content/series/`, eine neue braucht dort einen Ordner mit `_index.md` |

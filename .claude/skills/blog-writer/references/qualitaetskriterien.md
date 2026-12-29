@@ -14,11 +14,12 @@ Diese Datei definiert die Prüfkriterien für Blog-Entwürfe. Der blog-qualitaet
 - [ ] **Keine vagen Aussagen** ohne konkrete Belege oder Zahlen
 - [ ] **Belege vorhanden** — Code, Messwerte, Bilder oder Ausgaben, wo die Sache sie braucht
 - [ ] **Frontmatter vollständig** — title, date, draft, description, tags, categories
+- [ ] **`date` mit Uhrzeit** — etwa `2026-12-29T14:07:00+01:00`, sonst stimmt die Reihenfolge innerhalb eines Tages nicht
 - [ ] **Kategorie passt** — genau eine, gewählt nach `kategorien.md`: nach dem Thema, nicht nach dem Werkzeug
 - [ ] **Cover im Text** — ein Bild aus `featured_image` ist zusätzlich im Text eingebunden, an passender Stelle
 - [ ] **Alle Bilder mit Alt-Text**, ohne private Angaben im Bild
 - [ ] **Einstieg wiederholt nicht** die `description`, die direkt darüber steht
-- [ ] **Keine Uhrzeiten** — Datum, Tageszeit oder Dauer stattdessen
+- [ ] **Keine Uhrzeiten im Text** — Datum, Tageszeit oder Dauer stattdessen
 - [ ] **Keine Sicherheitsfehler der eigenen Systeme** — auch keine behobenen
 - [ ] **Bau ohne Warnungen** (vom aufrufenden Skill geprüft)
 - [ ] **Schluss mit eigenem Gedanken** — Urteil, Rat, Ausblick oder echte Frage; keine Zusammenfassung, kein förmliches Fazit, kein Abbruch bei einer technischen Einzelheit

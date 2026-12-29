@@ -1,6 +1,6 @@
 ---
 title: "Diktieren unter Linux mit Mundwerk"
-date: 2026-12-12
+date: 2026-12-12T12:00:00+01:00
 draft: false
 description: "Ein eigenes Diktierprogramm für KDE Plasma: Taste drücken, sprechen, Text steht im Fenster. Mit Messwerten, Umwegen und einem Auftrag zum Nachbauen."
 tags: ["mundwerk", "whisper-cpp", "kde-plasma", "rust", "ollama", "claude-code", "build-log"]

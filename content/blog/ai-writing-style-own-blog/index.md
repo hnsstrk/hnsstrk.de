@@ -1,6 +1,6 @@
 ---
 title: "Eine KI soll so schreiben wie ich"
-date: 2026-12-29
+date: 2026-12-29T14:07:56+01:00
 draft: false
 description: "Die Texte auf dieser Seite formuliert eine KI. Damit sie nach mir klingen, hat sie mein altes Blog ausgemessen. Was dabei herauskam und warum Regeln allein nicht reichen."
 tags: ["claude-code", "skill", "schreibstil", "blog", "anleitung"]

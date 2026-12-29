@@ -1,6 +1,6 @@
 ---
 title: "Warum mein Obsidian keine semantische Suche hat"
-date: 2026-06-14
+date: 2026-06-14T10:35:23+02:00
 draft: false
 description: "Ein Plugin, ein Wiki oder eine eigene Datenbank: drei Wege zur Suche nach Bedeutung in Obsidian im Vergleich, und warum ich keinen davon gebaut habe."
 tags: ["obsidian", "semantic-search", "embeddings", "ollama", "pkm", "rag", "wissensmanagement"]

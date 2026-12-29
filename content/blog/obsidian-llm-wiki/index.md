@@ -1,6 +1,6 @@
 ---
 title: "Notizen in Obsidian, die eine KI pflegt"
-date: 2026-04-05
+date: 2026-04-05T12:01:00+02:00
 draft: false
 description: "Nach einer Idee von Andrej Karpathy pflegt Claude Code meine Notizen in Obsidian. Was daran funktioniert, was schiefging und wie man kleiner anfängt."
 tags: ["obsidian", "claude-code", "ki", "wissensmanagement", "llm", "automatisierung", "gtd", "journal"]

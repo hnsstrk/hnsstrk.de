@@ -1,6 +1,6 @@
 ---
 title: "Ein eigenes Hugo-Theme mit Anzeigetafel"
-date: 2026-04-05
+date: 2026-04-05T12:00:00+02:00
 draft: false
 description: "Die Startseite war bis Dezember 2026 eine Tafel mit klappenden Buchstaben wie am Bahnhof. Wie das Hugo-Theme dazu aussah und was daraus geworden ist."
 tags: ["hugo", "webdesign", "css", "javascript", "theme-entwicklung", "open-source"]

@@ -1,7 +1,7 @@
 ---
 title: "Der Juli im Rückblick"
 kurz: "Zeitung, Tonstudio, Dashboard"
-date: 2026-07-31
+date: 2026-07-31T23:59:00+02:00
 draft: false
 description: "Was im Juli 2026 fertig wurde: ein Wochenblatt zur KI-Zeitung, eine App für Rollenspiel-Mitschnitte und ein Dashboard, das wie eine alte Zeitung aussieht."
 tags: ["rückblick", "taskwarrior", "projekte", "rollenspiel", "ki-zeitung"]

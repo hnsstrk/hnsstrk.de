@@ -1,6 +1,6 @@
 ---
 title: "Eine Lernseite wie eine Plattensammlung"
-date: 2026-12-26
+date: 2026-12-26T16:36:38+01:00
 draft: false
 description: "Die Lernseite für meine Töchter hat ein neues Layout: Jede Lektion bekommt ein Cover wie ein Musikalbum. Dazu ein Wörterbuch und Bilder im Gespräch."
 tags: ["webdesign", "svg", "catppuccin", "hermes-agent", "claude-code", "llm", "projekt"]

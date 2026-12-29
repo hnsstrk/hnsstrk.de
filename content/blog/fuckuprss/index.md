@@ -2,7 +2,7 @@
 title: "fuckupRSS"
 kurz: "RSS-Reader mit lokaler KI"
 description: "RSS-Reader, der Artikel mit lokaler KI zusammenfasst und daraus eine Tagesübersicht macht, nicht mehr weiterentwickelt"
-date: 2026-03-01
+date: 2026-03-01T12:00:00+01:00
 draft: false
 tags: ["svelte", "tauri", "ollama", "ki", "rss", "rust"]
 technologies: ["Svelte 5", "Tauri 2", "Rust", "Ollama", "SQLite"]

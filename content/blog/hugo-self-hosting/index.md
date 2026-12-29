@@ -1,6 +1,6 @@
 ---
 title: "Hugo auf dem eigenen Server"
-date: 2026-03-28
+date: 2026-03-28T12:00:00+01:00
 draft: false
 description: "Ein Push zu GitHub, und mein Server baut die Webseite mit Hugo neu. Der Aufbau mit Nginx und einem kurzen Skript, und warum ein Zwischenordner dazugehört."
 tags: ["hugo", "self-hosting", "nginx", "ci/cd", "static-site-generator"]

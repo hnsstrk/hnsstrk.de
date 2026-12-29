@@ -1,6 +1,6 @@
 ---
 title: "Wenn Claude Code ae statt ä schreibt"
-date: 2026-12-29
+date: 2026-12-29T14:07:58+01:00
 draft: false
 description: "Claude Code ersetzt in deutschen Texten manchmal Umlaute durch ae, oe und ue. Drei Dinge helfen: die eigenen Anweisungen prüfen, ein Satz in der CLAUDE.md und ein kleines Skript, das vor dem Speichern nachsieht."
 tags: ["claude-code", "hook", "umlaut", "hunspell", "anleitung"]

@@ -1,6 +1,6 @@
 ---
 title: "Meine Aufgaben-App nach zwei Monaten"
-date: 2026-10-03
+date: 2026-10-03T12:00:00+02:00
 draft: false
 description: "Zwei Monate Vergissmeinnicht: Diktat unter KDE, ein Absturz unter macOS 27, ein Abhängigkeitsbaum – und Testläufe, die meine Konfiguration gelöscht haben."
 tags: ["vergissmeinnicht", "taskwarrior", "kde-plasma", "macos", "swiftui", "rust", "claude-code", "build-log"]

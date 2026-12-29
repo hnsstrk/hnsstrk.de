@@ -1,6 +1,6 @@
 ---
 title: "Ein Stream Deck für Claude Code"
-date: 2026-07-10
+date: 2026-07-10T19:54:37+02:00
 draft: false
 description: "Ein Stream Deck XL unter Linux startet meine Läufe mit Claude Code. Im Juli habe ich die Tasten danach sortiert, woran ich gerade arbeite, und dabei gemerkt, was alles an ihrer Position hängt."
 tags: ["streamdeck", "linux", "kde-plasma", "claude-code", "skill", "automation", "svg", "karpathy-principles"]
