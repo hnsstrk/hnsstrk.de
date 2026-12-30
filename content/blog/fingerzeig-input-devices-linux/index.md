@@ -1,7 +1,7 @@
 ---
 title: "Ein Programm für Stream Deck und Razer unter Linux"
-date: 2026-12-30T21:48:58+01:00
-draft: true
+date: 2026-12-30T21:59:34+01:00
+draft: false
 description: "Stream Deck, Tastenfelder und Licht steuerten bei mir mehrere eigene Basteleien. Jetzt macht das ein Programm namens Fingerzeig. Ein Rundgang."
 tags: ["fingerzeig", "streamdeck", "razer", "linux", "kde-plasma", "rust", "mcp", "claude-code"]
 categories: ["KI und Technik"]
