@@ -40,7 +40,7 @@ Zwei Räume haben keine Kategorie:
 | Lernen für wen? | Für die Kinder: Kinderzimmer. Eigenes Lernthema: Wintergarten. |
 | Sprachmodell oder Bildmodell? | Sprachmodelle in den Schaltraum, Bilder mit KI in die Kartenwerkstatt. Hintergrundbilder für den Schreibtisch gehören in den Wintergarten. |
 | Gerät oder Netz? | Router und Netzwerk in den Keller, alles andere am Schreibtisch und in der Wohnung in den Schaltraum. |
-| Reihe? | Eine Reihe darf über mehrere Zimmer gehen. Jeder Beitrag wird für sich einsortiert. |
+| Serie? | Eine Serie darf über mehrere Zimmer gehen. Jeder Beitrag wird für sich einsortiert. |
 
 Der Wintergarten kommt erst dran, wenn wirklich kein anderes Zimmer passt.
 

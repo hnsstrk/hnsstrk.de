@@ -13,5 +13,5 @@
   <div class="filters" role="group" aria-label="Nach Thema filtern"><button type="button" data-cat="" aria-pressed="true">Alle</button>{{ range hugo.Data.rooms.rooms }}{{ if .category }}<button type="button" data-cat="{{ .category }}" aria-pressed="false"><span class="roof c{{ .color }}"></span>{{ .category }}</button>{{ end }}{{ end }}{{ if where (partial "posts.html" .) "Params.status" "abgelegt" }}<button type="button" data-cat="Abgelegt" aria-pressed="false">Abgelegt</button>{{ end }}</div></div>
   <div id="list">{{ range $posts }}{{ partial "entry.html" . }}{{ end }}</div>
   <p id="none" hidden>Dazu gibt es noch keinen Beitrag. <button type="button" id="reset">Alle Beiträge zeigen</button></p>
-  <p class="more"><a href="{{ "/series/" | relURL }}">Alle Reihen</a> <a href="{{ "/blog/archive/" | relURL }}">Archiv nach Jahren</a> <a href="{{ "/index.xml" | relURL }}">Per RSS abonnieren</a></p>
+  <p class="more"><a href="{{ "/series/" | relURL }}">Beitragsserien</a> <a href="{{ "/blog/archive/" | relURL }}">Archiv nach Jahren</a> <a href="{{ "/index.xml" | relURL }}">Per RSS abonnieren</a></p>
 </div>{{ end }}

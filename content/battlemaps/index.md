@@ -136,4 +136,4 @@ Beim Marktplatz beruhen die Umrisse vieler Häuser auf Daten von OpenStreetMap, 
 
 Das Schwarze Auge, Dungeons & Dragons und HeXXen 1733 sind Marken ihrer Verlage. Das hier ist ein privates, nicht kommerzielles und nicht offizielles Fanprojekt. Für HeXXen 1733 gilt die [Fan-Richtlinie](https://ulisses-spiele.de/fan-richtlinie/) von Ulisses Spiele.
 
-Wie Stadthaus, Badhaus und Marktplatz entstanden sind, steht in der Reihe [Battlemaps](/series/battlemaps/).
+Wie Stadthaus, Badhaus und Marktplatz entstanden sind, steht in der Serie [Battlemaps](/series/battlemaps/).

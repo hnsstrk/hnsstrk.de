@@ -5,7 +5,7 @@
 | Stelle | Was dort steht |
 |---|---|
 | Kopf des Beitrags | immer das Zimmer der Kategorie, nie das Cover |
-| Listen (Blog, Reihe, „Passt dazu“) | das Vorschaubild, zugeschnitten auf 640 × 440 Pixel |
+| Listen (Blog, Serie, „Passt dazu“) | das Vorschaubild, zugeschnitten auf 640 × 440 Pixel |
 | Vorschau beim Teilen eines Links | dasselbe Vorschaubild, unbeschnitten |
 
 Das Vorschaubild sucht sich das Theme in dieser Reihenfolge:

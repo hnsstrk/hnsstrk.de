@@ -3,10 +3,10 @@
   <header class="post-head{{ if not $room }} bare{{ end }}">{{ with $room }}<div class="post-room">{{ partial "loop.html" .id }}</div>{{ end }}
     <div class="wrap"><div class="post-title"><h1>{{ .Title }}</h1><p class="lead">{{ .Description }}</p>
     <p class="meta">{{ with $room }}<a href="{{ printf "/categories/%s/" (urlize .category) | relURL }}">{{ .category }}</a>, {{ end }}{{ partial "date.html" . }}, {{ $min := (partial "minutes.html" .) }}{{ $min }} {{ if eq $min 1 }}Minute{{ else }}Minuten{{ end }} Lesezeit{{ if eq .Params.status "abgelegt" }}, <a href="{{ "/blog/?thema=Abgelegt" | relURL }}">abgelegt</a>{{ end }}</p>{{ if or .Params.technologies .Params.github }}<p class="meta">{{ with .Params.technologies }}Gebaut mit {{ delimit . ", " " und " }}{{ end }}{{ with .Params.github }}{{ if $.Params.technologies }}, {{ end }}<a href="{{ . }}">Quelltext auf GitHub</a>{{ end }}</p>{{ end }}
-    {{ with $s }}<p class="meta">{{ if and .n (not .page.Params.collection) (gt (len .parts) 1) }}Teil {{ .n }} von {{ len .parts }} der Reihe{{ else }}Gehört zur Reihe{{ end }} <a href="{{ .page.RelPermalink }}">{{ .page.LinkTitle }}</a></p>{{ end }}
+    {{ with $s }}<p class="meta">{{ if and .n (not .page.Params.collection) (gt (len .parts) 1) }}Teil {{ .n }} von {{ len .parts }} der Serie{{ else }}Gehört zur Serie{{ end }} <a href="{{ .page.RelPermalink }}">{{ .page.LinkTitle }}</a></p>{{ end }}
     {{ if and .Params.ai_notice (ne .Params.ai_notice "auto") }}<p class="meta"><a href="{{ "/about/#wer-hier-schreibt" | relURL }}">Selbst durchdacht und gemacht, mit KI aufgeschrieben</a></p>{{ end }}</div></div></header>
   <div class="wrap post-grid">
-    <aside class="side">{{ with $s }}<nav class="series" aria-label="Beiträge derselben Reihe"><h2><a href="{{ .page.RelPermalink }}">Reihe {{ .page.LinkTitle }}</a></h2><ul>{{ range .all }}<li>{{ if eq .RelPermalink $.RelPermalink }}<span aria-current="page">{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ partial "line.html" . }}</li>{{ end }}</ul></nav>{{ end }}
+    <aside class="side">{{ with $s }}<nav class="series" aria-label="Beiträge derselben Serie"><h2><a href="{{ .page.RelPermalink }}">Serie {{ .page.LinkTitle }}</a></h2><ul>{{ range .all }}<li>{{ if eq .RelPermalink $.RelPermalink }}<span aria-current="page">{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ partial "line.html" . }}</li>{{ end }}</ul></nav>{{ end }}
     {{ if gt (len .Fragments.Headings) 0 }}<nav class="toc" aria-label="Inhalt"><h2>Inhalt</h2>{{ .TableOfContents }}</nav>{{ end }}</aside>
     <div class="prose">{{ .Content }}
       {{ partial "ai-notice.html" . }}
@@ -14,10 +14,10 @@
     </div>
   </div>
 </article>
-{{- /* Erst die Nachbarn in der Reihe, dann Verwandtes nach Schlagwörtern, sonst dasselbe Zimmer, sonst das Neueste */ -}}
+{{- /* Erst die Nachbarn in der Serie, dann Verwandtes nach Schlagwörtern, sonst dasselbe Zimmer, sonst das Neueste */ -}}
 {{ $posts := partial "posts.html" . }}{{ $self := . }}{{ $near := slice }}{{ $same := slice }}{{ with $s }}{{ $same = .all }}{{ end }}
 {{ with $s }}{{ $ref := . }}{{ if .n }}{{ if gt .n 1 }}{{ $near = $near | append (index .parts (sub .n 2)) }}{{ end }}{{ if lt .n (len .parts) }}{{ $near = $near | append (index .parts .n) }}{{ end }}{{ else }}{{ $near = first 1 .parts }}{{ end }}
-{{ with $near }}<section class="wrap latest"><h2 class="section-title">Mehr aus der Reihe <a href="{{ $ref.page.RelPermalink }}">{{ $ref.page.LinkTitle }}</a></h2>{{ range $i, $p := . }}{{ $mark := "" }}{{ if and $ref.n (not $ref.page.Params.collection) }}{{ $mark = cond (and (eq $i 0) (gt $ref.n 1)) "Voriger Teil" "Nächster Teil" }}{{ end }}{{ partial "entry.html" (dict "page" $p "mark" $mark) }}{{ end }}</section>{{ end }}{{ end }}
+{{ with $near }}<section class="wrap latest"><h2 class="section-title">Mehr aus der Serie <a href="{{ $ref.page.RelPermalink }}">{{ $ref.page.LinkTitle }}</a></h2>{{ range $i, $p := . }}{{ $mark := "" }}{{ if and $ref.n (not $ref.page.Params.collection) }}{{ $mark = cond (and (eq $i 0) (gt $ref.n 1)) "Voriger Teil" "Nächster Teil" }}{{ end }}{{ partial "entry.html" (dict "page" $p "mark" $mark) }}{{ end }}</section>{{ end }}{{ end }}
 {{ $more := slice }}{{ range $posts.Related . }}{{ if and (not (in $same .)) (ne . $self) (lt (len $more) 3) }}{{ $more = $more | append . }}{{ end }}{{ end }}
 {{ range where $posts "Params.categories" "intersect" (.Params.categories | default slice) }}{{ if and (not (in $same .)) (ne . $self) (lt (len $more) 3) (not (in $more .)) }}{{ $more = $more | append . }}{{ end }}{{ end }}
 {{ range $posts }}{{ if and (not (in $same .)) (ne . $self) (lt (len $more) 3) (not (in $more .)) }}{{ $more = $more | append . }}{{ end }}{{ end }}

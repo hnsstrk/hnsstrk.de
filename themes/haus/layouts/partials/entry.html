@@ -1,4 +1,4 @@
-{{- /* Eintrag in einer Liste. Aufruf mit dem Beitrag oder mit dict page, mark. „mark“ steht vor dem Thema, etwa „Teil 3“ auf der Seite einer Reihe. */ -}}
+{{- /* Eintrag in einer Liste. Aufruf mit dem Beitrag oder mit dict page, mark. „mark“ steht vor dem Thema, etwa „Teil 3“ auf der Seite einer Serie. */ -}}
 {{- $mark := false }}{{ $page := . }}{{ if reflect.IsMap . }}{{ $page = .page }}{{ $mark = .mark | default "" }}{{ end -}}
 {{- with $page }}{{ $room := partial "room.html" . -}}
 <article class="entry" data-cats="{{ delimit (.Params.categories | default slice) "|" }}{{ if eq .Params.status "abgelegt" }}|Abgelegt{{ end }}" data-date="{{ .Date | time.Format ":date_long" }}" data-min="{{ (partial "minutes.html" .) }}" data-find="{{ lower (printf "%s %s %s %s %s" .Title .Description (.Params.kurz | default "") (delimit (.Params.tags | default slice) " ") (delimit (.Params.series | default slice) " ")) }}">
@@ -6,7 +6,7 @@
     <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     <p class="meta">{{ with $room }}<span class="roof c{{ .color }}"></span>{{ end }}{{ with $mark }}<strong>{{ . }}</strong>, {{ end }}{{ with $room }}{{ .category }}, {{ end }}{{ partial "date.html" . }}</p>
     <p>{{ .Description }}</p>
-    {{ if eq $mark false }}{{ with partial "series.html" . }}{{ if gt (len .all) 1 }}<p class="meta">{{ if and .n (not .page.Params.collection) (gt (len .parts) 1) }}Teil {{ .n }} von {{ len .parts }} der Reihe{{ else }}Gehört zur Reihe{{ end }} <a href="{{ .page.RelPermalink }}">{{ .page.LinkTitle }}</a></p>{{ end }}{{ end }}{{ end }}
+    {{ if eq $mark false }}{{ with partial "series.html" . }}{{ if gt (len .all) 1 }}<p class="meta">{{ if and .n (not .page.Params.collection) (gt (len .parts) 1) }}Teil {{ .n }} von {{ len .parts }} der Serie{{ else }}Gehört zur Serie{{ end }} <a href="{{ .page.RelPermalink }}">{{ .page.LinkTitle }}</a></p>{{ end }}{{ end }}{{ end }}
   </div>
   {{ partial "entry-image.html" . }}
 </article>

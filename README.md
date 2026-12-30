@@ -89,7 +89,7 @@ Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht
 
 **Die besten Beiträge:** Unter dem Haus auf der Startseite stehen von Hand gewählte Beiträge. In `hugo.toml` nennt `featured` ihre Ordnernamen, `featuredText` den Satz darüber und `claimLink` den Hinweis im Kopf.
 
-**Reihen:** Beiträge mit gleichem `series` bilden eine Reihe mit eigener Seite unter `/series/<name>/`. Titel, Beschreibung und GitHub-Adresse stehen in `content/series/<name>/_index.md`. `collection: true` kennzeichnet lose Sammlungen, dort entfällt die Zählung „Teil 2 von 5“.
+**Beitragsserien:** Beiträge mit gleichem `series` bilden eine Serie mit eigener Seite unter `/series/<name>/`. Titel, Beschreibung und GitHub-Adresse stehen in `content/series/<name>/_index.md`. `collection: true` kennzeichnet lose Sammlungen, dort entfällt die Zählung „Teil 2 von 5“.
 
 **Battlemaps:** Die Karten zum Herunterladen stehen in `content/battlemaps/index.md`, die Dateien liegen daneben: `<name>-ohne-raster.webp`, `<name>-mit-raster.jpg` und `<name>-paket.zip` mit `LIZENZ.txt`. Fehlt eine Datei, bricht der Build ab. Die Seite beginnt mit einer Übersicht aus kleinen Vorschaubildern, sie entsteht aus derselben Liste. `post` ist freiwillig: Mit Beitrag kommt das Bild aus dessen Ordner, ohne Beitrag aus `content/battlemaps/`. Karten zum Herunterladen enthalten keine Figuren von Menschen oder Tieren, und ein Deckenbild gibt es nur zusammen mit seiner Karte. So verlangt es die Lizenz von Forgotten Adventures.
 
@@ -119,7 +119,7 @@ Danach geht alles von selbst: Der Beitrag bekommt ein Haus in der Straße, steht
 | `tags` | ja | drei bis acht Schlagwörter, klein geschrieben, mit Bindestrich (z.B. `"ki"`, `"hugo"`, `"claude-code"`) |
 | `featured_image` | nein | Dateiname des Vorschaubilds im Page Bundle. Es erscheint nur in den Listen, im Text muss es zusätzlich stehen |
 | `categories` | ja | Genau ein Zimmer des Hauses. Namen in `themes/haus/data/rooms.toml`, Regeln in [kategorien.md](.claude/skills/blog-writer/references/kategorien.md) |
-| `series` | nein | Name der Reihe, verbindet Beiträge zum selben Thema |
+| `series` | nein | Name der Serie, verbindet Beiträge zum selben Thema |
 | `status` | nein | `"abgelegt"` für beendete Projekte, sie bleiben in ihrem Zimmer und stehen im Blog zusätzlich unter „Abgelegt“ |
 | `profile` | nein | `true` für den Steckbrief eines Projekts |
 | `technologies` | nein | Verwendete Technologien (Steckbrief) |

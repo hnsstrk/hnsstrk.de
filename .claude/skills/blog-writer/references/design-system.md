@@ -11,7 +11,7 @@ Was ein Beitrag auf hnsstrk.de von selbst bekommt und was der Text dafür liefer
 | `date` | Platz in der Straße, im Archiv und im RSS-Feed |
 | `title`, `description` | Kopf des Beitrags, Listen, Suche, RSS |
 | `kurz` | Zusatz zum Titel in schmalen Listen, im Feed und beim Teilen |
-| `series` | „Teil 2 von 5“ im Kopf, „Mehr aus der Reihe“ am Ende, eigene Seite unter `/series/` |
+| `series` | „Teil 2 von 5“ im Kopf, „Mehr aus der Serie“ am Ende, eigene Seite unter `/series/` |
 | `tags` | „Passt dazu“ |
 
 Die `description` steht im Kopf direkt über dem Text. Der erste Absatz darf sie deshalb nicht wiederholen.

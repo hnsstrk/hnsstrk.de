@@ -119,7 +119,7 @@ Bis Juni 2026 wurden fertige Aufgaben gelöscht statt abgehakt. Für diese Zeit 
 
 1. Aufgaben abgleichen, Zahlen und Diagramm berechnen.
 2. Material sammeln: nur Projekte aus `ALLOWED`, ohne Treffer der privaten Sperrliste.
-3. Themen festlegen. Jeder Beitrag des Monats ist ein Thema, auch wenn die Sperrliste anschlägt, denn er ist schon öffentlich. Die Sperrliste gilt für Aufgaben und Protokoll. Beiträge einer Reihe zählen zusammen. Dazu kommen Vorhaben ohne Beitrag ab fünf Einträgen im Arbeitsprotokoll. Die Abschnitte heißen wie die Zimmer des Hauses.
+3. Themen festlegen. Jeder Beitrag des Monats ist ein Thema, auch wenn die Sperrliste anschlägt, denn er ist schon öffentlich. Die Sperrliste gilt für Aufgaben und Protokoll. Beiträge einer Serie zählen zusammen. Dazu kommen Vorhaben ohne Beitrag ab fünf Einträgen im Arbeitsprotokoll. Die Abschnitte heißen wie die Zimmer des Hauses.
 4. Das Modell schreibt je Thema einen Punkt (`references/auftrag-schreiben.md`), ohne Werkzeuge. Bei der Zeitung wählt es bis zu vier Punkte selbst.
 5. Feste Muster beanstanden Uhrzeiten, Adressen, Pfade, Kennungen, Aufgabenzahlen und unbekannte Links.
 6. Ein zweiter Lauf des Modells prüft jeden Punkt gegen das Material (`references/auftrag-kontrolle.md`).

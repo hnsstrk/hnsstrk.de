@@ -1,4 +1,4 @@
-{{- /* Reihe eines Beitrags oder einer Reihenseite: dict mit page, all (nach Datum), parts (ohne Steckbrief), profile, n (Nummer des Beitrags, 0 beim Steckbrief). Sonst false. */ -}}
+{{- /* Serie eines Beitrags oder einer Serienseite: dict mit page, all (nach Datum), parts (ohne Steckbrief), profile, n (Nummer des Beitrags, 0 beim Steckbrief). Sonst false. */ -}}
 {{- $out := false }}{{ $term := false -}}
 {{- if eq .Kind "term" }}{{ $term = . }}{{ else }}{{ with .GetTerms "series" }}{{ $term = index . 0 }}{{ end }}{{ end -}}
 {{- with $term }}{{ $all := .Pages.ByDate }}{{ $parts := slice }}{{ $profile := false }}{{ $n := 0 -}}

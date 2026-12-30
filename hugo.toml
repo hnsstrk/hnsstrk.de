@@ -106,7 +106,7 @@ capitalizeListTitles = false  # Tags und Kategorien so anzeigen, wie sie im Beit
     url = "/blog/archive/"
     weight = 6
   [[menus.footer]]
-    name = "Reihen"
+    name = "Beitragsserien"
     url = "/series/"
     weight = 7
   [[menus.footer]]
