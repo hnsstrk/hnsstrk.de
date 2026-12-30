@@ -70,7 +70,7 @@ Bei den Tastenfeldern ist das allerdings Geschmackssache, denn dort haben die Fa
 
 Bei gesperrtem Bildschirm lösen Orbweaver und Stream Deck nichts mehr aus. Das Deck wird dann zur Klappanzeige, wie man sie von alten Bahnhöfen kennt.
 
-![Vorschau des gesperrten Stream Decks: Auf roten Klappen steht über drei Reihen groß „1 KI FRAGT“, darunter klein die Zahl der Aufgaben und das Wetter](fingerzeig-klappanzeige.webp "Die Vorschau im Fenster zeigt, was bei gesperrtem Bildschirm auf dem Deck stünde.")
+![Vorschau des gesperrten Stream Decks: Auf roten Klappen steht über drei Reihen groß „4 KI FRAGEN“, darunter klein die Zahl der Aufgaben und das Wetter](fingerzeig-klappanzeige.webp "Die Vorschau im Fenster zeigt, was bei gesperrtem Bildschirm auf dem Deck stünde.")
 
 Sie beantwortet mir aus der Entfernung nur eine Frage: Muss ich an den Rechner? Wartet ein KI-Agent auf eine Antwort, füllt das drei der vier Reihen. Eilt nichts, stehen dort klein die Aufgaben für heute und das Wetter. Namen und Texte erscheinen nicht, nur Art und Anzahl.
 
