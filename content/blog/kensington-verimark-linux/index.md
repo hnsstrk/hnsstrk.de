@@ -5,12 +5,12 @@ draft: false
 description: "Mein alter Fingerabdruckleser war nur für Windows gedacht. Jetzt entsperrt er KDE, gibt sudo frei und hat ein eigenes Programm zum Anlernen."
 tags: ["hardware", "linux", "kde-plasma", "fingerabdruck", "claude-code", "erfahrungsbericht"]
 categories: ["KI und Technik"]
-featured_image: "verimark-desktop.webp"
+featured_image: "verimark-white-lock.webp"
 ---
 
 An meinem Monitor hängt ein [Kensington VeriMark Desktop](https://www.kensington.com/p/products/data-protection/fingerprint-security-keys/verimark-desktop-fingerprint-key/), ein kleiner schwarzer Klotz mit Kabel und einer Fläche für die Fingerkuppe. Kensington hat ihn für die Anmeldung an Windows gebaut, und dort habe ich ihn früher auch benutzt. Windows habe ich nicht mehr, aber auf den Komfort wollte ich nicht verzichten, zumal ich ihn von meinem MacBook Pro kenne. Unter Linux tat der Leser bisher nur leider nichts.
 
-![Schwarzer quadratischer Fingerabdruckleser mit abgerundeten Ecken schräg von oben, in der Mitte die eingelassene Sensorfläche, dahinter ein kleines eingeprägtes Schloss mit einem K, nach hinten führt ein dickes Kabel weg](verimark-desktop.webp "Der VeriMark Desktop, nachgebaut in Blender")
+![Schwarzer quadratischer Fingerabdruckleser mit abgerundeten Ecken schräg von oben, in der Mitte die eingelassene Sensorfläche, dahinter ein kleines, weiß leuchtendes Schloss mit einem K, nach hinten führt ein dickes Kabel weg](verimark-white-lock.webp "Der VeriMark Desktop, nachgebaut in Blender")
 
 Ich hatte schon einmal versucht, mit KI einen passenden Treiber zu finden, und bin damals nicht auf die Idee gekommen, das selbst in die Hand zu nehmen. Zwischen den Jahren war endlich ein bisschen Zeit, und weil ich sowieso gerade mit Opus 5.6 in Claude Code experimentierte, habe ich den Leser gleich mitgenommen. Das ging ruckzuck, und das hat mich echt überrascht: Eine knappe Stunde nach der ersten Frage waren Treiber und Pakete installiert. Inzwischen entsperrt mein Finger den Bildschirm und 1Password, und er ersetzt das Passwort bei `sudo` und bei den Systemfreigaben von KDE.
 
