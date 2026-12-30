@@ -38,7 +38,7 @@ Wer dort arbeitet und woran, verrate ich hier noch nicht.
 
 ## Was erfunden ist
 
-Lage, ungefähre Größe und Aussehen des Hauses folgen dem Vorbild. Die Aufteilung der Räume, das Labor, die Baderin und alles, was dort geschieht, sind ausgedacht. Mit dem heutigen Haus hat das nichts zu tun.
+Lage und Aussehen des Hauses folgen dem Vorbild. Ein Feld ist 1,5 Meter breit, damit ist das Haus auf der Karte etwa anderthalbmal so lang und breit wie in echt. Die Aufteilung der Räume, das Labor, die Baderin und alles, was dort geschieht, sind ausgedacht. Mit dem heutigen Haus hat das nichts zu tun.
 
 Rohre unter der Decke, Laternen und trocknende Badetücher liegen in einem zweiten, durchsichtigen Bild. In Foundry liegt es über den Figuren und wird rund um sie durchsichtig.
 
