@@ -9,9 +9,14 @@ technologies: ["Python", "PySide6", "MCP"]
 github: "https://github.com/hnsstrk/streamdeck-linux-gui-fork"
 aliases: ["/projects/streamdeck-linux-gui-fork/"]
 profile: true
+status: "abgelegt"
 categories: ["KI und Technik"]
 series: ["Stream Deck"]
 ---
+
+{{< callout type="info" title="Wird nicht weiterentwickelt" >}}
+Seit dem 29. Dezember 2026 läuft mein Stream Deck mit [Fingerzeig](/blog/fingerzeig-input-devices-linux/). Der Fork bleibt auf GitHub, bekommt aber keine neuen Funktionen mehr.
+{{< /callout >}}
 
 Ein Fork von [streamdeck-linux-gui](https://github.com/streamdeck-linux-gui/streamdeck-linux-gui), einer Bedienoberfläche für das Elgato Stream Deck unter Linux.
 

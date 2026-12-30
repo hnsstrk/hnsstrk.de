@@ -99,3 +99,5 @@ Auf der Liste steht weiter die Anbindung über MCP, eine Schnittstelle zwischen 
 *Nachtrag vom 26. Dezember 2026: Den gibt es inzwischen. Wie er entstanden ist und wie man so etwas selbst baut, steht in [Stream Deck über MCP steuern](/blog/streamdeck-mcp/).*
 
 Der Umbau selbst ist erst ein paar Stunden alt. Einen echten Scan und eine Rollenspielsitzung hat er noch vor sich. Ob ich jetzt wirklich weniger blättere, sehe ich dann in einem Vierteljahr. Gezählt wird weiter …
+
+*Nachtrag vom 30. Dezember 2026: Mein Stream Deck läuft inzwischen mit Fingerzeig, einem eigenen Programm, das auch meine Tastenfelder und das Licht steuert. Der Fork ist damit abgelöst, wie es dazu kam, steht in [Ein Programm für Stream Deck und Razer unter Linux](/blog/fingerzeig-input-devices-linux/).*

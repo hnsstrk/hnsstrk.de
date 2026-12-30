@@ -160,3 +160,5 @@ Die KI kann eine Belegung umbauen, aber nicht wissen, was gut in der Hand liegt.
 Alles hier ist erst ein paar Stunden alt. Umgebaut habe ich mit dem Server noch nichts, abgesehen von den Tests. Ich weiß also noch nicht, ob ich meine Tasten wirklich häufiger umsortiere, nur weil es jetzt mit einem Satz geht.
 
 Welche Tasten ich kaum benutze, sehe ich jetzt jedenfalls direkt auf dem Deck …
+
+*Nachtrag vom 30. Dezember 2026: Diese Aufgabe hat Fingerzeig übernommen, das Stream Deck und Tastenfelder in einem Programm vereint und einen eigenen MCP-Server mitbringt. Den Rundgang gibt es in [Ein Programm für Stream Deck und Razer unter Linux](/blog/fingerzeig-input-devices-linux/).*

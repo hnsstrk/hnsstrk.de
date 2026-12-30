@@ -26,6 +26,7 @@ capitalizeListTitles = false  # Tags und Kategorien so anzeigen, wie sie im Beit
   # Maßstab: gibt es so nur hier und ist auch ohne Vorwissen verständlich.
   featuredText = "Diese Beiträge würde ich zuerst lesen. Vorwissen brauchst du dafür keins, und jeder hat ein anderes Thema."
   featured = [
+    "fingerzeig-input-devices-linux",
     "self-writing-newspaper",
     "battlemaps-claude-code",
     "umlaut-hook-german",

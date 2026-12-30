@@ -16,6 +16,8 @@ Work Louder baut mit dem [Codex Micro](https://www.worklouder.cc/codex-micro) ei
 
 **Aktualisiert am 23. Dezember 2026:** Dazugekommen sind Belegungen zum Schreiben und für den Alltag, ein zweites Tastenfeld und eine Übersicht auf dem Stream Deck.
 
+*Nachtrag vom 30. Dezember 2026: Den hier beschriebenen Dienst hat inzwischen Fingerzeig abgelöst, ein Programm für Tastenfelder, Stream Deck und Licht. Mehr dazu steht in [Ein Programm für Stream Deck und Razer unter Linux](/blog/fingerzeig-input-devices-linux/).*
+
 KI habe ich ja sowieso schon am Start, es fehlten also nur die Tasten. Deshalb habe ich ein bisschen alte Hardware wiederbelebt: ein [Razer Tartarus V2](https://www.razer.com/de-de/gaming-keypads/razer-tartarus-v2). Das ist ein Tastenfeld für die linke Hand und eigentlich zum Spielen gedacht. Es hat 20 Tasten, ein Mausrad und ein kleines Steuerkreuz für den Daumen, und fast alles davon leuchtet einzeln in einer eigenen Farbe.
 
 ![Razer Tartarus V2 von oben im Dunkeln: Taste 13 leuchtet weiß, die 6 rot, die 7 grün, die 12 blau, die 15 türkis und die untere Reihe orange, dazu das Mausrad und die schräge Daumentaste 20 in Weiß](tartarus-v2.webp "Der Tartarus V2 im Dunkeln")
