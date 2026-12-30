@@ -11,9 +11,9 @@ featured_image: "fingerzeig-belegung.webp"
 
 Links neben meiner Tastatur liegt ein Orbweaver Chroma, ein beleuchtetes Tastenfeld von Razer, und dahinter steht ein Stream Deck XL mit 32 Tasten, die kleine Bildschirme sind. Für beide hatte ich mir etwas Eigenes bauen lassen: [einen Fork für das Stream Deck](/blog/streamdeck-fork/), also eine eigene Fassung des Deck-Programms, und [einen Dienst für die Tastenfelder](/blog/tartarus-keypad/). Dazu kamen über sechzig kleine Skripte, unter anderem für [das Licht im Rechner](/blog/rgb-beleuchtung/).
 
-<!-- AUTOR: Was hat dich an dem Nebeneinander genervt? Ein bis zwei Sätze, möglichst wörtlich. -->
+Irgendwann habe ich einfach den Rappel bekommen und wollte das ordentlich haben. Ich war eh dabei, mein System aufzuräumen, und hatte mit [Vergissmeinnicht](/blog/vergissmeinnicht-kde/), [Denkzettel](/blog/denkzettel/) und [Mundwerk](/blog/mundwerk-dictation-linux/) schon angefangen.
 
-Inzwischen steckt das in einem einzigen Programm. Es heißt Fingerzeig und hat die Oberfläche für das Stream Deck ebenso abgelöst wie die Software für die beiden Tastenfelder, Tartarus und Orbweaver.
+Um Stream Deck, Tastenfelder und Licht kümmert sich jetzt ein einziges Programm. Es heißt Fingerzeig und hat die Oberfläche für das Stream Deck ebenso abgelöst wie die Software für die beiden Tastenfelder, Tartarus und Orbweaver.
 
 ![Fenster von Fingerzeig: links die Liste der Geräte, in der Mitte der gezeichnete Orbweaver mit farbig leuchtenden, beschrifteten Tasten, rechts die Einzelheiten zur ausgewählten Taste 18, Kopieren](fingerzeig-belegung.webp "Das Hauptfenster. Belegung und Zahlen sind auf allen Bildern Beispiele.")
 
@@ -102,10 +102,4 @@ Bei der Maus hat dieselbe Idee funktioniert. Ihr Rad ließ sich so leicht drück
 
 Im Bau sind gerade zwei Dinge: eigene Belegungen für jedes Tastenfeld, denn bisher teilen sich Orbweaver und Tartarus eine, und eine Taste auf dem Stream Deck, die das Mikrofon stumm schaltet. Die normalen Tasten von Tastatur und Maus kann Fingerzeig noch nicht belegen, dort steuert es bisher vor allem das Licht.
 
-Zugeschnitten ist das Ganze auf KDE Plasma und auf die Geräte, die hier stehen. Ob ich den Quelltext veröffentliche, überlege ich noch.
-
-<!-- AUTOR: Was hat dich überrascht? Ein bis zwei Sätze, möglichst wörtlich. -->
-
-<!-- AUTOR: Würdest du es wieder so machen, und wem würdest du abraten? Passt als vorletzter Absatz. -->
-
-Ob es sich so wirklich leichter pflegen lässt, zeigt sich erst, wenn das nächste Gerät dazukommt oder etwas kaputtgeht. Dafür ist ein Tag Alltag zu wenig. Die alten Programme dürfen deshalb noch ein bisschen bleiben …
+Zugeschnitten ist das Ganze auf KDE Plasma und auf die Geräte, die hier stehen. Generell würde ich es wieder so machen. Nur ob ich den Quelltext veröffentliche, überlege ich noch …
