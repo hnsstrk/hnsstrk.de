@@ -69,6 +69,17 @@ if (window.HTMLDialogElement) pics.forEach(p => opens(p, p.alt || 'Bild', () => 
   if (full) { const big = new Image(); big.onload = () => { img.src = big.src; img.style.width = size(big.naturalWidth) + 'px'; }; big.src = full; }
 }));
 
+// Several scenes on one map: the small pictures swap the large one. Without a script they are plain links.
+document.querySelectorAll('.views').forEach(box => {
+  const main = box.querySelector('.frame-img img'), links = [...box.querySelectorAll('.views-list a')];
+  main.style.setProperty('--ratio', main.getAttribute('width') + '/' + main.getAttribute('height'));
+  links.forEach(link => link.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); main.removeAttribute('srcset'); main.src = link.href; main.alt = link.dataset.alt;
+    links.forEach(l => l === link ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+  }));
+});
+
 addEventListener('load', () => {
   const all = [...document.querySelectorAll('.mermaid')];
   if (!all.length || !window.mermaid) return;

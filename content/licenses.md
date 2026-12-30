@@ -45,7 +45,12 @@ Die Battlemaps in den folgenden Beiträgen wurden mit Grafiken und Figuren von [
 - [Battlemaps bauen mit Claude Code](/blog/battlemaps-claude-code/)
 - [Ein Stadthaus als Battlemap](/blog/battlemap-town-house/)
 - [Ein Badhaus als Battlemap](/blog/battlemap-bathhouse/)
+- [Ein Marktplatz als Battlemap und Szenenbild](/blog/battlemap-market-square/)
 
 Dasselbe gilt für die Karten zum Herunterladen unter [Battlemaps](/battlemaps/).
 
 Die Bilder dieser Beiträge und die Karten stehen **nicht** unter CC BY 4.0. Für die Grafiken und Figuren gilt die [Lizenz von Forgotten Adventures](https://www.forgotten-adventures.net/info/).
+
+Eine Ausnahme sind drei Bilder im Beitrag zum Marktplatz, sie enthalten keine Grafiken von Forgotten Adventures: die Klotzansicht, das Szenenbild und der Vergleich der drei Fassungen. Szenenbild und Vergleich wurden mit FLUX 3.1 Image von [Black Forest Labs](https://bfl.ai/) erzeugt.
+
+In der Karte des Marktplatzes und in diesen drei Bildern beruhen die Umrisse vieler Häuser auf Daten von OpenStreetMap, [© OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright). Die Daten stehen unter der [Open Database License](https://opendatacommons.org/licenses/odbl/).

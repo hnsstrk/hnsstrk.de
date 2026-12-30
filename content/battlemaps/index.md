@@ -3,6 +3,7 @@ title: "Battlemaps"
 description: "Karten, die ich für unsere Rollenspielrunden gebaut habe. Wenn du sie am eigenen Tisch brauchen kannst, nimm sie mit."
 layout: "battlemaps"
 room: "kartenschrank"
+# Hat eine Karte mehrere Szenen, stehen sie unter scenes: Sie erscheinen klein unter dem Hauptbild, ein Klick tauscht das große Bild. Die Bilder liegen neben dem Hauptbild. Eine Datei -ohne-baumkrone.webp wird von selbst mit angeboten.
 # Je Karte: system nennt das Regelwerk, files den Anfang der Dateinamen in diesem Ordner, image das Bild daneben. Gibt es einen Beitrag, steht er in post und das Bild kommt aus dessen Ordner.
 maps:
   - name: "Stadthaus"
@@ -23,6 +24,28 @@ maps:
     size: "27 × 20 Felder"
     text: "Ein Eckhaus mit Umkleide, Badestube und Heizraum, dazu zwei Gassen und ein Hof. Das Bild zeigt nur die Badestube, denn die Karte enthält einen Raum, den deine Spieler vielleicht erst finden sollen.\n\nDas Vorbild steht wirklich in Dieburg und wurde von 1579 bis 1581 gebaut. Lage, ungefähre Größe und Aussehen habe ich übernommen, die Räume sind ausgedacht. Das heiße Wasser kommt aus einem großen Kupferkessel und läuft durch Messingrohre in fünf der sechs Wannen. Die Gummiente passt nicht in die Zeit, ich wollte sie trotzdem haben."
     package: "200 Pixel je Feld, ohne Raster, dazu Rohre, Laternen und Wäscheleinen als eigenes Bild zum Darüberlegen"
+  - name: "Marktplatz"
+    files: "marktplatz"
+    post: "battlemap-market-square"
+    image: "marktplatz.webp"
+    alt: "Der Marktplatz von oben: in der Mitte der gepflasterte Platz mit Rathaus, Pranger und Baum, ringsum Straßen und Ziegeldächer"
+    system: "HeXXen 1733"
+    size: "46 × 50 Felder"
+    text: "Der Marktplatz von Dieburg, wie er 1733 ausgesehen haben könnte. Mitten auf dem Platz steht das alte Rathaus, das um 1830 abgerissen wurde, davor Pranger und Linde. Ringsum liegen Straßen, Gehwege und eine Schmiede. Die Häuser siehst du nur von oben, Räume gibt es keine.\n\nDer Platz ist mit Absicht leer. Dazu gibt es vier Szenen als durchsichtige Bilder, die du darüberlegst: einen Markttag und drei kleine Geschichten. Menschen und Tiere fehlen darin, die bringst du als Tokens mit. Die Umrisse vieler Häuser beruhen auf Daten von OpenStreetMap (© OpenStreetMap-Mitwirkende)."
+    package: "200 Pixel je Feld, ohne Raster, mit und ohne Baumkrone, dazu Baumkrone und vier Szenen als eigene Bilder zum Darüberlegen"
+    scenes:
+      - name: "Markttag"
+        image: "markttag.webp"
+        alt: "Der Platz am Markttag mit fünf Reihen Ständen, Kundschaft und Pferchen"
+      - name: "Das Urteil"
+        image: "das-urteil.webp"
+        alt: "Eine Menschenmenge im Halbkreis vor einem Podest am Rathaus"
+      - name: "Die Magd"
+        image: "die-magd.webp"
+        alt: "Ein offener Wagen auf der Straße, auf beiden Seiten drängen sich Menschen"
+      - name: "Das Scheit"
+        image: "das-scheit.webp"
+        alt: "Zwei Holzstapel und ein Holzwagen, davor streitende Leute"
   - name: "Kristallhöhle"
     files: "kristallhoehle"
     image: "kristallhoehle-ansicht.webp"
@@ -77,8 +100,10 @@ Bei den meisten Karten liegt im Paket ein zweites Bild mit dem, was über den K�
 
 Du darfst die Karten kostenlos in deiner Runde benutzen. Bitte verkaufe sie nicht und schneide keine einzelnen Teile aus. Wenn du sie jemandem weitergeben willst, schick am besten den Link zu dieser Seite.
 
-Alle Karten bestehen aus Grafiken von [Forgotten Adventures](https://www.forgotten-adventures.net/) (*maps were created using assets from Forgotten Adventures*). Stadthaus und Badhaus habe ich mit Claude Code zusammengesetzt, die anderen vier vorher von Hand. Bei Forgotten Adventures hat niemand sie geprüft oder empfohlen. Sie stehen deshalb **nicht unter CC BY 4.0**, es gilt die [Lizenz von Forgotten Adventures](https://www.forgotten-adventures.net/info/). Menschen und Tiere fehlen auf den Karten, weil für Figuren strengere Regeln gelten.
+Alle Karten bestehen aus Grafiken von [Forgotten Adventures](https://www.forgotten-adventures.net/) (*maps were created using assets from Forgotten Adventures*). Stadthaus, Badhaus und Marktplatz habe ich mit Claude Code zusammengesetzt, die anderen vier vorher von Hand. Bei Forgotten Adventures hat niemand sie geprüft oder empfohlen. Sie stehen deshalb **nicht unter CC BY 4.0**, es gilt die [Lizenz von Forgotten Adventures](https://www.forgotten-adventures.net/info/). Menschen und Tiere fehlen in den Dateien zum Herunterladen, weil für Figuren strengere Regeln gelten.
+
+Beim Marktplatz beruhen die Umrisse vieler Häuser auf Daten von OpenStreetMap, [© OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright).
 
 Das Schwarze Auge, Dungeons & Dragons und HeXXen 1733 sind Marken ihrer Verlage. Das hier ist ein privates, nicht kommerzielles und nicht offizielles Fanprojekt. Für HeXXen 1733 gilt die [Fan-Richtlinie](https://ulisses-spiele.de/fan-richtlinie/) von Ulisses Spiele.
 
-Wie Stadthaus und Badhaus entstanden sind, steht in der Reihe [Battlemaps](/series/battlemaps/).
+Wie Stadthaus, Badhaus und Marktplatz entstanden sind, steht in der Reihe [Battlemaps](/series/battlemaps/).
