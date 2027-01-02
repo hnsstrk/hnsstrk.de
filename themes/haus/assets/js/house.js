@@ -13,7 +13,6 @@ const clamp = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x),
 const PLATE = { x: -640 / .58, y: -44 / .58, w: 1344 / .58, h: 756 / .58 };
 const LAST = rooms.length, END = LAST + 1;
 let W, H, box, wide, small, cover, paint, now = 0, cam, flight = null, cityShow = 1, dim = 0, shown = rooms.map(() => 0);
-let mouse = { x: 0, y: 0 }, drift = { x: 0, y: 0 };
 
 function measure() {
   // Not innerWidth: that includes the scrollbar, and the canvas would be squeezed against the street
@@ -77,9 +76,8 @@ function frame(time) {
     t = clamp((time - flight.start) / flight.time);
     cam = flight.way.at(ease(t));
   } else cam = view(now);
-  drift.x += (mouse.x - drift.x) * .06; drift.y += (mouse.y - drift.y) * .06;
-  const z = cam.z, dx = drift.x * 12, dy = drift.y * 5;
-  const px = x => cam.a + (x - cam.x) * z + dx, py = y => cam.b + (y - cam.y) * z + dy;
+  // The picture never follows the mouse: Chromium snaps the house to whole pixels while the street glides, which bends the house next door
+  const z = cam.z, px = x => cam.a + (x - cam.x) * z, py = y => cam.b + (y - cam.y) * z;
   const leave = (o, b) => o * (1 - ease(clamp(t / b))), come = (o, a, b) => mix(o, 1, ease(clamp((t - a) / b)));
 
   cityShow = !flight ? +!now : now ? flight.city * (1 - ease(clamp((t - .08) / .45))) : come(flight.city, .45, .45);
@@ -152,7 +150,7 @@ function scatter() {
 function air(time) {
   ctx.clearRect(0, 0, W, H); if (!fall || !cityShow || calm) return;
   const s = time / 1000, dark = root.dataset.theme === 'dark', season = sky.ground, u = cam.z / .58;
-  const X = x => cam.a + (PLATE.x + x / .58 - cam.x) * cam.z + drift.x * 12, Y = y => cam.b + (PLATE.y + y / .58 - cam.y) * cam.z + drift.y * 5;
+  const X = x => cam.a + (PLATE.x + x / .58 - cam.x) * cam.z, Y = y => cam.b + (PLATE.y + y / .58 - cam.y) * cam.z;
   const wind = sky.wind * (1 + .5 * Math.sin(s * .21) + .3 * Math.sin(s * .57 + 1));
   weather.smoke(ctx, clouds, s, X, Y, u, cityShow, wind);
   for (const b of bits) {
@@ -173,10 +171,10 @@ function air(time) {
 const spark = document.createElement('canvas'); spark.width = spark.height = 64;
 { const g = spark.getContext('2d'), f = g.createRadialGradient(32, 32, 0, 32, 32, 32); f.addColorStop(0, '#fffbe0'); f.addColorStop(.2, 'rgba(255,220,110,.9)'); f.addColorStop(1, 'rgba(255,200,60,0)'); g.fillStyle = f; g.fillRect(0, 0, 64, 64); }
 let on = false, id = 0;
-// In a room nothing moves but the film. The loop then rests until the mouse, a step or the weather wakes it.
+// In a room nothing moves but the film. The loop then rests until a step or the weather wakes it.
 const tick = time => {
   const flying = flight; id = 0; frame(time); air(time);
-  if (on && (flying || !calm && (cityShow || Math.abs(mouse.x - drift.x) + Math.abs(mouse.y - drift.y) > .001))) wake();
+  if (on && (flying || !calm && cityShow)) wake();
 };
 const wake = () => { if (!id) id = requestAnimationFrame(tick); };
 
@@ -247,7 +245,6 @@ const resized = () => {
 // A scrollbar that appears or vanishes changes the stage without a resize event
 addEventListener('resize', resized); new ResizeObserver(resized).observe(stage);
 addEventListener('themechange', () => { dress(); wake(); });
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse = { x: e.clientX / W - .5, y: e.clientY / H - .5 }; if (on && !calm) wake(); } }, { passive: true });
 new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) { wake(); mark(); settle(); } else $$('.stage video').forEach(v => v.pause()); }).observe(tour);
 measure();
 // Wait a moment for the weather, so that the street is not painted twice
