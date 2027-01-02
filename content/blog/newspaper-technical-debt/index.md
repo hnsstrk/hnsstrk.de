@@ -1,7 +1,7 @@
 ---
 title: "Technische Schulden, wenn eine KI den Code schreibt"
 date: 2027-01-02T10:21:58+01:00
-draft: true
+draft: false
 description: "Nach einem halben Jahr räumt Claude Code meine KI-Zeitung auf. Gefunden hat es vergessene Übergänge, doppelte Arbeit und eine Liste mit Resten."
 tags: ["ki", "claude-code", "ki-agenten", "refactoring", "performance", "erfahrungsbericht"]
 categories: ["Nachrichten"]
@@ -28,7 +28,7 @@ Auf meine Frage nach den offenen Punkten kam eine ehrliche Antwort. Für zwei ga
 
 Ich wollte sie gleich erledigt haben. Der eine Punkt waren die Meldungen aus dem ersten Absatz. Jede trägt eine Prüfsumme, an der die Zeitung erkennt, ob sich etwas geändert hat, und im August hatte sich deren Form geändert. Die 6.400 alten sind jetzt umgerechnet, der Übergang ist aus dem Code verschwunden.
 
-Der andere war eine Serveradresse, die an rund 30 Stellen im Code stand. Beim [Umzug im September](/blog/self-writing-newspaper-part-3/) waren es schon einmal 65 fest eingetragene Pfade gewesen. Jetzt steht die Adresse an einer Stelle, und ein Test schlägt an, sobald sie wieder irgendwo im Code auftaucht.
+Der andere war eine Serveradresse, die an rund 30 Stellen im Code stand. Beim [Umzug im September](/blog/self-writing-newspaper-part-3/) waren es schon einmal 65 fest eingetragene Pfade gewesen. Jetzt steht die Adresse an einer Stelle, und ein Test schlägt an, sobald sie wieder im Code auftaucht.
 
 ## Wo die Zeit blieb
 
