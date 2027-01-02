@@ -1,14 +1,17 @@
 // Weather in Bad Münstereifel for the home page, the blog street and the store under /links/.
-// Our own server fetches it, see deploy/wetter.py. Without fresh values the season alone decides.
-// `?wetter=regen` shows any other weather, `?szene=` without it keeps the plain season.
+// Our own server fetches it, see deploy/wetter.py. Without fresh values the weather is neutral: dry, calm, no snow, the plain picture of the season.
+// `?wetter=regen` shows any other weather, `?szene=` without it the neutral one.
 (() => {
 const root = document.documentElement, query = new URLSearchParams(location.search), chance = Math.random;
 const samples = {
-  sonne: { temp: 24, code: 0, snow: 0, wind: 7 }, heiter: { temp: 19, code: 2, snow: 0, wind: 12 }, wolken: { temp: 11, code: 3, snow: 0, wind: 14 }, sturm: { temp: 9, code: 3, snow: 0, wind: 62 },
-  nebel: { temp: 4, code: 45, snow: 0, wind: 3 }, niesel: { temp: 8, code: 51, snow: 0, wind: 14 }, regen: { temp: 10, code: 65, snow: 0, wind: 22 }, gewitter: { temp: 18, code: 95, snow: 0, wind: 34 }, schnee: { temp: -2, code: 73, snow: 6, wind: 10 }
+  sonne: { temp: 24, code: 0, snow: 0, wind: 7 }, heiter: { temp: 21, code: 1, snow: 0, wind: 9 }, wolkig: { temp: 19, code: 2, snow: 0, wind: 12 }, wolken: { temp: 11, code: 3, snow: 0, wind: 14 }, sturm: { temp: 9, code: 3, snow: 0, wind: 62 },
+  nebel: { temp: 4, code: 45, snow: 0, wind: 3 }, niesel: { temp: 8, code: 51, snow: 0, wind: 14 }, regen: { temp: 10, code: 65, snow: 0, wind: 22 }, gewitter: { temp: 18, code: 95, snow: 0, wind: 34 }, hagel: { temp: 14, code: 96, snow: 0, wind: 30 },
+  schneeregen: { temp: 1, code: 73, snow: 0, wind: 14 }, flocken: { temp: -1, code: 71, snow: 1, wind: 6 }, schnee: { temp: -2, code: 73, snow: 6, wind: 10 }, schneesturm: { temp: -4, code: 75, snow: 14, wind: 62 },
+  schneesonne: { temp: -3, code: 0, snow: 8, wind: 5 }, nass: { temp: 9, code: 2, snow: 0, wind: 9, wet: 1 }, tauwetter: { temp: 4, code: 61, snow: 2, wind: 12 }
 };
-// WMO weather codes up to: rain, snow, clear sky
-const codes = [[0, 0, 0, 1], [1, 0, 0, 1], [2, 0, 0, .6], [3], [48], [51, .22], [57, .35], [61, .45], [63, .7], [65, 1], [67, .5], [71, 0, .45], [73, 0, .75], [77, 0, 1], [80, .55], [82, .9], [86, 0, .7], [99, .85]];
+// WMO weather codes up to: rain, snow. Open-Meteo has no code for sleet, there the temperature decides.
+const codes = [[48], [51, .22], [57, .35], [61, .45], [63, .7], [65, 1], [67, .5], [71, 0, .45], [73, 0, .75], [77, 0, 1], [80, .55], [82, .9], [85, 0, .6], [86, 0, 1], [99, .85]];
+const shades = ['clear', 'fair', 'partly', 'dull'];
 // A failed request changes nothing, the last values stay good for three hours
 let kept = null;
 async function read() {
@@ -16,11 +19,28 @@ async function read() {
   try { kept = await (await fetch('/wetter.json', { cache: 'no-cache', signal: AbortSignal.timeout(4000) })).json(); } catch {}
   return kept && Date.now() / 1000 - kept.time < 10800 ? kept : null;
 }
+// Everything the pictures need to know. `sky` ends up as data-sky, see main.css, and is empty for the plain picture.
 function sky(live) {
-  const season = root.dataset.season, [, rain = 0, snow = 0, clear = 0] = live ? codes.find(c => live.code <= c[0]) || codes[3] : [0, 0, season === 'winter' ? .75 : 0];
+  const season = root.dataset.season, bare = season === 'winter' ? 'kahl' : season;
+  if (!live) return { ground: bare, sky: '', clear: 0, rain: 0, snow: 0, hail: 0, wet: 0, fog: 0, storm: false, wind: .8, heat: { winter: 8, herbst: 4 }[season] || 0 };
+  let [, rain = 0, snow = 0] = codes.find(c => live.code <= c[0]) || codes[0];
+  const { code, temp, wind } = live, storm = code >= 95, heavy = rain >= .7, gale = Math.max(wind, live.gust || 0) >= 60;
   // Lying snow decides about the winter picture, whatever the calendar says
-  const ground = !live ? season : live.snow >= 1 ? 'winter' : season === 'winter' ? 'kahl' : season;
-  return { ground, rain, snow, clear, fog: live ? +(live.code === 45 || live.code === 48) : 0, storm: live?.code >= 95, wind: live ? Math.min(3, .35 + live.wind / 20) : 1, heat: live ? (live.temp <= 6 ? 8 : live.temp <= 13 ? 4 : 0) : { winter: 8, herbst: 4 }[ground] || 0 };
+  const ground = live.snow >= 3 ? 'winter' : live.snow >= 1 ? 'reste' : bare;
+  const shade = heavy ? 'grim' : snow ? 'snow' : rain ? 'dull' : shades[code] || '';
+  if (snow && temp >= 1) { rain = snow * .5; snow *= .6; }
+  return { ground, sky: shade, clear: shade === 'partly' ? .8 : +!!shade, rain, snow, hail: +(code === 96 || code === 99), wet: +((rain > 0 || live.wet > 0) && ground !== 'winter'), fog: +(code === 45 || code === 48), storm, wind: gale ? 3 : Math.min(2.5, .35 + wind / 20), heat: temp <= 6 ? 8 : temp <= 13 ? 4 : 0 };
+}
+// Puts the sky on the page. Clouds hurry in a storm, their pace changes only there, otherwise they would jump with every new wind.
+// Another kind of sky fades out and in again, so no cloud jumps either.
+let next = null, turn = 0;
+function hang(el, now) {
+  next = now; root.toggleAttribute('data-wet', !!now.wet);
+  const put = () => {
+    turn = 0; el.classList.remove('turning'); if (next.sky) el.dataset.sky = next.sky; else delete el.dataset.sky;
+    root.style.setProperty('--clear', next.clear); root.style.setProperty('--pace', next.wind === 3 ? 4 : 1);
+  };
+  if (!el.dataset.sky || el.dataset.sky === now.sky) { clearTimeout(turn); put(); } else if (!turn) { el.classList.add('turning'); turn = setTimeout(put, 1500); }
 }
 const dark = () => root.dataset.theme === 'dark';
 
@@ -28,19 +48,21 @@ const dark = () => root.dataset.theme === 'dark';
 // Its clouds drift, its stars are drawn once, and the moon shows its real phase. Left of `calm` stands text, there the stars are faint.
 function heaven(w, h, moonX, moonY, calm) {
   const c = document.createElement('div'); c.className = 'heaven';
-  if (!dark()) { c.innerHTML = '<i></i><i></i><i></i>'; return c; }
+  c.innerHTML = '<i></i>'.repeat(6); if (!dark()) return c;
   const p = document.createElement('canvas'), g = p.getContext('2d'); p.width = w; p.height = h;
   for (let i = 0; i < 260; i++) { const r = .8 + chance() ** 4 * 2.4, x = chance() * w; g.globalAlpha = (.25 + chance() * .6) * (x < calm ? .2 : 1); g.fillStyle = i % 5 ? '#fff' : '#ffe9c4'; g.beginPath(); g.arc(x, chance() ** 1.3 * h * .875, r, 0, 7); g.fill(); }
   const age = (Date.now() / 864e5 - 10962.76) / 29.530589 % 1, R = 34, lit = Math.cos(2 * Math.PI * age), side = age < .5 ? 1 : -1;
   // The lit half is a half circle, the edge between light and shadow half an ellipse
   g.globalAlpha = .95; g.fillStyle = '#f3ead2'; g.shadowColor = '#f3ead2'; g.shadowBlur = 26; g.translate(moonX, moonY); g.rotate(.35 * side); g.scale(side, 1);
   if (Math.abs(age - .5) < .47) { g.beginPath(); g.arc(0, 0, R, -Math.PI / 2, Math.PI / 2); g.ellipse(0, 0, Math.abs(lit) * R, R, 0, Math.PI / 2, -Math.PI / 2, lit > 0); g.fill(); }
-  c.append(p); return c;
+  c.prepend(p); return c;
 }
 
 const blob = (size, tall, draw) => { const c = document.createElement('canvas'); c.width = size; c.height = tall; draw(c.getContext('2d')); return c; };
 const soft = blob(64, 64, g => { const f = g.createRadialGradient(32, 32, 0, 32, 32, 32); f.addColorStop(0, 'rgba(255,255,255,1)'); f.addColorStop(.45, 'rgba(255,255,255,.45)'); f.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = f; g.fillRect(0, 0, 64, 64); });
 const grey = blob(64, 64, g => { g.drawImage(soft, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#8b9196'; g.fillRect(0, 0, 64, 64); });
+// By day a flake needs a grey rim, white on a pale sky would vanish
+const flake = ['#5d6b7a', '#eef3f8'].map((rim, n) => blob(32, 32, g => { g.fillStyle = n ? rim : '#fff'; g.shadowColor = rim; g.shadowBlur = n ? 9 : 6; g.beginPath(); g.ellipse(16, 16, 7, 6, .6, 0, 7); g.fill(); g.shadowBlur = 0; g.drawImage(soft, 4, 4, 24, 24); }));
 const sheet = blob(1, 64, g => { const f = g.createLinearGradient(0, 0, 0, 64); f.addColorStop(0, '#f4f7ff'); f.addColorStop(1, 'rgba(244,247,255,0)'); g.fillStyle = f; g.fillRect(0, 0, 1, 64); });
 
 // Chimneys (x, y, size) only smoke while people heat. Every puff gets new values, so nothing repeats.
@@ -67,12 +89,18 @@ function fog(ctx, s, X, Y, u, show) {
 // Rain, snowflakes and sheet lightning. The drift follows the steady wind: a gust must not make everything jump, the way is time multiplied by speed.
 function fall(sky, few) {
   const many = n => Array.from({ length: Math.round(n * few) }, () => ({ x: chance(), y: chance(), s: .6 + chance() * .8, w: chance() * 6.28 }));
-  const drops = many(560 * sky.rain), flakes = many(174 * sky.snow); let strike = 0;
+  const drops = many(560 * sky.rain), flakes = many(430 * sky.snow), stones = many(120 * sky.hail); let strike = 0;
   return (ctx, W, H, s, show) => {
-    const night = dark(); ctx.fillStyle = '#fff'; ctx.globalAlpha = show * (night ? .65 : .9);
+    const night = dark(), gust = Math.min(2.2, sky.wind);
     for (const f of flakes) {
-      const r = f.s * 1.9, x = (((f.x + Math.sin(s * .5 + f.w) * .02 + s * .004 * sky.wind ** 2) % 1) + 1) % 1 * W, y = (f.y + s * .04 * (.6 + r / 4)) % 1 * H;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      // Near flakes are bigger, faster and fewer
+      const near = (f.s - .6) / .8, r = 1.1 + near ** 2 * 2.3, x = (((f.x + Math.sin(s * .5 + f.w) * .012 + s * (.004 + near * .004) * gust ** 2) % 1) + 1) % 1 * (W + 20) - 10, y = (f.y + s * (.035 + near * .045)) % 1 * (H + 20) - 10;
+      ctx.globalAlpha = show * (night ? .5 + near * .3 : .7 + near * .3); ctx.drawImage(flake[+night], x - r * 2, y - r * 2, r * 4, r * 4);
+    }
+    if (stones.length) {
+      ctx.strokeStyle = night ? '#e6edf3' : '#f8fafc'; ctx.lineCap = 'round'; ctx.lineWidth = 3; ctx.globalAlpha = show * .9; if (!night) { ctx.shadowColor = '#4c5966'; ctx.shadowBlur = 3; } ctx.beginPath();
+      for (const d of stones) { const y = (d.y + s * (.9 + d.s * .5)) % 1 * (H + 20) - 10, x = (d.x * W + y * .1 * sky.wind) % W; ctx.moveTo(x, y); ctx.lineTo(x + .3, y + 3 * d.s); }
+      ctx.stroke(); ctx.shadowBlur = 0; ctx.lineCap = 'butt';
     }
     if (drops.length) {
       const lean = .16 * sky.wind; ctx.strokeStyle = night ? '#c9d4dd' : '#66717b'; ctx.lineWidth = 1; ctx.globalAlpha = show * (night ? .36 : .42); ctx.beginPath();
@@ -89,15 +117,14 @@ function fall(sky, few) {
     }
   };
 }
-window.haus.weather = { read, sky, heaven, chimneys, smoke, fog, fall };
+window.haus.weather = { read, sky, hang, heaven, chimneys, smoke, fog, fall };
 
 // The two streets, /blog/ and /links/: sky behind the houses, weather in front of them. The home page paints itself, see house.js.
 const place = document.querySelector('.outdoors'); if (!place) return;
 const canvas = place.querySelector('.air'), ctx = canvas.getContext('2d'), store = place.querySelector('.store-in'), stalls = [...place.querySelectorAll('.stall')], quiet = window.haus.calm;
 let live = null, now = null, drawn = '', night = null, paint = null, puffs = [], W = 0, H = 0, id = 0, on = false;
 function dress() {
-  now = sky(live); root.dataset.ground = now.ground; root.style.setProperty('--clear', now.clear);
-  place.classList.toggle('fair', now.clear > 0); place.classList.toggle('grim', now.rain >= .7);
+  now = sky(live); root.dataset.ground = now.ground; hang(place, now);
   // Only day and night change the sky, otherwise the stars would jump with every new value
   if (night !== dark()) { night = dark(); place.querySelector('.heaven')?.remove(); place.prepend(heaven(2000, 700, store ? 1640 : 1700, store ? 210 : 250, 900)); }
   const state = JSON.stringify(now); if (state === drawn) return; drawn = state;

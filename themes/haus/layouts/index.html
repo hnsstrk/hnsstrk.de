@@ -1,9 +1,9 @@
 {{ define "scripts" }}{{ partial "script.html" "weather" }}{{ partial "script.html" "house" }}{{ end }}
 {{ define "main" }}{{ partial "check.html" . }}
 {{ $posts := partial "posts.html" . }}{{ $rooms := hugo.Data.rooms.rooms }}
-{{ $scenes := dict }}{{/* „kahl“ ist der Winter ohne Schnee. Er leiht sich den Film des Herbsts, seine Maske lässt Bäume und Boden aus. */}}{{ range slice "fruehling" "sommer" "herbst" "winter" "kahl" }}{{ $s := . }}{{ range slice "tag" "nacht" }}{{ $n := printf "%s-%s" $s . }}{{ $film := replace $n "kahl" "herbst" }}
+{{ $scenes := dict }}{{/* „kahl“ ist der Winter ohne Schnee, „reste“ der mit Schneeresten. Beide leihen sich den Film des Herbsts, ihre Maske lässt Bäume und Boden aus. */}}{{ range slice "fruehling" "sommer" "herbst" "winter" "kahl" "reste" }}{{ $s := . }}{{ range slice "tag" "nacht" }}{{ $n := printf "%s-%s" $s . }}{{ $film := replaceRE "kahl|reste" "herbst" $n }}{{ $mask := replace $n "reste" "kahl" }}
   {{ $img := resources.Get (printf "house/%s.webp" $n) }}
-  {{ $scenes = merge $scenes (dict $n (dict "img" ($img | fingerprint).RelPermalink "small" ($img.Resize "1360x webp q82").RelPermalink "video" (resources.Get (printf "house/%s.mp4" $film) | fingerprint).RelPermalink "mask" (resources.Get (printf "house/%s-maske.webp" $n) | fingerprint).RelPermalink)) }}{{ end }}{{ end }}
+  {{ $scenes = merge $scenes (dict $n (dict "img" ($img | fingerprint).RelPermalink "small" ($img.Resize "1360x webp q82").RelPermalink "video" (resources.Get (printf "house/%s.mp4" $film) | fingerprint).RelPermalink "mask" (resources.Get (printf "house/%s-maske.webp" $mask) | fingerprint).RelPermalink)) }}{{ end }}{{ end }}
 {{ $house := resources.Get "house/haus.webp" }}
 <section class="tour" id="tour" style="--scenes:{{ add (len $rooms) 1 }}">
   <div class="stops" aria-hidden="true"><i id="start"></i>{{ range $rooms }}<i id="{{ .id }}"></i>{{ end }}</div>

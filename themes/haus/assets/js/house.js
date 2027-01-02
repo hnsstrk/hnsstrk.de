@@ -113,7 +113,7 @@ function settle() {
   const v = city.querySelector('video'); if (v) now ? v.pause() : play(v);
 }
 
-// Weather in Bad Münstereifel, see weather.js. Without fresh values the season alone decides.
+// Weather in Bad Münstereifel, see weather.js. Without fresh values it is neutral.
 let live = null, sky = {};
 async function look() {
   live = await weather.read(); clearTimeout(patience); dress(); wake();
@@ -121,14 +121,15 @@ async function look() {
 // Street picture for the current season, weather and time of day
 let scene = '', dressed = '';
 function dress() {
-  sky = weather.sky(live); const { ground, rain, clear } = sky;
-  root.style.setProperty('--clear', clear); city.classList.toggle('fair', clear > 0); city.classList.toggle('grim', rain >= .7);
+  sky = weather.sky(live); const { ground } = sky; weather.hang(city, sky);
   const state = JSON.stringify(sky); if (state !== dressed) { dressed = state; bits = scatter(); clouds = weather.chimneys(chimneys, sky.heat); }
   const name = `${ground}-${root.dataset.theme === 'dark' ? 'nacht' : 'tag'}`; if (name === scene) return;
   scene = name; const s = scenes[name], box = document.createElement('div'), img = new Image(), v = document.createElement('video');
   box.className = 'pic'; img.alt = ''; img.src = innerWidth <= 820 ? s.small : s.img;
   Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none' }); v.dataset.src = s.video; v.style.setProperty('--mask', `url(${s.mask})`);
-  box.append(img, v, weather.heaven(2720, 640, 2210, 175, 1400));
+  // The wet street mirrors the houses: the small picture once more, upside down, see .wet-street in main.css
+  const wet = document.createElement('div'), mirror = new Image(); wet.className = 'wet-street'; mirror.alt = ''; mirror.src = s.small; wet.append(mirror);
+  box.append(img, v, wet, weather.heaven(2720, 640, 2210, 175, 1400));
   // The old street stays until the new one can be painted
   img.decode().catch(() => {}).then(() => { if (scene !== name) return; city.replaceChildren(box); if (!now) play(v); wake(); });
 }

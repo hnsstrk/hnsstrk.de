@@ -14,9 +14,11 @@ import urllib.request
 
 ZIEL = pathlib.Path(os.environ.get("WETTER_ZIEL", "/var/www/hnsstrk.de/wetter.json"))
 ABLAGE = pathlib.Path(os.environ.get("WETTER_ABLAGE", pathlib.Path.home() / ".cache/hnsstrk-wetter.json"))
+# ICON vom Deutschen Wetterdienst: Das Modell, das der Dienst sonst für diesen Ort wählt, meldet nie Gewitter
 URL = (
     "https://api.open-meteo.com/v1/forecast?latitude=50.55&longitude=6.76&timeformat=unixtime&wind_speed_unit=kmh"
-    "&current=temperature_2m,weather_code,cloud_cover,snow_depth,wind_speed_10m"
+    "&current=temperature_2m,weather_code,cloud_cover,snow_depth,wind_speed_10m,wind_gusts_10m"
+    "&hourly=precipitation&past_hours=1&forecast_hours=1&models=icon_seamless"
 )
 
 
@@ -30,7 +32,8 @@ def schreiben(pfad, text):
 
 def holen():
     with urllib.request.urlopen(URL, timeout=20) as antwort:
-        jetzt = json.load(antwort)["current"]
+        daten = json.load(antwort)
+    jetzt = daten["current"]
     return json.dumps(
         {
             "time": int(jetzt["time"]),
@@ -39,6 +42,9 @@ def holen():
             "clouds": round(jetzt["cloud_cover"]),
             "snow": round((jetzt["snow_depth"] or 0) * 100),
             "wind": round(jetzt["wind_speed_10m"]),
+            "gust": round(jetzt["wind_gusts_10m"] or 0),
+            # Regen der letzten Stunden, danach ist die Straße noch nass
+            "wet": int(sum(mm or 0 for mm in daten["hourly"]["precipitation"]) >= 0.2),
         }
     )
 

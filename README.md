@@ -39,17 +39,21 @@ Jahreszeit und Tageslicht folgen Bad Münstereifel (`themes/haus/assets/js/dayli
 
 ### Wetter
 
-Startseite, Blogstraße und Kaufhaus folgen dem Wetter in Bad Münstereifel, ohne Text dazu. `deploy/wetter.py` holt es auf dem Server von Open-Meteo und legt es als `wetter.json` ins Webverzeichnis, `weather.js` liest nur diese Datei. `deploy/build.sh` nimmt sie vom Löschen aus. Fehlt sie oder ist sie älter als drei Stunden, entscheidet allein die Jahreszeit. Auf dem Server läuft eine Kopie unter `~/.local/bin/`, Änderungen am Skript müssen von Hand dorthin. Cron-Eintrag unter `hans`:
+Startseite, Blogstraße und Kaufhaus folgen dem Wetter in Bad Münstereifel, ohne Text dazu. `deploy/wetter.py` holt es auf dem Server von Open-Meteo und legt es als `wetter.json` ins Webverzeichnis, `weather.js` liest nur diese Datei. `deploy/build.sh` nimmt sie vom Löschen aus. Fehlt sie oder ist sie älter als drei Stunden, gilt neutrales Wetter: das Straßenbild der Jahreszeit, trocken, ohne Schnee und ohne Wolkenschicht. Auf dem Server läuft eine Kopie unter `~/.local/bin/`, Änderungen am Skript müssen von Hand dorthin. Cron-Eintrag unter `hans`:
 
 ```
 */5 * * * * python3 /home/hans/.local/bin/wetter.py
 ```
 
-- **Straßenbild:** Ab einem Zentimeter Schnee gilt `winter`, sonst im Winter `kahl`. `kahl` leiht sich den Film des Herbsts.
-- **Himmel:** Sonne, Wolken, Sterne und Mond liegen als eigene Schicht hinter den Dächern. Ihre Maske `himmel.webp` baut `themes/haus/tools/himmel.sh`.
-- **Regen, Schnee, Nebel, Rauch, Blitze:** zeichnet `weather.js`. Die Startseite ruft es aus `house.js` auf, `/blog/` und `/links/` brauchen dafür ein Element `.outdoors` mit der Leinwand `.air`.
-- **Boden:** Das Attribut `data-ground` auf `<html>` ist `winter`, sobald Schnee liegt, sonst `kahl` oder die Jahreszeit. Daran hängen verschneite Häuser, Bäume und der Schnee auf dem Kaufhaus.
-- **Testen:** `?szene=winter-tag&wetter=regen`. Möglich sind `sonne`, `heiter`, `wolken`, `sturm`, `nebel`, `niesel`, `regen`, `gewitter`, `schnee`.
+- **Straßenbild:** Ab drei Zentimetern Schnee gilt `winter`, ab einem `reste`, sonst im Winter `kahl`. `kahl` und `reste` leihen sich den Film des Herbsts. `reste` mischt `themes/haus/tools/schnee-reste.sh` aus `kahl` und `winter`, ohne neue KI-Bilder.
+- **Himmel:** Wolken, Sterne und Mond liegen als eigene Schicht hinter den Dächern. Ihre Maske `himmel.webp` baut `themes/haus/tools/himmel.sh`. Das Attribut `data-sky` wählt die Stufe: `clear`, `fair`, `partly`, `dull` (bedeckt), `grim` (starker Regen, Gewitter), `snow`. Ohne Attribut bleibt das Bild, wie es ist.
+- **Modell:** `wetter.py` fragt ICON vom Deutschen Wetterdienst ab. Das Modell, das Open-Meteo sonst für diesen Ort wählt, meldet nie Gewitter oder Hagel.
+- **Sturm:** ab 60 km/h, auch in Böen (`gust`). Dann ziehen die Wolken schneller.
+- **Nasse Straße:** Bei Regen und bis zu zwei Stunden danach (`wet`) spiegeln sich die Häuser auf der Startseite in Pfützen (`.wet-street`), in der Blogstraße wird das Pflaster dunkler. Daran hängt `data-wet` auf `<html>`.
+- **Schneeregen:** Open-Meteo hat dafür keinen Code. Meldet es Schnee bei mindestens 1 °C, fallen Flocken und Tropfen zusammen.
+- **Regen, Schnee, Hagel, Nebel, Rauch, Blitze:** zeichnet `weather.js`. Die Startseite ruft es aus `house.js` auf, `/blog/` und `/links/` brauchen dafür ein Element `.outdoors` mit der Leinwand `.air`.
+- **Boden:** Das Attribut `data-ground` auf `<html>` ist `winter`, `reste`, `kahl` oder die Jahreszeit. Daran hängen verschneite Häuser, Bäume und der Schnee auf dem Kaufhaus.
+- **Testen:** `?szene=winter-tag&wetter=regen`. Möglich sind `sonne`, `heiter`, `wolkig`, `wolken`, `sturm`, `nebel`, `niesel`, `regen`, `gewitter`, `hagel`, `schneeregen`, `flocken`, `schnee`, `schneesturm`, `schneesonne`, `tauwetter`, `nass`. Nur `?szene=winter-tag` zeigt das neutrale Wetter.
 
 ### Straßen unter `/blog/` und `/links/`
 
