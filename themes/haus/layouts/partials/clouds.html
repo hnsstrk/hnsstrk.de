@@ -1,0 +1,2 @@
+{{- /* Adressen der Wolkenbilder für main.css. Der Browser lädt nur, was der Himmel gerade zeigt */ -}}
+<style>{{ $v := slice }}{{ range seq 8 }}{{ $v = $v | append (printf "--w%d:url(%s)" . (resources.Get (printf "house/wolke-%d.webp" .) | fingerprint).RelPermalink) }}{{ end }}{{ $v = $v | append (printf "--deck:url(%s)" (resources.Get "house/wolkendecke.webp" | fingerprint).RelPermalink) }}{{ printf ":root{%s}" (delimit $v ";") | safeCSS }}</style>

@@ -1,4 +1,4 @@
-{{ define "scripts" }}{{ partial "script.html" "weather" }}{{ partial "script.html" "house" }}{{ end }}
+{{ define "scripts" }}{{ partialCached "clouds.html" . }}{{ partial "script.html" "weather" }}{{ partial "script.html" "house" }}{{ end }}
 {{ define "main" }}{{ partial "check.html" . }}
 {{ $posts := partial "posts.html" . }}{{ $rooms := hugo.Data.rooms.rooms }}
 {{ $scenes := dict }}{{/* „kahl“ ist der Winter ohne Schnee, „reste“ der mit Schneeresten. Beide leihen sich den Film des Herbsts, ihre Maske lässt Bäume und Boden aus. */}}{{ range slice "fruehling" "sommer" "herbst" "winter" "kahl" "reste" }}{{ $s := . }}{{ range slice "tag" "nacht" }}{{ $n := printf "%s-%s" $s . }}{{ $film := replaceRE "kahl|reste" "herbst" $n }}{{ $mask := replace $n "reste" "kahl" }}

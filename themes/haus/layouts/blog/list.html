@@ -1,4 +1,4 @@
-{{ define "scripts" }}{{ partial "street-style.html" . }}{{ partial "script.html" "weather" }}{{ partial "script.html" "town" }}{{ end }}
+{{ define "scripts" }}{{ partialCached "clouds.html" . }}{{ partial "street-style.html" . }}{{ partial "script.html" "weather" }}{{ partial "script.html" "town" }}{{ end }}
 {{ define "main" }}{{ $posts := partial "posts.html" . }}
 <div class="outdoors"><div class="wrap blog-head"><h1>{{ .Title }}</h1><p class="lead">Eine Straße aus {{ len $posts }} Beiträgen. Je länger der Text, desto höher das Haus, und der Laden unten verrät das Thema.</p></div>
 <div class="town" id="town"><div class="street" aria-hidden="true" tabindex="-1"><div class="row">

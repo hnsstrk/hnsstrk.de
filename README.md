@@ -48,12 +48,14 @@ Startseite, Blogstraße und Kaufhaus folgen dem Wetter in Bad Münstereifel, ohn
 - **Straßenbild:** Ab drei Zentimetern Schnee gilt `winter`, ab einem `reste`, sonst im Winter `kahl`. `kahl` und `reste` leihen sich den Film des Herbsts. `reste` mischt `themes/haus/tools/schnee-reste.sh` aus `kahl` und `winter`, ohne neue KI-Bilder.
 - **Himmel:** Wolken, Sterne und Mond liegen als eigene Schicht hinter den Dächern. Ihre Maske `himmel.webp` baut `themes/haus/tools/himmel.sh`. Das Attribut `data-sky` wählt die Stufe: `clear`, `fair`, `partly`, `dull` (bedeckt), `grim` (starker Regen, Gewitter), `snow`. Ohne Attribut bleibt das Bild, wie es ist.
 - **Modell:** `wetter.py` fragt ICON vom Deutschen Wetterdienst ab. Das Modell, das Open-Meteo sonst für diesen Ort wählt, meldet nie Gewitter oder Hagel.
+- **Wolken:** Acht Haufenwolken (`wolke-1.webp` bis `wolke-8.webp`) und eine nahtlose Decke (`wolkendecke.webp`) rechnet `node themes/haus/tools/wolken.mjs` aus Rauschen, ohne KI und ohne Vorlage. `weather.js` würfelt Form, Größe und Höhe jeder Wolke neu, sobald sie aus dem Bild ist. Die Decke zieht in zwei Lagen verschieden schnell.
 - **Sturm:** ab 60 km/h, auch in Böen (`gust`). Dann ziehen die Wolken schneller.
+- **Fast bedeckt:** Ab 75 % Wolken (`clouds`) wächst bei Code 0 bis 2 ein grauer Schleier über Blau, Sterne und Mond, bis 85 % gleitend. Die Stärke steht in `--veil`.
 - **Nasse Straße:** Bei Regen und bis zu zwei Stunden danach (`wet`) spiegeln sich die Häuser auf der Startseite in Pfützen (`.wet-street`), in der Blogstraße wird das Pflaster dunkler. Daran hängt `data-wet` auf `<html>`.
 - **Schneeregen:** Open-Meteo hat dafür keinen Code. Meldet es Schnee bei mindestens 1 °C, fallen Flocken und Tropfen zusammen.
 - **Regen, Schnee, Hagel, Nebel, Rauch, Blitze:** zeichnet `weather.js`. Die Startseite ruft es aus `house.js` auf, `/blog/` und `/links/` brauchen dafür ein Element `.outdoors` mit der Leinwand `.air`.
 - **Boden:** Das Attribut `data-ground` auf `<html>` ist `winter`, `reste`, `kahl` oder die Jahreszeit. Daran hängen verschneite Häuser, Bäume und der Schnee auf dem Kaufhaus.
-- **Testen:** `?szene=winter-tag&wetter=regen`. Möglich sind `sonne`, `heiter`, `wolkig`, `wolken`, `sturm`, `nebel`, `niesel`, `regen`, `gewitter`, `hagel`, `schneeregen`, `flocken`, `schnee`, `schneesturm`, `schneesonne`, `tauwetter`, `nass`. Nur `?szene=winter-tag` zeigt das neutrale Wetter.
+- **Testen:** `?szene=winter-tag&wetter=regen`. Möglich sind `sonne`, `heiter`, `wolkig`, `wolken`, `sturm`, `nebel`, `niesel`, `regen`, `gewitter`, `hagel`, `schneeregen`, `flocken`, `schnee`, `schneesturm`, `schneesonne`, `tauwetter`, `nass`, `grau`. Nur `?szene=winter-tag` zeigt das neutrale Wetter.
 
 ### Straßen unter `/blog/` und `/links/`
 
