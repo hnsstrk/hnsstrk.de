@@ -59,85 +59,10 @@ Von 53 Streichungen und Ersetzungen seit Anfang Dezember waren 13 falsch. Sie si
 
 Seit Oktober gibt es außerdem eine Seite nur für mich. Sie zeigt, welche Quellen liefern, was aus den Meldungen wird und wo es klemmt. Die Zahlen holt sie live aus der Datenbank, über einen Zugang, der nur lesen darf und keine Volltexte sieht.
 
-Mein Urteil über einen frühen Entwurf war „viel zu gering“, danach wurden elf Reiter daraus. Neben jeder Zahl steht jetzt, wie sie sich gegen die Woche davor verändert hat, denn allein sagt sie mir wenig.
+Mein Urteil über einen frühen Entwurf war „viel zu gering“, danach wurden elf Reiter daraus und am 10. Oktober [neun](/blog/newspaper-dashboard/). Neben jeder Zahl steht jetzt, wie sie sich gegen die Woche davor verändert hat, denn allein sagt sie mir wenig.
 
 ## Was ein Tag jetzt kostet
 
 Ende November wurde eine Woche lang gemessen. Zum Listenpreis kostet ein Tag rund 4,10 Dollar. Davon entfallen etwa 1,90 Dollar auf das Schreiben und 2,20 Dollar auf das Prüfen.
 
 Die Kontrolle ist also teurer als das Schreiben. Dagegen stehen die Fehler, die sonst in der Zeitung geblieben wären: Seit Anfang Dezember hat die Prüfung nach dem Erscheinen vierzig Stellen zu Recht gestrichen oder ersetzt, und bei dreizehn lag sie daneben.
-
-## Mit einer KI nachbauen
-
-Wie man so eine Zeitung baut, steht in [Eine Zeitung, die sich selbst schreibt](/blog/self-writing-newspaper/). Hier geht es um den Vergleich: Welches Modell passt zu einer Arbeit, die jeden Tag läuft?
-
-### Was man braucht
-
-- eine Aufgabe, die schon läuft, mit echten Eingaben von einem Tag
-- Zugang zu zwei bis vier Modellen
-- eine Obergrenze für die Kosten
-- Kriterien, die vor dem ersten Lauf feststehen
-
-### Der Auftrag
-
-Er ist aus unserem zweiten Vergleich abgeleitet und so nicht am Stück erprobt.
-
-```prompt
-Vergleiche für meine Aufgabe [Beschreibung] die Modelle [Liste]. Am Ende möchte ich wissen, ob sich ein Wechsel lohnt.
-
-Vor dem ersten Lauf
-- Schreib auf, was ein gutes Ergebnis enthalten muss, und leg es mir vor. Danach wird daran nichts mehr geändert.
-- Leg Obergrenzen für Kosten und Dauer fest. Wird eine erreicht, brich ab und melde es.
-- Schätz den Verbrauch des ganzen Vergleichs, bevor du startest.
-
-Gleiche Bedingungen
-- Alle Modelle bekommen dieselben Eingaben, eingefroren und zur selben Zeit.
-- Kein Modell darf das fertige Ergebnis sehen. Sperr Webseiten, Ordner und Verläufe, in denen es steht, und prüfe vor dem Start, dass die Sperre wirkt.
-- Jede Reihe arbeitet in einer eigenen Kopie. Nichts davon darf veröffentlicht werden oder den echten Betrieb verändern.
-- Lies nach jedem Lauf im Protokoll nach, was das Modell wirklich aufgerufen hat.
-
-Auswerten
-- Zähl zuerst per Skript: Kosten, Dauer, Länge, Abbrüche, fehlende Pflichtpunkte, Zusagen ohne Text.
-- Die Prüfer kennen nur Buchstaben. Den Schlüssel bewahrst du getrennt auf.
-- Aussagen werden am vollständigen Original geprüft. Fehlt ein Teil davon, heißt das Urteil „nicht prüfbar“.
-- Lies jeden schweren und mittleren Mangel selbst am Original nach, bevor er zählt.
-- Ein Modell, das ausfällt, bekommt eine Wiederholung. Der Ausfall steht trotzdem in der Tabelle.
-
-Ergebnis
-- Eine Tabelle, darunter höchstens zehn Sätze.
-- Nenn, was der Vergleich nicht zeigt, zum Beispiel wie viele Tage und welche Teile der Arbeit gelaufen sind.
-- Empfiehl auch „alles lassen“, wenn es das Beste ist.
-```
-
-### Die Reihenfolge
-
-1. Kriterien festlegen.
-2. Sperren einrichten und ausprobieren.
-3. Ein kurzer Lauf, um den Aufbau zu testen.
-4. Der eigentliche Vergleich.
-5. Verdeckt auswerten, schwere Mängel selbst nachlesen.
-6. Nach einem Wechsel eine Woche genauer hinsehen.
-
-### Fehler, die man sich sparen kann
-
-| Was schiefging | Woran es lag | Was im Auftrag dagegen steht |
-|---|---|---|
-| Ein Modell las die fertige Ausgabe | sie stand im Rückblick und im Netz | sperren und Protokolle lesen |
-| Prüfer meldeten Fehler, die keine waren | das zeigte erst der Blick ins vollständige Original | schwere Mängel selbst nachlesen |
-| Richtige Angaben wurden gestrichen | der Beleg lag nur zum Teil vor | „nicht prüfbar“ als eigenes Urteil |
-| Zwei Kontrollen waren tagelang blind | Läufe waren umbenannt worden, die Kontrollen suchten den alten Namen | nach jeder Änderung prüfen, ob die Kontrolle noch etwas findet |
-| Eine Ausgabe fehlte, obwohl alle Zuarbeiten fertig waren | die Notbremse galt plötzlich auch für kleine Lücken | Gründe für einen Abbruch abschließend aufzählen |
-
-### Die Prüfliste
-
-- Die Kriterien sind älter als das erste Ergebnis.
-- Kein Protokoll zeigt einen Zugriff auf die Lösung.
-- Die Prüfer wussten nicht, wer was geschrieben hat.
-- Ausfälle stehen in der Tabelle.
-- Der echte Betrieb lief unverändert weiter.
-
-### Was es nicht kann
-
-Ein Tag ist ein Tag. An einem ruhigen Sonntag hätte die Tabelle vielleicht anders ausgesehen.
-
-Und sie veraltet schnell. Von den Modellen aus dem Oktober schreibt heute keines mehr an der Zeitung.

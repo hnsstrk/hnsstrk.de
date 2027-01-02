@@ -1,7 +1,7 @@
 ---
 title: "Eine Nachrichtendatenbank für meine KI-Zeitung"
 date: 2026-07-13T22:36:00+02:00
-draft: true
+draft: false
 description: "Statt jeden Morgen im Netz zu suchen, liest die Zeitung jetzt aus einer eigenen Datenbank mit 19 Quellen. Länger wurde sie davon erst einmal nicht."
 tags: ["ki", "llm-agent", "rss", "postgresql", "automation", "erfahrungsbericht"]
 categories: ["Nachrichten"]

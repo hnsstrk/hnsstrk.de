@@ -1,7 +1,7 @@
 ---
 title: "Meine KI-Zeitung ist zweimal ausgefallen"
 date: 2026-11-24T19:08:00+01:00
-draft: true
+draft: false
 description: "Im November ist meine KI-Zeitung zweimal nicht erschienen, obwohl der Stoff fertig war. Einmal gab das Modell auf, einmal war die Prüfung zu wörtlich."
 tags: ["ki", "llm-agent", "fehlersuche", "automation", "qualitaetssicherung", "erfahrungsbericht"]
 categories: ["Nachrichten"]

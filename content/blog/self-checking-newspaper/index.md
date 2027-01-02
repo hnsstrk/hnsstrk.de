@@ -21,7 +21,7 @@ Die Zeitung liest jetzt ihre letzten drei Ausgaben, bevor sie Themen auswählt. 
 {{< /tldr >}}
 
 {{< callout type="info" title="Stand Dezember 2026" >}}
-Der Beitrag beschreibt den Juli. Seit August trägt die Belegprüfung Berichtigungen selbst ein. Seit September entsteht die Zeitung auf einem eigenen Server, und statt eines einzigen Laufs teilen sich mehrere die Arbeit. Das steht in [Die KI-Zeitung zieht ins Rechenzentrum](/blog/self-writing-newspaper-part-3/). Eine Anleitung für eine eigene kleine Zeitung gibt es in [Eine Zeitung, die sich selbst schreibt](/blog/self-writing-newspaper/#mit-einer-ki-nachbauen).
+Der Beitrag beschreibt den Juli. Seit August trägt die Belegprüfung Berichtigungen selbst ein. Seit September entsteht die Zeitung auf einem eigenen Server, und statt eines einzigen Laufs teilen sich mehrere die Arbeit. Das steht in [Die KI-Zeitung zieht ins Rechenzentrum](/blog/self-writing-newspaper-part-3/).
 {{< /callout >}}
 
 ## Dreimal derselbe Kurs

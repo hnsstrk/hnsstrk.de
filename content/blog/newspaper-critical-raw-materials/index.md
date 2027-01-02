@@ -1,8 +1,8 @@
 ---
 title: "Was kosten kritische Rohstoffe?"
 date: 2026-09-22T16:45:00+02:00
-draft: true
-description: "Die EU führt 34 kritische Rohstoffe, aber nur für vier fand sich ein täglicher Börsenpreis. Was eine KI-Zeitung mit den übrigen dreißig macht."
+draft: false
+description: "Die EU führt 34 kritische Rohstoffe, aber nur für vier zeigt meine Zeitung einen täglichen Börsenpreis. Was eine KI-Zeitung mit den übrigen dreißig macht."
 tags: ["ki", "rohstoffe", "datenqualitaet", "messung", "automation"]
 categories: ["Nachrichten"]
 series: ["Zeitung"]

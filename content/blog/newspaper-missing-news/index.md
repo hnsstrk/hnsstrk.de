@@ -1,7 +1,7 @@
 ---
 title: "Warum in meiner KI-Zeitung Nachrichten fehlten"
 date: 2026-10-14T21:40:00+02:00
-draft: true
+draft: false
 description: "Ein Prozess fehlte in der Ausgabe, eine Randnotiz stand drin. Die Suche führte durch sechs Stufen, und zwei naheliegende Vermutungen waren falsch."
 tags: ["ki", "llm-agent", "qualitaetssicherung", "messung", "automation", "erfahrungsbericht"]
 categories: ["Nachrichten"]

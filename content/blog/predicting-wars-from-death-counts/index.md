@@ -1,7 +1,7 @@
 ---
 title: "Lassen sich Kriege aus Totenzahlen vorhersagen?"
 date: 2026-12-29T15:05:00+01:00
-draft: true
+draft: false
 description: "Nachgerechnet an Kriegsdaten von 1989 bis 2025: Wenn Kämpfe plötzlich zunehmen, folgt selten ein großer Krieg. Statt der Regel gibt es jetzt eine Weltkarte."
 tags: ["ki", "messung", "datenvisualisierung", "sicherheitspolitik", "claude-code"]
 categories: ["Nachrichten"]

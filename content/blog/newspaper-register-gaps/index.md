@@ -1,7 +1,7 @@
 ---
 title: "Im Register meiner Zeitung fehlte Deutschland"
 date: 2026-09-21T13:17:31+02:00
-draft: true
+draft: false
 description: "Ein Leser vermisste vier Begriffe im Register. Die Suche danach fand 1.603 fehlende Namen und drei verschiedene Fehler."
 tags: ["ki", "llm-agent", "qualitaetssicherung", "datenqualitaet", "automation", "erfahrungsbericht"]
 categories: ["Nachrichten"]

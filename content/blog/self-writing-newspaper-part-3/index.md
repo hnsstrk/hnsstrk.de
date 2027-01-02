@@ -83,11 +83,8 @@ So sieht der Morgen jetzt aus:
 Die vier Zuarbeiter recherchieren und schreiben, jeder nur für sein Gebiet. Der Redaktionsschluss recherchiert nicht mehr. Er liest die vier Zuarbeiten, streicht Doppelungen, schreibt Schlagzeile und Einordnung und übergibt an die Prüfung.
 
 ```mermaid
-graph LR
-    P[Parlament] --> W[(Wissensbasis)]
-    K[Kriegslage] --> W
-    S[Schutz und Rüstung] --> W
-    I[Innere Lage] --> W
+graph TD
+    Z[Vier Zuarbeiter] --> W[(Wissensbasis)]
     W --> R[Redaktionsschluss]
     R --> G[Prüfung vor dem Erscheinen]
     G --> N[Register-Nachtrag]
@@ -101,11 +98,11 @@ Seit dem 5. Oktober gehört außerdem die innere Sicherheit zum Themenumfang, al
 
 ## Ein Register, das vergaß
 
-Am Fuß jeder Ausgabe stand von Anfang an ein Anhang, der die Namen des Tages erklärt. Im September ist daraus ein richtiges Register geworden. Am 21. September wuchs es von 671 auf 1.868 Einträge, und seit demselben Abend öffnet ein Klick auf einen Namen im Text eine Karte mit der Erklärung, ohne dass man die Ausgabe verlässt.
+Am Fuß jeder Ausgabe stand von Anfang an ein Anhang, der die Namen des Tages erklärt. Im September ist daraus ein richtiges Register geworden. Am 21. September wuchs es [von 671 auf 1.868 Einträge](/blog/newspaper-register-gaps/), und seit demselben Abend öffnet ein Klick auf einen Namen im Text eine Karte mit der Erklärung, ohne dass man die Ausgabe verlässt.
 
 Am Morgen darauf stellte sich heraus, dass das Register jeden Tag ein bisschen vergaß.
 
-Der Lauf, der neue Einträge anlegt, ersetzte bei bestehenden Einträgen alle Felder. Seit dem ersten Tag. Was jemand von Hand geprüft und verbessert hatte, war am nächsten Morgen wieder die Meldung des Tages. Allein am 22. September waren es 53 überschriebene Einträge; 30 hatten Schreibweisen verloren, darunter „Moskau“ bei Russland. Wiederhergestellt wurden sie aus der Versionsgeschichte des Registers, und seitdem ergänzt ein Lauf nur noch, was fehlt. Nachzulesen unter [Das Register vergaß jeden Morgen](https://news.hnsstrk.de/technik/2026-09-22-das-register-vergass-jeden-morgen/).
+Der Lauf, der neue Einträge anlegt, ersetzte bei bestehenden Einträgen alle Felder. Seit dem ersten Tag. Was jemand von Hand geprüft und verbessert hatte, war am nächsten Morgen wieder die Meldung des Tages. Allein am 22. September waren es 53 überschriebene Einträge; 30 hatten Schreibweisen verloren, darunter „Republik Polen“ bei Polen. Wiederhergestellt wurden sie aus der Versionsgeschichte des Registers, und seitdem ergänzt ein Lauf nur noch, was fehlt. Nachzulesen unter [Das Register vergaß jeden Morgen](https://news.hnsstrk.de/technik/2026-09-22-das-register-vergass-jeden-morgen/).
 
 Vollständig ist das Register nicht. Eine tägliche Prüfung hält alle erkannten Namen im Text gegen die Einträge, und am 6. Oktober hatten 18,4 Prozent davon einen eigenen.
 

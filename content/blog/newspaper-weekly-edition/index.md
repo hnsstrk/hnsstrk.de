@@ -1,7 +1,7 @@
 ---
 title: "Meine KI-Zeitung bekommt ein Wochenblatt"
 date: 2026-07-24T13:14:00+02:00
-draft: true
+draft: false
 description: "Die Tageszeitung meldet, was neu ist. Das Wochenblatt sieht nach, was aus den Ankündigungen geworden ist, und muss dabei auch eigene Fehler benennen."
 tags: ["ki", "llm-agent", "automation", "qualitaetssicherung", "hugo", "erfahrungsbericht"]
 categories: ["Nachrichten"]

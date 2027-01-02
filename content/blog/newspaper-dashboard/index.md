@@ -1,7 +1,7 @@
 ---
 title: "Ein Dashboard, das sagt, wenn etwas nicht stimmt"
 date: 2026-10-10T23:12:00+02:00
-draft: true
+draft: false
 description: "62 Auswertungen über meine KI-Zeitung, und keine beantwortete die einfachste Frage. Beim Umbau kam ein Fehler in der eigenen Statistik heraus."
 tags: ["ki", "claude-code", "monitoring", "dashboard", "datenqualitaet", "erfahrungsbericht"]
 categories: ["Nachrichten"]
