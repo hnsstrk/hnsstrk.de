@@ -30,7 +30,7 @@ Bisher schauten die aktiven Regeln nur auf Börsenkurse. Jetzt sind sechs dazuge
 - der Abbruch der Beziehungen bei einem bewaffneten Streit
 - ein tödlicher Anschlag, den eine Regierung einem anderen Staat zuschreibt
 
-Die Meldungen liest Jev, das kleine Modell aus dem [dritten Teil](/blog/self-writing-newspaper-part-3/). Es schreibt keinen Text und beantwortet nur feste Fragen, jeweils mit einer Zahl zwischen 0 und 1. Droht hier jemand? Wer wem? Ist das neu? Ab einer festen Schwelle gilt die Antwort als Ja, bei der Drohung ab 0,5. Den Rest rechnet ein Programm, und das verlangt fast immer Meldungen aus zwei verschiedenen Häusern. Eine Ausnahme sind die amtlichen Reisehinweise der USA. Wenn dort wegen Kriegsgefahr neu steht, dass Botschaftspersonal abzieht oder alle Amerikaner das Land sofort verlassen sollen, reicht das allein.
+Die Meldungen liest Jev, das kleine Modell aus [Die KI-Zeitung zieht ins Rechenzentrum](/blog/self-writing-newspaper-part-3/). Es schreibt keinen Text und beantwortet nur feste Fragen, jeweils mit einer Zahl zwischen 0 und 1. Droht hier jemand? Wer wem? Ist das neu? Ab einer festen Schwelle gilt die Antwort als Ja, bei der Drohung ab 0,5. Den Rest rechnet ein Programm, und das verlangt fast immer Meldungen aus zwei verschiedenen Häusern. Eine Ausnahme sind die amtlichen Reisehinweise der USA. Wenn dort wegen Kriegsgefahr neu steht, dass Botschaftspersonal abzieht oder alle Amerikaner das Land sofort verlassen sollen, reicht das allein.
 
 ## 47.662 Meldungen
 

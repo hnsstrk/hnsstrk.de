@@ -20,7 +20,7 @@ Die Erzeugung der Zeitung läuft seit dem 5. September auf einem eigenen Server 
 
 ## Wo wir stehen geblieben waren
 
-Im Juli habe ich hier beschrieben, wie [eine Zeitung sich selbst schreibt](/blog/self-writing-newspaper/), und zwei Wochen später, wie sie [sich selbst prüft](/blog/self-checking-newspaper/). Der zweite Teil endete mit einer offenen Frage: ob die Texte wirklich besser geworden sind oder nur sorgfältiger abgesichert.
+Im Juli habe ich hier beschrieben, wie [eine Zeitung sich selbst schreibt](/blog/self-writing-newspaper/), und zwei Wochen später, wie sie [sich selbst prüft](/blog/self-checking-newspaper/). Der Beitrag über die Prüfung endete mit einer offenen Frage: ob die Texte wirklich besser geworden sind oder nur sorgfältiger abgesichert.
 
 Die Frage ist noch offen. Dafür weiß ich inzwischen, wo die Fehler herkommen, und das ist auch schon etwas.
 
@@ -131,7 +131,7 @@ Das hat einen Preis, und er ist beziffert. Bei 0,3 gingen 3 von 104 Meldungen ve
 
 ## Drei Störungen
 
-Die Architektur aus dem ersten Teil hat gehalten. Ausgefallen ist die Zeitung trotzdem, nur nie dort, wo ich Wachen aufgestellt hatte.
+Die Architektur vom Juli hat gehalten. Ausgefallen ist die Zeitung trotzdem, nur nie dort, wo ich Wachen aufgestellt hatte.
 
 Am 20. September stand die Ausgabe am Morgen pünktlich fertig da und erschien gut drei Stunden später, von Hand veröffentlicht. Vor jedem Terminal-Befehl der Redaktion prüft ein Scanner namens Tirith den Befehlstext. Seine Regel behauptet nicht, ein Befehl sei gefährlich; sie sagt nur, sie könne nicht beweisen, dass er harmlos ist. Der Veröffentlichungsbefehl begann mit einer Tilde, der Kurzform für das Benutzerverzeichnis, die erst beim Ausführen aufgelöst wird.
 
@@ -187,7 +187,7 @@ Es gibt also mehr Prüfcode als Programmcode. Den Code hat überwiegend ein Spra
 
 Der Betrieb läuft über ein Abonnement mit Kontingent; je Token zahle ich nichts. Die folgende Rechnung ist deshalb durchweg eine Schätzung: gemessene Token der Woche vom 29. September bis 5. Oktober, multipliziert mit öffentlichen Listenpreisen vom 6. Oktober. Einen Probelauf mit anderen Modellen hat es nicht gegeben.
 
-*Nachtrag vom 26. Dezember 2026: Inzwischen gab es ihn. Was dabei herauskam, steht im [vierten Teil](/blog/self-writing-newspaper-part-4/).*
+*Nachtrag vom 26. Dezember 2026: Inzwischen gab es ihn. Was dabei herauskam, steht in [Drei KI-Modelle schreiben dieselbe Zeitung](/blog/self-writing-newspaper-part-4/).*
 
 | Alle Modellaufrufe mit … | Minimum je Tag | wahrscheinlich je Tag | Maximum je Tag | wahrscheinlich je Monat |
 |---|---|---|---|---|
@@ -209,7 +209,7 @@ Die Vorsortierung durch Jev fällt dagegen kaum auf. Im Schattenbetrieb waren es
 
 ## Was offen ist
 
-Die Frage aus dem zweiten Teil kann ich immer noch nicht beantworten, aber ich kann sie jetzt genauer stellen. 224 Berichtigungsfälle in 105 Ausgaben: Ist das eine Zeitung mit vielen Fehlern oder eine, die ihre Fehler findet? Vermutlich beides, und die Zahl allein sagt nicht, in welchem Verhältnis.
+Die Frage, ob die Texte besser geworden sind, kann ich immer noch nicht beantworten, aber ich kann sie jetzt genauer stellen. 224 Berichtigungsfälle in 105 Ausgaben: Ist das eine Zeitung mit vielen Fehlern oder eine, die ihre Fehler findet? Vermutlich beides, und die Zahl allein sagt nicht, in welchem Verhältnis.
 
 Voller wird es auch wieder. Heute Morgen lag die Kontextspitze, also die größte Eingabe eines einzelnen Laufs am Morgen, bei 152.545 Token, das sind 56 Prozent des Fensters, am Vortag waren es 105.766. Für den Lauf „Schutz und Rüstung“ liegt seit heute ein Vorschlag vor, ihn aufzuteilen. Aus sechs Läufen würden dann sieben, und ich erinnere mich dunkel, dass das Ganze einmal mit einem einzigen Cron-Eintrag angefangen hat.
 

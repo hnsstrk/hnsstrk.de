@@ -10,7 +10,7 @@ categories: ["Nachrichten"]
 series: ["Zeitung"]
 ---
 
-Im [dritten Teil](/blog/self-writing-newspaper-part-3/) stand eine Tabelle, was meine selbstschreibende Zeitung mit anderen Modellen kosten würde. Sie war gerechnet und nicht gemessen, und das habe ich eine Woche später nachgeholt.
+Im Beitrag [Die KI-Zeitung zieht ins Rechenzentrum](/blog/self-writing-newspaper-part-3/) stand eine Tabelle, was meine selbstschreibende Zeitung mit anderen Modellen kosten würde. Sie war gerechnet und nicht gemessen, und das habe ich eine Woche später nachgeholt.
 
 <!--more-->
 
@@ -69,7 +69,7 @@ Die Kontrolle ist also teurer als das Schreiben. Dagegen stehen die Fehler, die 
 
 ## Mit einer KI nachbauen
 
-Wie man so eine Zeitung baut, steht im [ersten Teil](/blog/self-writing-newspaper/). Hier geht es um den Vergleich: Welches Modell passt zu einer Arbeit, die jeden Tag läuft?
+Wie man so eine Zeitung baut, steht in [Eine Zeitung, die sich selbst schreibt](/blog/self-writing-newspaper/). Hier geht es um den Vergleich: Welches Modell passt zu einer Arbeit, die jeden Tag läuft?
 
 ### Was man braucht
 
